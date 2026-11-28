@@ -1,5 +1,6 @@
-IronRank 1.1.0
-- Aggiornamenti dentro l'app: quando esce una versione nuova compare "Aggiornamento disponibile" → Aggiorna.
-- Samsung Health: passi, minuti di esercizio e calorie attive arrivano da soli (Impostazioni → Samsung Health → collega).
-- Notifiche con Ghisa: fine recupero anche ad app chiusa, promemoria alle 18 e streak a rischio la sera (Impostazioni → Notifiche e promemoria).
-- Widget sulla Home con Ghisa, streak e allenamento di oggi.
+IronRank 1.1.1
+- Samsung Health ora si collega davvero (prima l'app mostrava "inserisci a mano").
+- Widget come nel design: colorati, con Ghisa grande, la streak e una frase; 14 stati che cambiano con l'ora e con la streak.
+- Due widget: quadrato (2×2) e grande (4×2).
+- Il widget si aggiorna quando ti alleni, quando esci dall'app e a ogni cambio di fascia oraria.
+- Impostazioni → "Invia una notifica di prova".

@@ -48,11 +48,17 @@
         <receiver android:name=".NotifReceiver" android:exported="false" />
 
         <!-- Widget sulla Home -->
-        <receiver android:name=".IRWidget" android:exported="true" android:label="IronRank">
+        <receiver android:name=".IRWidget" android:exported="true" android:label="IronRank · grande">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ironrank_info" />
+        </receiver>
+        <receiver android:name=".IRWidgetSmall" android:exported="true" android:label="IronRank · quadrato">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ironrank_small_info" />
         </receiver>
 
         <provider

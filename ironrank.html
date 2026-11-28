@@ -1549,7 +1549,7 @@ function vSet(){let u=S.u,so=Store.get('ir_spo')!=='0',gn=(OBG.find(x=>x[0]==u.g
  const grp=(t,rows)=>`<div class="sgp"><span class="sect"><span>${t}</span></span><div class="sbx">${rows.join('')}</div></div>`;
  let h=scrHd('Impostazioni');
  h+=grp('Chi sei',[row('Nome',esc(u.n),"seOpen('n')"),row('Sesso',u.sx=='f'?'Donna':'Uomo',"seOpen('sx')"),row('Peso',fk(u.w)+' kg',"seOpen('w')"),row('Età',u.a||'—',"seOpen('a')"),row('Obiettivo',esc(gn),"seOpen('g')"),row('Livello',esc(u.lv||'—'),"seOpen('lv')"),row('Da quanto ti alleni',xi===null?'—':OBX[xi][0],"seOpen('x')")]);
- h+=grp('App',[row('Samsung Health',HCN()?(HCOK?'collegato':'collega'):'nell\'app installata','hcConnect()'),...(IS_APP&&IRN.notifState?[tog('Notifiche e promemoria',!!(u.nt&&IRN.notifState()=='ok'),'ntT()'),row('Versione',esc(IRN.appVersion())+' · controlla','updCheck(1)')]:[]),tog('Suoni',sndOn(),'sndT()'),tog('Animazione di apertura',so,`Store.set('ir_spo','${so?0:1}');render()`),row('Prova il suono',null,'testSnd()')]);
+ h+=grp('App',[row('Samsung Health',HCN()?(HCOK?'collegato':'collega'):'nell\'app installata','hcConnect()'),...(IS_APP&&IRN.notifState?[tog('Notifiche e promemoria',!!(u.nt&&IRN.notifState()=='ok'),'ntT()'),row('Invia una notifica di prova',null,'ntTest()'),row('Versione',esc(IRN.appVersion())+' · controlla','updCheck(1)')]:[]),tog('Suoni',sndOn(),'sndT()'),tog('Animazione di apertura',so,`Store.set('ir_spo','${so?0:1}');render()`),row('Prova il suono',null,'testSnd()')]);
  h+=grp('Dati',[...(IS_APP?[]:[row('Esporta backup',d===null?'mai fatto':d==0?'oggi':d==1?'ieri':d+' giorni fa','bkSave()'),row('Importa backup',null,"$('#bkf').click()"),row(BK?'Nascondi codice di backup':'Codice di backup',null,'BK=!BK;render()'),row('Incolla un codice di backup',null,'BP=!BP;render()')]),
   `<button class="srw red" onclick="cfm(this,()=>rs('log'),'Tocca ancora: cancella lo storico')"><span>Cancella storico</span></button>`,`<button class="srw red" onclick="cfm(this,()=>rs('plan'),'Tocca ancora: cancella le schede')"><span>Cancella tutte le schede</span></button>`,`<button class="srw red" onclick="cfm(this,()=>rs('all'),'Tocca ancora: cancella TUTTO')"><span>Reset completo (profilo incluso)</span></button>`]);
  h+=`<input type="file" id="bkf" accept=".json,application/json" style="display:none" onchange="bkFile(this)">`;
@@ -1888,7 +1888,8 @@ mig();try{let w=JSON.parse(Store.get('ir_w'));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&W.day&&!W.sum)wl(1)});
 window.addEventListener('pagehide',sw);document.addEventListener('visibilitychange',()=>{if(document.hidden)sw()});
 /* ===== APP ANDROID (fasi 2–5): aggiornamenti, Samsung Health, notifiche, widget. Nel browser non fa nulla. ===== */
-const HCP=window.Capacitor&&Capacitor.isPluginAvailable&&Capacitor.isPluginAvailable('IRHealth')&&Capacitor.registerPlugin?Capacitor.registerPlugin('IRHealth'):null;
+/* il ponte iniettato da Capacitor (senza la sua libreria JS) offre PluginHeaders e nativePromise */
+const HCP=window.Capacitor&&Capacitor.nativePromise&&(Capacitor.PluginHeaders||[]).some(p=>p&&p.name=='IRHealth')?{connect:()=>Capacitor.nativePromise('IRHealth','connect',{}),read:()=>Capacitor.nativePromise('IRHealth','read',{})}:null;
 if(HCP&&!window.IronRankNative)window.IronRankNative={healthConnect:()=>HCP.connect(),healthRead:()=>HCP.read()};
 const atH=(dd,h)=>{let d=new Date();d.setDate(d.getDate()+dd);d.setHours(h,0,0,0);return d.getTime()};
 /* promemoria alle 18 se oggi non ti sei allenato; streak a rischio alle 20 e alle 23 dell'ultimo giorno utile */
@@ -1902,7 +1903,11 @@ function ntRest(){if(!IRN||!IRN.schedule)return;IRN.cancel(1);if(!S.u||!S.u.nt||
  IRN.schedule(JSON.stringify({id:1,at:T.end,title:t.titolo,text:n>0?t.testo:'Recupero finito: passa al prossimo esercizio.',mood:t.umore,ch:'recupero'}))}
 function ntT(){let u=S.u;if(u.nt&&IRN.notifState()=='ok'){u.nt=0;save();[1,2,3,4].forEach(i=>IRN.cancel(i));toast('Notifiche spente');return render()}
  u.nt=1;save();let r=IRN.askNotif();if(r=='impostazioni')toast('Attiva le notifiche di IronRank nelle impostazioni del telefono, poi torna qui');else if(r=='ok')toast('Notifiche attive ✓');ntPlan();render()}
-function irWidget(){if(!IRN||!IRN.widget||!S.u)return;let sk=streaks(),hp=Object.keys(S.plan).length>0;IRN.widget(JSON.stringify({cur:sk.cur,today:sk.today,plan:hp,oggi:hp?nextDay():''}))}
+function irWidget(){if(!IRN||!IRN.widget||!S.u)return;let sk=streaks(),hp=Object.keys(S.plan).length>0,{vd}=marks(),lv=vd.size?Math.max(...vd):null;
+ IRN.widget(JSON.stringify({cur:sk.cur,today:sk.today,left:sk.left,plan:hp,oggi:hp?nextDay():'',ever:sk.days>0,date:dk(Date.now()),last:lv===null?'':dk(n2d(lv).getTime())}))}
+/* notifica di prova dopo 5 secondi */
+function ntTest(){if(IRN.notifState()!='ok'){let r=IRN.askNotif();return toast(r=='impostazioni'?'Attiva le notifiche di IronRank nelle impostazioni del telefono, poi riprova':'Consenti le notifiche e poi tocca di nuovo')}
+ let t=ghisaTesto('fatto',{});IRN.schedule(JSON.stringify({id:9,at:Date.now()+5000,title:t.titolo,text:t.testo,mood:t.umore,ch:'recupero'}));toast('Arriva tra 5 secondi: puoi anche chiudere l\'app')}
 function irBg(){irWidget();ntPlan()}
 window.irFromWidget=()=>{if(!S.u)return;if(W.day){if(topL()!='wk')openL('wk')}else if(Object.keys(S.plan).length&&topL()!='pick'){tab='oggi';anim=0;openL('pick')}};
 /* immagini di Ghisa (PNG) per notifiche e widget */
