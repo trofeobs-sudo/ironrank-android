@@ -1,0 +1,23 @@
+name: bootstrap
+on:
+  push:
+    branches: [bootstrap]
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest
+      - run: npx cap add android
+      - run: npx cap --version > cap-version.txt; cat android/variables.gradle; ls -R android/app/src/main | head -80
+      - name: commit
+        run: |
+          git config user.name "ironrank-bot"; git config user.email "bot@users.noreply.github.com"
+          git checkout -b bootstrap-out
+          git add -A
+          git commit -m "Progetto Android generato da Capacitor"
+          git push -f origin bootstrap-out
