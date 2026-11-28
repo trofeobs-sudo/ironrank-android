@@ -1,0 +1,16 @@
+{
+  "appId": "com.ironrank.app",
+  "appName": "IronRank",
+  "webDir": "www",
+  "backgroundColor": "#050608",
+  "android": {
+    "backgroundColor": "#050608",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "disable",
+      "style": "DARK"
+    }
+  }
+}

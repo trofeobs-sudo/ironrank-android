@@ -1,0 +1,71 @@
+name: Costruisci APK
+# Ogni push su main costruisce l'APK firmato (scaricabile dagli Artifacts del run).
+# Un tag vX.Y.Z costruisce la versione X.Y.Z e la pubblica in Releases.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  # impronta SHA-256 del certificato della chiave IronRank: se la firma non coincide la build si ferma
+  IR_CERT_SHA256: 7126503d1bd82201d0fa7eb47b37a5cfb3d8f92468660494bf3f8f4f08c5652e
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - name: Versione
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF#refs/tags/v}"; else V="0.0.${GITHUB_RUN_NUMBER}"; fi
+          IFS=. read -r A B C <<< "$V"
+          CODE=$(( ${A:-0}*10000 + ${B:-0}*100 + ${C:-0} ))
+          if [[ "$GITHUB_REF" != refs/tags/v* ]]; then CODE=$GITHUB_RUN_NUMBER; fi
+          echo "IR_VERSION_NAME=$V" >> $GITHUB_ENV
+          echo "IR_VERSION_CODE=$CODE" >> $GITHUB_ENV
+          echo "Versione $V (codice $CODE)"
+      - name: Parte web (ironrank.html)
+        run: |
+          npm ci
+          mkdir -p www && cp ironrank.html www/index.html
+          npx cap sync android
+      - name: Chiave di firma
+        env:
+          KS_B64: ${{ secrets.IRONRANK_KEYSTORE_BASE64 }}
+          KS_PW: ${{ secrets.IRONRANK_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS_B64" ] || [ -z "$KS_PW" ]; then echo "::warning::Mancano i segreti della chiave: compilo senza firmare solo per controllare il codice"; echo "IR_NOKEY=1" >> $GITHUB_ENV; exit 0; fi
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/ironrank.p12"
+          echo "IR_KEYSTORE=$RUNNER_TEMP/ironrank.p12" >> $GITHUB_ENV
+          echo "IR_KEYSTORE_PASSWORD=$KS_PW" >> $GITHUB_ENV
+      - name: Costruisci
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew --no-daemon assembleRelease
+      - name: Controlla firma e ID
+        run: |
+          if [ -n "$IR_NOKEY" ]; then echo "::error::Codice compilato, ma mancano i segreti IRONRANK_KEYSTORE_BASE64 / IRONRANK_KEYSTORE_PASSWORD: nessun APK firmato"; exit 1; fi
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs "$APK" | tee certs.txt
+          grep -qi "SHA-256 digest: $IR_CERT_SHA256" certs.txt || { echo "::error::APK firmato con una chiave diversa da quella di IronRank"; exit 1; }
+          "$BT/aapt2" dump badging "$APK" | head -3
+          "$BT/aapt2" dump badging "$APK" | grep -q "package: name='com.ironrank.app'" || { echo "::error::ID app sbagliato"; exit 1; }
+          rm -f "$IR_KEYSTORE"
+          mkdir -p out && cp "$APK" "out/IronRank-$IR_VERSION_NAME.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IronRank-${{ env.IR_VERSION_NAME }}
+          path: out/*.apk
+      - name: Pubblica in Releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*.apk
+          name: IronRank ${{ env.IR_VERSION_NAME }}
+          generate_release_notes: false
+          body_path: ${{ hashFiles('NOVITA.md') != '' && 'NOVITA.md' || '' }}

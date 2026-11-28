@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ir_bg">#050608</color>
+
+    <!-- Tema base dell'app: scuro, sfondo come la webapp -->
+    <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/ir_bg</item>
+        <item name="colorPrimaryDark">@color/ir_bg</item>
+        <item name="colorAccent">#FFFFFF</item>
+        <item name="android:windowBackground">@color/ir_bg</item>
+        <item name="android:statusBarColor">@color/ir_bg</item>
+        <item name="android:navigationBarColor">@color/ir_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+        <item name="android:windowBackground">@color/ir_bg</item>
+        <item name="android:statusBarColor">@color/ir_bg</item>
+        <item name="android:navigationBarColor">@color/ir_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Splash di avvio (Android 12+): logo del design su sfondo scuro -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ir_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+        <item name="android:windowBackground">@color/ir_bg</item>
+    </style>
+</resources>
