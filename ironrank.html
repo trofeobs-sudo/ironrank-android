@@ -654,6 +654,8 @@ body.lm .bfx.holo{animation:tilt 4s ease-in-out infinite}body.lm .bfx .bhl{anima
 /* cambio scheda in basso */
 .tabbar .ti{position:relative}
 .tind{position:absolute;left:0;top:-1px;width:25%;height:3px;display:flex;justify-content:center;transition:transform .25s cubic-bezier(.4,0,.2,1);pointer-events:none}.tind::before{content:'';width:25px;height:3px;border-radius:2px;background:#FFFFFF}
+/* nulla deve sbordare di lato (es. l'ingresso da destra): su Android la pagina verrebbe rimpicciolita per un attimo */
+html,body{overflow-x:hidden;overflow-x:clip}
 #app.inr{animation:inR .25s ease-out}#app.inl{animation:inL .25s ease-out}
 @keyframes inR{from{opacity:0;transform:translateX(24px)}}@keyframes inL{from{opacity:0;transform:translateX(-24px)}}
 /* animazione di apertura (5 s, un tocco salta) */
@@ -1811,7 +1813,7 @@ function onb(){
  if(s==5)h=prog(5)+`<div class="obb">${q(5,'Qual è il tuo obiettivo?')}<div class="ol">${OBG.map(o=>opt('g',o[0],o[1],'',ico(GI[o[0]]||o[3]))).join('')}</div></div>`+foot();
  if(s==6)h=prog(6)+`<div class="obb">${q(6,'Che livello sei?')}<div class="ol">${OBL.map(o=>opt('lv',o[0],o[0],o[1])).join('')}</div></div>`+foot();
  if(s==7)h=prog(7)+`<div class="obb">${q(7,'Da quanto ti alleni?')}<div class="ol">${OBX.map((o,i)=>opt('x',i,o[0],o[2])).join('')}</div></div>`+foot();
- if(s==8)h=prog(8)+`<div class="obb"><svg class="bell" viewBox="0 0 24 24" width="64" height="64" aria-hidden="true" style="margin-top:6px"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${q(8,'Vuoi un promemoria per allenarti?')}<div class="ol">${opt('nt',1,'Sì, nei giorni di allenamento','Arriverà con l\'app installata sul telefono')}${opt('nt',0,'No, grazie','')}</div></div>`+foot();
+ if(s==8)h=prog(8)+`<div class="obb"><svg class="bell" viewBox="0 0 24 24" width="64" height="64" aria-hidden="true" style="margin-top:6px"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${q(8,'Vuoi un promemoria per allenarti?')}<div class="ol">${opt('nt',1,'Sì, nei giorni di allenamento',IS_APP?'Arriverà con un prossimo aggiornamento dell\'app':'Arriverà con l\'app installata sul telefono')}${opt('nt',0,'No, grazie','')}</div></div>`+foot();
  if(s==9)h=prog(9)+`<div class="obb obd"><div class="obg">${badgeSVG('ferro',190)}<span class="gh">${ghisaSVG('felice',96,LM())}</span></div><h1>Tutto pronto, ${esc(OB.n)}</h1><p>Parti da Ferro. Ogni serie spuntata ti avvicina al rank successivo.</p></div><div class="obf3"><button class="btn" onclick="start();setTimeout(()=>{SS='sch';go('scheda')},80)">Crea la mia scheda</button><button class="btn-secondary" onclick="start()">Vai a Oggi</button></div>`;
  $('#app').innerHTML=`<div class="ob ob2${s==0?' g0':s==9?' g9':''}">${h}</div>`;
  if(OB.dir<0){let b=document.querySelector('.obb');if(b)b.classList.add('bk')}}

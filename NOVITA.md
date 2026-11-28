@@ -1,5 +1,3 @@
-Prima versione installabile di IronRank.
-- Tutta l'app di sempre, con i dati salvati nella memoria del telefono (restano negli aggiornamenti).
-- Icona e schermata di avvio, barre scure, gesto Indietro, schermo acceso e vibrazione durante l'allenamento.
-- Condividi/Salva immagine del profilo funzionano dall'app.
-- Ghisa e la lettura delle foto non sono ancora disponibili nell'app.
+IronRank 1.0.1
+- Cambiando scheda verso destra la barra in basso non scende più sotto lo schermo.
+- Primo accesso: il promemoria spiega che arriverà con un prossimo aggiornamento.
