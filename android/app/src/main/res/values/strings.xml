@@ -6,4 +6,10 @@
     <string name="custom_url_scheme">com.ironrank.app</string>
     <string name="widget_desc">Ghisa e la tua streak (grande)</string>
     <string name="widget_desc_small">Ghisa e la tua streak (quadrato)</string>
+    <string name="widget_desc_streak">La tua streak in grande, con Ghisa</string>
+    <string name="widget_desc_next">Il prossimo allenamento della scheda</string>
+    <string name="widget_desc_rank">Il gruppo più vicino al prossimo grado</string>
+    <string name="widget_desc_record">Il tuo ultimo record</string>
+    <string name="widget_desc_week">La settimana di Ghisa (largo)</string>
+    <string name="widget_desc_week_small">La settimana di Ghisa (quadrato)</string>
 </resources>

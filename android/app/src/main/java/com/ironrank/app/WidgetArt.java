@@ -58,36 +58,82 @@ final class WidgetArt {
             case "fatto": return light("#E6F7EB", "felice", "Pump fatto. Streak salva!", "#FF8A1F", "#1E6B3A", "#F2E6F7EB");
             case "ritmo": return light("#E2EDFF", "musica", "Un altro allenamento in tasca", "#FF8A1F", "#2446A8", "#F2E2EDFF");
             case "fuoco": return light("#FFEFD6", "infuocato", n + " di fila. Sei una bestia", "#FF7A00", "#9A4A00", "#F2FFEFD6");
+            case "massimale": return s("#FF6A2C", "sollevamento", "Oggi si spinge pesante", "#EBFF6A2C", false);
+            case "coppa": return s("#178A57", "trofeo", "Nuovo PR. Chi ti ferma?", "#EB178A57", false);
+            case "fradicio": return s("#1F9BE0", "sudato", "Sudore fatto. Streak salva", "#EB1F9BE0", false);
+            case "occhiolino": return s("#6D35E8", "occhiolino", "Alle 18 in palestra, eh?", "#EB6D35E8", false);
+            case "supplica": return s("#E0457B", "supplica", "Ti prego, solo 20 minuti", "#EBE0457B", true);
+            case "urlo": return s("#D7261E", "urlo", "MUOVITI! La streak brucia!", "#EBD7261E", true);
             case "relax": return light("#F2E6FF", "occhiali", "Riposa: i muscoli crescono ora", "#FF8A1F", "#5B2A9A", "#F2F2E6FF");
             default: return s("#B44BD8", "felice", "Il pump non si fa da solo", "#E6B44BD8", false);
         }
     }
 
-    /** Sceglie lo stato in base a streak, giorno e ora. */
-    static String pick(int cur, boolean done, int left, boolean restDay, boolean ever, int hour, int dayOfYear) {
-        if (!ever) return "inizio";
-        if (done) return cur >= 30 ? "fuoco" : (dayOfYear % 2 == 0 ? "fatto" : "ritmo");
-        if (cur > 0 && left <= 0) {
-            if (hour >= 22) return "ultima";
-            if (hour >= 20) return "panico";
-            if (hour >= 17) return "braccia";
-            return "nonspezzarla";
-        }
-        if (restDay && hour < 17) return "relax";
-        if (cur > 0 && left == 1 && hour >= 20) return "sbirciata";
-        if (hour < 10) return "sveglia";
-        if (hour < 14) return "ora";
-        if (hour < 18) return "palestra";
-        if (hour < 22) return "musica";
-        return "relax";
+    /**
+     * Sceglie lo stato in base a streak, giorno e ora. Dalla 1.2.0 ogni situazione ha più stati adatti
+     * che si alternano ogni 45 minuti (slot = blocco di 45 minuti, contato dall'inizio dell'anno).
+     */
+    static String pick(int cur, boolean done, int left, boolean restDay, boolean ever, int hour, int slot, boolean pr) {
+        return rot(pool(cur, done, left, restDay, ever, hour, pr), slot);
     }
 
-    private static int c(String hex) {
+    private static String rot(String[] a, int slot) {
+        return a[Math.floorMod(slot, a.length)];
+    }
+
+    static String[] pool(int cur, boolean done, int left, boolean restDay, boolean ever, int hour, boolean pr) {
+        if (!ever) return new String[]{"inizio"};
+        if (done) {
+            if (pr) return cur >= 30 ? new String[]{"coppa", "fuoco", "fradicio"} : new String[]{"coppa", "fatto", "fradicio", "ritmo"};
+            return cur >= 30 ? new String[]{"fuoco", "fradicio", "fuoco", "ritmo"} : new String[]{"fatto", "fradicio", "ritmo"};
+        }
+        if (cur > 0 && left <= 0) {
+            if (hour >= 22) return new String[]{"ultima", "urlo"};
+            if (hour >= 20) return new String[]{"panico", "urlo", "supplica"};
+            if (hour >= 17) return new String[]{"braccia", "supplica", "massimale"};
+            return new String[]{"nonspezzarla", "supplica"};
+        }
+        if (restDay && hour < 17) return new String[]{"relax"};
+        if (cur > 0 && left == 1 && hour >= 20) return new String[]{"sbirciata", "braccia"};
+        if (hour < 10) return new String[]{"sveglia"};
+        if (hour < 14) return new String[]{"ora", "occhiolino", "massimale"};
+        if (hour < 18) return new String[]{"palestra", "massimale", "occhiolino"};
+        if (hour < 22) return new String[]{"musica", "massimale", "palestra"};
+        return new String[]{"relax"};
+    }
+
+    /** Ghisa da file (PNG salvati dalla pagina, con margine: viewBox -40 -10 280 256). */
+    static Bitmap ghisa(Context ctx, String mood) {
+        File d = new File(ctx.getFilesDir(), "ghisa");
+        Bitmap g = BitmapFactory.decodeFile(new File(d, mood + ".png").getPath());
+        if (g == null) g = BitmapFactory.decodeFile(new File(d, "felice.png").getPath());
+        return g;
+    }
+
+    /** Disegna Ghisa come nel design: (mx, my) = angolo in alto a sinistra del suo riquadro 200×236, ms = larghezza. */
+    static void drawGhisa(Canvas cv, Bitmap g, float mx, float my, float ms, float rot, Paint p) {
+        if (g == null) return;
+        float k = ms / 200f;
+        boolean pad = Math.abs(g.getWidth() / (float) g.getHeight() - 280f / 256f) < 0.03f;
+        cv.save();
+        if (rot != 0) cv.rotate(rot, mx + ms / 2f, my + ms * 236f / 400f);
+        if (pad) cv.drawBitmap(g, null, new RectF(mx - 40 * k, my - 10 * k, mx + 240 * k, my + 246 * k), p);
+        else cv.drawBitmap(g, null, new RectF(mx, my, mx + ms, my + ms * 236f / 200f), p);
+        cv.restore();
+    }
+
+    static int c(String hex) {
         return Color.parseColor(hex);
     }
 
     /** medio = formato 360×170, altrimenti 170×170. scale = pixel per unità del design. */
     static Bitmap draw(Context ctx, String key, int num, boolean medio, float scale) {
+        return draw(ctx, key, num, medio ? 1 : 2, scale);
+    }
+
+    /** formato: 0 = piccolo, 1 = medio (360×170), 2 = grande (170×170 con Ghisa più grande, design WidgetSet2) */
+    static Bitmap draw(Context ctx, String key, int num, int formato, float scale) {
+        boolean medio = formato == 1, grande = formato == 2;
         St st = state(key, num);
         int W = medio ? 360 : 170, H = 170;
         Bitmap bm = Bitmap.createBitmap(Math.round(W * scale), Math.round(H * scale), Bitmap.Config.ARGB_8888);
@@ -112,11 +158,12 @@ final class WidgetArt {
             my = st.my - 8;
             ms = big;
         }
+        boolean custom = key.equals("sbirciata") || key.equals("ultima");
+        if (grande && !custom) { ms = 152; mx = 9; my = 30; }
+        if (grande && custom) my -= 10;
         p.setColor(c(st.bg));
         cv.drawRect(r, p);
-        Bitmap g = BitmapFactory.decodeFile(new File(new File(ctx.getFilesDir(), "ghisa"), st.mood + ".png").getPath());
-        if (g == null) g = BitmapFactory.decodeFile(new File(new File(ctx.getFilesDir(), "ghisa"), "felice.png").getPath());
-        if (g != null) cv.drawBitmap(g, null, new RectF(mx, my, mx + ms, my + ms * 236f / 200f), p);
+        drawGhisa(cv, ghisa(ctx, st.mood), mx, my, ms, 0, p);
 
         // sfumatura in alto sotto al testo (solo piccolo)
         if (!medio) {
@@ -129,8 +176,8 @@ final class WidgetArt {
         cv.restoreToCount(layer);
 
         // testo: fiamma + numero, frase
-        float tx = medio ? 22 : 0, ty = medio ? 28 : 14, tw = medio ? 190 : 170;
-        float fs = medio ? 30 : 22, ns = medio ? 42 : 26, mz = medio ? 19 : 13;
+        float tx = medio ? 22 : 0, ty = medio ? 28 : (grande ? 10 : 14), tw = medio ? 190 : 170;
+        float fs = medio ? 30 : 22, ns = medio ? 42 : 26, mz = medio ? 19 : (grande ? 12 : 13);
         TextPaint tn = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         tn.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
         tn.setTextSize(ns);
@@ -172,7 +219,7 @@ final class WidgetArt {
         return bm;
     }
 
-    private static void drawFlame(Canvas cv, float x, float y, float size, int color) {
+    static void drawFlame(Canvas cv, float x, float y, float size, int color) {
         float k = size / 24f;
         Path f = new Path();
         f.moveTo(12, 2.5f);

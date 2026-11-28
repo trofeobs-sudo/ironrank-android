@@ -8,6 +8,8 @@ import androidx.health.connect.client.PermissionController
 import androidx.health.connect.client.aggregate.AggregateMetric
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
+import androidx.health.connect.client.records.BasalMetabolicRateRecord
+import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.StepsRecord
 import androidx.health.connect.client.request.AggregateGroupByPeriodRequest
@@ -22,6 +24,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.Period
 import java.time.ZoneId
 
@@ -39,17 +42,30 @@ class IRHealthPlugin : Plugin() {
     private val pSteps = HealthPermission.getReadPermission(StepsRecord::class)
     private val pKcal = HealthPermission.getReadPermission(ActiveCaloriesBurnedRecord::class)
     private val pEx = HealthPermission.getReadPermission(ExerciseSessionRecord::class)
-    private val perms = setOf(pSteps, pKcal, pEx)
+    // 1.2.0: Samsung Health scrive in Health Connect le calorie TOTALI (e il metabolismo basale), non quelle attive:
+    // le kcal attive si ricavano come totali − basali.
+    private val pTot = HealthPermission.getReadPermission(TotalCaloriesBurnedRecord::class)
+    private val pBmr = HealthPermission.getReadPermission(BasalMetabolicRateRecord::class)
+    private val perms = setOf(pSteps, pKcal, pEx, pTot, pBmr)
+
+    private fun prefs() = context.getSharedPreferences("IRNativePrivate", android.content.Context.MODE_PRIVATE)
 
     override fun load() {
         launcher = activity.registerForActivityResult(
             PermissionController.createRequestPermissionResultContract()
-        ) { granted ->
+        ) { _ ->
             val c = pending
             pending = null
             if (c != null) {
-                if (granted.contains(pSteps)) readDays(c, granted)
-                else c.reject("Permesso non concesso", "denied")
+                scope.launch {
+                    try {
+                        val g = HealthConnectClient.getOrCreate(context).permissionController.getGrantedPermissions()
+                        if (g.contains(pSteps)) readDays(c, g)
+                        else c.reject("Permesso non concesso", "denied")
+                    } catch (e: Exception) {
+                        c.reject(e.message ?: "errore", "errore")
+                    }
+                }
             }
         }
     }
@@ -80,8 +96,9 @@ class IRHealthPlugin : Plugin() {
         scope.launch {
             try {
                 val g = HealthConnectClient.getOrCreate(context).permissionController.getGrantedPermissions()
-                if (g.contains(pSteps)) readDays(call, g)
+                if (g.containsAll(perms)) readDays(call, g)
                 else {
+                    prefs().edit().putBoolean("hcAsk2", true).apply()
                     pending = call
                     launcher?.launch(perms) ?: call.reject("Permessi non disponibili", "errore")
                 }
@@ -98,7 +115,13 @@ class IRHealthPlugin : Plugin() {
         scope.launch {
             try {
                 val g = HealthConnectClient.getOrCreate(context).permissionController.getGrantedPermissions()
-                if (g.contains(pSteps)) readDays(call, g) else call.reject("Non collegato", "no")
+                if (!g.contains(pSteps)) call.reject("Non collegato", "no")
+                else if (!g.containsAll(perms) && !prefs().getBoolean("hcAsk2", false) && launcher != null) {
+                    // già collegato con una versione precedente: chiede una volta sola i permessi nuovi (calorie totali e basali)
+                    prefs().edit().putBoolean("hcAsk2", true).apply()
+                    pending = call
+                    launcher?.launch(perms)
+                } else readDays(call, g)
             } catch (e: Exception) {
                 call.reject(e.message ?: "errore", "errore")
             }
@@ -113,12 +136,14 @@ class IRHealthPlugin : Plugin() {
                 val metrics = mutableSetOf<AggregateMetric<*>>(StepsRecord.COUNT_TOTAL)
                 if (granted.contains(pKcal)) metrics.add(ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL)
                 if (granted.contains(pEx)) metrics.add(ExerciseSessionRecord.EXERCISE_DURATION_TOTAL)
+                if (granted.contains(pTot)) metrics.add(TotalCaloriesBurnedRecord.ENERGY_TOTAL)
+                if (granted.contains(pBmr)) metrics.add(BasalMetabolicRateRecord.BASAL_CALORIES_TOTAL)
                 val res = client.aggregateGroupByPeriod(
                     AggregateGroupByPeriodRequest(
                         metrics = metrics,
                         timeRangeFilter = TimeRangeFilter.between(
                             today.minusDays(6).atStartOfDay(),
-                            today.plusDays(1).atStartOfDay()
+                            LocalDateTime.now() // oggi fino ad adesso: così le kcal basali di oggi non contano le ore che devono ancora venire
                         ),
                         timeRangeSlicer = Period.ofDays(1)
                     )
@@ -128,7 +153,14 @@ class IRHealthPlugin : Plugin() {
                 for (r in res) {
                     val o = JSObject()
                     r.result[StepsRecord.COUNT_TOTAL]?.let { o.put("passi", it) }
-                    r.result[ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL]?.let { o.put("kcal", Math.round(it.inKilocalories)) }
+                    val act = r.result[ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL]?.inKilocalories ?: 0.0
+                    val tot = r.result[TotalCaloriesBurnedRecord.ENERGY_TOTAL]?.inKilocalories ?: 0.0
+                    val bmr = r.result[BasalMetabolicRateRecord.BASAL_CALORIES_TOTAL]?.inKilocalories ?: 0.0
+                    val fromTot = if (tot > 0 && bmr > 0) tot - bmr else 0.0
+                    val kcal = maxOf(act, fromTot)
+                    if (kcal >= 1) o.put("kcal", Math.round(kcal))
+                    if (tot > 0) o.put("kcalTot", Math.round(tot))
+                    if (bmr > 0) o.put("kcalBmr", Math.round(bmr))
                     r.result[ExerciseSessionRecord.EXERCISE_DURATION_TOTAL]?.let { o.put("minuti", it.toMinutes()) }
                     val d = r.startTime.toLocalDate()
                     days.put(d.toString(), o)

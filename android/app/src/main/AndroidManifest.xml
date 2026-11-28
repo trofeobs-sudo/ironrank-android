@@ -60,6 +60,42 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ironrank_small_info" />
         </receiver>
+        <receiver android:name=".IRWidgetStreak" android:exported="true" android:label="IronRank · streak">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ironrank_streak_info" />
+        </receiver>
+        <receiver android:name=".IRWidgetNext" android:exported="true" android:label="IronRank · prossimo allenamento">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ironrank_next_info" />
+        </receiver>
+        <receiver android:name=".IRWidgetRank" android:exported="true" android:label="IronRank · rank">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ironrank_rank_info" />
+        </receiver>
+        <receiver android:name=".IRWidgetRecord" android:exported="true" android:label="IronRank · record">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ironrank_record_info" />
+        </receiver>
+        <receiver android:name=".IRWidgetWeek" android:exported="true" android:label="IronRank · settimana (largo)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ironrank_week_info" />
+        </receiver>
+        <receiver android:name=".IRWidgetWeekSmall" android:exported="true" android:label="IronRank · settimana (quadrato)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ironrank_week_small_info" />
+        </receiver>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -83,6 +119,8 @@
     <uses-permission android:name="android.permission.health.READ_STEPS" />
     <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED" />
     <uses-permission android:name="android.permission.health.READ_EXERCISE" />
+    <uses-permission android:name="android.permission.health.READ_TOTAL_CALORIES_BURNED" />
+    <uses-permission android:name="android.permission.health.READ_BASAL_METABOLIC_RATE" />
 
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
