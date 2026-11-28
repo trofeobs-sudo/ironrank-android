@@ -1,5 +1,7 @@
 package com.ironrank.app;
 
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.WebView;
@@ -19,7 +21,11 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         // Il plugin aggiunge window.IRNative (memoria nativa, vibrazione, schermo acceso) prima che la pagina si carichi
         registerPlugin(IRNativePlugin.class);
+        registerPlugin(IRHealthPlugin.class);
+        markStart(getIntent());
         super.onCreate(savedInstanceState);
+
+        NotifReceiver.channels(this);
 
         // Barre di stato e di navigazione scure con icone chiare
         WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
@@ -48,5 +54,27 @@ public class MainActivity extends BridgeActivity {
                 }
             }
         });
+    }
+
+    /** Pulsante "Inizia allenamento" del widget: la pagina lo legge con IRNative.takeStart() */
+    private void markStart(Intent i) {
+        if (i != null && IRWidget.ACTION_START.equals(i.getAction()))
+            getSharedPreferences(IRWidget.PREFS, Context.MODE_PRIVATE).edit().putBoolean("start", true).apply();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        markStart(intent);
+        if (intent != null && IRWidget.ACTION_START.equals(intent.getAction()) && getBridge() != null) {
+            WebView wv = getBridge().getWebView();
+            wv.post(() -> wv.evaluateJavascript("window.irFromWidget&&irFromWidget()", null));
+        }
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        IRWidget.updateAll(this);
     }
 }

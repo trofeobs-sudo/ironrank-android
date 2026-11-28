@@ -4,4 +4,5 @@
     <string name="title_activity_main">IronRank</string>
     <string name="package_name">com.ironrank.app</string>
     <string name="custom_url_scheme">com.ironrank.app</string>
+    <string name="widget_desc">Ghisa, streak e allenamento di oggi</string>
 </resources>
