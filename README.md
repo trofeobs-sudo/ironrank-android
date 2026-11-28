@@ -12,6 +12,6 @@ La parte web è **solo** `ironrank.html` (copia della fonte unica nel progetto C
 
 ## Rilasciare una nuova versione
 1. Aggiorna `ironrank.html` (e, se vuoi, scrivi le novità in `NOVITA.md`).
-2. Fai il push su `main`: il workflow **Costruisci APK** compila e firma (l'APK è negli Artifacts del run).
-3. Crea il tag della versione, es. `git tag v1.0.1 && git push origin v1.0.1`: il workflow pubblica `IronRank-1.0.1.apk` in **Releases**.
-   Il numero di versione cresce sempre (1.0.1 → codice 10001).
+2. Alza il numero nel file `VERSIONE` (es. `1.0.1`; deve sempre crescere: 1.0.1 → codice 10001).
+3. Push su `main`: il workflow **Costruisci APK** compila, firma, controlla la firma e, se la versione è nuova,
+   crea il tag `v1.0.1` e pubblica `IronRank-1.0.1.apk` in **Releases**. Se la versione esiste già, l'APK resta solo negli Artifacts del run.
