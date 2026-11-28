@@ -788,14 +788,14 @@ const nlOf=x=>x.nl!==undefined?!!x.nl:/bastone|stick/i.test(x.e);
 const kind=x=>x.u=='min'?'min':x.u=='s'?'s':x.u=='nl'?'nl':x.u=='k'?'':/plank|isometric|hold/i.test(x.e)?'s':nlOf(x)?'nl':'';
 const e1r=(k,r)=>k*(1+Math.min(r,15)/30);
 /* punteggio per il rank: ripetizioni contate fino a 15, isometrie con un tetto (3 min = Oro, 4 min = Platino) */
-function sc(l,s){let w=S.u.w,kd=kind(l);if(kd=='nl'||kd=='min')return 0;if(kd=='s')return w*(F[l.g]||1)*thMap(Math.min(s.r*isoF(l.e),240)/180);let b=bwr(l.e),k=s.k||0,v;if(b&&assOf(l.e))v=e1r(Math.max(0,b*w-k),s.r);else v=b?e1r(b*w+k,s.r):k?e1r(k,s.r):w*.1*(1+Math.min(s.r,15)/30);return v*em(l.e)*gf(s.r)*sxx(l.e,l.g)}
+function sc(l,s){let w=S.u.w,kd=kind(l);if(kd=='nl'||kd=='min')return 0;if(kd=='s')return w*(F[l.g]||1)*thMap(Math.min(s.r*isoF(l.e),240)/180);let b=bwr(l.e),k=s.k||0,v;if(b&&assOf(l.e))v=e1r(Math.max(0,b*w-k),s.r);else v=b?e1r(b*w+k,s.r):k?e1r(k,s.r):w*.1*(1+Math.min(s.r,15)/30);return v*em(l.e)*gf(s.r)*sxx(l.e,l.g)*injMul(l.g,l.d)}
 function best(g,ts=1e18){let m=0;S.log.forEach(l=>{if(l.g==g&&l.d<ts)l.s.forEach(s=>m=Math.max(m,sc(l,s)))});return m}
 function bestN(g,ts=1e18){let m=0;S.log.forEach(l=>{if(l.g==g&&l.d<ts)l.s.forEach(s=>m=Math.max(m,sc(l,s)/ef(l.d)))});return m}
 const LOWG=['Quadricipiti','Femorali','Glutei','Polpacci','Adduttori','Lombari'],SXF={Quadricipiti:.72,Femorali:.72,Lombari:.72,Glutei:.9,Polpacci:.8,Adduttori:.8,Addome:.9},sxf=g=>S.u.sx=='f'?(SXF[g]||.65):1;
 /* il bonus principianti (ef) aiuta a salire fino a Oro, non oltre: da Platino in su conta solo il carico vero (fix 1.2.0) */
 const BCAP=TH[3];
-/* 1.3.0: muscoli in recupero ("Ho un problema"): rank congelato al momento del problema, a meno che quello di adesso sia più alto */
-function rk(g,ts){let i=!ts&&typeof injOf=='function'&&injOf(g);if(!i)return rk0(g,ts);let a=rk0(g,i.t0),b=rk0(g);return b.r>=a.r?b:Object.assign({},a,{frz:1})}
+/* rank: i carichi fatti con un problema segnato valgono di più (injMul dentro sc) */
+function rk(g,ts){return rk0(g,ts)}
 function rk0(g,ts){let ky=g+'|'+(ts||'');if(RKC[ky])return RKC[ky];let dv=S.u.w*(F[g]||1)*af()*sxf(g),r0=best(g,ts)/dv,r=Math.max(r0,Math.min(bestN(g,ts)/dv,r0>=BCAP?r0:BCAP-1e-6)),i=-1;for(let j=0;j<7;j++)if(r>=TH[j])i=j;let p=i<0?r/TH[0]*100:i==6?100:(r-TH[i])/(TH[i+1]-TH[i])*100;return RKC[ky]={i,p:Math.min(i==6?100:99,Math.round(p)),r}}
 const col=g=>gC(rk(g));
 let anim=0;
@@ -1486,7 +1486,7 @@ function imp(){let t=(($('#ta')||{}).value||PIt||'').replace(/\?(?=\s|$)/g,'');i
 /* ---- GHISA (coach AI) ---- */
 const EYE=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="none" stroke="#C9CED6" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const GSUG=['Creami una scheda di 3 giorni','Quale muscolo devo spingere di più?','Sono fermo su panca, cosa cambio?'];
-/* ===== 1.3.0 — "HO UN PROBLEMA" (infortuni): rank congelato, progressi in recupero =====
+/* ===== 1.3.0 — "HO UN PROBLEMA" (infortuni): carichi che valgono di più, progressi da quando sei ripartito =====
    S.inj = [{id, z (zona), lv (1 leggero, 2 mi blocca), t0, t1 (guarito)}]. I muscoli della zona tengono il rank di prima
    finché il problema è attivo e per 6 settimane di risalita dopo "Sono guarito". Niente moltiplicatori. */
 const INJZ={spalla:['Spalla',['Spalle','Petto','Tricipiti','Dorsali','Trapezi'],'spinte con manubri a presa neutra, alzate laterali leggere sotto l\'altezza delle spalle, cavi invece del bilanciere. Evita lento dietro la testa, dip e panca pesante se fanno male'],
@@ -1497,8 +1497,11 @@ const INJZ={spalla:['Spalla',['Spalle','Petto','Tricipiti','Dorsali','Trapezi'],
  anca:['Anca',['Glutei','Adduttori','Quadricipiti','Lombari'],'movimenti con range ridotto, macchine, ponte glutei leggero. Evita squat profondi e affondi lunghi se fanno male'],
  ginocchio:['Ginocchio',['Quadricipiti','Femorali','Glutei','Polpacci','Adduttori'],'leg curl, hip thrust, leg extension leggera con range parziale. Evita squat profondi, affondi e salti se fanno male'],
  caviglia:['Caviglia',['Polpacci','Quadricipiti'],'esercizi da seduto e macchine (leg extension, calf seduto leggero). Evita affondi, salti e squat in piedi se fanno male']};
-const RISALITA=42*864e5;
-const injList=()=>(S.inj||[]).filter(i=>INJZ[i.z]&&(!i.t1||Date.now()<i.t1+RISALITA));
+/* Con un problema segnato si continua ad allenarsi ma si solleva meno: le serie fatte in quel periodo sui muscoli della zona
+   valgono di più per il rank (×1,2 fastidio leggero, ×1,4 mi blocca). Dopo "Sono guarito" i carichi tornano normali, quelli del periodo tengono il bonus. */
+const INJM={1:1.2,2:1.4};
+function injMul(g,d){try{let a=S.inj;if(!a||!a.length)return 1;let m=1;a.forEach(i=>{if(INJZ[i.z]&&INJZ[i.z][1].includes(g)&&d>=i.t0&&(!i.t1||d<i.t1))m=Math.max(m,INJM[i.lv]||1.2)});return m}catch(e){return 1}}
+const injList=()=>(S.inj||[]).filter(i=>INJZ[i.z]&&!i.t1);
 const injAct=()=>(S.inj||[]).filter(i=>INJZ[i.z]&&!i.t1);
 /* problema che riguarda il gruppo g (il più vecchio): {t0, act (ancora attivo), z, lv} */
 function injOf(g){let r=null;injList().forEach(i=>{if(INJZ[i.z][1].includes(g)&&(!r||i.t0<r.t0))r={t0:i.t0,act:!i.t1,z:i.z,lv:i.lv,t1:i.t1}});return r}
@@ -1507,18 +1510,18 @@ function recProg(g,t0){let by={};S.log.forEach(l=>{if(l.g!=g||l.d<t0||kind(l)=='
  let best=null;Object.values(by).forEach(o=>{o.a.sort((a,b)=>a.d-b.d);let v0=o.a[0].v,vb=Math.max(...o.a.map(x=>x.v)),p=Math.round((vb/v0-1)*100);if(!best||o.a.length>best.n||(o.a.length==best.n&&p>best.p))best={e:o.e,p,n:o.a.length}});return best}
 let INJF={z:null,lv:1};
 function vInj(){let a=injList(),h=`<h3 class="sht">Problemi fisici</h3>`;
- if(a.length)h+=a.map(i=>{let Z=INJZ[i.z],dt=new Date(i.t0).toLocaleDateString('it-IT',{day:'numeric',month:'short'});return `<div class="ijr"><div><b>${Z[0]}</b><small>${i.t1?'Risalita fino al '+new Date(i.t1+RISALITA).toLocaleDateString('it-IT',{day:'numeric',month:'short'}):(i.lv==2?'Mi blocca':'Fastidio leggero')+' · dal '+dt}</small><small class="mu">${Z[1].join(', ')}</small></div>${i.t1?`<button class="chip" onclick="injDel(${i.id})">Togli</button>`:`<button class="chip" onclick="injHeal(${i.id})">Sono guarito</button>`}</div>`}).join('');
+ if(a.length)h+=a.map(i=>{let Z=INJZ[i.z],dt=new Date(i.t0).toLocaleDateString('it-IT',{day:'numeric',month:'short'});return `<div class="ijr"><div><b>${Z[0]}</b><small>${i.lv==2?'Mi blocca':'Fastidio leggero'} · dal ${dt} · carichi ×${fk(INJM[i.lv]||1.2)}</small><small class="mu">${Z[1].join(', ')}</small></div><button class="chip" onclick="injHeal(${i.id})">Sono guarito</button></div>`}).join('');
  h+=`<div class="lbl" style="margin-top:14px">Dove hai il problema?</div><div class="ijz">${Object.keys(INJZ).map(z=>`<button class="chip${INJF.z==z?' on':''}" onclick="INJF.z='${z}';render()">${INJZ[z][0]}</button>`).join('')}</div>`;
  h+=`<div class="lbl">Quanto ti limita?</div><div class="seg sm">${[[1,'Fastidio leggero'],[2,'Mi blocca']].map(o=>`<button class="${INJF.lv==o[0]?'on':''}" onclick="INJF.lv=${o[0]};render()">${o[1]}</button>`).join('')}</div>`;
- if(INJF.z)h+=`<p class="mu" style="font-size:13px;line-height:1.45;margin:12px 0 0">Muscoli coinvolti: <b>${INJZ[INJF.z][1].join(', ')}</b>. Il loro rank resta quello di adesso, i carichi leggeri non lo abbassano e la streak è salva se salti gli esercizi che fanno male.</p>`;
+ if(INJF.z)h+=`<p class="mu" style="font-size:13px;line-height:1.45;margin:12px 0 0">Muscoli coinvolti: <b>${INJZ[INJF.z][1].join(', ')}</b>. Puoi continuare ad allenarli: visto che sollevi di meno, finché il problema è segnato i carichi su questi muscoli valgono di più per il rank (×1,2 con fastidio leggero, ×1,4 se ti blocca). Se salti gli esercizi che fanno male la streak è salva.</p>`;
  h+=`<button class="btn" style="margin-top:14px" ${INJF.z?'':'disabled'} onclick="injAdd()">Segnala a Ghisa</button><p class="mu" style="font-size:12px;line-height:1.45;margin:10px 0 0">Ghisa non fa diagnosi. Se il dolore è forte, peggiora o non passa, senti un medico o un fisioterapista.</p>`;
  return h}
 function injAdd(){let z=INJF.z;if(!z)return;let ex=injAct().find(i=>i.z==z);if(ex){ex.lv=INJF.lv}else (S.inj=S.inj||[]).push({id:Date.now(),z,lv:INJF.lv,t0:Date.now()});
  let Z=INJZ[z];save();INJF={z:null,lv:1};
- spSay('Ho un problema: '+Z[0].toLowerCase(),`Segnato: **${Z[0]}** (${(ex||S.inj[S.inj.length-1]).lv==2?'ti blocca':'fastidio leggero'}). Da adesso:\n- rank congelato per ${Z[1].join(', ')}: i carichi leggeri non lo abbassano\n- niente "Ti mancano X kg" su quei muscoli: non ti spingo a caricare\n- se salti gli esercizi che fanno male, la streak è salva\n- i progressi li conto da dove riparti\n\n**Cosa fare in palestra:** ${Z[2]}.\n\nSe il dolore è forte o non passa, senti un medico o un fisioterapista. Quando stai bene tocca "Sono guarito".`,'preoccupato');
+ let lv=(ex||S.inj[S.inj.length-1]).lv;spSay('Ho un problema: '+Z[0].toLowerCase(),`Segnato: **${Z[0]}** (${lv==2?'ti blocca':'fastidio leggero'}). Da adesso:\n- puoi continuare ad allenare ${Z[1].join(', ')}: visto che sollevi di meno, i carichi che fai valgono **×${fk(INJM[lv]||1.2)}** per il rank\n- se salti gli esercizi che fanno male, la streak è salva\n- i progressi te li conto da dove riparti\n\n**Cosa fare in palestra:** ${Z[2]}.\n\nSe il dolore è forte o non passa, senti un medico o un fisioterapista. Quando stai bene tocca "Sono guarito".`,'preoccupato');
  closeL();setTimeout(()=>{tab='scheda';SS='sp';render();window.scrollTo(0,document.body.scrollHeight)},380)}
 function injHeal(id){let i=(S.inj||[]).find(x=>x.id==id);if(!i)return;i.t1=Date.now();save();
- spSay('Sono guarito: '+INJZ[i.z][0].toLowerCase(),`Bentornato! 💪 Per **6 settimane** (fino al ${new Date(i.t1+RISALITA).toLocaleDateString('it-IT',{day:'numeric',month:'long'})}) il rank di ${INJZ[i.z][1].join(', ')} resta protetto.\n- risali coi carichi poco alla volta: al massimo +5–10% a settimana\n- se torna il dolore, fermati e segnalalo di nuovo\n\nIl ferro ti ha aspettato. Ora non correre.`,'felice');render()}
+ spSay('Sono guarito: '+INJZ[i.z][0].toLowerCase(),`Bentornato! 💪 Da adesso i carichi su ${INJZ[i.z][1].join(', ')} tornano a valere normale; quelli fatti durante il problema tengono il bonus.\n- risali poco alla volta: al massimo +5–10% a settimana\n- se torna il dolore, fermati e segnalalo di nuovo\n\nIl ferro ti ha aspettato. Ora non correre.`,'felice');render()}
 function injDel(id){S.inj=(S.inj||[]).filter(x=>x.id!=id);save();render()}
 
 /* ===== 1.3.0 — GHISA COACH CON DOMANDE PRONTE (senza AI: risposte calcolate dai tuoi dati, gratis e offline) ===== */
@@ -1546,7 +1549,7 @@ const GA={
   if(pu&&pl&&pu>pl*1.5){iss++;L.push(`- **Spingi troppo, tiri poco:** ${pu} serie di spinta contro ${pl} di tirata. Aggiungi rematori o trazioni: le spalle ringraziano.`)}
   else if(pu&&pl&&pl>pu*1.5){iss++;L.push(`- **Tiri molto, spingi poco:** ${pl} serie di tirata contro ${pu} di spinta. Un po' di panca o military non guasta.`)}
   if(up>0&&lg<up*.35){iss++;L.push(`- **Gambe:** ${lg} serie contro ${up} per la parte alta. Il leg day non è facoltativo.`)}
-  let ij=ord.filter(g=>injOf(g)&&injOf(g).act);if(ij.length)L.push(`- Per ${ij.join(', ')} sei in recupero: lì va bene anche fare meno.`);
+  let ij=ord.filter(g=>injOf(g)&&injOf(g).act);if(ij.length)L.push(`- Per ${ij.join(', ')} hai un problema segnato: lì va bene anche fare meno.`);
   L.push(iss?'Sistema questi punti e la scheda diventa una bestia.':'Scheda equilibrata. Ora non ti resta che caricarla.');
   return{t:L.join('\n'),mo:iss?'serio':'fiero'}},
  migliora(){if(!S.log.length)return{t:'Prima allenati, poi ti dico cosa migliorare. Non posso giudicare il divano.',mo:'occhiolino'};
@@ -1562,12 +1565,12 @@ const GA={
   let sk=streaks();if(sk.cur<2&&sk.days>3)L.push(`- **Costanza:** streak a ${sk.cur}. Il miglior programma è quello che fai davvero.`);
   if(L.length<2)L.push('Stai lavorando bene su tutto. Continua così e alza i carichi appena chiudi le ripetizioni.');
   return{t:L.join('\n'),mo:st.length?'serio':'fiero'}},
- rank(){let rows=[],none=[],frz=[];GR.forEach(g=>{let c=rk(g),d=dg(c);if(injOf(g)){if(d>=0)frz.push(g+' ('+gN(c)+')');return}if(d<0){if(MAING.includes(g))none.push(g);return}if(d>=6)return;let rx=refEx(g),G=rx&&gapFor(g,rx.x,rx.r);rows.push({g,c,G,e:rx&&rx.x.e,p:dgp(c)})});
+ rank(){let rows=[],none=[],frz=[];GR.forEach(g=>{let c=rk(g),d=dg(c);if(injOf(g)&&d>=0)frz.push(g);if(d<0){if(MAING.includes(g))none.push(g);return}if(d>=6)return;let rx=refEx(g),G=rx&&gapFor(g,rx.x,rx.r);rows.push({g,c,G,e:rx&&rx.x.e,p:dgp(c)})});
   rows.sort((a,b)=>b.p-a.p);let L=[];
   if(!rows.length&&!frz.length)return{t:'Ancora nessun rank da calcolare: registra un allenamento con i carichi e ti dico quanto manca.',mo:'sorpreso'};
   if(rows.length)L.push('**I più vicini al grado dopo:**');
   rows.slice(0,6).forEach(r=>L.push(`- **${r.g}** ${gN(r.c)} ${r.p}% → `+(r.G?gapTxt(r.G,r.e):gNx(r.c))));
-  if(frz.length)L.push(`- In recupero (rank congelato): ${frz.join(', ')}.`);
+  if(frz.length)L.push(`- Con il problema segnato i carichi su ${frz.join(', ')} valgono di più: i kg qui sopra ne tengono già conto.`);
   if(none.length)L.push(`- Senza rank: ${none.join(', ')}. Basta un esercizio con carico.`);
   L.push(pick1(['Scegline uno e attaccalo questa settimana.','Il grado dopo non arriva da solo.','Un chilo alla volta, ma tutte le settimane.']));
   return{t:L.join('\n'),mo:'fiero'}},
@@ -1597,17 +1600,18 @@ const GA={
    let hit=ls.s.filter(s=>(s.k||0)>=w&&s.r>=tr).length;let inc=/manubri|manubrio|alzate|croci|curl|laterali|kickback|cavo|cavi/.test(norm(x.e))?1:2.5;
    if(hit>=Math.max(1,(+x.s||1)-0))up.push(`- **${x.e}**: ${hit}×${tr} con ${fk(w)} kg fatto pulito → prova **${fk(w+inc)} kg**`);else stay.push(`${x.e} (${fk(w)} kg)`)}));
   let L=[];if(up.length)L.push('**Pronti per salire:**',...up);if(stay.length)L.push(`Resta col peso di ora finché non chiudi tutte le ripetizioni: ${stay.slice(0,6).join(', ')}${stay.length>6?'…':''}.`);
-  if(frz.length)L.push(`Niente aumenti su ${frz.slice(0,5).join(', ')}: sei in recupero.`);
+  if(frz.length)L.push(`Su ${frz.slice(0,5).join(', ')} vai cauto: hai un problema segnato, aumenta solo se non fa male.`);
   if(!L.length)L.push('Mi servono ancora dati: completa qualche allenamento della scheda con i carichi e ti dico dove salire.');
   else L.push(up.length?'Se le ripetizioni crollano col peso nuovo, tieni quello per 2 settimane.':'Chiudi tutte le serie e poi si sale.');
   return{t:L.join('\n'),mo:up.length?'sollevamento':'serio'}},
  rec(){let a=injList();if(!a.length)return{t:'Nessun problema segnato. Meglio così!',mo:'felice'};let L=[];
-  a.forEach(i=>{let Z=INJZ[i.z];L.push(`**${Z[0]}** · ${i.t1?'risalita fino al '+new Date(i.t1+RISALITA).toLocaleDateString('it-IT',{day:'numeric',month:'short'}):'dal '+new Date(i.t0).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}`);
-   Z[1].forEach(g=>{let c=rk(g),p=recProg(g,i.t0);if(dg(c)<0&&!p)return;L.push(`- ${g}: rank fermo (${gN(c)})`+(p&&p.n>1?` · ${p.p>=0?'+':''}${p.p}% su ${p.e} da quando sei ripartito`:''))})});
+  a.forEach(i=>{let Z=INJZ[i.z];L.push(`**${Z[0]}** · dal ${new Date(i.t0).toLocaleDateString('it-IT',{day:'numeric',month:'short'})} · carichi ×${fk(INJM[i.lv]||1.2)}`);
+   Z[1].forEach(g=>{let c=rk(g),p=recProg(g,i.t0);if(!p||p.n<2)return;L.push(`- ${g}: ${p.p>=0?'+':''}${p.p}% su ${p.e} da quando sei ripartito · ${gN(c)}`)})});
+  if(L.length==a.length)L.push('Non hai ancora allenato quei muscoli dopo il problema: quando riparti ti dico quanto stai migliorando.');
   L.push('Piano piano: conta che torni ad allenarti senza dolore, non il carico.');return{t:L.join('\n'),mo:'sudato'}}};
 function vSpot(){
  let hd=`<div class="ghd"><span class="gav">${ghisaSVG('felice',62,true)}</span><span class="gnm"><b>Ghisa</b><small>Il tuo coach · risponde coi tuoi numeri</small></span></div>`;
- let ia=injList(),ib=ia.length?`<button class="ijb" onclick="INJF={z:null,lv:1};anim=0;openL('inj')"><span>🩹</span><span><b>In recupero: ${ia.map(i=>INJZ[i.z][0]).join(', ')}</b><small>Rank congelato · tocca per gestire</small></span></button>`:'';
+ let ia=injList(),ib=ia.length?`<button class="ijb" onclick="INJF={z:null,lv:1};anim=0;openL('inj')"><span>🩹</span><span><b>Problema segnato: ${ia.map(i=>INJZ[i.z][0]).join(', ')}</b><small>I carichi su quei muscoli valgono di più · tocca per gestire</small></span></button>`:'';
  let qs=[...GQ,...(ia.length?[['rec','Come va il recupero?']]:[]),['prob','Ho un problema fisico']];
  let chips=`<div class="gsg gq">${qs.map(q=>`<button class="${q[0]=='prob'?'pb':''}" onclick="spAsk('${q[0]}')">${esc(q[1])}</button>`).join('')}</div>`;
  if(!SPC.length)return `<div class="gem">${ghisaSVG('felice',130,true)}<b>Ciao, sono Ghisa</b><p>Scegli una domanda: ti rispondo coi numeri della tua scheda e dei tuoi allenamenti. Niente chiacchiere.</p></div>${ib}${chips}`;
@@ -1628,7 +1632,7 @@ function vRank(){
  let h=rankBox(o)+mapCard(rec?'rec':'rank');
  if(rec)h+=vRec();
  else{let L=GR.map(g=>({g,c:rk(g)})).sort((a,b)=>dg(b.c)-dg(a.c)||b.c.p-a.c.p),hv=heartVis();
-  h+=`<div class="gg3">${L.map(({g,c})=>`<button onclick="openMus('${g}')" aria-label="${g}: ${gN(c)}${dg(c)>=0?' '+dgp(c)+'%':''}${injOf(g)?', in recupero':''}">${bdg(c,26)}<b>${g}</b>${injOf(g)?'<small class="ijt">in recupero</small>':''}</button>`).join('')}<button onclick="openMus('Cuore')" aria-label="Cuore: ${hv.name}">${heartIcon(22,hv.col)}<b>Cuore</b></button></div>`
+  h+=`<div class="gg3">${L.map(({g,c})=>`<button onclick="openMus('${g}')" aria-label="${g}: ${gN(c)}${dg(c)>=0?' '+dgp(c)+'%':''}">${bdg(c,26)}<b>${g}</b></button>`).join('')}<button onclick="openMus('Cuore')" aria-label="Cuore: ${hv.name}">${heartIcon(22,hv.col)}<b>Cuore</b></button></div>`
    +`<details class="card hw"><summary>Come funziona il rank</summary><p class="mu">I gradi vanno da Ferro a Campione. La percentuale è la strada fatta verso il grado successivo: "Oro 83%" vuol dire che il Platino è vicino. Il livello nasce dal tuo massimale stimato (formula di Epley, contando al massimo 15 ripetizioni) rapportato a peso corporeo, età, sesso e difficoltà dell'esercizio: ogni esercizio ha il suo fattore (i kg dei manubri sono per manubrio; macchine e cavi sono contati con prudenza). Oro corrisponde a un livello intermedio reale, Campione al livello elite. Se ti alleni da meno di 2 anni hai un piccolo bonus che cala col tempo: ti aiuta ad arrivare fino a Oro, da Platino in su conta solo il carico vero. Addome e isometrie (plank) hanno un tetto; gli esercizi senza carico e il cardio non contano. Il rank si ricalcola sempre dai tuoi dati: se cambi peso, età, sesso o obiettivo, anche i rank si aggiornano, in su o in giù.</p></details>`}
  if(topL()=='mus')h+=sheet(selg=='Cuore'?vHeart():rec?recDet(selg):musDet(selg));
  return h}
@@ -1708,8 +1712,8 @@ function vSet(){let u=S.u,so=Store.get('ir_spo')!=='0',gn=(OBG.find(x=>x[0]==u.g
 
 /* ===== FASE 5 — DETTAGLIO MUSCOLO, FINE ALLENAMENTO, RANK UP ===== */
 /* quanto manca al grado successivo su un esercizio (stessa soglia del rank, nessun calcolo nuovo) */
-function gapFor(g,x,r){if(!GR.includes(g)||!x||kind(x)||assOf(x.e)||injOf(g))return null;let c=rk(g),d=dg(c);if(d<0||d>=6)return null;
- r=Math.min(Math.max(Math.round(+r)||8,1),15);let t=TH[c.i+1]*S.u.w*(F[g]||1)*af()*sxf(g)*(c.i+1>=3?1:ef())/sxx(x.e,g),b=bwr(x.e),need=Math.ceil((t/(em(x.e)*gf(r))/(1+r/30)-(b?b*S.u.w:0))/2.5)*2.5;
+function gapFor(g,x,r){if(!GR.includes(g)||!x||kind(x)||assOf(x.e))return null;let c=rk(g),d=dg(c);if(d<0||d>=6)return null;
+ r=Math.min(Math.max(Math.round(+r)||8,1),15);let t=TH[c.i+1]*S.u.w*(F[g]||1)*af()*sxf(g)*(c.i+1>=3?1:ef())/sxx(x.e,g)/injMul(g,Date.now()),b=bwr(x.e),need=Math.ceil((t/(em(x.e)*gf(r))/(1+r/30)-(b?b*S.u.w:0))/2.5)*2.5;
  if(!(need>0))return null;let cur=0;S.log.forEach(l=>{if(norm(l.e)==norm(x.e))l.s.forEach(s=>{if(s.r>=r)cur=Math.max(cur,s.k||0)})});
  return{need,cur,r,d:d+1,nx:GRN[d+1],lv:GRD[d+1],col:GRC[d+1],bw:!!b}}
 const gapTxt=(G,ex,html)=>{let k=v=>html?`<strong>${fk(v)} kg</strong>`:fk(v)+' kg',pl=G.bw?'+':'',on=ex?' su '+esc(ex.toLowerCase()):'';
@@ -1725,7 +1729,6 @@ const setTxt=(l,s)=>{let kd=kind(l);return kd=='s'?s.r+' s':kd=='min'?s.r+' min'
 /* ---- DETTAGLIO MUSCOLO (foglio dal basso) ---- */
 function musDet(g){let c=rk(g),d=dg(c),col=gC(c),h='';
  h+=`<div class="mdh">${bdgFx(c,66)}<div class="mdt"><span class="mdn"><b>${esc(g)}</b><em style="color:${d<0?'var(--mu)':col}">${d<0?'Senza rank':gN(c)}</em></span><span class="bar mdb"><i style="width:${d<0?0:dgp(c)}%;background:linear-gradient(90deg,${col},${mixH(col,'#FFFFFF',.45)})"></i></span><small>${d<0?'Registra un esercizio di questo gruppo per ottenere il rank':d>=6?'Rank massimo':dgp(c)+'% verso '+gNx(c)}</small></div></div>`;
- {let ij=injOf(g);if(ij){let p=recProg(g,ij.t0);h+=`<div class="mgo ijm"><span style="font-size:22px">🩹</span><span><b>In recupero (${INJZ[ij.z][0].toLowerCase()})</b>: rank congelato${ij.t1?' fino al '+new Date(ij.t1+RISALITA).toLocaleDateString('it-IT',{day:'numeric',month:'short'}):''}. I carichi leggeri non lo abbassano.${p&&p.n>1?`<br>Da quando sei ripartito: <b>${p.p>=0?'+':''}${p.p}%</b> su ${esc(p.e.toLowerCase())}.`:''}</span></div>`}}
  let rx=refEx(g),G=rx&&gapFor(g,rx.x,rx.r);
  if(G)h+=`<div class="mgo" style="background:${G.col}14;border-color:${G.col}40;color:${mixH(G.col,'#FFFFFF',.6)}">${badgeSVG(G.lv,30)}<span>${gapTxt(G,rx.x.e,1)}</span></div>`;
  let sets=[];S.log.forEach(l=>{if(l.g==g)l.s.forEach(s=>sets.push({l,s,v:sc(l,s)}))});
