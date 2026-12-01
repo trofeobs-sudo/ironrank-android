@@ -1,5 +1,6 @@
-IronRank 1.4.0
-- Problemi fisici: niente più "in recupero". Continui ad allenare quei muscoli e, visto che sollevi di meno, i carichi valgono di più per il rank (×1,2 con fastidio leggero, ×1,4 se ti blocca).
-- 121 esercizi nuovi (panca manubri, front squat, goblet squat, curl EZ, crunch inverso, dead hang e tanti altri).
-- L'app capisce i nomi scritti in modo diverso, abbreviati o con errori: "alz lat", "lat mac", "Pnaca piana", "rdl", "ohp", "hip trust"…
-- Impostazioni → Obiettivi: scegli i minuti attivi e le calorie del giorno, e l'ora del promemoria.
+IronRank 1.5.0
+- Tracker esercizi in Progressi → Percorso: tocca un muscolo sulla mappa e vedi tutti gli esercizi che hai fatto. Toccane uno per la sua pagina: riepilogo, grafico (massimale, carico, volume), storico e record da 1 a 15 ripetizioni.
+- Tipi di serie: R riscaldamento, D drop, C cedimento. Scegli quante serie di riscaldamento all'inizio dell'esercizio, oppure tocca il numero della serie. Il riscaldamento non conta per rank, record e volume.
+- Superserie: all'inizio di un esercizio uniscilo al successivo. Si alternano una serie per uno e il recupero parte dopo il secondo.
+- Peso consigliato: le serie partono già col peso giusto (↑ sali, = resta, ↓ scendi). Tocca per sapere perché.
+- Backup automatico ogni settimana nella cartella Download/IronRank del telefono. In Impostazioni → Dati: backup adesso e ripristino.

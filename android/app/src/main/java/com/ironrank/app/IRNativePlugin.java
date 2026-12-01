@@ -40,6 +40,14 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 
 import org.json.JSONArray;
 
+import android.content.ContentUris;
+import android.database.Cursor;
+import java.io.ByteArrayOutputStream;
+import java.io.FileInputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
@@ -349,6 +357,171 @@ public class IRNativePlugin extends Plugin {
                 return true;
             } catch (Exception e) {
                 return false;
+            }
+        }
+
+        // ---------- BACKUP (1.5.0) ----------
+        // File JSON "ironrank-backup-AAAA-MM-GG-HHMMSS.json" nella cartella pubblica Download/IronRank,
+        // visibile in "I miei file". Android 10+: MediaStore (nessun permesso). Android 8-9: file diretto con
+        // WRITE_EXTERNAL_STORAGE (chiesto solo se ask=true). Dopo ogni scrittura restano gli ultimi `keep` file.
+
+        private static final String BK_DIR = "IronRank";
+        private static final String BK_PREFIX = "ironrank-backup-";
+
+        private static boolean bkNameOk(String n) {
+            return n != null && n.matches("ironrank-backup-[0-9-]{10,24}( \\(\\d+\\))?\\.json");
+        }
+
+        private File legacyDir() {
+            return new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), BK_DIR);
+        }
+
+        private boolean legacyPerm() {
+            return ContextCompat.checkSelfPermission(act, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
+        }
+
+        @JavascriptInterface
+        public String bkDir() {
+            return Environment.DIRECTORY_DOWNLOADS + "/" + BK_DIR;
+        }
+
+        @JavascriptInterface
+        public String bkWrite(String name, String data, int keep, boolean ask) {
+            if (!bkNameOk(name) || data == null) return "err";
+            byte[] b = data.getBytes(StandardCharsets.UTF_8);
+            try {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentResolver cr = act.getContentResolver();
+                    ContentValues cv = new ContentValues();
+                    cv.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+                    cv.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                    cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/" + BK_DIR);
+                    cv.put(MediaStore.MediaColumns.IS_PENDING, 1);
+                    Uri uri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                    if (uri == null) return "err";
+                    try (OutputStream o = cr.openOutputStream(uri)) {
+                        if (o == null) throw new Exception("stream");
+                        o.write(b);
+                    } catch (Exception e) {
+                        try { cr.delete(uri, null, null); } catch (Exception ignored) { }
+                        return "err";
+                    }
+                    ContentValues done = new ContentValues();
+                    done.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                    cr.update(uri, done, null, null);
+                } else {
+                    if (!legacyPerm()) {
+                        if (ask) act.runOnUiThread(() -> ActivityCompat.requestPermissions(act,
+                                new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 7302));
+                        return "perm";
+                    }
+                    File dir = legacyDir();
+                    if (!dir.isDirectory() && !dir.mkdirs()) return "err";
+                    File f = new File(dir, name), tmp = new File(dir, name + ".tmp");
+                    try (FileOutputStream o = new FileOutputStream(tmp)) {
+                        o.write(b);
+                    }
+                    if (!tmp.renameTo(f)) { tmp.delete(); return "err"; }
+                }
+            } catch (Exception e) {
+                return "err";
+            }
+            try { bkPrune(Math.max(1, keep)); } catch (Exception ignored) { }
+            return "ok";
+        }
+
+        /** Elenco dei backup, dal più nuovo: [{id, n, t, sz}] */
+        @JavascriptInterface
+        public String bkList() {
+            JSONArray a = new JSONArray();
+            try {
+                for (JSONObject o : bkItems()) a.put(o);
+            } catch (Exception ignored) { }
+            return a.toString();
+        }
+
+        private List<JSONObject> bkItems() throws Exception {
+            List<JSONObject> out = new ArrayList<>();
+            if (Build.VERSION.SDK_INT >= 29) {
+                ContentResolver cr = act.getContentResolver();
+                String[] proj = {MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME,
+                        MediaStore.MediaColumns.SIZE, MediaStore.MediaColumns.DATE_MODIFIED};
+                String sel = MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ? AND " + MediaStore.MediaColumns.DISPLAY_NAME + " LIKE ?";
+                String[] args = {Environment.DIRECTORY_DOWNLOADS + "/" + BK_DIR + "/%", BK_PREFIX + "%"};
+                try (Cursor c = cr.query(MediaStore.Downloads.EXTERNAL_CONTENT_URI, proj, sel, args,
+                        MediaStore.MediaColumns.DISPLAY_NAME + " DESC")) {
+                    while (c != null && c.moveToNext()) {
+                        String n = c.getString(1);
+                        if (!bkNameOk(n)) continue;
+                        JSONObject o = new JSONObject();
+                        o.put("id", "m:" + c.getLong(0));
+                        o.put("n", n);
+                        o.put("sz", c.getLong(2));
+                        o.put("t", c.getLong(3) * 1000L);
+                        out.add(o);
+                    }
+                }
+            } else {
+                if (!legacyPerm()) return out;
+                File[] fs = legacyDir().listFiles();
+                if (fs == null) return out;
+                Arrays.sort(fs, (x, y) -> y.getName().compareTo(x.getName()));
+                for (File f : fs) {
+                    if (!f.isFile() || !bkNameOk(f.getName())) continue;
+                    JSONObject o = new JSONObject();
+                    o.put("id", "f:" + f.getName());
+                    o.put("n", f.getName());
+                    o.put("sz", f.length());
+                    o.put("t", f.lastModified());
+                    out.add(o);
+                }
+            }
+            return out;
+        }
+
+        private void bkPrune(int keep) throws Exception {
+            List<JSONObject> l = bkItems();
+            for (int i = keep; i < l.size(); i++) {
+                String id = l.get(i).getString("id");
+                try {
+                    if (id.startsWith("m:") && Build.VERSION.SDK_INT >= 29) {
+                        act.getContentResolver().delete(ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                                Long.parseLong(id.substring(2))), null, null);
+                    } else if (id.startsWith("f:")) {
+                        new File(legacyDir(), id.substring(2)).delete();
+                    }
+                } catch (Exception ignored) { }
+            }
+        }
+
+        /** Contenuto di un backup dell'elenco (null se non si legge). */
+        @JavascriptInterface
+        public String bkRead(String id) {
+            if (id == null) return null;
+            InputStream in = null;
+            try {
+                if (id.startsWith("m:") && Build.VERSION.SDK_INT >= 29) {
+                    in = act.getContentResolver().openInputStream(ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                            Long.parseLong(id.substring(2))));
+                } else if (id.startsWith("f:")) {
+                    String n = id.substring(2);
+                    if (!bkNameOk(n)) return null;
+                    in = new FileInputStream(new File(legacyDir(), n));
+                }
+                if (in == null) return null;
+                ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                byte[] buf = new byte[65536];
+                int k, tot = 0;
+                while ((k = in.read(buf)) > 0) {
+                    tot += k;
+                    if (tot > 40_000_000) return null;
+                    bo.write(buf, 0, k);
+                }
+                return new String(bo.toByteArray(), StandardCharsets.UTF_8);
+            } catch (Exception e) {
+                return null;
+            } finally {
+                try { if (in != null) in.close(); } catch (Exception ignored) { }
             }
         }
     }
