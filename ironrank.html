@@ -1015,8 +1015,8 @@ function logEx(ei,at){
    Superserie: W.ss[ei]=1 unisce l'esercizio ei al successivo; nel log entrambi hanno ss = ei+1 (stesso t0). */
 const STN={'':'normale',r:'riscaldamento',d:'drop',c:'cedimento'},STI={'':'Serie normale: conta per tutto.',r:'Riscaldamento: non conta per rank, record, volume, streak e massimali, e non entra nelle serie della scheda.',d:'Drop: conta nel volume, non per rank e record.',c:'Cedimento: conta come una serie normale.'};
 function stOpen(ei,j){W.tm=W.tm==ei+'-'+j?null:ei+'-'+j;render()}
-function stMenu(ei,j){let c=W.d[ei][j].t||'';return `<div class="stm">${[['','Normale'],['r','R · Riscaldamento'],['d','D · Drop'],['c','C · Cedimento']].map(([t,l])=>`<button class="chip st${t||'n'}${c==t?' on':''}" onclick="stSet(${ei},${j},'${t}')">${l}</button>`).join('')}<div class="mu">${STI[c]}</div></div>`}
-function stSet(ei,j,t){let s=W.d[ei][j];if(t)s.t=t;else delete s.t;W.tm=null;sw();toast(STI[t||'']);render()}
+function stMenu(ei,j){let c=W.d[ei][j].t||'';return `<div class="stm">${[['','Normale'],['r','R · Riscaldamento'],['d','D · Drop'],['c','C · Cedimento']].map(([t,l])=>`<button class="chip st${t||'n'}${c==t?' on':''}" onclick="stSet(${ei},${j},'${t}')">${l}</button>`).join('')}</div>`}
+function stSet(ei,j,t){let s=W.d[ei][j];if(t)s.t=t;else delete s.t;W.tm=null;sw();render()}
 const WUP={1:[[.5,10]],2:[[.5,10],[.7,6]],3:[[.4,10],[.6,6],[.8,3]]},r25=v=>Math.round(v/2.5)*2.5;
 /* riscaldamento scelto all'inizio: n serie R prima delle serie della scheda, al 40-80% del peso di lavoro */
 function wuSet(ei,n){let x=W.pl[ei],a=W.d[ei];if(a.some(s=>s.ok))return;let wk=a.filter(s=>s.t!='r'),w0=num((wk[0]||{}).k)||0,kd=kind(x);
