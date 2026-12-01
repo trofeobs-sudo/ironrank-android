@@ -369,7 +369,7 @@ public class IRNativePlugin extends Plugin {
         private static final String BK_PREFIX = "ironrank-backup-";
 
         private static boolean bkNameOk(String n) {
-            return n != null && n.matches("ironrank-backup-[0-9-]{10,24}( \\(\\d+\\))?\\.json");
+            return n != null && n.matches("ironrank-backup-[0-9-]{10,24}(-[am](-[0-9]{1,6})?)?( \\(\\d+\\))?\\.json");
         }
 
         private File legacyDir() {
