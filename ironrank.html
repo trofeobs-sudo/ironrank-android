@@ -800,6 +800,11 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .bkl .bkf{flex:none;height:48px;border-radius:14px;border:1.5px dashed #2A2F36;background:transparent;color:#C9CED6;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .bkw{display:flex;gap:10px;padding:12px 14px;border-radius:16px;background:rgba(242,194,58,0.08);border:1px solid rgba(242,194,58,0.3);margin-bottom:14px}.bkw span{font-size:13px;font-weight:600;color:#F5D77E;line-height:1.4}
 .bkb{display:flex;gap:10px}.bkb .btn-secondary{flex:1;height:56px;border-radius:18px}.bkb .btn{flex:1.4;height:56px;border-radius:18px;font-weight:800}.bkb .btn:disabled{opacity:.4}
+.sheet.upd{max-height:88vh;display:flex;flex-direction:column}
+.uph{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}.uph small{font-size:12px;font-weight:700;color:#8A9099;text-transform:uppercase;letter-spacing:1px}.uph b{font-size:22px;font-weight:800}.uph span{font-size:13px;font-weight:600;color:#8A9099}
+.upn{overflow-y:auto;min-height:0;margin-bottom:16px}.upv{font-size:12px;font-weight:800;color:#A3A9B2;text-transform:uppercase;letter-spacing:1px;margin:10px 0 6px}.upv:first-child{margin-top:0}
+.upl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.upl li{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:500;line-height:1.45;color:#E6E8EB}
+.upl i{flex:none;width:20px;height:20px;border-radius:7px;background:#FFFFFF;display:grid;place-items:center;margin-top:1px}
 </style></head><body>
 <div id="sp"></div>
 <div id="app"></div>
@@ -2380,12 +2385,22 @@ async function ghisaPngs(){if(!IRN||!IRN.setGhisa)return;for(const u of GHISA_UM
 /* aggiornamenti: ultima versione pubblicata in GitHub Releases */
 const UPD_API='https://api.github.com/repos/trofeobs-sudo/ironrank-android/releases/latest',vnum=v=>String(v||'0').replace(/^v/,'').split('.').reduce((a,x)=>a*1000+(+x||0),0);
 let UPD=null,UPDT=0;
+/* 1.5.1: il foglio mostra in modo sintetico le novità di TUTTE le versioni più nuove di quella installata (Releases), non solo dell'ultima */
 async function updCheck(man){if(!IRN||!IRN.startUpdate)return;UPDT=Date.now();
  try{let r=await fetch(UPD_API,{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw r.status;let j=await r.json(),cur=IRN.appVersion(),a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));
-  if(a&&vnum(j.tag_name)>vnum(cur)){if(!UPD||UPD.v!=String(j.tag_name).replace(/^v/,''))UPD={v:String(j.tag_name).replace(/^v/,''),url:a.browser_download_url,body:j.body||'',st:0};updShow()}else if(man)toast('Hai già l\'ultima versione ('+cur+')')}
+  if(a&&vnum(j.tag_name)>vnum(cur)){let v=String(j.tag_name).replace(/^v/,'');if(!UPD||UPD.v!=v){UPD={v,cur,url:a.browser_download_url,sz:a.size||0,rel:[{v,b:j.body||''}],st:0};
+    try{let q=await fetch(UPD_API.replace(/\/latest$/,'?per_page=15'),{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});if(q.ok){let L=(await q.json()).filter(x=>!x.draft&&!x.prerelease&&vnum(x.tag_name)>vnum(cur)).map(x=>({v:String(x.tag_name).replace(/^v/,''),b:x.body||''})).sort((p,q)=>vnum(q.v)-vnum(p.v));if(L.length)UPD.rel=L.slice(0,6)}}catch(e){}}
+   updShow()}else if(man)toast('Hai già l\'ultima versione ('+cur+')')}
  catch(e){if(man)toast('Non riesco a controllare gli aggiornamenti: serve internet')}}
+/* punti di una nota di versione: solo le righe "- …", senza titolo; testo semplice */
+const updPts=b=>String(b||'').split(/\r?\n/).map(l=>l.trim()).filter(l=>/^[-*•]\s+/.test(l)).map(l=>l.replace(/^[-*•]\s+/,'').replace(/\*\*(.+?)\*\*/g,'$1'));
+const UCK=`<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#050608" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function updShow(){let d=$('#upd');if(!d){d=document.createElement('div');d.id='upd';document.body.appendChild(d)}
- d.innerHTML=`<div class="shb" style="z-index:44" onclick="updHide()"></div><div class="sheet" style="z-index:45"><div class="grab"></div><h3 class="sht">Aggiornamento disponibile · ${esc(UPD.v)}</h3><div class="mu" style="line-height:1.55;margin:-4px 0 16px;font-size:14px">${UPD.body?md(UPD.body):'Novità e correzioni.'}</div><button class="btn" id="updb" onclick="updGo()">${UPD.st==2?'Installa':'Aggiorna'}</button><button class="btn-secondary" style="margin-top:8px" onclick="updHide()">Più tardi</button><p class="mu" style="font-size:12px;margin:12px 0 0;line-height:1.45">Android ti chiederà di confermare l'installazione: è normale. I tuoi dati restano.</p></div>`}
+ let R=(UPD.rel||[{v:UPD.v,b:UPD.body||''}]).map(x=>({v:x.v,p:updPts(x.b)})).filter(x=>x.p.length),many=R.length>1,mb=UPD.sz?' · '+(UPD.sz/1048576).toFixed(1).replace('.',',')+' MB':'';
+ let L=R.map((x,i)=>(many?`<div class="upv">Versione ${esc(x.v)}</div>`:'')+`<ul class="upl">${x.p.map(t=>`<li><i>${UCK}</i><span>${esc(t)}</span></li>`).join('')}</ul>`).join('');
+ d.innerHTML=`<div class="shb" style="z-index:44" onclick="updHide()"></div><div class="sheet upd" style="z-index:45"><div class="grab"></div><div class="uph"><small>Aggiornamento disponibile</small><b>IronRank ${esc(UPD.v)}</b><span>${UPD.cur?'Installata: '+esc(UPD.cur):''}${mb}</span></div>`
+  +`<div class="upn">${L||'<p class="mu">Miglioramenti e correzioni.</p>'}</div>`
+  +`<button class="btn" id="updb" onclick="updGo()">${UPD.st==2?'Installa':'Aggiorna'}</button><button class="btn-secondary" style="margin-top:8px" onclick="updHide()">Più tardi</button><p class="mu" style="font-size:12px;margin:12px 0 0;line-height:1.45">Android chiederà di confermare l'installazione. I tuoi dati restano sul telefono.</p></div>`}
 function updHide(){let d=$('#upd');if(d)d.remove()}
 function updGo(){if(!UPD)return;if(UPD.st==2)return IRN.installUpdate();if(UPD.st==1)return;UPD.st=1;let b=$('#updb');if(b){b.disabled=true;b.textContent='Scarico… 0%'}IRN.startUpdate(UPD.url,'IronRank-'+UPD.v+'.apk')}
 window.irUpd=(st,p)=>{if(!UPD)return;let b=$('#updb');
