@@ -1,0 +1,358 @@
+# IronRank · glossario
+
+Riferimento unico su com'è fatta l'app oggi. **Si aggiorna a ogni versione** (anche se non pubblicata): versione, novità, dati, esercizi. Più dettagli storici in `stato-progetto.md`, `app-android.md`, `backlog.md` e nei `versione-X.Y.Z.md`.
+
+Aggiornato: 4 dicembre 2026 · versione nel codice **1.7.0** (ramo `fase3-lingua`, non pubblicata). Ultima pubblicata: **1.5.3**.
+
+## Dove sta tutto
+- **Codice:** `ironrank.html` (un solo file HTML/CSS/JS) nel repo GitHub `trofeobs-sudo/ironrank-android`. È la fonte più aggiornata; la copia nel progetto può essere vecchia.
+- **App Android:** stesso repo, Capacitor 8 + Java/Kotlin, ID `com.ironrank.app`, minSdk 26. Push su `main` con `VERSIONE` nuova = build firmata e Release su GitHub; gli altri rami non si pubblicano.
+- **Rami aperti:** `fase2-legali` (1.6.0, note legali), `fase3-lingua` (1.7.0, inglese; contiene anche la Fase 2).
+- **Webapp:** artifact slug `a379d4d1-7ca1-44d8-bc6d-c322f91b1366`. Anteprima privata di prova: slug `89382539-cf1b-4a28-aa41-f1e2bbe88491`.
+- **Design:** artifact slug `6938a65a-c255-496e-973f-7fe59fd70c9d` (logo, badge, icone, schermate, effetti, mascotte, widget, Impostazioni).
+- **Rilascio:** aggiornare `ironrank.html`, `NOVITA.md` (stile in `novita-stile.md`), `VERSIONE`, `IR_VER` e `REL_NOTES` nel codice; scrivere `claude/versione-X.Y.Z.md`; aggiornare backlog e questo glossario.
+
+## Versioni
+| Versione | Contenuto | Stato |
+|---|---|---|
+| 1.0.0–1.1.0 | APK base, dati nativi, aggiornamenti in app, Samsung Health, notifiche, widget | pubblicate |
+| 1.2.0 | widget nuovi (settimana, prossimo, rank, record) | pubblicata |
+| 1.4.0 | database a 210 esercizi, nomi tolleranti | pubblicata |
+| 1.5.0–1.5.2 | peso consigliato (doppia progressione), backup settimanale, correzioni | pubblicate |
+| 1.5.3 | Impostazioni rifatte, tono di Ghisa, vibrazione | pubblicata |
+| 1.6.0 | Privacy, Termini, Licenze (bozze) | solo ramo |
+| 1.7.0 | app in inglese (testi, Ghisa, coach, note legali, widget, notifiche) | solo ramo |
+| 1.7.x / 1.8 | kg/lb (Fase 4), altre lingue | da fare |
+
+## Schermate
+- **Barra in basso:** Oggi · Scheda (con Ghisa) · Progressi · Profilo.
+- **Oggi:** data (→ calendario), saluto, badge complessivo, settimana a 7 caselle, attività (passi, minuti attivi, kcal), streak, Inizia allenamento, esercizi del giorno.
+- **Allenamento:** un esercizio alla volta, serie con kg/rip/✓, riscaldamento, superserie, "Ti mancano X kg", recupero con anello e +15s/Salta, fine allenamento, rank up.
+- **Scheda:** giorni ed esercizi, import Da testo / Da foto; segmento **Ghisa** (coach a domande pronte: analizza scheda, cosa migliorare, prossimo rank, mese, cosa alleno oggi, devo aumentare il peso, recupero/problemi fisici).
+- **Progressi:** Panoramica (rank complessivo, mappa muscolare Rank/Recupero, griglia gruppi, cuore, come funziona il rank) e Percorso (totali, mese, volume settimanale, Tracker per esercizio).
+- **Profilo:** anello col badge, dati, griglia attività 20 settimane, peso, Condividi profilo.
+- **Impostazioni (1.5.3):** profilo in alto; Allenamento (obiettivi giornalieri, problemi fisici, Samsung Health); Notifiche (ora promemoria, tono Gentile/Cattivo); App (Lingua, suoni, vibrazione, animazione di apertura); Dati (backup, cancella dati con pressione lunga); piè di pagina con versione, novità, Privacy, Termini, Licenze; easter egg con 7 tocchi sulla versione.
+
+## Rank
+- Gradi: Ferro, Bronzo, Argento, Oro, Platino, Diamante, Campione (English: Iron, Bronze, Silver, Gold, Platinum, Diamond, Champion).
+- Massimale stimato con Epley (max 15 rip) rapportato a peso corporeo, età, sesso e difficoltà dell'esercizio (`EXF`). Oro = intermedio reale, Campione = elite.
+- Manubri: kg per manubrio. Isometrie con tetto. Assistite = peso corporeo − aiuto. Esercizi senza carico e cardio non contano.
+- Bonus per chi si allena da meno di 2 anni, solo fino a Oro.
+- Problema fisico segnalato: rank "congelato" sui muscoli coinvolti, carichi moltiplicati per il livello del problema.
+- 15 gruppi: Petto, Dorsali, Dorso medio, Trapezi, Lombari, Spalle, Quadricipiti, Adduttori, Femorali, Glutei, Bicipiti, Tricipiti, Avambracci, Addome, Polpacci. Più il **Cuore** (attività degli ultimi 14 giorni).
+
+## Regole
+- Si salvano solo le serie con ✓. Esercizio valido: tutte le serie meno una. Allenamento valido: 80% degli esercizi.
+- Streak: giorni di allenamento di fila secondo la scheda; widget e notifiche "a rischio" alle 20 e alle 23.
+- Peso consigliato: doppia progressione (prima le ripetizioni al massimo della scheda, poi si sale di peso).
+- Backup: automatico settimanale in Download/IronRank (giallo dopo 7 giorni), manuale quando vuoi.
+
+## Ghisa
+- Mascotte kettlebell giallo oro, 13+ umori. Coach a domande pronte (niente chat libera nell'APK).
+- Tono notifiche: **Gentile** (di base, `GHISA_GENTILE`) o **Cattivo** (`GHISA_TESTI`); in inglese `GHISA_EN.g` / `GHISA_EN.c`.
+- Categorie di notifica: promemoria, rischio, ultima, fatto, recupero, record, rank, riposo, ritorno, traguardo.
+
+## Lingue
+- `S.u.lg`: `auto` (lingua del telefono; se non disponibile, inglese), `it`, `en`. Pronte: italiano e inglese; spagnolo, francese, tedesco, portoghese "presto".
+- Come funziona: dizionario `TX.en` con chiave = testo italiano, regole `TXP.en`, traduzione automatica del contenuto; date e numeri con `Intl` (`LOC()`, `DEC()`). Testi lunghi (note legali, Ghisa, coach) hanno versioni scritte a parte. Widget e canali notifica leggono `lg` (classe Java `L`).
+
+## Dati salvati (chiavi)
+- `S.u` profilo: `n` nome, `sx` sesso, `w` peso, `a` età, `g` obiettivo, `lv` livello, `ts` inizio allenamenti, `wh` storico peso, `nt` notifiche, `rh` ora promemoria, `tn` tono (`g`/`c`), `vb` vibrazione (0 = spenta), `lg` lingua, `un` unità (Fase 4).
+- `S.plan` schede per giorno · `S.log` serie registrate · `S.ses` sedute · `S.inj` problemi fisici · `S.steps`/`S.amin`/`S.kcal` attività.
+- Nell'APK i dati stanno nella memoria nativa (`window.IRNative`); nella webapp in localStorage.
+
+## Note legali
+Privacy, Termini d'uso e Licenze in `LEGAL.it` / `LEGAL.en`. Sono **bozze**: da far controllare prima di una pubblicazione sugli store. Licenze: react-native-body-highlighter (MIT), Anton e Inter (OFL 1.1), Capacitor (MIT), AndroidX/Health Connect e Kotlin (Apache 2.0).
+
+## Esercizi (210)
+Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando la lingua è English. Chi scrive un nome diverso viene riconosciuto lo stesso (alias e nomi inglesi).
+
+### Petto (Chest) · 21
+
+| Italiano | English |
+|---|---|
+| Panca piana | Bench press |
+| Panca inclinata manubri | Incline dumbbell press |
+| Croci ai cavi | Cable fly |
+| Chest press | Chest press |
+| Dip alle parallele | Parallel bar dips |
+| Push-up | Push-up |
+| Pectoral machine | Pec deck |
+| Panca piana manubri | Dumbbell bench press |
+| Panca inclinata bilanciere | Incline bench press |
+| Panca declinata | Decline bench press |
+| Panca declinata manubri | Decline dumbbell press |
+| Panca piana multipower | Smith machine bench press |
+| Panca inclinata multipower | Smith machine incline press |
+| Chest press inclinata | Incline chest press |
+| Croci manubri panca piana | Dumbbell fly |
+| Croci panca inclinata manubri | Incline dumbbell fly |
+| Croci ai cavi dal basso | Low cable fly |
+| Floor press | Floor press |
+| Push-up piedi rialzati | Decline push-up |
+| Push-up sulle ginocchia | Knee push-up |
+| Dip assistite | Assisted dips |
+
+### Dorsali (Lats) · 15
+
+| Italiano | English |
+|---|---|
+| Trazioni | Pull-up |
+| Lat machine | Lat pulldown |
+| Lat machine avanti | Front lat pulldown |
+| Lat machine presa inversa | Reverse-grip lat pulldown |
+| Lat pulley | Lat pulldown |
+| Pullover ai cavi | Cable pullover |
+| Trazioni presa inversa | Chin-up |
+| Trazioni presa neutra | Neutral-grip pull-up |
+| Trazioni assistite | Assisted pull-up |
+| Lat machine presa stretta | Close-grip lat pulldown |
+| Lat machine monolaterale | Single-arm lat pulldown |
+| Lat machine presa neutra | Neutral-grip lat pulldown |
+| Lat machine convergente | Converging lat pulldown |
+| Pullover manubrio | Dumbbell pullover |
+| Pulldown braccia tese | Straight-arm pulldown |
+
+### Dorso medio (Mid back) · 17
+
+| Italiano | English |
+|---|---|
+| Rematore bilanciere | Barbell row |
+| Rematore manubrio | Dumbbell row |
+| Pulley basso | Seated cable row |
+| Pulley basso triangolo | Seated cable row (V-bar) |
+| T-bar row | T-bar row |
+| Rematore al cavo | Cable row |
+| Chest supported row | Chest-supported row |
+| Rematore manubrio panca inclinata | Incline bench dumbbell row |
+| Rematore manubri | Dumbbell row (two arms) |
+| Pendlay row | Pendlay row |
+| Rematore presa inversa | Reverse-grip row |
+| Rematore multipower | Smith machine row |
+| Rematore alla macchina | Machine row |
+| Low row monolaterale | Single-arm low row |
+| Seal row | Seal row |
+| Meadows row | Meadows row |
+| Rematore inverso | Inverted row |
+
+### Trapezi (Traps) · 6
+
+| Italiano | English |
+|---|---|
+| Shrug manubri | Dumbbell shrug |
+| Shrug bilanciere | Barbell shrug |
+| Alzate a Y | Y raise |
+| Shrug alla macchina | Machine shrug |
+| Shrug multipower | Smith machine shrug |
+| Shrug ai cavi | Cable shrug |
+
+### Lombari (Lower back) · 8
+
+| Italiano | English |
+|---|---|
+| Stacco da terra | Deadlift |
+| Hyperextension | Back extension |
+| Good morning | Good morning |
+| Superman a terra | Superman |
+| Stacco sumo | Sumo deadlift |
+| Stacco trap bar | Trap bar deadlift |
+| Rack pull | Rack pull |
+| Reverse hyperextension | Reverse hyperextension |
+
+### Spalle (Shoulders) · 24
+
+| Italiano | English |
+|---|---|
+| Shoulder press | Shoulder press |
+| Military press | Military press |
+| Alzate laterali | Lateral raise |
+| Alzate posteriori | Rear delt raise |
+| Arnold press | Arnold press |
+| Face pull | Face pull |
+| Lento avanti manubri | Seated dumbbell press |
+| Extrarotazioni stile L in piedi bastone | Standing L external rotation (stick) |
+| Croci inverse busto 90° seduto 2 manubri | Seated bent-over reverse fly |
+| Volare seduto 2 manubri | Seated bent-over lateral raise |
+| Shoulder press macchina | Machine shoulder press |
+| Military press seduto | Seated military press |
+| Lento dietro | Behind-the-neck press |
+| Push press | Push press |
+| Lento multipower | Smith machine shoulder press |
+| Alzate laterali ai cavi | Cable lateral raise |
+| Alzate laterali macchina | Machine lateral raise |
+| Alzate frontali manubri | Dumbbell front raise |
+| Alzate frontali disco | Plate front raise |
+| Reverse pec deck | Reverse pec deck |
+| Tirate al mento | Upright row |
+| Landmine press | Landmine press |
+| Pike push-up | Pike push-up |
+| Handstand push-up | Handstand push-up |
+
+### Quadricipiti (Quads) · 23
+
+| Italiano | English |
+|---|---|
+| Squat | Squat |
+| Squat fitball a parete | Wall ball squat |
+| Leg press | Leg press |
+| Leg press orizzontale | Horizontal leg press |
+| Leg press orizzontale monopodalica | Single-leg horizontal leg press |
+| Leg extension | Leg extension |
+| Affondi | Lunges |
+| Hack squat | Hack squat |
+| Squat bulgaro | Bulgarian split squat |
+| Front squat | Front squat |
+| Squat multipower | Smith machine squat |
+| Goblet squat | Goblet squat |
+| Pendulum squat | Pendulum squat |
+| Belt squat | Belt squat |
+| V-squat | V-squat |
+| Affondi con manubri | Dumbbell lunges |
+| Affondi camminati | Walking lunges |
+| Squat bulgaro manubri | Dumbbell Bulgarian split squat |
+| Step-up | Step-up |
+| Leg extension monopodalica | Single-leg extension |
+| Sissy squat | Sissy squat |
+| Pistol squat | Pistol squat |
+| Squat a corpo libero | Bodyweight squat |
+
+### Adduttori (Adductors) · 6
+
+| Italiano | English |
+|---|---|
+| Adductor machine | Adductor machine |
+| Abductor machine | Abductor machine |
+| Adduttori ai cavi | Cable hip adduction |
+| Copenhagen plank | Copenhagen plank |
+| Abduttori ai cavi | Cable hip abduction |
+| Sumo squat manubrio | Dumbbell sumo squat |
+
+### Femorali (Hamstrings) · 11
+
+| Italiano | English |
+|---|---|
+| Stacco rumeno | Romanian deadlift |
+| Leg curl | Leg curl |
+| Standing leg curl | Standing leg curl |
+| Nordic curl | Nordic curl |
+| Stacco a gambe tese | Stiff-leg deadlift |
+| Stacco rumeno manubri | Dumbbell Romanian deadlift |
+| Stacco rumeno monopodalico | Single-leg Romanian deadlift |
+| Leg curl sdraiato | Lying leg curl |
+| Leg curl seduto | Seated leg curl |
+| Glute ham raise | Glute ham raise |
+| Leg curl fitball | Stability ball leg curl |
+
+### Glutei (Glutes) · 8
+
+| Italiano | English |
+|---|---|
+| Hip thrust | Hip thrust |
+| Bridge a terra con piastra | Plate glute bridge |
+| Glute kickback ai cavi | Cable glute kickback |
+| Hip thrust macchina | Machine hip thrust |
+| Glute bridge bilanciere | Barbell glute bridge |
+| Hip thrust monopodalico | Single-leg hip thrust |
+| Kickback alla macchina | Machine glute kickback |
+| Swing kettlebell | Kettlebell swing |
+
+### Bicipiti (Biceps) · 16
+
+| Italiano | English |
+|---|---|
+| Curl bilanciere | Barbell curl |
+| Curl manubri | Dumbbell curl |
+| Curl a martello | Hammer curl |
+| Curl panca scott | Preacher curl |
+| Curl ai cavi | Cable curl |
+| Curl panca inclinata 1 manubrio | Single-arm incline curl |
+| Curl hammer al cavo basso corda | Rope cable hammer curl |
+| Curl EZ | Curl EZ |
+| Curl alternato manubri | Alternating dumbbell curl |
+| Curl concentrato | Concentration curl |
+| Curl spider | Curl spider |
+| Curl alla macchina | Machine curl |
+| Curl Bayesian al cavo | Bayesian cable curl |
+| Curl scott manubrio | Dumbbell preacher curl |
+| Curl 21 | Curl 21 |
+| Drag curl | Drag curl |
+
+### Tricipiti (Triceps) · 15
+
+| Italiano | English |
+|---|---|
+| French press | Skull crusher |
+| French press panca piana 1 manubrio | Single-arm lying triceps extension |
+| Push down ai cavi | Cable pushdown |
+| Estensioni al cavo alto | Overhead cable extension |
+| Estensioni sopra la testa | Overhead extension |
+| Panca presa stretta | Close-grip bench press |
+| Dip su panca | Bench dips |
+| Push down corda | Rope pushdown |
+| Push down monolaterale | Single-arm pushdown |
+| Skull crusher | Skull crusher |
+| Kickback manubrio | Dumbbell kickback |
+| Dip alla macchina | Machine dips |
+| JM press | JM press |
+| Estensioni alla macchina | Machine triceps extension |
+| Push-up presa stretta | Close-grip push-up |
+
+### Avambracci (Forearms) · 7
+
+| Italiano | English |
+|---|---|
+| Wrist curl | Wrist curl |
+| Reverse curl | Reverse curl |
+| Farmer walk | Farmer walk |
+| Wrist curl manubri | Dumbbell wrist curl |
+| Reverse wrist curl | Reverse wrist curl |
+| Dead hang | Dead hang |
+| Plate pinch | Plate pinch |
+
+### Addome (Abs) · 16
+
+| Italiano | English |
+|---|---|
+| Crunch | Crunch |
+| Plank | Plank |
+| Leg raise | Leg raise |
+| Ab wheel | Ab wheel |
+| Crunch ai cavi | Cable crunch |
+| Criss cross a terra | Criss cross crunch |
+| Crunch inverso | Reverse crunch |
+| Sit-up | Sit-up |
+| Leg raise alla sbarra | Hanging leg raise |
+| Toes to bar | Toes to bar |
+| Dragon flag | Dragon flag |
+| Russian twist | Russian twist |
+| Crunch alla macchina | Machine crunch |
+| Wood chop ai cavi | Cable wood chop |
+| Plank laterale | Side plank |
+| Hollow hold | Hollow hold |
+
+### Polpacci (Calves) · 8
+
+| Italiano | English |
+|---|---|
+| Calf in piedi | Standing calf raise |
+| Calf seduto | Seated calf raise |
+| Calf machine seduto | Seated calf machine |
+| Calf alla leg press | Leg press calf raise |
+| Calf multipower | Smith machine calf raise |
+| Donkey calf | Donkey calf |
+| Calf monopodalico | Single-leg calf raise |
+| Calf a corpo libero | Bodyweight calf raise |
+
+### Cardio (Cardio) · 9
+
+| Italiano | English |
+|---|---|
+| Bike seduto | Seated bike |
+| Corsa su tappeto | Treadmill run |
+| Ellittica | Elliptical |
+| Vogatore | Rowing machine |
+| Cyclette | Stationary bike |
+| Mountain climber | Mountain climber |
+| Camminata inclinata | Incline walk |
+| Stair climber | Stair climber |
+| Corda | Jump rope |
