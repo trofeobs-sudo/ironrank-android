@@ -1006,6 +1006,11 @@ body:not(.lm) .tg2,body:not(.lm) .tg2 b{transition-duration:.12s;transition-timi
 #egg{position:fixed;left:50%;bottom:0;z-index:60;transform:translate(-50%,110%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
 #egg.on{transform:translate(-50%,-12px)}
 #egg span{background:#FFFFFF;color:#050608;font-size:14px;font-weight:800;padding:8px 12px;border-radius:14px;max-width:260px;text-align:center}
+/* note legali */
+.lgb{display:flex;flex-direction:column;gap:8px;max-height:56vh;overflow-y:auto;margin:0 -4px;padding:0 4px}
+.lgb h4{margin:10px 0 0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#FFFFFF}
+.lgb h4:first-child{margin-top:0}
+.lgb p{margin:0;font-size:15px;font-weight:500;line-height:1.5;color:#C9CED6;overflow-wrap:anywhere}
 body:not(.lm) #egg{transition:transform .2s ease}
 </style></head><body>
 <div id="sp"></div>
@@ -2110,10 +2115,10 @@ function seSave(){let u=S.u,f=SE;
    Pagina: card profilo, gruppi Allenamento / Notifiche (APK) / App, card Backup, Cancella dati, piè di pagina.
    Fogli (livelli): spf profilo, sgo obiettivi del giorno, snt notifiche (APK), sdl cancella dati, slg lingua, sbk backup della webapp, snw novità, slx note legali.
    Chiavi nuove in u: tn tono di Ghisa ('g' | 'c', di base 'g'), vb vibrazione (0 = spenta, di base accesa), lg lingua, un unità (Fase 4). */
-const IR_VER='1.5.3';
+const IR_VER='1.6.0';
 const irVer=()=>{try{return IS_APP&&IRN.appVersion?String(IRN.appVersion()):IR_VER}catch(e){return IR_VER}};
 /* novità della versione installata (le stesse righe di NOVITA.md): "Cosa c'è di nuovo" funziona anche senza internet */
-const REL_NOTES=['Impostazioni rinnovate: profilo in alto, gruppi più semplici e fogli dedicati.','Notifiche con ora del promemoria a scelta e tono di Ghisa gentile o cattivo.','Backup in una sola card con stato, backup immediato e ripristino.','Cancellazione dei dati con scelta e pressione prolungata, preceduta da un backup.','Nuova opzione Vibrazione e nota "Cosa c\'è di nuovo" nel piè di pagina.'];
+const REL_NOTES=['Impostazioni rinnovate: profilo in alto, gruppi più semplici e fogli dedicati.','Notifiche con ora del promemoria a scelta e tono di Ghisa gentile o cattivo.','Backup in una sola card con stato, backup immediato e ripristino.','Cancellazione dei dati con scelta e pressione prolungata, preceduta da un backup.','Nuova opzione Vibrazione e nota "Cosa c\'è di nuovo" nel piè di pagina.','Privacy, Termini d\'uso e Licenze consultabili dalle Impostazioni.'];
 const SSH=['sed','spf','sgo','snt','sdl','slg','sbk','snw','slx'];
 const SI={obiettivi:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12h.01',problemi:'M8.5 3.5l12 12-5 5-12-12zM6 11l7-7M11 18l7-7M10.5 10.5h.01M13.5 13.5h.01',health:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM7.5 12h2.5l1.5-2.5 2 4 1.5-1.5h1.5',notifiche:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',lingua:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z',suoni:'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',vibrazione:'M8 3h8v18H8zM4 8v8M20 8v8M11 18h2',animazione:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z',cancella:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',ok:'M5 12.5l4.5 4.5L19 7',down:'M12 3v12M7 10l5 5 5-5M5 20h14',restore:'M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4',folder:'M4 7h6l2 2h8v10H4z',arrow:'M12 11v5M9.5 13.5L12 16l2.5-2.5'};
 const sic=(d,c='#FFFFFF',z=18,w=2)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true" style="flex:none"><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -2252,9 +2257,37 @@ function lgSet(c){if(lgOf()==c)return;let o=lgName(lgOf());S.u.lg=c;save();vib(8
 /* ---- Cosa c'è di nuovo (note della versione installata) ---- */
 function vNw(){return `<div class="uph"><small>Cosa c'è di nuovo</small><b>IronRank ${esc(irVer())}</b></div><ul class="upl">${REL_NOTES.map(t=>`<li><i>${UCK}</i><span>${esc(t)}</span></li>`).join('')}</ul><button class="btn-secondary" style="margin-top:6px" onclick="closeL()">Chiudi</button>`}
 
-/* ---- note legali (testi in Fase 2) ---- */
+/* ---- note legali (Fase 2, 1.6.0). BOZZE da far controllare prima della pubblicazione sugli store.
+   Testi in LEGAL.it: in Fase 3 passano nei dizionari T.<lingua>. Ogni voce: [titoletto, paragrafo] (titoletto vuoto = solo testo). ---- */
+const MIT_TXT='Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.';
+const LEGAL={it:{
+ p:{t:'Privacy',d:'Aggiornata a dicembre 2026',s:[
+  ['In breve','IronRank non ha account né server. Profilo, schede, allenamenti e impostazioni restano salvati solo su questo telefono. Nessuno, nemmeno chi ha creato l\'app, può vederli.'],
+  ['Cosa salva l\'app','Nome, sesso, peso, età, obiettivo, livello ed esperienza che inserisci; le schede; gli allenamenti con serie, carichi e ripetizioni; i problemi fisici segnalati; passi, minuti attivi e calorie; le tue scelte nelle impostazioni. Servono solo a calcolare rank, streak e consigli dentro l\'app.'],
+  ['Samsung Health e Health Connect','Solo se tocchi "Collega", l\'app chiede il permesso di leggere da Health Connect passi, minuti di esercizio e calorie attive degli ultimi 7 giorni. Li usa per riempire gli anelli di Oggi e non scrive nulla. Puoi togliere il permesso in qualsiasi momento da Health Connect.'],
+  ['Backup','Il backup è un file con tutti i dati elencati sopra. Nell\'app viene salvato nella cartella Download/IronRank del telefono (ogni settimana se il backup automatico è acceso, e quando lo chiedi tu); nella versione web viene scaricato o copiato come testo. Il file resta dove lo metti tu: se lo condividi o lo copi altrove, decidi tu chi può leggerlo.'],
+  ['Notifiche','Promemoria, streak a rischio e fine del recupero sono notifiche locali, programmate dal telefono. Non passano da internet.'],
+  ['Collegamenti a internet','L\'app si collega a internet solo per: controllare e scaricare gli aggiornamenti da GitHub (github.com); caricare i caratteri Anton e Inter da Google Fonts. In questi casi GitHub e Google ricevono, come per qualsiasi sito, l\'indirizzo IP e il tipo di dispositivo. Nella versione web, Ghisa e la lettura della scheda da foto mandano a Claude la domanda o la foto che scegli.'],
+  ['Cancellare i dati','Da Impostazioni → Cancella dati puoi cancellare lo storico, le schede o tutto. Disinstallando l\'app si cancellano anche i dati salvati nell\'app; i file di backup nella cartella Download restano finché non li elimini.'],
+  ['Minori','L\'app non è pensata per chi ha meno di 16 anni senza la guida di un adulto.'],
+  ['Modifiche','Se questa informativa cambia, la nuova versione compare qui con la data aggiornata.']]},
+ t:{t:'Termini d\'uso',d:'Aggiornati a dicembre 2026',s:[
+  ['Non è un consiglio medico','IronRank è un diario di allenamento. Non è un dispositivo medico e non sostituisce il parere di un medico, di un fisioterapista o di un allenatore. Prima di iniziare o cambiare un programma di allenamento, soprattutto se hai problemi di salute o infortuni, chiedi a un professionista.'],
+  ['Rank, carichi e consigli sono indicazioni','Rank, soglie, "Ti mancano", peso consigliato, riscaldamento e frasi di Ghisa sono stime calcolate dai dati che inserisci. Possono non essere adatti a te: scegli sempre carichi che riesci a gestire con una tecnica corretta.'],
+  ['Ti alleni sotto la tua responsabilità','Fermati se senti dolore, vertigini o fastidi insoliti. Nei limiti consentiti dalla legge, chi ha creato IronRank non risponde di infortuni o danni legati all\'allenamento o all\'uso dell\'app.'],
+  ['I tuoi dati','I dati restano sul tuo telefono e sei tu a gestirli, compresi i backup (vedi Privacy). Fai backup regolari: un telefono perso o un\'app disinstallata possono cancellarli.'],
+  ['L\'app','IronRank è fornita così com\'è, senza garanzie di funzionamento continuo o senza errori. Nome, logo, mascotte Ghisa e grafica sono di IronRank, tutti i diritti riservati; le librerie e i caratteri di terzi seguono le loro licenze (vedi Licenze).'],
+  ['Modifiche','Questi termini possono cambiare con le nuove versioni dell\'app; la versione aggiornata è sempre qui.']]},
+ l:{t:'Licenze',d:'Software e risorse di terzi usati da IronRank',s:[
+  ['react-native-body-highlighter','Tracciati della mappa muscolare. MIT License — Copyright (c) 2022 ELABBASSI Hicham.\n\n'+MIT_TXT],
+  ['Anton, Inter','Caratteri di Vernon Adams (Anton) e Rasmus Andersson (Inter). SIL Open Font License 1.1.'],
+  ['Capacitor','@capacitor/core, @capacitor/android, @capacitor/cli — Copyright (c) Ionic. MIT License (testo sopra).'],
+  ['AndroidX e Health Connect','AppCompat, CoordinatorLayout, Core SplashScreen e Health Connect Client (androidx.health.connect) — Copyright The Android Open Source Project. Apache License 2.0.'],
+  ['Kotlin','Libreria standard di Kotlin e kotlinx.coroutines — Copyright JetBrains s.r.o. and Kotlin Programming Language contributors. Apache License 2.0.'],
+  ['Testi completi','Apache License 2.0: apache.org/licenses/LICENSE-2.0 · SIL Open Font License 1.1: openfontlicense.org']]}}};
 function legOpen(k){LEG=k;sOpen('slx')}
-function vLeg(){let t={p:'Privacy',t:'Termini d\'uso',l:'Licenze'}[LEG];return `<h3 class="ssh">${t}</h3><p class="lgx">Il testo arriva con la prossima versione.</p><button class="btn-secondary" onclick="closeL()">Chiudi</button>`}
+function vLeg(){let L=LEGAL.it[LEG]||LEGAL.it.p;
+ return `<div><h3 class="ssh">${L.t}</h3><p class="ssd">${L.d}</p></div><div class="lgb">${L.s.map(([h,p])=>(h?`<h4>${esc(h)}</h4>`:'')+esc(p).split('\n\n').map(x=>`<p>${x.replace(/\n/g,'<br>')}</p>`).join('')).join('')}</div><button class="btn-secondary" onclick="closeL()">Chiudi</button>`}
 
 /* ---- easter egg: 7 tocchi sulla versione ---- */
 const EGGF=['Ancora una serie. Poi un\'altra.','Mi hai trovato. Ora vai ad allenarti.','Il ferro non mente.','Shhh, stavo dormendo.','Leg day? Leg day.','Sette tocchi, zero ripetizioni.'];
