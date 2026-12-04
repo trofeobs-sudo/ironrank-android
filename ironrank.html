@@ -1171,7 +1171,7 @@ TXP.en.push(
  [/^(\d+) anni$/,'$1 years'],
  [/^(\d+) min$/,'$1 min'],
  [/^Ciao, (.+)$/,'Hi, $1'],
- [/^Oggi tocca: (.+)$/,'Today: $1'],
+ [/^Oggi tocca: (.+)$/,(m,x)=>'Today: '+trS(x)],
  [/^Oggi · (\d+) eserciz(?:io|i)$/,(m,n)=>'Today · '+n+(n==1?' exercise':' exercises')],
  [/^Rank complessivo: (.+)$/,(m,r)=>'Overall rank: '+GRT(r)],
  [/^Rank (\S+)$/,(m,r)=>'Rank '+GRT(r)],
@@ -1182,10 +1182,10 @@ TXP.en.push(
  [/^(\d+)% verso (\S+)$/,(m,p,r)=>p+'% to '+GRT(r)],
  [/^(\S+) · (\d+)% verso (\S+)$/,(m,a,p,r)=>GRT(a)+' · '+p+'% to '+GRT(r)],
  [/^(\S+) (\d+)%$/,(m,r,p)=>TX.en[r]?GRT(r)+' '+p+'%':m],
- [/^Opzioni per (.+)$/,'Options for $1'],
+ [/^Opzioni per (.+)$/,(m,x)=>'Options for '+trS(x)],
  [/^Elimina (.+)$/,(m,x)=>'Delete '+GRT(x)],
  [/^Modifica (.+)$/,(m,x)=>'Edit '+GRT(x)],
- [/^\+ Aggiungi a (.+)$/,'+ Add to $1'],
+ [/^\+ Aggiungi a (.+)$/,(m,x)=>'+ Add to '+trS(x)],
  [/^Giorno (\d+)$/,'Day $1'],
  [/^Passo (\d+) di (\d+)$/,'Step $1 of $2'],
  [/^Problema segnato: (.+)$/,(m,x)=>'Injury noted: '+GRT(x)],
@@ -2165,7 +2165,7 @@ const GA={
   return{t:L.join('\n'),mo:c1>c0?'felice':c1==c0?'serio':'triste'}},
  oggi(){let sk=streaks();if(sk.today)return{t:I('Oggi ti sei già allenato. Ora mangia bene e dormi: i muscoli crescono quando riposi.','You already trained today. Now eat well and sleep: muscles grow when you rest.'),mo:'occhiali'};
   let d=nextDay();if(!d)return{t:I('Non hai una scheda. Creala in **Le mie schede** e ti dico ogni giorno cosa fare.','You don\'t have a plan. Create one in **My plans** and I\'ll tell you what to do every day.'),mo:'triste'};
-  let a=S.plan[d]||[],L=[I(`**Oggi tocca: ${d}** · ${a.length} esercizi`,`**Today: ${d}** · ${a.length} exercises`)];
+  let a=S.plan[d]||[],L=[I(`**Oggi tocca: ${d}** · ${a.length} ${a.length==1?'esercizio':'esercizi'}`,`**Today: ${trS(d)}** · ${a.length} ${a.length==1?'exercise':'exercises'}`)];
   a.forEach(x=>{let ls=lastSes(x.e),k=ls&&!kind(x)?Math.max(...ls.s.map(s=>s.k||0)):0,ij=injOf(x.g);L.push(`- ${EXT_(x.e)} ${xs(x)}`+(k>0?I(` (ultima volta ${KG(k)})`,` (last time ${KG(k)})`):'')+(ij&&ij.act?I(' · vai leggero o saltalo',' · go light or skip it'):''))});
   let gs=[...new Set(a.map(x=>x.g))].filter(g=>GR.includes(g)),tired=gs.filter(g=>recOf(g).s==0);
   if(tired.length)L.push(I(`Attenzione: ${tired.join(', ')} ${tired.length==1?'ha':'hanno'} lavorato da poco. Se senti ancora i muscoli, vai un po' più leggero.`,`Careful: ${GL(tired)} worked recently. If you still feel the muscles, go a bit lighter.`));
@@ -2281,7 +2281,7 @@ function seSave(){let u=S.u,f=SE;
 const IR_VER='1.7.1';
 const irVer=()=>{try{return IS_APP&&IRN.appVersion?String(IRN.appVersion()):IR_VER}catch(e){return IR_VER}};
 /* novità della versione installata (le stesse righe di NOVITA.md): "Cosa c'è di nuovo" funziona anche senza internet */
-const REL_NOTES=['Corretto: testi rimasti in italiano nella versione inglese (recupero, timer, profilo, problemi fisici).'];
+const REL_NOTES=['Corretto: testi rimasti in italiano nella versione inglese (recupero, timer, profilo, scheda, Ghisa).'];
 const SSH=['sed','spf','sgo','snt','sdl','slg','sbk','snw','slx'];
 const SI={obiettivi:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12h.01',problemi:'M8.5 3.5l12 12-5 5-12-12zM6 11l7-7M11 18l7-7M10.5 10.5h.01M13.5 13.5h.01',health:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM7.5 12h2.5l1.5-2.5 2 4 1.5-1.5h1.5',notifiche:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',lingua:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z',suoni:'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',vibrazione:'M8 3h8v18H8zM4 8v8M20 8v8M11 18h2',animazione:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z',cancella:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',ok:'M5 12.5l4.5 4.5L19 7',down:'M12 3v12M7 10l5 5 5-5M5 20h14',restore:'M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4',folder:'M4 7h6l2 2h8v10H4z',arrow:'M12 11v5M9.5 13.5L12 16l2.5-2.5'};
 const sic=(d,c='#FFFFFF',z=18,w=2)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true" style="flex:none"><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -2817,7 +2817,7 @@ g:{
  riposo:[{titolo:'Rest day',testo:'Muscles grow today. Eat well and sleep.',umore:'occhiali'},{titolo:'Rest day',testo:'Rest is part of training.',umore:'occhiali'}],
  ritorno:[{titolo:'We missed you',testo:'It\'s been {giorni} days. Shall we ease back in?',umore:'triste'}],
  traguardo:[{titolo:'{n} days in a row',testo:'Such consistency. Keep it up.',umore:'felice'},{titolo:'{n} days in a row',testo:'{n} days: I\'m really proud of you.',umore:'infuocato'}]}};
-const ghisaTesto=(cat,v={})=>{let c=S&&S.u&&S.u.tn=='c',D=LANG=='en'?GHISA_EN[c?'c':'g']:c?GHISA_TESTI:GHISA_GENTILE,a=D[cat]||GHISA_TESTI[cat]||[];if(LANG!='it'){v=Object.assign({},v);['es','gruppo','grado','prossimo'].forEach(k=>{if(typeof v[k]=='string')v[k]=trS(v[k])})};let t=a[Math.floor(Math.random()*a.length)];if(!t)return null;const f=x=>x.replace(/\{(\w+)\}/g,(m,k)=>v[k]!==undefined?v[k]:m);return{titolo:f(t.titolo),testo:f(t.testo),umore:t.umore}};
+const ghisaTesto=(cat,v={})=>{let c=S&&S.u&&S.u.tn=='c',D=LANG=='en'?GHISA_EN[c?'c':'g']:c?GHISA_TESTI:GHISA_GENTILE,a=D[cat]||GHISA_TESTI[cat]||[];if(LANG!='it'){v=Object.assign({},v);['es','gruppo','grado','prossimo','giorno'].forEach(k=>{if(typeof v[k]=='string')v[k]=trS(v[k])})};let t=a[Math.floor(Math.random()*a.length)];if(!t)return null;const f=x=>x.replace(/\{(\w+)\}/g,(m,k)=>v[k]!==undefined?v[k]:m);return{titolo:f(t.titolo),testo:f(t.testo),umore:t.umore}};
 
 /* ---- Samsung Health (Health Connect) ----
    Nell'APK l'app espone window.IronRankNative.healthConnect(): chiede i permessi e restituisce
@@ -2962,7 +2962,7 @@ let WGB='';
 function wgExtra(sk,vd){let o={},today=dn(Date.now());
  o.wd=[...vd].filter(d=>d>today-14).map(d=>dk(n2d(d).getTime()));
  let nd=Object.keys(S.plan).length;o.goal=stkN();
- let d=nd?nextDay():null;if(d&&S.plan[d]){let a=S.plan[d];o.nx={t:LT(sk.today?'Domani tocca':'Oggi tocca'),n:d,e:a.length,s:a.reduce((t,x)=>t+(+x.s||0),0)}}
+ let d=nd?nextDay():null;if(d&&S.plan[d]){let a=S.plan[d];o.nx={t:LT(sk.today?'Domani tocca':'Oggi tocca'),n:trS(d),e:a.length,s:a.reduce((t,x)=>t+(+x.s||0),0)}}
  let best=null;GR.forEach(g=>{let c=rk(g),v=dg(c);if(v<0)return;let sc_=v>=6?-1:v*100+dgp(c);if(!best||sc_>best.sc)best={g,c,v,sc:sc_}});
  if(best){o.rk={g:trS(best.g),r:trS(GRN[best.v]),p:dgp(best.c),c:GRC[best.v],max:best.v>=6};let lv=GRD[best.v];if(WGB!=lv){WGB=lv;svgPng(badgeSVG(lv,128),128,128).then(b=>{if(b)IRN.setGhisa('badge',b);irWidget()})}}
  let pr=lastPr();if(pr){o.pr=pr;o.prOggi=pr.d}
@@ -3103,5 +3103,7 @@ Object.assign(TX.en,{'oggi':'today','ieri':'yesterday','mai allenato':'never tra
 TXP.en.push([/^(\d+) giorni fa$/,(m,n)=>n+' days ago']);
 const INJA={spalla:'neutral-grip dumbbell presses, light lateral raises below shoulder height, cables instead of the barbell. Avoid behind-the-neck press, dips and heavy bench if they hurt',gomito:'neutral grip (hammer curls, cable rope), light weights and slow movement. Avoid skull crushers and heavy straight-bar curls',polso:'machines and cables, neutral grip, wraps or straps. Avoid wide-hand push-ups and wrist curls if they hurt',collo:'head in line, no heavy shrugs, machines with back support. Avoid loads on the shoulders (barbell squats) if they pull',schiena:'machines with back support, chest-supported rows, light leg press. Avoid deadlifts, good mornings and bent-over rows',anca:'reduced range of motion, machines, light glute bridge. Avoid deep squats and long lunges if they hurt',ginocchio:'leg curl, hip thrust, light partial-range leg extension. Avoid deep squats, lunges and jumps if they hurt',caviglia:'seated exercises and machines (leg extension, light seated calf). Avoid lunges, jumps and standing squats if they hurt'};
 Object.assign(TX.en,{'Sono guarito':'I\'ve healed'});
-Object.assign(TX.en,{'Corretto: testi rimasti in italiano nella versione inglese (recupero, timer, profilo, problemi fisici).':'Fixed: Italian text left in the English version (recovery, timer, profile, injuries).'});
+Object.assign(TX.en,{'Corretto: testi rimasti in italiano nella versione inglese (recupero, timer, profilo, scheda, Ghisa).':'Fixed: Italian text left in the English version (recovery, timer, profile, plan, Ghisa).'});
+Object.assign(TX.en,{'Nuova chat':'New chat'});
+TXP.en.push([/^Giorno ([A-Z])$/,'Day $1']);
 </script></body></html>
