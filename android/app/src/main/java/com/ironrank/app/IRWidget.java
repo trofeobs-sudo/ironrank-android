@@ -101,6 +101,7 @@ public class IRWidget extends AppWidgetProvider {
         JSONObject o = new JSONObject();
         try {
             o = new JSONObject(c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("widget", "{}"));
+            L.en = "en".equals(o.optString("lg", "it"));
             cur = o.optInt("cur", 0);
             done = o.optBoolean("today", false);
             plan = o.optBoolean("plan", false);
@@ -116,7 +117,7 @@ public class IRWidget extends AppWidgetProvider {
                     done = false;
                     // "domani tocca" scritto ieri dopo l'allenamento: oggi è "oggi tocca"
                     JSONObject nx = o.optJSONObject("nx");
-                    if (nx != null && o.optBoolean("today", false)) nx.put("t", "Oggi tocca");
+                    if (nx != null && o.optBoolean("today", false)) nx.put("t", L.t("Oggi tocca"));
                     left -= (int) passed;
                     if (left < 0) cur = 0;
                 }
@@ -145,7 +146,7 @@ public class IRWidget extends AppWidgetProvider {
             }
         }
         v.setImageViewBitmap(R.id.w_img, img);
-        v.setContentDescription(R.id.w_img, "IronRank: " + cur + " allenamenti di fila");
+        v.setContentDescription(R.id.w_img, "IronRank: " + cur + (L.en ? " workouts in a row" : " allenamenti di fila"));
         Intent open = new Intent(c, MainActivity.class)
                 .setAction(start && plan && !done ? ACTION_START : Intent.ACTION_MAIN)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);

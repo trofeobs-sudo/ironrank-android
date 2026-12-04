@@ -46,26 +46,26 @@ final class WidgetArt {
 
     static St state(String k, int n) {
         switch (k) {
-            case "inizio": return light("#B9E45A", "sorpreso", "Il primo rep è il più duro", "#2E4A0B", "#2E4A0B", "#E6B9E45A");
-            case "palestra": return s("#8A57EC", "fiero", "I bicipiti non crescono sul divano", "#E68A57EC", false);
-            case "musica": return s("#5867F2", "musica", "Playlist pronta. E tu?", "#E65867F2", false);
-            case "sveglia": return s("#43277F", "assonnato", "Il ferro ti aspetta, dormiglione", "#E643277F", false);
-            case "nonspezzarla": return s("#1E5FC0", "triste", "Non farmi saltare il leg day", "#E61E5FC0", true);
-            case "sbirciata": return new St("#0E6A4D", "preoccupato", "Il divano ti sta vincendo…", "#FFFFFF", "#FFFFFF", "#FFFFFF", "#F20E6A4D", true, 210, -20, 8);
-            case "braccia": return s("#D8561E", "serio", "Scuse? Io vedo solo pesi", "#E6D8561E", true);
-            case "ultima": return new St("#2B070D", "ultimachance", "Ultima chiamata per il pump", "#FF4D5E", "#FF4D5E", "#FF4D5E", "#F22B070D", true, 230, -30, 10);
-            case "panico": return s("#D53A78", "panico", "Poche ore! Muovi quel sedere!", "#E6D53A78", true);
-            case "fatto": return light("#E6F7EB", "felice", "Pump fatto. Streak salva!", "#FF8A1F", "#1E6B3A", "#F2E6F7EB");
-            case "ritmo": return light("#E2EDFF", "musica", "Un altro allenamento in tasca", "#FF8A1F", "#2446A8", "#F2E2EDFF");
-            case "fuoco": return light("#FFEFD6", "infuocato", n + " di fila. Sei una bestia", "#FF7A00", "#9A4A00", "#F2FFEFD6");
-            case "massimale": return s("#FF6A2C", "sollevamento", "Oggi si spinge pesante", "#EBFF6A2C", false);
-            case "coppa": return s("#178A57", "trofeo", "Nuovo PR. Chi ti ferma?", "#EB178A57", false);
-            case "fradicio": return s("#1F9BE0", "sudato", "Sudore fatto. Streak salva", "#EB1F9BE0", false);
-            case "occhiolino": return s("#6D35E8", "occhiolino", "Alle 18 in palestra, eh?", "#EB6D35E8", false);
-            case "supplica": return s("#E0457B", "supplica", "Ti prego, solo 20 minuti", "#EBE0457B", true);
-            case "urlo": return s("#D7261E", "urlo", "MUOVITI! La streak brucia!", "#EBD7261E", true);
-            case "relax": return light("#F2E6FF", "occhiali", "Riposa: i muscoli crescono ora", "#FF8A1F", "#5B2A9A", "#F2F2E6FF");
-            default: return s("#B44BD8", "felice", "Il pump non si fa da solo", "#E6B44BD8", false);
+            case "inizio": return light("#B9E45A", "sorpreso", L.t("Il primo rep è il più duro"), "#2E4A0B", "#2E4A0B", "#E6B9E45A");
+            case "palestra": return s("#8A57EC", "fiero", L.t("I bicipiti non crescono sul divano"), "#E68A57EC", false);
+            case "musica": return s("#5867F2", "musica", L.t("Playlist pronta. E tu?"), "#E65867F2", false);
+            case "sveglia": return s("#43277F", "assonnato", L.t("Il ferro ti aspetta, dormiglione"), "#E643277F", false);
+            case "nonspezzarla": return s("#1E5FC0", "triste", L.t("Non farmi saltare il leg day"), "#E61E5FC0", true);
+            case "sbirciata": return new St("#0E6A4D", "preoccupato", L.t("Il divano ti sta vincendo…"), "#FFFFFF", "#FFFFFF", "#FFFFFF", "#F20E6A4D", true, 210, -20, 8);
+            case "braccia": return s("#D8561E", "serio", L.t("Scuse? Io vedo solo pesi"), "#E6D8561E", true);
+            case "ultima": return new St("#2B070D", "ultimachance", L.t("Ultima chiamata per il pump"), "#FF4D5E", "#FF4D5E", "#FF4D5E", "#F22B070D", true, 230, -30, 10);
+            case "panico": return s("#D53A78", "panico", L.t("Poche ore! Muovi quel sedere!"), "#E6D53A78", true);
+            case "fatto": return light("#E6F7EB", "felice", L.t("Pump fatto. Streak salva!"), "#FF8A1F", "#1E6B3A", "#F2E6F7EB");
+            case "ritmo": return light("#E2EDFF", "musica", L.t("Un altro allenamento in tasca"), "#FF8A1F", "#2446A8", "#F2E2EDFF");
+            case "fuoco": return light("#FFEFD6", "infuocato", n + (L.en ? " in a row. Absolute beast" : " di fila. Sei una bestia"), "#FF7A00", "#9A4A00", "#F2FFEFD6");
+            case "massimale": return s("#FF6A2C", "sollevamento", L.t("Oggi si spinge pesante"), "#EBFF6A2C", false);
+            case "coppa": return s("#178A57", "trofeo", L.t("Nuovo PR. Chi ti ferma?"), "#EB178A57", false);
+            case "fradicio": return s("#1F9BE0", "sudato", L.t("Sudore fatto. Streak salva"), "#EB1F9BE0", false);
+            case "occhiolino": return s("#6D35E8", "occhiolino", L.t("Alle 18 in palestra, eh?"), "#EB6D35E8", false);
+            case "supplica": return s("#E0457B", "supplica", L.t("Ti prego, solo 20 minuti"), "#EBE0457B", true);
+            case "urlo": return s("#D7261E", "urlo", L.t("MUOVITI! La streak brucia!"), "#EBD7261E", true);
+            case "relax": return light("#F2E6FF", "occhiali", L.t("Riposa: i muscoli crescono ora"), "#FF8A1F", "#5B2A9A", "#F2F2E6FF");
+            default: return s("#B44BD8", "felice", L.t("Il pump non si fa da solo"), "#E6B44BD8", false);
         }
     }
 

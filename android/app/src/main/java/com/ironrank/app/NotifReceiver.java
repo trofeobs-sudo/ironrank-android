@@ -21,15 +21,16 @@ import java.io.File;
 public class NotifReceiver extends BroadcastReceiver {
 
     static void channels(Context c) {
+        L.load(c);
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         if (nm == null) return;
-        NotificationChannel r = new NotificationChannel("recupero", "Fine recupero", NotificationManager.IMPORTANCE_HIGH);
-        r.setDescription("Ti avvisa quando il recupero è finito, anche ad app chiusa");
+        NotificationChannel r = new NotificationChannel("recupero", L.t("Fine recupero"), NotificationManager.IMPORTANCE_HIGH);
+        r.setDescription(L.t("Ti avvisa quando il recupero è finito, anche ad app chiusa"));
         r.enableVibration(true);
         r.setVibrationPattern(new long[]{0, 200, 100, 200});
         nm.createNotificationChannel(r);
-        NotificationChannel p = new NotificationChannel("promemoria", "Promemoria e streak", NotificationManager.IMPORTANCE_DEFAULT);
-        p.setDescription("Promemoria allenamento e streak a rischio, con Ghisa");
+        NotificationChannel p = new NotificationChannel("promemoria", L.t("Promemoria e streak"), NotificationManager.IMPORTANCE_DEFAULT);
+        p.setDescription(L.t("Promemoria allenamento e streak a rischio, con Ghisa"));
         nm.createNotificationChannel(p);
     }
 

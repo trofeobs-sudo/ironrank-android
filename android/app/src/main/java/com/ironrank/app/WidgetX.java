@@ -112,29 +112,29 @@ final class WidgetX {
             n.setLetterSpacing(-0.04f);
             float y = line(cv, String.valueOf(cur), 14, 44, n);
             TextPaint l = tp(14, true, W);
-            y = line(cv, "allenamenti", 16, y - 2, l);
-            line(cv, "di fila", 16, y - 1, l);
+            y = line(cv, L.t("allenamenti"), 16, y - 2, l);
+            line(cv, L.t("di fila"), 16, y - 1, l);
         } else if (tipo.equals("domani")) {
             JSONObject nx = o.optJSONObject("nx");
             TextPaint l = tp(12, true, a(W, 0.8f));
             l.setLetterSpacing(0.08f);
             if (nx == null) {
-                line(cv, "PROSSIMO", 16, 16, l);
-                fit(cv, "Nessuna scheda", 16, 32, 140, tp(22, true, W), 14);
-                line(cv, "Creala nell'app", 16, 60, tp(12, false, a(W, 0.85f)));
+                line(cv, L.t("PROSSIMO"), 16, 16, l);
+                fit(cv, L.t("Nessuna scheda"), 16, 32, 140, tp(22, true, W), 14);
+                line(cv, L.t("Creala nell'app"), 16, 60, tp(12, false, a(W, 0.85f)));
             } else {
-                line(cv, spaced(nx.optString("t", "Domani tocca")), 16, 16, l);
+                line(cv, spaced(nx.optString("t", L.t("Domani tocca"))), 16, 16, l);
                 fit(cv, nx.optString("n", ""), 16, 32, 140, tp(28, true, W), 15);
                 int e = nx.optInt("e"), s = nx.optInt("s");
-                line(cv, e + (e == 1 ? " esercizio" : " esercizi") + (s > 0 ? " · " + s + " serie" : ""), 16, 63, tp(12, false, a(W, 0.85f)));
+                line(cv, e + (L.en ? (e == 1 ? " exercise" : " exercises") : (e == 1 ? " esercizio" : " esercizi")) + (s > 0 ? " · " + s + (L.en ? " sets" : " serie") : ""), 16, 63, tp(12, false, a(W, 0.85f)));
             }
         } else if (tipo.equals("rank")) {
             JSONObject rk = o.optJSONObject("rk");
             Bitmap b = BitmapFactory.decodeFile(new File(new File(ctx.getFilesDir(), "ghisa"), "badge.png").getPath());
             if (b != null && rk != null) cv.drawBitmap(b, null, new RectF(12, 12, 76, 76), p);
             if (rk == null) {
-                fit(cv, "Senza rank", 16, 18, 140, tp(18, true, W), 12);
-                line(cv, "Registra un allenamento", 16, 42, tp(12, false, a(W, 0.85f)));
+                fit(cv, L.t("Senza rank"), 16, 18, 140, tp(18, true, W), 12);
+                line(cv, L.t("Registra un allenamento"), 16, 42, tp(12, false, a(W, 0.85f)));
             } else {
                 int col = c(rk.optString("c", "#F2C14E"));
                 int pc = Math.max(0, Math.min(100, rk.optInt("p")));
@@ -151,16 +151,16 @@ final class WidgetX {
             TextPaint l = tp(12, true, c("#FFE48A"));
             l.setLetterSpacing(0.08f);
             if (pr == null) {
-                line(cv, "RECORD", 16, 14, l);
-                line(cv, "Ancora nessuno", 16, 32, tp(20, true, W));
-                line(cv, "Batti un tuo massimale", 16, 58, tp(12, false, a(W, 0.9f)));
+                line(cv, L.t("RECORD"), 16, 14, l);
+                line(cv, L.t("Ancora nessuno"), 16, 32, tp(20, true, W));
+                line(cv, L.t("Batti un tuo massimale"), 16, 58, tp(12, false, a(W, 0.9f)));
             } else {
                 boolean fresh = false;
                 try {
                     fresh = !LocalDate.parse(pr.optString("d")).isBefore(LocalDate.now().minusDays(6));
                 } catch (Exception ignored) {
                 }
-                line(cv, fresh ? "NUOVO RECORD" : "ULTIMO RECORD", 16, 14, l);
+                line(cv, L.t(fresh ? "NUOVO RECORD" : "ULTIMO RECORD"), 16, 14, l);
                 fit(cv, pr.optString("k"), 16, 30, 140, tp(32, true, W), 18);
                 fit(cv, pr.optString("e"), 16, 68, 140, tp(12, false, a(W, 0.9f)), 10);
             }
@@ -191,14 +191,15 @@ final class WidgetX {
         if (st.equals("rischio")) for (int i = 0; i < 7; i++) if (k[i] == 'r') k[i] = 'm';
         String bg, mood, msg, shortT;
         if (st.equals("perfetta")) {
-            bg = "#178A57"; mood = "trofeo"; msg = "Settimana perfetta! Sei una macchina"; shortT = "perfetta";
+            bg = "#178A57"; mood = "trofeo"; msg = L.t("Settimana perfetta! Sei una macchina"); shortT = "perfetta";
         } else if (st.equals("rischio")) {
             bg = "#D8561E"; mood = "supplica";
-            msg = "Mancano " + need + (need == 1 ? " allenamento e " : " allenamenti e ") + remaining + (remaining == 1 ? " giorno. Forza." : " giorni. Forza.");
+            msg = L.en ? need + (need == 1 ? " workout and " : " workouts and ") + remaining + (remaining == 1 ? " day left. Go." : " days left. Go.")
+                : "Mancano " + need + (need == 1 ? " allenamento e " : " allenamenti e ") + remaining + (remaining == 1 ? " giorno. Forza." : " giorni. Forza.");
             shortT = "a rischio";
         } else {
             bg = "#2F5BFF"; mood = "occhiolino";
-            msg = "Ancora " + need + " e la settimana è perfetta";
+            msg = L.en ? need + " more for a perfect week" : "Ancora " + need + " e la settimana è perfetta";
             shortT = need == 1 ? "quasi" : "in corso";
         }
         int W = quadrato ? 170 : 360;
@@ -237,7 +238,7 @@ final class WidgetX {
             WidgetArt.drawGhisa(cv, g, 29, 30, 112, 0, cp);
             cv.restore();
             TextPaint t = tp(15, true, white);
-            String s = done + "/" + goal + " · " + shortT;
+            String s = done + "/" + goal + " · " + L.t(shortT);
             t.setTextAlign(Paint.Align.CENTER);
             Paint.FontMetrics fm = t.getFontMetrics();
             cv.drawText(s, 85, 160 - fm.descent, t);
@@ -254,7 +255,7 @@ final class WidgetX {
         float x = 18 + big.measureText(dn);
         cv.drawText(gl, x, base, small);
         x += small.measureText(gl) + 8;
-        cv.drawText("QUESTA SETTIMANA", x, base, lab);
+        cv.drawText(L.t("QUESTA SETTIMANA"), x, base, lab);
         TextPaint mt = tp(15, false, white);
         android.text.StaticLayout sl = android.text.StaticLayout.Builder.obtain(msg, 0, msg.length(), mt, 210)
                 .setLineSpacing(0, 1.05f).setMaxLines(2).setEllipsize(TextUtils.TruncateAt.END).build();
@@ -262,7 +263,7 @@ final class WidgetX {
         cv.translate(18, base + 10);
         sl.draw(cv);
         cv.restore();
-        String[] L = {"L", "M", "M", "G", "V", "S", "D"};
+        String[] L = com.ironrank.app.L.en ? new String[]{"M", "T", "W", "T", "F", "S", "S"} : new String[]{"L", "M", "M", "G", "V", "S", "D"};
         float dy = 170 - 16 - 26 - 3 - 12;
         Paint dp = new Paint(Paint.ANTI_ALIAS_FLAG);
         TextPaint dl = tp(10, true, white);
