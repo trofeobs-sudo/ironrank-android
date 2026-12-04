@@ -2,12 +2,11 @@
 
 Riferimento unico su com'è fatta l'app oggi. **Si aggiorna a ogni versione** (anche se non pubblicata): versione, novità, dati, esercizi. Più dettagli storici in `stato-progetto.md`, `app-android.md`, `backlog.md` e nei `versione-X.Y.Z.md`.
 
-Aggiornato: 4 dicembre 2026 · versione nel codice **1.7.0** (ramo `fase3-lingua`, non pubblicata). Ultima pubblicata: **1.5.3**.
+Aggiornato: 4 dicembre 2026 · ultima pubblicata **1.7.0** (main).
 
 ## Dove sta tutto
 - **Codice:** `ironrank.html` (un solo file HTML/CSS/JS) nel repo GitHub `trofeobs-sudo/ironrank-android`. È la fonte più aggiornata; la copia nel progetto può essere vecchia.
 - **App Android:** stesso repo, Capacitor 8 + Java/Kotlin, ID `com.ironrank.app`, minSdk 26. Push su `main` con `VERSIONE` nuova = build firmata e Release su GitHub; gli altri rami non si pubblicano.
-- **Rami aperti:** `fase2-legali` (1.6.0, note legali), `fase3-lingua` (1.7.0, inglese; contiene anche la Fase 2).
 - **Webapp:** artifact slug `a379d4d1-7ca1-44d8-bc6d-c322f91b1366`. Anteprima privata di prova: slug `89382539-cf1b-4a28-aa41-f1e2bbe88491`.
 - **Design:** artifact slug `6938a65a-c255-496e-973f-7fe59fd70c9d` (logo, badge, icone, schermate, effetti, mascotte, widget, Impostazioni).
 - **Rilascio:** aggiornare `ironrank.html`, `NOVITA.md` (stile in `novita-stile.md`), `VERSIONE`, `IR_VER` e `REL_NOTES` nel codice; scrivere `claude/versione-X.Y.Z.md`; aggiornare backlog e questo glossario.
@@ -20,8 +19,8 @@ Aggiornato: 4 dicembre 2026 · versione nel codice **1.7.0** (ramo `fase3-lingua
 | 1.4.0 | database a 210 esercizi, nomi tolleranti | pubblicata |
 | 1.5.0–1.5.2 | peso consigliato (doppia progressione), backup settimanale, correzioni | pubblicate |
 | 1.5.3 | Impostazioni rifatte, tono di Ghisa, vibrazione | pubblicata |
-| 1.6.0 | Privacy, Termini, Licenze (bozze) | solo ramo |
-| 1.7.0 | app in inglese (testi, Ghisa, coach, note legali, widget, notifiche), kg/lb, "Vai alla home" a fine benvenuto | solo ramo |
+| 1.6.0 | Privacy, Termini, Licenze (bozze) | confluita nella 1.7.0 |
+| 1.7.0 | app in inglese (testi, Ghisa, coach, note legali, widget, notifiche), kg/lb, "Vai alla home" a fine benvenuto | pubblicata |
 | 1.7.x | altre lingue | da fare |
 
 ## Schermate
