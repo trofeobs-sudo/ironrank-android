@@ -1,2 +1,6 @@
-IronRank 1.5.2
-- Nuova schermata degli aggiornamenti, con le novità di ogni versione in forma sintetica.
+IronRank 1.5.3
+- Impostazioni rinnovate: profilo in alto, gruppi più semplici e fogli dedicati.
+- Notifiche con ora del promemoria a scelta e tono di Ghisa gentile o cattivo.
+- Backup in una sola card con stato, backup immediato e ripristino.
+- Cancellazione dei dati con scelta e pressione prolungata, preceduta da un backup.
+- Nuova opzione Vibrazione e nota "Cosa c'è di nuovo" nel piè di pagina.
