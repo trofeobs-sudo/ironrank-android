@@ -6,3 +6,4 @@ IronRank 1.7.0
 - Nuova opzione Vibrazione e nota "Cosa c'è di nuovo" nel piè di pagina.
 - Privacy, Termini d'uso e Licenze consultabili dalle Impostazioni.
 - App in inglese: scegli la lingua nelle Impostazioni, anche per notifiche e widget.
+- Peso in kg o lb: scegli l'unità nel foglio Lingua.

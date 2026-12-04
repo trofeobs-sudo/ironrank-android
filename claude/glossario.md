@@ -21,10 +21,11 @@ Aggiornato: 4 dicembre 2026 · versione nel codice **1.7.0** (ramo `fase3-lingua
 | 1.5.0–1.5.2 | peso consigliato (doppia progressione), backup settimanale, correzioni | pubblicate |
 | 1.5.3 | Impostazioni rifatte, tono di Ghisa, vibrazione | pubblicata |
 | 1.6.0 | Privacy, Termini, Licenze (bozze) | solo ramo |
-| 1.7.0 | app in inglese (testi, Ghisa, coach, note legali, widget, notifiche) | solo ramo |
-| 1.7.x / 1.8 | kg/lb (Fase 4), altre lingue | da fare |
+| 1.7.0 | app in inglese (testi, Ghisa, coach, note legali, widget, notifiche), kg/lb, "Vai alla home" a fine benvenuto | solo ramo |
+| 1.7.x | altre lingue | da fare |
 
 ## Schermate
+- **Benvenuto:** nome, sesso, peso, età, obiettivo, livello, esperienza, promemoria, "Tutto pronto" con Crea la mia scheda / Vai alla home (porta a Oggi).
 - **Barra in basso:** Oggi · Scheda (con Ghisa) · Progressi · Profilo.
 - **Oggi:** data (→ calendario), saluto, badge complessivo, settimana a 7 caselle, attività (passi, minuti attivi, kcal), streak, Inizia allenamento, esercizi del giorno.
 - **Allenamento:** un esercizio alla volta, serie con kg/rip/✓, riscaldamento, superserie, "Ti mancano X kg", recupero con anello e +15s/Salta, fine allenamento, rank up.
@@ -55,6 +56,11 @@ Aggiornato: 4 dicembre 2026 · versione nel codice **1.7.0** (ramo `fase3-lingua
 ## Lingue
 - `S.u.lg`: `auto` (lingua del telefono; se non disponibile, inglese), `it`, `en`. Pronte: italiano e inglese; spagnolo, francese, tedesco, portoghese "presto".
 - Come funziona: dizionario `TX.en` con chiave = testo italiano, regole `TXP.en`, traduzione automatica del contenuto; date e numeri con `Intl` (`LOC()`, `DEC()`). Testi lunghi (note legali, Ghisa, coach) hanno versioni scritte a parte. Widget e canali notifica leggono `lg` (classe Java `L`).
+
+## Unità di peso
+- `S.u.un`: `kg` o `lb` (segmentato nel foglio Lingua). Se non scelta: lb solo con lingua automatica e telefono in inglese USA, altrimenti kg.
+- I dati restano sempre in kg. Si convertono solo visualizzazione (`fw`, `KG`, `UNL`, arrotondata a 0,5 lb) e inserimento (`kIn`/`kOut`); 1 lb = 0,45359237 kg.
+- In lb il peso consigliato sale di 5 lb (bilanciere) o 2,5 lb (manubri, cavi, isolamento); "Ho un fastidio" scende di 10 o 5 lb. Volumi in lb (k lb).
 
 ## Dati salvati (chiavi)
 - `S.u` profilo: `n` nome, `sx` sesso, `w` peso, `a` età, `g` obiettivo, `lv` livello, `ts` inizio allenamenti, `wh` storico peso, `nt` notifiche, `rh` ora promemoria, `tn` tono (`g`/`c`), `vb` vibrazione (0 = spenta), `lg` lingua, `un` unità (Fase 4).
