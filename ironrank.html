@@ -80,7 +80,7 @@ button{touch-action:manipulation}
 .sh{display:flex;gap:8px}.sh svg{animation:lt .5s var(--d) both;filter:drop-shadow(0 0 7px var(--c))}
 @keyframes lt{from{opacity:.1;transform:scale(.5) rotate(-60deg)}to{opacity:1;transform:none}}
 .st{color:var(--mu);font-size:11px;letter-spacing:.35em;animation:rise .8s 3s both}
-@media (prefers-reduced-motion:reduce){#sp{display:none!important}*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 .dx{width:30px;height:30px;border-radius:10px;border:0;background:none;color:var(--mu);font-size:16px;cursor:pointer}
 .rc>*{animation:pop2 .75s cubic-bezier(.2,1.2,.3,1) both}
 .rc>*:nth-child(1){animation-delay:.05s}.rc>*:nth-child(2){animation-delay:.3s}.rc>*:nth-child(3){animation-delay:.95s}.rc>*:nth-child(4){animation-delay:1.1s}.rc>*:nth-child(5){animation-delay:1.25s}.rc>*:nth-child(6){animation-delay:1.4s}.rc>*:nth-child(7){animation-delay:1.55s}.rc>*:nth-child(8){animation-delay:1.7s}.rc>*:nth-child(9){animation-delay:1.85s}
@@ -664,20 +664,43 @@ html,body{overflow-x:hidden;overflow-x:clip}
 #app.inr{animation:inR .25s ease-out}#app.inl{animation:inL .25s ease-out}
 @keyframes inR{from{opacity:0;transform:translateX(24px)}}@keyframes inL{from{opacity:0;transform:translateX(-24px)}}
 /* animazione di apertura (5 s, un tocco salta) */
-#sp .sp2{display:flex;flex-direction:column;align-items:center;gap:18px}
-#sp{background:radial-gradient(70% 40% at 50% 45%,rgba(242,193,78,.1),transparent 70%),#050608}
-.sp2 .ahx{transform-box:fill-box;transform-origin:center;animation:anHex 5s ease-out both}.sp2 .abr{transform-box:fill-box;transform-origin:center;animation:anBar 5s ease-out both}
-.sp2 .apl{animation:anPlL 5s cubic-bezier(.2,.8,.3,1.2) both}.sp2 .apr{animation:anPlR 5s cubic-bezier(.2,.8,.3,1.2) both}
-.sp2 .acl rect{transform-box:fill-box;transform-origin:center;animation:anChev 5s ease-out both}
-.sp2 .awd{font-family:var(--fa);font-size:46px;letter-spacing:6px;color:#FFFFFF;animation:anWord 5s ease-out both}
-.sp2 .apo{display:flex;gap:10px}.sp2 .apo svg{animation:anPop 5s ease-out both}
-@keyframes anBar{0%,14%{transform:scaleX(0)}26%,100%{transform:scaleX(1)}}
-@keyframes anPlL{0%,18%{transform:translateX(-30px);opacity:0}32%,100%{transform:translateX(0);opacity:1}}
-@keyframes anPlR{0%,18%{transform:translateX(30px);opacity:0}32%,100%{transform:translateX(0);opacity:1}}
-@keyframes anHex{0%{transform:scale(.4);opacity:0}12%{transform:scale(1.06);opacity:1}16%,100%{transform:scale(1);opacity:1}}
-@keyframes anChev{0%,32%{transform:scale(0);opacity:0}38%{transform:scale(1.5);opacity:1}42%,100%{transform:scale(1);opacity:1}}
-@keyframes anWord{0%,46%{transform:translateY(16px);opacity:0}58%,100%{transform:translateY(0);opacity:1}}
-@keyframes anPop{0%,58%{transform:scale(0);opacity:0}66%{transform:scale(1.2);opacity:1}70%,100%{transform:scale(1);opacity:1}}
+/* 1.8.1: animazione di apertura dal design (tavola Apertura): luce sulla sbarra, dischi, collari oro, icona, nome. 5 s */
+#sp .sp2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding-bottom:36px;box-sizing:border-box}
+#sp .ap-sc,#sp .ap-sc *{animation-duration:5s;animation-iteration-count:1;animation-fill-mode:both}
+#sp .ap-sc{position:absolute;inset:0;overflow:hidden}
+#sp .ap-fb{transform-box:fill-box;transform-origin:center}
+#sp .ap-stage{animation-name:apStage}#sp .ap-glow{animation-name:apGlow;position:absolute;left:-60px;right:-60px;top:calc(50% - 262px);height:440px;background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent)}
+#sp .ap-cam{animation-name:apCam;position:relative;width:132px;height:132px;flex:none}
+#sp .ap-imp{animation-name:apImp;position:absolute;left:-70px;right:-70px;top:16px;bottom:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.2),transparent)}
+#sp .ap-trace{animation-name:apTrace;position:absolute;left:-64px;width:260px;top:65px;height:2px;border-radius:1px;background:linear-gradient(90deg,transparent,#FFFFFF 28%,#FFFFFF 72%,transparent);box-shadow:0 0 16px 2px rgba(255,255,255,.35)}
+#sp .ap-sq{animation-name:apSq;position:absolute;inset:0;border-radius:30px;overflow:hidden;background:linear-gradient(160deg,#23272E 0%,#0B0D10 55%,#050608 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.7)}
+#sp .ap-sheen{animation-name:apSheen;animation-timing-function:cubic-bezier(.45,0,.55,1);position:absolute;top:-40px;bottom:-40px;left:0;width:64px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent)}
+#sp .ap-mark{animation-name:apMark;transform-origin:50% 50%;position:absolute;left:0;top:0;overflow:visible}
+#sp .ap-bar{animation-name:apBar}#sp .ap-pl{animation-name:apPL}#sp .ap-pr{animation-name:apPR}#sp .ap-sl{animation-name:apSL}#sp .ap-sr{animation-name:apSR}#sp .ap-cl{animation-name:apCL}
+#sp .ap-word{animation-name:apWord;display:flex;overflow:hidden;height:52px;font-family:Anton,Impact,sans-serif;font-size:40px;line-height:52px;color:#FFFFFF}
+#sp .ap-let{animation-name:apLet;display:block}
+#sp .ap-rule{animation-name:apRule;width:36px;height:2px;border-radius:1px;background:#F2C14E;margin-top:-14px}
+#sp .snh{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%)}
+@keyframes apStage{0%,82%{opacity:1;transform:scale(1);animation-timing-function:cubic-bezier(.4,0,.7,.2)}90%,100%{opacity:0;transform:scale(1.06)}}
+@keyframes apGlow{0%,28%{opacity:0;animation-timing-function:ease-out}46%,100%{opacity:1}}
+@keyframes apCam{0%,27%{transform:scale(1.22);animation-timing-function:cubic-bezier(.65,0,.35,1)}40%,100%{transform:scale(1)}}
+@keyframes apImp{0%,17.6%{opacity:0;transform:scale(.6)}18.4%{opacity:.9;transform:scale(.8)}20.6%{opacity:.15;transform:scale(1.1)}21.2%{opacity:.5;transform:scale(.9)}26%,100%{opacity:0;transform:scale(1.4)}}
+@keyframes apTrace{0%,4%{transform:scaleX(0);opacity:0;animation-timing-function:cubic-bezier(.16,1,.3,1)}6%{opacity:1}14%{transform:scaleX(1);opacity:1}17%{transform:scaleX(1);opacity:1;animation-timing-function:cubic-bezier(.7,0,.84,0)}25%,100%{transform:scaleX(.1);opacity:0}}
+@keyframes apSq{0%,27%{opacity:0;transform:scale(.92);animation-timing-function:cubic-bezier(.22,1,.36,1)}40%,100%{opacity:1;transform:scale(1)}}
+@keyframes apSheen{0%,41%{transform:translateX(-90px) skewX(-18deg);opacity:0}43%{opacity:1}54%{transform:translateX(170px) skewX(-18deg);opacity:1}55%,100%{transform:translateX(170px) skewX(-18deg);opacity:0}}
+@keyframes apMark{0%,17.8%{transform:scale(1)}18.6%{transform:scale(1.02,.975)}20.4%{transform:scale(1)}21.2%{transform:scale(1.012,.988)}23%,100%{transform:scale(1)}}
+@keyframes apBar{0%,8%{transform:scaleX(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}17%,100%{transform:scaleX(1)}}
+@keyframes apPL{0%,11%{transform:translateX(-30px);opacity:0;animation-timing-function:cubic-bezier(.5,0,.1,1)}13%{opacity:1}18%,100%{transform:translateX(0);opacity:1}}
+@keyframes apPR{0%,11%{transform:translateX(30px);opacity:0;animation-timing-function:cubic-bezier(.5,0,.1,1)}13%{opacity:1}18%,100%{transform:translateX(0);opacity:1}}
+@keyframes apSL{0%,15%{transform:translateX(-24px);opacity:0;animation-timing-function:cubic-bezier(.5,0,.1,1)}17%{opacity:1}21%,100%{transform:translateX(0);opacity:1}}
+@keyframes apSR{0%,15%{transform:translateX(24px);opacity:0;animation-timing-function:cubic-bezier(.5,0,.1,1)}17%{opacity:1}21%,100%{transform:translateX(0);opacity:1}}
+@keyframes apCL{0%,23%{transform:scaleY(0);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}28%,100%{transform:scaleY(1)}}
+@keyframes apWord{0%,41%{letter-spacing:16px;padding-left:16px;animation-timing-function:cubic-bezier(.22,1,.36,1)}60%,100%{letter-spacing:8px;padding-left:8px}}
+@keyframes apLet{0%,41%{transform:translateY(105%);animation-timing-function:cubic-bezier(.22,1,.36,1)}53%,100%{transform:translateY(0)}}
+@keyframes apRule{0%,52%{transform:scaleX(0);opacity:0;animation-timing-function:cubic-bezier(.22,1,.36,1)}53%{opacity:1}62%,100%{transform:scaleX(1);opacity:1}}
+/* Riduci animazioni: logo finale con una dissolvenza */
+@media (prefers-reduced-motion:reduce){#sp .ap-stage,#sp .ap-glow{animation:none!important;opacity:1}#sp.on{animation:apFade .3s ease-out both!important}}
+@keyframes apFade{from{opacity:0}}
 /* avvio allenamento: corpo grigio, i muscoli del giorno si colorano */
 #di .cl{opacity:0;transition:opacity .55s ease}#di .cl.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.rgf,.rkbar i.tr8,.mwo,.drw path,.drw .dot,.ck.dw,.ck.dw svg path,.rpl,.ck .spk,.flt,#app.inr,#app.inl{animation:none!important}.mwo,.rpl,.ck .spk{display:none}}
@@ -2284,10 +2307,10 @@ function seSave(){let u=S.u,f=SE;
    Pagina: card profilo, gruppi Allenamento / Notifiche (APK) / App, card Backup, Cancella dati, piè di pagina.
    Fogli (livelli): spf profilo, sgo obiettivi del giorno, snt notifiche (APK), sdl cancella dati, slg lingua, sbk backup della webapp, snw novità, slx note legali.
    Chiavi nuove in u: tn tono di Ghisa ('g' | 'c', di base 'g'), vb vibrazione (0 = spenta, di base accesa), lg lingua, un unità (Fase 4). */
-const IR_VER='1.8.0';
+const IR_VER='1.8.1';
 const irVer=()=>{try{return IS_APP&&IRN.appVersion?String(IRN.appVersion()):IR_VER}catch(e){return IR_VER}};
 /* novità della versione installata (le stesse righe di NOVITA.md): "Cosa c'è di nuovo" funziona anche senza internet */
-const REL_NOTES=['Nuovo nome: IronRank ora si chiama Rankora.','Nuovo logo: icona, apertura, notifiche e immagini da condividere.','Corretto: testi rimasti in italiano nella versione inglese (recupero, timer, profilo, scheda, Ghisa).'];
+const REL_NOTES=['Nuova animazione di apertura: il manubrio si carica e arriva il nome.'];
 const SSH=['sed','spf','sgo','snt','sdl','slg','sbk','snw','slx'];
 const SI={obiettivi:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12h.01',problemi:'M8.5 3.5l12 12-5 5-12-12zM6 11l7-7M11 18l7-7M10.5 10.5h.01M13.5 13.5h.01',health:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM7.5 12h2.5l1.5-2.5 2 4 1.5-1.5h1.5',notifiche:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',lingua:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z',suoni:'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',vibrazione:'M8 3h8v18H8zM4 8v8M20 8v8M11 18h2',animazione:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z',cancella:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',ok:'M5 12.5l4.5 4.5L19 7',down:'M12 3v12M7 10l5 5 5-5M5 20h14',restore:'M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4',folder:'M4 7h6l2 2h8v10H4z',arrow:'M12 11v5M9.5 13.5L12 16l2.5-2.5'};
 const sic=(d,c='#FFFFFF',z=18,w=2)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true" style="flex:none"><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -2923,16 +2946,15 @@ function unlockAudio(){let c=ac();if(c){try{c.resume()}catch(e){}}if(!window._sa
 function testSnd(){if(!sndOn())return toast('Attiva prima i suoni');unlockAudio();rankSnd(4);toast('Suono di prova')}
 function sndT(){let on=sndOn();Store.set('ir_snd',on?'0':'1');if(!on)rankSnd(2);render()}
 function vSnd(){let so=Store.get('ir_spo')!=='0';return `<h2>Suoni e apertura</h2><div class="card"><div class="row sp" style="margin-bottom:14px"><div><h3>Animazione di apertura</h3><div class="mu">${so?'Al primo avvio di ogni giorno':'Disattivata'}</div></div><button class="btn g s" onclick="Store.set('ir_spo','${so?0:1}');render()">${so?'Disattiva':'Attiva'}</button></div><div class="row sp"><div><h3>Musica di apertura e rank up</h3><div class="mu">${sndOn()?'Attivi':'Disattivati'}</div></div><button class="btn s" onclick="sndT()">${sndOn()?'Disattiva':'Attiva'}</button></div><button class="btn g s" style="margin-top:12px" onclick="testSnd()">Prova il suono</button><div class="mu" style="margin-top:10px;font-size:12px">Non senti nulla? Alza il volume multimediale del telefono. All'apertura, se compare "Tocca per il suono", toccalo.</div></div>`}
+let SPVB=null;
 function splash(){
- let sp=$('#sp'),td=dk(Date.now());if(!sp)return;if((window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)||Store.get('ir_sp')==td||Store.get('ir_spo')=='0'||!S.u){sp.remove();return}Store.set('ir_sp',td);
+ let sp=$('#sp'),td=dk(Date.now());if(!sp)return;let rm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);if(Store.get('ir_sp')==td||Store.get('ir_spo')=='0'||!S.u){sp.remove();return}Store.set('ir_sp',td);
  const build=()=>{
-  let L='RANKORA'.split('').map((c,i)=>{let a=Math.random()*6.28,d=120+Math.random()*160;return `<span style="--x:${Math.cos(a)*d|0}px;--y:${Math.sin(a)*d|0}px;--r:${Math.random()*180-90|0}deg;--i:${i}">${c}</span>`}).join('');
-  let pts=Array.from({length:22},(_,k)=>`<i class="pt" style="left:${Math.random()*100|0}%;--s:${2+Math.random()*4|0}px;--t:${4+Math.random()*4}s;--dl:${-Math.random()*5}s;--c:${GRC[k%7]}"></i>`).join('');
-  let sk=Array.from({length:16},(_,k)=>{let a=k/16*6.283+Math.random()*.3,d=70+Math.random()*90;return `<i style="--x:${Math.cos(a)*d|0}px;--y:${Math.sin(a)*d|0}px;--c:${GRC[k%7]}"></i>`}).join('');
-  return `<div class="sp2"><svg viewBox="0 0 100 100" width="170" height="170" aria-hidden="true" style="overflow:visible"><g class="ahx">${logoTile('lgsp')}</g><g class="apl">${LGP}</g><g class="apr">${LGR}</g><rect class="abr" x="37" y="46" width="26" height="8" rx="1.5" fill="#FFFFFF"/><g class="acl">${LGC}</g></svg><span class="awd">RANKORA</span><div class="apo">${['#D07C3E','#C6CCD5','#F2C14E','#6FD0DC','#5B8CF0'].map((c,i)=>`<svg viewBox="0 0 120 132" width="30" height="33" aria-hidden="true" style="animation-delay:${(i*.12).toFixed(2)}s"><path d="M60 4 112 34V98L60 128 8 98V34Z" fill="${c}"/></svg>`).join('')}</div></div><button class="chip snh" id="snh" style="display:none">${ic('M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13')} Tocca per il suono</button>`};
+  let lt='RANKORA'.split('').map((c,i)=>`<span class="ap-let" style="animation-delay:${(i*.04).toFixed(2)}s">${c}</span>`).join('');
+  return `<div class="ap-sc"><div class="ap-glow"></div><div class="sp2 ap-stage"><div class="ap-cam"><div class="ap-imp"></div><div class="ap-trace"></div><div class="ap-sq"><div class="ap-sheen"></div></div><svg class="ap-mark" viewBox="0 0 100 100" width="132" height="132" aria-hidden="true"><rect class="ap-fb ap-bar" x="37" y="46" width="26" height="8" rx="1.5" fill="#FFFFFF"/><rect class="ap-pl" x="20" y="24" width="12" height="52" rx="3.5" fill="#FFFFFF"/><rect class="ap-pr" x="68" y="24" width="12" height="52" rx="3.5" fill="#FFFFFF"/><rect class="ap-sl" x="11" y="32" width="8" height="36" rx="3" fill="#FFFFFF"/><rect class="ap-sr" x="81" y="32" width="8" height="36" rx="3" fill="#FFFFFF"/><rect class="ap-fb ap-cl" x="33" y="41" width="4" height="18" rx="1.5" fill="#F2C14E"/><rect class="ap-fb ap-cl" x="63" y="41" width="4" height="18" rx="1.5" fill="#F2C14E"/></svg></div><div class="ap-word" role="img" aria-label="Rankora">${lt}</div><span class="ap-rule"></span></div></div><button class="chip snh" id="snh" style="display:none">${ic('M11 5L6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13')} Tocca per il suono</button>`};
  sp.innerHTML=build();sp.classList.add('on');
- let end=()=>{clearTimeout(SPT);sp.classList.add('out');setTimeout(()=>sp.remove(),700)};
- SPT=setTimeout(end,4800);
+ let end=()=>{clearTimeout(SPT);(SPVB||[]).forEach(clearTimeout);sp.classList.add('out');setTimeout(()=>sp.remove(),700)};
+ SPT=setTimeout(end,rm?1200:4500);if(!rm){SPVB=[setTimeout(()=>vib(10),900),setTimeout(()=>vib(10),1050)]}
  let play=async()=>{if(!sndOn())return false;let c=ac();if(!c)return false;try{await Promise.race([c.resume(),new Promise(r=>setTimeout(r,400))])}catch(e){}if(c.state=='running'){jingle(c.currentTime+.08);return true}return false};
  play().then(ok=>{SPA=ok;let h=$('#snh');if(!ok&&sndOn()&&h){h.style.display='';h.onclick=e=>{e.stopPropagation();unlockAudio();play().then(k=>{if(k)h.remove()})}}});
  sp.onclick=end}
@@ -3109,7 +3131,7 @@ Object.assign(TX.en,{'oggi':'today','ieri':'yesterday','mai allenato':'never tra
 TXP.en.push([/^(\d+) giorni fa$/,(m,n)=>n+' days ago']);
 const INJA={spalla:'neutral-grip dumbbell presses, light lateral raises below shoulder height, cables instead of the barbell. Avoid behind-the-neck press, dips and heavy bench if they hurt',gomito:'neutral grip (hammer curls, cable rope), light weights and slow movement. Avoid skull crushers and heavy straight-bar curls',polso:'machines and cables, neutral grip, wraps or straps. Avoid wide-hand push-ups and wrist curls if they hurt',collo:'head in line, no heavy shrugs, machines with back support. Avoid loads on the shoulders (barbell squats) if they pull',schiena:'machines with back support, chest-supported rows, light leg press. Avoid deadlifts, good mornings and bent-over rows',anca:'reduced range of motion, machines, light glute bridge. Avoid deep squats and long lunges if they hurt',ginocchio:'leg curl, hip thrust, light partial-range leg extension. Avoid deep squats, lunges and jumps if they hurt',caviglia:'seated exercises and machines (leg extension, light seated calf). Avoid lunges, jumps and standing squats if they hurt'};
 Object.assign(TX.en,{'Sono guarito':'I\'ve healed'});
-Object.assign(TX.en,{'Nuovo nome: IronRank ora si chiama Rankora.':'New name: IronRank is now Rankora.','Nuovo logo: icona, apertura, notifiche e immagini da condividere.':'New logo: app icon, launch screen, notifications and share images.','Corretto: testi rimasti in italiano nella versione inglese (recupero, timer, profilo, scheda, Ghisa).':'Fixed: Italian text left in the English version (recovery, timer, profile, plan, Ghisa).'});
+Object.assign(TX.en,{'Nuova animazione di apertura: il manubrio si carica e arriva il nome.':'New launch animation: the dumbbell loads up and the name appears.','Nuovo nome: IronRank ora si chiama Rankora.':'New name: IronRank is now Rankora.','Nuovo logo: icona, apertura, notifiche e immagini da condividere.':'New logo: app icon, launch screen, notifications and share images.','Corretto: testi rimasti in italiano nella versione inglese (recupero, timer, profilo, scheda, Ghisa).':'Fixed: Italian text left in the English version (recovery, timer, profile, plan, Ghisa).'});
 Object.assign(TX.en,{'Nuova chat':'New chat'});
 TXP.en.push([/^Giorno ([A-Z])$/,'Day $1']);
 Object.assign(TX.en,{'Puoi continuare ad allenarli: visto che sollevi di meno, finché il problema è segnato i carichi su questi muscoli valgono di più per il rank (×1,2 con fastidio leggero, ×1,4 se ti blocca). Se salti gli esercizi che fanno male la streak è salva.':'You can keep training them: since you lift less, while the issue is logged the weights on these muscles count more for rank (×1.2 with mild discomfort, ×1.4 if it stops you). If you skip the exercises that hurt, your streak is safe.'});

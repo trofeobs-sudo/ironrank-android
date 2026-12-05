@@ -1,4 +1,3 @@
-Rankora 1.8.0
-- Nuovo nome: IronRank ora si chiama Rankora.
-- Nuovo logo: icona, apertura, notifiche e immagini da condividere.
-- Corretto: testi rimasti in italiano nella versione inglese (recupero, timer, profilo, scheda, Ghisa).
+Rankora 1.8.1
+- Nuova animazione di apertura: il manubrio si carica e arriva il nome.
+- Con "Riduci animazioni" attivo sul telefono si vede il logo con una dissolvenza.

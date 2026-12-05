@@ -26,6 +26,7 @@ Aggiornato: 5 dicembre 2026 · ultima pubblicata **1.8.0** (main).
 | 1.7.0 | app in inglese (testi, Ghisa, coach, note legali, widget, notifiche), kg/lb, "Vai alla home" a fine benvenuto | pubblicata |
 | 1.7.1 | testi italiani rimasti nella versione inglese | confluita nella 1.8.0 |
 | 1.8.0 | nuovo nome **Rankora** (era IronRank) e logo A (manubrio con collari oro su quadrato scuro): icona, splash, notifiche, benvenuto, apertura, immagini da condividere | pubblicata |
+| 1.8.1 | nuova animazione di apertura (tavola Apertura del Design: luce sulla sbarra, dischi, collari, icona, nome; 2 vibrazioni a 0,9 e 1,05 s; con Riduci animazioni logo in dissolvenza) | pronta, non pubblicata |
 | 1.8.x | altre lingue | da fare |
 
 ## Schermate
