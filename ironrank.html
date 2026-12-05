@@ -2992,7 +2992,7 @@ function wgExtra(sk,vd){let o={},today=dn(Date.now());
  let nd=Object.keys(S.plan).length;o.goal=stkN();
  let d=nd?nextDay():null;if(d&&S.plan[d]){let a=S.plan[d];o.nx={t:LT(sk.today?'Domani tocca':'Oggi tocca'),n:trS(d),e:a.length,s:a.reduce((t,x)=>t+(+x.s||0),0)}}
  let best=null;GR.forEach(g=>{let c=rk(g),v=dg(c);if(v<0)return;let sc_=v>=6?-1:v*100+dgp(c);if(!best||sc_>best.sc)best={g,c,v,sc:sc_}});
- if(best){o.rk={g:trS(best.g),r:trS(GRN[best.v]),p:dgp(best.c),c:GRC[best.v],max:best.v>=6};let lv=GRD[best.v];if(WGB!=lv){WGB=lv;svgPng(badgeSVG(lv,128),128,128).then(b=>{if(b)IRN.setGhisa('badge',b);irWidget()})}}
+ if(best){o.rk={g:trS(best.g),r:trS(GRN[best.v]),p:dgp(best.c),c:GRC[best.v],max:best.v>=6};let lv=GRD[best.v];if(WGB!=lv){WGB=lv;svgPng(badgeSVG(lv,320),320,320).then(b=>{if(b)IRN.setGhisa('badge',b);irWidget()})}}
  let pr=lastPr();if(pr){o.pr=pr;o.prOggi=pr.d}
  return o}
 async function svgPng(svg,w,h){try{let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));await img.decode();let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);return c.toDataURL('image/png').split(',')[1]}catch(e){return null}}
@@ -3003,7 +3003,8 @@ function irBg(){irWidget();ntPlan()}
 window.irFromWidget=()=>{if(!S.u)return;if(W.day){if(topL()!='wk')openL('wk')}else if(Object.keys(S.plan).length&&topL()!='pick'){tab='oggi';anim=0;openL('pick')}};
 /* immagini di Ghisa (PNG) per notifiche e widget */
 /* 1.2.0: con margine (viewBox -40 -10 280 256) perché bilanciere e urlo escono dal riquadro di Ghisa; il widget lo riconosce dalle proporzioni */
-async function ghisaPngs(){if(!IRN||!IRN.setGhisa)return;for(const u of GHISA_UMORI){let b=await svgPng(ghisaSVG(u,200,false).replace('viewBox="0 0 200 236" width="200" height="236"','viewBox="-40 -10 280 256" width="280" height="256"'),336,307);if(b)IRN.setGhisa(u,b)}irWidget()}
+/* 1.8.2: Ghisa per widget e notifiche a 4 px per unità (1120×1024, prima 336×307 e sfocata); si rifà solo quando cambia la versione */
+async function ghisaPngs(){if(!IRN||!IRN.setGhisa)return;let gv=IR_VER+'-4x';if(Store.get('ir_ghv')!=gv){for(const u of GHISA_UMORI){let b=await svgPng(ghisaSVG(u,200,false).replace('viewBox="0 0 200 236" width="200" height="236"','viewBox="-40 -10 280 256" width="280" height="256"'),1120,1024);if(b)IRN.setGhisa(u,b)}Store.set('ir_ghv',gv)}irWidget()}
 /* aggiornamenti: ultima versione pubblicata in GitHub Releases */
 const UPD_API='https://api.github.com/repos/trofeobs-sudo/ironrank-android/releases/latest',vnum=v=>String(v||'0').replace(/^v/,'').split('.').reduce((a,x)=>a*1000+(+x||0),0);
 let UPD=null,UPDT=0;

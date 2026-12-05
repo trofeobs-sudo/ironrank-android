@@ -231,12 +231,13 @@ final class WidgetX {
             Paint cp = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
             cp.setColor(a(white, 0.14f));
             cv.drawOval(circ, cp);
-            cv.save();
-            Path clip = new Path();
-            clip.addOval(circ, Path.Direction.CW);
-            cv.clipPath(clip);
-            WidgetArt.drawGhisa(cv, g, 29, 30, 112, 0, cp);
-            cv.restore();
+            // ritaglio rotondo con bordo morbido (clipPath non ha antialiasing)
+            int cl = cv.saveLayer(circ, null);
+            WidgetArt.drawGhisa(cv, g, 29, 30, 112, 0, new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG));
+            Paint mk = new Paint(Paint.ANTI_ALIAS_FLAG);
+            mk.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+            cv.drawOval(circ, mk);
+            cv.restoreToCount(cl);
             TextPaint t = tp(15, true, white);
             String s = done + "/" + goal + " · " + L.t(shortT);
             t.setTextAlign(Paint.Align.CENTER);

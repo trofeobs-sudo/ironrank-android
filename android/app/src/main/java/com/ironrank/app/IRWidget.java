@@ -127,7 +127,9 @@ public class IRWidget extends AppWidgetProvider {
         }
         Calendar now = Calendar.getInstance();
         int slot = now.get(Calendar.DAY_OF_YEAR) * (1440 / GIRO) + (now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)) / GIRO;
-        float density = Math.min(c.getResources().getDisplayMetrics().density, 3f);
+        // 1.8.2: si disegna 1,5 volte più grande della densità (il widget sulla Home è spesso più largo di 170 dp
+        // e prima veniva ingrandito, quindi sfocato); il launcher poi lo riduce e resta nitido.
+        float density = Math.min(c.getResources().getDisplayMetrics().density * 1.5f, 4.5f);
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_ironrank);
         android.graphics.Bitmap img;
         boolean start = false;

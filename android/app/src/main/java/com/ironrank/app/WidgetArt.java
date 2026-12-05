@@ -150,23 +150,25 @@ final class WidgetArt {
         cv.drawRoundRect(r, 34, 34, p);
         p.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
 
-        // Ghisa
-        int ms = st.ms, mx = st.mx, my = st.my;
+        // Ghisa (1.8.2): sempre intera dal manico alla faccia, si taglia solo la base del corpo.
+        // Nel riquadro di Ghisa (200×236) il manico parte a y = 28: qui si fissa dove deve cadere la sua cima.
+        int ms = st.ms;
+        float mx = st.mx, my = st.my;
         if (medio) {
-            int big = Math.round(st.ms * 1.12f);
-            mx = 360 - big - 6 + (st.mx - 15);
-            my = st.my - 8;
-            ms = big;
+            ms = 160;
+            mx = 360 - ms - 12;
+            my = 12 - 28f * ms / 200f;
+        } else if (grande) {
+            ms = 112;
+            mx = (170 - ms) / 2f;
+            my = 72 - 28f * ms / 200f;
         }
-        boolean custom = key.equals("sbirciata") || key.equals("ultima");
-        if (grande && !custom) { ms = 152; mx = 9; my = 30; }
-        if (grande && custom) my -= 10;
         p.setColor(c(st.bg));
         cv.drawRect(r, p);
         drawGhisa(cv, ghisa(ctx, st.mood), mx, my, ms, 0, p);
 
-        // sfumatura in alto sotto al testo (solo piccolo)
-        if (!medio) {
+        // sfumatura in alto sotto al testo (solo piccolo: nel grande Ghisa sta sotto al testo)
+        if (!medio && !grande) {
             int fc = c(st.fade);
             p.setShader(new LinearGradient(0, 0, 0, 74, fc, fc & 0x00FFFFFF, Shader.TileMode.CLAMP));
             cv.drawRect(0, 0, W, 74, p);
@@ -176,8 +178,8 @@ final class WidgetArt {
         cv.restoreToCount(layer);
 
         // testo: fiamma + numero, frase
-        float tx = medio ? 22 : 0, ty = medio ? 28 : (grande ? 10 : 14), tw = medio ? 190 : 170;
-        float fs = medio ? 30 : 22, ns = medio ? 42 : 26, mz = medio ? 19 : (grande ? 12 : 13);
+        float tx = medio ? 22 : 0, ty = medio ? 28 : (grande ? 9 : 14), tw = medio ? 158 : 170;
+        float fs = medio ? 30 : (grande ? 20 : 22), ns = medio ? 42 : (grande ? 24 : 26), mz = medio ? 19 : (grande ? 12 : 13);
         TextPaint tn = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         tn.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
         tn.setTextSize(ns);
@@ -211,7 +213,7 @@ final class WidgetArt {
         tm.setColor(c(st.msgC));
         StaticLayout sl = StaticLayout.Builder.obtain(st.msg, 0, st.msg.length(), tm, Math.round(medio ? tw : tw - 16))
                 .setAlignment(medio ? Layout.Alignment.ALIGN_NORMAL : Layout.Alignment.ALIGN_CENTER)
-                .setLineSpacing(0, 1.05f).setMaxLines(3).build();
+                .setLineSpacing(0, 1.05f).setMaxLines(grande ? 2 : 3).setEllipsize(android.text.TextUtils.TruncateAt.END).build();
         cv.save();
         cv.translate(medio ? tx : 8, ty + rowH + 4);
         sl.draw(cv);

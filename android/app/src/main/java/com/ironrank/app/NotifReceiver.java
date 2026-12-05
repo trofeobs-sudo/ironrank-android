@@ -56,7 +56,10 @@ public class NotifReceiver extends BroadcastReceiver {
                 .setContentIntent(pi)
                 .setCategory("recupero".equals(ch) ? NotificationCompat.CATEGORY_ALARM : NotificationCompat.CATEGORY_REMINDER)
                 .setPriority("recupero".equals(ch) ? NotificationCompat.PRIORITY_HIGH : NotificationCompat.PRIORITY_DEFAULT);
-        Bitmap bm = BitmapFactory.decodeFile(new File(new File(c.getFilesDir(), "ghisa"), in.getStringExtra("mood") + ".png").getPath());
+        // dalla 1.8.2 i PNG di Ghisa sono 1120×1024 (per i widget): per l'icona della notifica basta un quarto
+        BitmapFactory.Options op = new BitmapFactory.Options();
+        op.inSampleSize = 4;
+        Bitmap bm = BitmapFactory.decodeFile(new File(new File(c.getFilesDir(), "ghisa"), in.getStringExtra("mood") + ".png").getPath(), op);
         if (bm != null) b.setLargeIcon(bm);
         try {
             NotificationManagerCompat.from(c).notify(id, b.build());
