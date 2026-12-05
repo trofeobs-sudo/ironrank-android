@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Sfondo del logo A: sfumatura scura a 160 gradi come nel design -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
 <path android:pathData="M0,0 H108 V108 H0 Z">
 <aapt:attr name="android:fillColor">
-<gradient android:type="radial" android:centerX="54" android:centerY="37.8" android:gradientRadius="75.6" android:startColor="#1A1E24" android:endColor="#050608"/>
+<gradient android:type="linear" android:startX="36" android:startY="0" android:endX="72" android:endY="108">
+<item android:offset="0" android:color="#FF23272E"/>
+<item android:offset="0.55" android:color="#FF0B0D10"/>
+<item android:offset="1" android:color="#FF050608"/>
+</gradient>
 </aapt:attr>
 </path>
 </vector>

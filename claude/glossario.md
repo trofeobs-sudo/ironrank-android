@@ -9,6 +9,7 @@ Aggiornato: 4 dicembre 2026 · ultima pubblicata **1.7.0** (main).
 - **App Android:** stesso repo, Capacitor 8 + Java/Kotlin, ID `com.ironrank.app`, minSdk 26. Push su `main` con `VERSIONE` nuova = build firmata e Release su GitHub; gli altri rami non si pubblicano.
 - **Webapp:** artifact slug `a379d4d1-7ca1-44d8-bc6d-c322f91b1366`. Anteprima privata di prova: slug `89382539-cf1b-4a28-aa41-f1e2bbe88491`.
 - **Design:** artifact slug `6938a65a-c255-496e-973f-7fe59fd70c9d` (logo, badge, icone, schermate, effetti, mascotte, widget, Impostazioni).
+- **Logo (scelto 5 dic 2026):** logo A, tavola `LogoSoloA` del Design: manubrio bianco con collari oro `#F2C14E` su quadrato scuro arrotondato (rx 23 su 100, sfumatura 160° `#23272E`→`#0B0D10`→`#050608`). Nel codice `logoSVG()` (con `LGP`/`LGR`/`LGB`/`LGC` e `logoTile()`); in Android `ic_launcher_*`, `ic_splash`, `ic_stat_ironrank`. L'esagono resta solo nei badge dei rank.
 - **Rilascio:** aggiornare `ironrank.html`, `NOVITA.md` (stile in `novita-stile.md`), `VERSIONE`, `IR_VER` e `REL_NOTES` nel codice; scrivere `claude/versione-X.Y.Z.md`; aggiornare backlog e questo glossario.
 
 ## Versioni
@@ -21,7 +22,9 @@ Aggiornato: 4 dicembre 2026 · ultima pubblicata **1.7.0** (main).
 | 1.5.3 | Impostazioni rifatte, tono di Ghisa, vibrazione | pubblicata |
 | 1.6.0 | Privacy, Termini, Licenze (bozze) | confluita nella 1.7.0 |
 | 1.7.0 | app in inglese (testi, Ghisa, coach, note legali, widget, notifiche), kg/lb, "Vai alla home" a fine benvenuto | pubblicata |
-| 1.7.x | altre lingue | da fare |
+| 1.7.1 | testi italiani rimasti nella versione inglese | confluita nella 1.8.0 |
+| 1.8.0 | logo A (manubrio con collari oro su quadrato scuro): icona, splash, notifiche, benvenuto, apertura, immagini da condividere | pronta, non pubblicata |
+| 1.8.x | altre lingue | da fare |
 
 ## Schermate
 - **Benvenuto:** nome, sesso, peso, età, obiettivo, livello, esperienza, promemoria, "Tutto pronto" con Crea la mia scheda / Vai alla home (porta a Oggi).
