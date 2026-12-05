@@ -1,3 +1,4 @@
-Rankora 1.8.1
-- Nuova animazione di apertura: il manubrio si carica e arriva il nome.
-- Con "Riduci animazioni" attivo sul telefono si vede il logo con una dissolvenza.
+Rankora 1.8.2
+- Widget più nitidi su tutte le misure.
+- Ghisa sempre intera nei widget quadrato e largo, con il manico visibile.
+- Anteprime dei widget aggiornate nella scelta dei widget.

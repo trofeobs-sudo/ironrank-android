@@ -27,6 +27,7 @@ Aggiornato: 5 dicembre 2026 · ultima pubblicata **1.8.1** (main).
 | 1.7.1 | testi italiani rimasti nella versione inglese | confluita nella 1.8.0 |
 | 1.8.0 | nuovo nome **Rankora** (era IronRank) e logo A (manubrio con collari oro su quadrato scuro): icona, splash, notifiche, benvenuto, apertura, immagini da condividere | pubblicata |
 | 1.8.1 | nuova animazione di apertura (tavola Apertura del Design: luce sulla sbarra, dischi, collari, icona, nome; 2 vibrazioni a 0,9 e 1,05 s; con Riduci animazioni logo in dissolvenza) | pubblicata |
+| 1.8.2 | widget più nitidi (disegnati a 1,5× la densità, Ghisa PNG 1120×1024, badge 320) e Ghisa intera nel quadrato e nel largo (manico sotto al testo); ritaglio rotondo morbido nel widget settimana | pronta, non pubblicata |
 | 1.8.x | altre lingue | da fare |
 
 ## Schermate
