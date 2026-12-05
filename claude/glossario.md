@@ -2,7 +2,9 @@
 
 Riferimento unico su com'è fatta l'app oggi. **Si aggiorna a ogni versione** (anche se non pubblicata): versione, novità, dati, esercizi. Più dettagli storici in `stato-progetto.md`, `app-android.md`, `backlog.md` e nei `versione-X.Y.Z.md`.
 
-Aggiornato: 4 dicembre 2026 · ultima pubblicata **1.7.0** (main).
+Aggiornato: 5 dicembre 2026 · ultima pubblicata **1.8.0** (main).
+
+**Nome:** dal 5 dic 2026 l'app si chiama **Rankora** (testi, nome sul telefono, widget, notifiche, condivisione). Restano col vecchio nome, apposta, le parti tecniche: ID `com.ironrank.app`, repo `ironrank-android`, chiave di firma, chiavi dei dati salvati (`ir`, `ir_*`), `window.IronRankNative`, cartella e nomi dei backup (`Download/IronRank`, `ironrank-backup-…`, `app:'IronRank'` nel file), così i dati e i backup vecchi continuano a funzionare. Le foto salvate vanno ora in `Immagini/Rankora`.
 
 ## Dove sta tutto
 - **Codice:** `ironrank.html` (un solo file HTML/CSS/JS) nel repo GitHub `trofeobs-sudo/ironrank-android`. È la fonte più aggiornata; la copia nel progetto può essere vecchia.
@@ -23,7 +25,7 @@ Aggiornato: 4 dicembre 2026 · ultima pubblicata **1.7.0** (main).
 | 1.6.0 | Privacy, Termini, Licenze (bozze) | confluita nella 1.7.0 |
 | 1.7.0 | app in inglese (testi, Ghisa, coach, note legali, widget, notifiche), kg/lb, "Vai alla home" a fine benvenuto | pubblicata |
 | 1.7.1 | testi italiani rimasti nella versione inglese | confluita nella 1.8.0 |
-| 1.8.0 | logo A (manubrio con collari oro su quadrato scuro): icona, splash, notifiche, benvenuto, apertura, immagini da condividere | pronta, non pubblicata |
+| 1.8.0 | nuovo nome **Rankora** (era IronRank) e logo A (manubrio con collari oro su quadrato scuro): icona, splash, notifiche, benvenuto, apertura, immagini da condividere | pubblicata |
 | 1.8.x | altre lingue | da fare |
 
 ## Schermate

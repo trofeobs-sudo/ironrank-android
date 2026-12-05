@@ -57,10 +57,10 @@ jobs:
           "$BT/aapt2" dump badging "$APK" | head -3
           "$BT/aapt2" dump badging "$APK" | grep -q "package: name='com.ironrank.app'" || { echo "::error::ID app sbagliato"; exit 1; }
           rm -f "$IR_KEYSTORE"
-          mkdir -p out && cp "$APK" "out/IronRank-$IR_VERSION_NAME.apk"
+          mkdir -p out && cp "$APK" "out/Rankora-$IR_VERSION_NAME.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: IronRank-${{ env.IR_VERSION_NAME }}
+          name: Rankora-${{ env.IR_VERSION_NAME }}
           path: out/*.apk
       - name: Pubblica in Releases
         if: env.IR_PUBLISH == '1'
@@ -69,6 +69,6 @@ jobs:
           tag_name: v${{ env.IR_VERSION_NAME }}
           target_commitish: ${{ github.sha }}
           files: out/*.apk
-          name: IronRank ${{ env.IR_VERSION_NAME }}
+          name: Rankora ${{ env.IR_VERSION_NAME }}
           generate_release_notes: false
           body_path: ${{ hashFiles('NOVITA.md') != '' && 'NOVITA.md' || '' }}

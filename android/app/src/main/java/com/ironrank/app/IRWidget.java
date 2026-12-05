@@ -146,7 +146,7 @@ public class IRWidget extends AppWidgetProvider {
             }
         }
         v.setImageViewBitmap(R.id.w_img, img);
-        v.setContentDescription(R.id.w_img, "IronRank: " + cur + (L.en ? " workouts in a row" : " allenamenti di fila"));
+        v.setContentDescription(R.id.w_img, "Rankora: " + cur + (L.en ? " workouts in a row" : " allenamenti di fila"));
         Intent open = new Intent(c, MainActivity.class)
                 .setAction(start && plan && !done ? ACTION_START : Intent.ACTION_MAIN)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);

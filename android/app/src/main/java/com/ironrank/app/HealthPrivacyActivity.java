@@ -18,15 +18,15 @@ public class HealthPrivacyActivity extends Activity {
         t.setTextSize(16);
         t.setLineSpacing(0, 1.3f);
         L.load(this);
-        t.setText(L.en ? "IronRank and your health data\n\n"
-                + "IronRank reads from Health Connect (Samsung Health) only steps, exercise minutes and active calories "
+        t.setText(L.en ? "Rankora and your health data\n\n"
+                + "Rankora reads from Health Connect (Samsung Health) only steps, exercise minutes and active calories "
                 + "for today and the last 7 days, to show them in the activity row and calculate the Heart.\n\n"
-                + "The data stays only on this phone: IronRank does not send it to anyone and writes nothing to Health Connect.\n\n"
-                + "You can revoke the permission at any time in Health Connect → App permissions → IronRank." : "IronRank e i tuoi dati di salute\n\n"
-                + "IronRank legge da Health Connect (Samsung Health) solo i passi, i minuti di esercizio e le calorie attive "
+                + "The data stays only on this phone: Rankora does not send it to anyone and writes nothing to Health Connect.\n\n"
+                + "You can revoke the permission at any time in Health Connect → App permissions → Rankora." : "Rankora e i tuoi dati di salute\n\n"
+                + "Rankora legge da Health Connect (Samsung Health) solo i passi, i minuti di esercizio e le calorie attive "
                 + "di oggi e degli ultimi 7 giorni, per mostrarli nella riga attività e calcolare il Cuore.\n\n"
-                + "I dati restano solo su questo telefono: IronRank non li invia a nessuno e non scrive nulla in Health Connect.\n\n"
-                + "Puoi togliere il permesso quando vuoi da Health Connect → Autorizzazioni app → IronRank.");
+                + "I dati restano solo su questo telefono: Rankora non li invia a nessuno e non scrive nulla in Health Connect.\n\n"
+                + "Puoi togliere il permesso quando vuoi da Health Connect → Autorizzazioni app → Rankora.");
         ScrollView s = new ScrollView(this);
         s.setBackgroundColor(Color.rgb(5, 6, 8));
         s.addView(t);

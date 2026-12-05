@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">IronRank</string>
-    <string name="title_activity_main">IronRank</string>
+    <string name="app_name">Rankora</string>
+    <string name="title_activity_main">Rankora</string>
     <string name="package_name">com.ironrank.app</string>
     <string name="custom_url_scheme">com.ironrank.app</string>
     <string name="widget_desc">Ghisa e la tua streak (grande)</string>
