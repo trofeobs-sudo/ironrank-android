@@ -77,6 +77,28 @@ public class IRNativePlugin extends Plugin {
             this.wv = wv;
             this.prefs = act.getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
             this.priv = act.getSharedPreferences(IRWidget.PREFS, Context.MODE_PRIVATE);
+            SerieLive.web = new java.lang.ref.WeakReference<>(wv);
+        }
+
+        // ---------- 1.9.0: SERIE DALLA SCHERMATA DI BLOCCO ----------
+
+        /** Mostra/aggiorna la notifica dell'allenamento. false se ci sono azioni in coda da applicare prima. */
+        @JavascriptInterface
+        public boolean lsShow(String json) {
+            if (SerieLive.pending(act)) return false;
+            SerieLive.show(act.getApplicationContext(), json);
+            return true;
+        }
+
+        @JavascriptInterface
+        public void lsHide() {
+            SerieLive.hide(act.getApplicationContext());
+        }
+
+        /** Azioni fatte dalla notifica (JSON array), poi svuota la coda. */
+        @JavascriptInterface
+        public String lsTake() {
+            return SerieLive.take(act);
         }
 
         private void js(final String code) {

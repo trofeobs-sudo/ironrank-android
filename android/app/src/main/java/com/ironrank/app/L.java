@@ -53,6 +53,20 @@ final class L {
             "Ti avvisa quando il recupero è finito, anche ad app chiusa", "Tells you when your rest is over, even with the app closed",
             "Promemoria e streak", "Reminders and streak",
             "Promemoria allenamento e streak a rischio, con Ghisa", "Workout reminders and streak at risk, with Ghisa",
+            "Riscaldamento", "Warm-up",
+            "Serie", "Set",
+            "di", "of",
+            "Allenamento in corso", "Workout in progress",
+            "Segna le serie e vedi il recupero dalla schermata di blocco", "Log sets and see your rest from the lock screen",
+            "Allenamento finito", "Workout finished",
+            "Tutte le serie sono fatte. Apri il riepilogo per salvarlo.", "All sets done. Open the summary to save it.",
+            "Apri il riepilogo", "Open summary",
+            "Recupero", "Rest",
+            "Poi", "Next",
+            "Salta recupero", "Skip rest",
+            "Fine", "Finish",
+            "Serie fatta", "Set done",
+            "Salta", "Skip",
         };
         for (int i = 0; i + 1 < a.length; i += 2) EN.put(a[i], a[i + 1]);
     }

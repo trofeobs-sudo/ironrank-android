@@ -1,4 +1,6 @@
-Rankora 1.8.2
-- Widget più nitidi su tutte le misure.
-- Ghisa sempre intera nei widget quadrato e largo, con il manico visibile.
-- Anteprime dei widget aggiornate nella scelta dei widget.
+Rankora 1.9.0
+- Serie dalla schermata di blocco: durante l'allenamento una notifica fissa mostra esercizio, serie, peso × ripetizioni e avanzamento.
+- Tasti senza sbloccare: Serie fatta, −2,5 kg, +2,5 kg; durante il recupero +15 s, Salta recupero, Fine.
+- Recupero che scende da solo nella notifica, con vibrazione alla fine anche ad app chiusa.
+- Su Android 16 chiede di comparire come aggiornamento live (Now Bar / chip in alto) dove il telefono lo supporta.
+- Si spegne in Impostazioni › Allenamento › Serie dalla schermata di blocco.

@@ -46,6 +46,8 @@
 
         <!-- Notifiche programmate -->
         <receiver android:name=".NotifReceiver" android:exported="false" />
+        <!-- 1.9.0: serie dalla schermata di blocco -->
+        <receiver android:name=".SerieLive" android:exported="false" />
 
         <!-- Widget sulla Home -->
         <receiver android:name=".IRWidget" android:exported="true" android:label="Rankora · grande">
@@ -113,6 +115,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 1.9.0: Live Update di Android 16 (Now Bar) per l'allenamento in corso -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />

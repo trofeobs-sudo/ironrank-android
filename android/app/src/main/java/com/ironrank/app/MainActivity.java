@@ -60,12 +60,22 @@ public class MainActivity extends BridgeActivity {
     private void markStart(Intent i) {
         if (i != null && IRWidget.ACTION_START.equals(i.getAction()))
             getSharedPreferences(IRWidget.PREFS, Context.MODE_PRIVATE).edit().putBoolean("start", true).apply();
+        // 1.9.0: "Fine" / "Apri il riepilogo" dalla notifica dell'allenamento
+        if (i != null && SerieLive.A_FINE.equals(i.getAction())) {
+            try { SerieLive.queue(this, new org.json.JSONObject().put("a", "fin")); } catch (Exception ignored) { }
+            i.setAction(Intent.ACTION_MAIN);
+        }
     }
 
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        boolean fin = intent != null && SerieLive.A_FINE.equals(intent.getAction());
         markStart(intent);
+        if (fin && getBridge() != null) {
+            WebView w = getBridge().getWebView();
+            w.post(() -> w.evaluateJavascript("window.lsPull&&lsPull()", null));
+        }
         if (intent != null && IRWidget.ACTION_START.equals(intent.getAction()) && getBridge() != null) {
             WebView wv = getBridge().getWebView();
             wv.post(() -> wv.evaluateJavascript("window.irFromWidget&&irFromWidget()", null));

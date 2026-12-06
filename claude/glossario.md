@@ -2,7 +2,7 @@
 
 Riferimento unico su com'è fatta l'app oggi. **Si aggiorna a ogni versione** (anche se non pubblicata): versione, novità, dati, esercizi. Più dettagli storici in `stato-progetto.md`, `app-android.md`, `backlog.md` e nei `versione-X.Y.Z.md`.
 
-Aggiornato: 5 dicembre 2026 · ultima pubblicata **1.8.2** (main).
+Aggiornato: 5 dicembre 2026 · ultima pubblicata **1.8.2** (main), 1.9.0 in preparazione.
 
 **Nome:** dal 5 dic 2026 l'app si chiama **Rankora** (testi, nome sul telefono, widget, notifiche, condivisione). Restano col vecchio nome, apposta, le parti tecniche: ID `com.ironrank.app`, repo `ironrank-android`, chiave di firma, chiavi dei dati salvati (`ir`, `ir_*`), `window.IronRankNative`, cartella e nomi dei backup (`Download/IronRank`, `ironrank-backup-…`, `app:'IronRank'` nel file), così i dati e i backup vecchi continuano a funzionare. Le foto salvate vanno ora in `Immagini/Rankora`.
 
@@ -28,6 +28,7 @@ Aggiornato: 5 dicembre 2026 · ultima pubblicata **1.8.2** (main).
 | 1.8.0 | nuovo nome **Rankora** (era IronRank) e logo A (manubrio con collari oro su quadrato scuro): icona, splash, notifiche, benvenuto, apertura, immagini da condividere | pubblicata |
 | 1.8.1 | nuova animazione di apertura (tavola Apertura del Design: luce sulla sbarra, dischi, collari, icona, nome; 2 vibrazioni a 0,9 e 1,05 s; con Riduci animazioni logo in dissolvenza) | pubblicata |
 | 1.8.2 | widget più nitidi (disegnati a 1,5× la densità, Ghisa PNG 1120×1024, badge 320) e Ghisa intera nel quadrato e nel largo (manico sotto al testo); ritaglio rotondo morbido nel widget settimana | pubblicata |
+| 1.9.0 | serie dalla schermata di blocco: notifica fissa nativa (SerieLive.java, canale "allenamento", id 77) con Serie fatta, ±2,5 kg, recupero con +15 s / Salta recupero / Fine; coda azioni "lsq" applicata da lsPull(); Live Update Android 16 (requestPromotedOngoing); interruttore ir_ls | in preparazione |
 | 1.8.x | altre lingue | da fare |
 
 ## Schermate
