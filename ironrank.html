@@ -2750,11 +2750,13 @@ async function shareSend(){if(IRN&&IRN.shareImage){let b=shB64();if(!b)return to
 const LM=()=>!RMQ()&&Store.get('ir_spo')!=='0';
 let CUPN=0,LPD=null,SWO=null;
 /* 1.9.1: coriandoli verdi quando completi una serie (esplodono dal tasto ✓) */
-function ckBurst(b){if(!LM()||!b)return;let r=b.getBoundingClientRect(),c=document.createElement('div'),cols=['#34D399','#22C55E','#86EFAC','#10B981','#BBF7D0','#FFFFFF'],n=22;c.className='ckb';c.setAttribute('aria-hidden','true');c.style.left=(r.left+r.width/2)+'px';c.style.top=(r.top+r.height/2)+'px';
+function ckBurst(b){if(!LM()||!b)return;let r=b.getBoundingClientRect(),c=document.createElement('div'),cols=['#5BE08A','#2FBF6A','#9AF0B8','#1F9D55','#C9F7D9','#FFFFFF'],n=28;c.className='ckb';c.setAttribute('aria-hidden','true');c.style.left=(r.left+r.width/2)+'px';c.style.top=(r.top+r.height/2)+'px';
  c.innerHTML=Array.from({length:n},(_,i)=>{let a=(i/n)*6.283+Math.random()*.4,d=38+Math.random()*46,w=4+(i%3)*2;return `<i style="width:${w}px;height:${i%2?w:w*1.8}px;background:${cols[i%6]};border-radius:${i%3==0?'50%':'2px'};--x:${(Math.cos(a)*d)|0}px;--y:${(Math.sin(a)*d-18)|0}px;--r:${(Math.random()*540-270)|0}deg;animation-duration:${(.7+Math.random()*.35).toFixed(2)}s"></i>`}).join('');
- document.body.appendChild(c);setTimeout(()=>c.remove(),1200)}
+ document.body.appendChild(c);setTimeout(()=>c.remove(),1300);
+ /* ultima serie dell'esercizio: pioggia verde a tutto schermo */
+ let k=(b.dataset.ck||'').split('-');if(k.length==2&&W.d&&W.d[+k[0]]&&W.d[+k[0]].every(t=>t.ok||t.t=='r'))confetti(40,cols)}
 /* coriandoli (2–3 s, una volta) */
-function confetti(n=44){if(!LM())return;let c=document.createElement('div'),cols=['#F2C14E','#6FD0DC','#5B8CF0','#E2475F','#FFFFFF','#D07C3E'];c.className='cft';c.setAttribute('aria-hidden','true');
+function confetti(n=44,cl){if(!LM())return;let c=document.createElement('div'),cols=cl||['#F2C14E','#6FD0DC','#5B8CF0','#E2475F','#FFFFFF','#D07C3E'];c.className='cft';c.setAttribute('aria-hidden','true');
  c.innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${(i*37+Math.random()*20)%100}%;width:${6+(i%3)*2}px;background:${cols[i%6]};--x:${(Math.random()*160-80)|0}px;--r:${(Math.random()*720+200)|0}deg;animation-duration:${(1.8+Math.random()*1.2).toFixed(2)}s;animation-delay:${(Math.random()*.5).toFixed(2)}s"></i>`).join('');
  document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
 /* ✓ spuntata: spunta che si disegna + scatto + onda */
