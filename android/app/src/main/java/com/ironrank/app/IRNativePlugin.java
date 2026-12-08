@@ -91,6 +91,16 @@ public class IRNativePlugin extends Plugin {
         }
 
         @JavascriptInterface
+        public String lsLive() {
+            return SerieLive.live(act);
+        }
+
+        @JavascriptInterface
+        public void lsLiveOpen() {
+            act.runOnUiThread(() -> SerieLive.openLive(act));
+        }
+
+        @JavascriptInterface
         public void lsHide() {
             SerieLive.hide(act.getApplicationContext());
         }

@@ -37,7 +37,7 @@ import java.util.Locale;
 public class SerieLive extends BroadcastReceiver {
 
     static final int NID = 77;
-    static final String CH = "allenamento";
+    static final String CH = "allenamento_live";
     static final String A_OK = "com.ironrank.app.LS_OK", A_DN = "com.ironrank.app.LS_DN", A_UP = "com.ironrank.app.LS_UP",
             A_SK = "com.ironrank.app.LS_SK", A_P15 = "com.ironrank.app.LS_P15", A_SR = "com.ironrank.app.LS_SR",
             A_END = "com.ironrank.app.LS_END";
@@ -152,11 +152,40 @@ public class SerieLive extends BroadcastReceiver {
     static void channel(Context c) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         if (nm == null) return;
-        NotificationChannel ch = new NotificationChannel(CH, L.t("Allenamento in corso"), NotificationManager.IMPORTANCE_LOW);
+        // 1.9.1: il vecchio canale "allenamento" era a importanza bassa; Samsung non lo porta nella Now Bar
+        nm.deleteNotificationChannel("allenamento");
+        NotificationChannel ch = new NotificationChannel(CH, L.t("Allenamento in corso"), NotificationManager.IMPORTANCE_HIGH);
         ch.setDescription(L.t("Segna le serie e vedi il recupero dalla schermata di blocco"));
         ch.setLockscreenVisibility(android.app.Notification.VISIBILITY_PUBLIC);
+        ch.setSound(null, null);
+        ch.enableVibration(false);
         ch.setShowBadge(false);
         nm.createNotificationChannel(ch);
+    }
+
+    /** "ok" | "no" (aggiornamenti live spenti per l'app) | "na" (Android prima della 16) */
+    static String live(Context c) {
+        if (Build.VERSION.SDK_INT < 36) return "na";
+        try {
+            NotificationManager nm = c.getSystemService(NotificationManager.class);
+            return nm.canPostPromotedNotifications() ? "ok" : "no";
+        } catch (Throwable t) {
+            return "na";
+        }
+    }
+
+    static void openLive(Context c) {
+        Intent i = new Intent(Build.VERSION.SDK_INT >= 36 ? "android.settings.APP_NOTIFICATION_PROMOTION_SETTINGS" : android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+        i.putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, c.getPackageName());
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            c.startActivity(i);
+        } catch (Exception e) {
+            Intent j = new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+            j.putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, c.getPackageName());
+            j.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            try { c.startActivity(j); } catch (Exception ignored) { }
+        }
     }
 
     private static PendingIntent act(Context c, String a, int rq) {
@@ -182,17 +211,20 @@ public class SerieLive extends BroadcastReceiver {
 
         NotificationCompat.Builder b = new NotificationCompat.Builder(c, CH)
                 .setSmallIcon(R.drawable.ic_stat_ironrank)
-                .setColor(0xFF000000)
+                .setColor(0xFFFFFFFF)
+                .setColorized(false)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
-                .setSilent(true)
-                .setCategory("workout")
+                .setShowWhen(false)
+                .setCategory(NotificationCompat.CATEGORY_PROGRESS)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setRequestPromotedOngoing(true)
                 .setContentIntent(open(c, Intent.ACTION_MAIN, 0));
 
         String chip;
         if (p == null) {
+            b.setStyle(new NotificationCompat.BigTextStyle().bigText(L.t("Tutte le serie sono fatte. Apri il riepilogo per salvarlo.")));
             // tutte le serie fatte
             b.setContentTitle(L.t("Allenamento finito"))
                     .setContentText(L.t("Tutte le serie sono fatte. Apri il riepilogo per salvarlo."))
@@ -203,31 +235,36 @@ public class SerieLive extends BroadcastReceiver {
             JSONObject x = ex.optJSONObject(p[0]);
             JSONObject s = x.optJSONArray("s").optJSONObject(p[1]);
             String name = x.optString("n");
-            int tot = 0, done = 0;
+            int tot = 0, done = 0, exTot = 0, exDone = 0;
+            NotificationCompat.ProgressStyle ps = new NotificationCompat.ProgressStyle().setStyledByProgress(true);
             for (int i = 0; i < ex.length(); i++) {
                 JSONArray a = ex.optJSONObject(i).optJSONArray("s");
+                int n = 0;
                 for (int j = 0; a != null && j < a.length(); j++) {
                     JSONObject t = a.optJSONObject(j);
                     if ("r".equals(t.optString("t"))) continue;
+                    n++;
                     tot++;
                     if (t.optInt("ok") == 1) done++;
+                    if (i == p[0]) { exTot++; if (t.optInt("ok") == 1) exDone++; }
                 }
+                if (n > 0) ps.addProgressSegment(new NotificationCompat.ProgressStyle.Segment(n).setColor(0xFFFFFFFF));
             }
-            b.setProgress(Math.max(1, tot), done, false);
+            ps.setProgress(done);
+            b.setStyle(ps);
             if (resting) {
-                b.setContentTitle(L.t("Recupero"))
+                // il tempo che scende sta nel chip / Now Bar; nel pannello Samsung lo attacca al titolo: "Recupero · 1:21"
+                b.setContentTitle(L.t("Recupero") + " ·\u00A0")
                         .setContentText(L.t("Poi") + ": " + name + " · " + setLabel(x, p[1]).replace(" " + L.t("di") + " ", "/") + " · " + what(o, x, s))
                         .setWhen(re).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
                         .addAction(0, "+15 s", act(c, A_P15, 4))
                         .addAction(0, L.t("Salta recupero"), act(c, A_SR, 5))
                         .addAction(0, L.t("Fine"), open(c, A_FINE, 2));
-                long left = Math.max(0, (re - now) / 1000);
-                chip = (left / 60) + ":" + String.format(Locale.US, "%02d", left % 60);
+                chip = null;
                 scheduleAlarm(c, re);
             } else {
                 b.setContentTitle(name + " · " + setLabel(x, p[1]))
                         .setContentText(what(o, x, s))
-                        .setWhen(o.optLong("t0", now)).setShowWhen(true).setUsesChronometer(true)
                         .addAction(0, L.t("Serie fatta"), act(c, A_OK, 1));
                 boolean canKg = x.optString("kd", "").isEmpty() && !(x.optInt("bw") == 1 && s.optDouble("k", 0) <= 0);
                 String u = o.optString("u", "kg");
@@ -237,14 +274,14 @@ public class SerieLive extends BroadcastReceiver {
                 } else {
                     b.addAction(0, L.t("Salta"), act(c, A_SK, 6));
                 }
-                chip = done + "/" + tot;
+                chip = (exDone + 1) + "/" + Math.max(1, exTot);
                 cancelAlarm(c);
             }
         }
         // Android 16: Live Update (Now Bar / chip nella barra di stato) se il sistema lo consente
+        if (chip != null) b.setShortCriticalText(chip);
         Bundle ex2 = new Bundle();
         ex2.putBoolean("android.requestPromotedOngoing", true);
-        ex2.putString("android.shortCriticalText", chip);
         b.addExtras(ex2);
         android.app.Notification n = b.build();
         if (alert) {

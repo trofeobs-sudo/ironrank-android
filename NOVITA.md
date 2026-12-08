@@ -1,6 +1,4 @@
-Rankora 1.9.0
-- Serie dalla schermata di blocco: durante l'allenamento una notifica fissa mostra esercizio, serie, peso × ripetizioni e avanzamento.
-- Tasti senza sbloccare: Serie fatta, −2,5 kg, +2,5 kg; durante il recupero +15 s, Salta recupero, Fine.
-- Recupero che scende da solo nella notifica, con vibrazione alla fine anche ad app chiusa.
-- Su Android 16 chiede di comparire come aggiornamento live (Now Bar / chip in alto) dove il telefono lo supporta.
-- Si spegne in Impostazioni › Allenamento › Serie dalla schermata di blocco.
+Rankora 1.9.1
+- Now Bar: la notifica dell'allenamento chiede di comparire come aggiornamento live nella schermata di blocco (modello di sistema con barra a segmenti per esercizio); la prima volta Rankora apre l'interruttore "Aggiornamenti live" dell'app. Stato anche in Impostazioni › Allenamento › Now Bar.
+- Timer del recupero non più attaccato al titolo ("Recupero · 1:21").
+- Coriandoli verdi che esplodono dal ✓ quando completi una serie.
