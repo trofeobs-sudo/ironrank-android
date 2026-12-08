@@ -1056,6 +1056,39 @@ body:not(.lm) .tg2,body:not(.lm) .tg2 b{transition-duration:.12s;transition-timi
 .lgb p{margin:0;font-size:15px;font-weight:500;line-height:1.5;color:#C9CED6;overflow-wrap:anywhere}
 body:not(.lm) #egg{transition:transform .2s ease}
 .unr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:14px 16px;background:var(--c1,#111418);border-radius:16px}.unr>div:first-child{display:flex;flex-direction:column;gap:3px;min-width:0}.unr b{font-size:15px}.unr small{font-size:12px;color:#8A9099}.unr .seg{flex:none;width:112px;margin:0}.unr .seg button{min-width:0}
+
+/* 1.9.4: ⋯ e Cambia esercizio più morbidi */
+.exm{transition:background .2s,border-color .2s,transform .18s cubic-bezier(.2,.9,.3,1.4);-webkit-tap-highlight-color:transparent}
+.exm svg{transition:transform .32s cubic-bezier(.2,.9,.3,1.2)}.exm circle{fill:#C9CED6;transition:fill .2s}
+.exm:active{transform:scale(.9)}.exm.on circle{fill:#050608}.exm.on svg{transform:rotate(90deg)}
+.exm.on.an{animation:xmk .34s cubic-bezier(.2,.9,.3,1.3)}@keyframes xmk{0%{background:transparent;border-color:#2A2F36;transform:scale(.9)}}
+.exm.on.an svg{animation:xmr .32s cubic-bezier(.2,.9,.3,1.2)}@keyframes xmr{from{transform:rotate(0)}}.exm.on.an circle{animation:xmc .2s}@keyframes xmc{from{fill:#C9CED6}}
+.exm.off{background:transparent;border-color:#2A2F36}.exm.off svg{transform:none}.exm.off circle{fill:#C9CED6}
+.stmb{transition:opacity .15s}.stmb.an{animation:fi .22s}.stmb.out{opacity:0}
+.stm.xmn{transform-origin:calc(100% - 20px) -8px;transition:opacity .15s,transform .15s cubic-bezier(.4,0,1,1)}
+.stm.xmn.an{animation:xmo .3s cubic-bezier(.2,.9,.25,1.12) both}@keyframes xmo{from{opacity:0;transform:translateY(-6px) scale(.86)}}
+.stm.xmn.an button{animation:xmi .32s calc(.04s + var(--j)*.045s) cubic-bezier(.2,.8,.2,1) both}@keyframes xmi{from{opacity:0;transform:translateY(-4px)}}
+.stm.xmn.out{opacity:0;transform:translateY(-4px) scale(.94)}
+.stm.xmn button{transition:background .15s,transform .15s;-webkit-tap-highlight-color:transparent}.stm.xmn button:active{background:rgba(255,255,255,.08);transform:scale(.98)}
+.stm.xmn .xi{transition:transform .2s}.stm.xmn button:active .xi{transform:scale(.9)}
+.sheet.sws{will-change:transform;transition:transform .23s cubic-bezier(.4,0,1,1),opacity .23s}
+.sheet.sws.an{animation:swu .42s cubic-bezier(.16,1,.3,1)}@keyframes swu{from{transform:translateY(100%)}}.sheet.sws.na{animation:none}
+.shb.na{animation:none}.shb{transition:opacity .23s}.shb.out{opacity:0}
+.sheet.sws.out{transform:translateY(105%)!important}
+.sws .grab,.sws .swh{touch-action:none;cursor:grab}
+.sws>.swh,.sws>.swq,.sws>.swg,.sws>.grab{flex:none}
+.sws.an>.swh,.sws.an>.swq,.sws.an>.swg,.sws.an>.swf{animation:xmi .4s cubic-bezier(.2,.8,.2,1) both}.sws.an>.swq{animation-delay:.05s}.sws.an>.swg{animation-delay:.08s}.sws.an>.swf{animation-delay:.16s}
+.sws.an .swo,.swl.rf .swo{animation:swo .38s calc(.1s + var(--j)*.035s) cubic-bezier(.2,.8,.2,1) both}.swl.rf .swo{animation-delay:calc(var(--j)*.03s)}@keyframes swo{from{opacity:0;transform:translateY(10px)}}
+.swr.swo{transition:transform .15s,background .15s,border-color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:auto;-webkit-user-select:auto}
+.swr.swo:active{transform:scale(.98);background:#181B20}.swr.swo.pk{background:#FFFFFF;border-color:#FFFFFF;color:#050608;transform:scale(.98)}.swr.swo.pk small{color:#3A3F47}.swr.swo.pk em{color:#3A3F47;background:#E6E8EB}
+.swg{display:flex;gap:8px;flex-wrap:wrap}.swg button{height:32px;padding:0 14px;border-radius:99px;border:1.5px solid #2A2F36;background:transparent;color:#A3A9B2;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s}.swg button:active{transform:scale(.95)}.swg button.on{background:#FFFFFF;border-color:#FFFFFF;color:#050608;font-weight:800}
+.swx{transition:transform .15s,background .15s}.swx:active{transform:scale(.9);background:#1C2026}
+.swn{animation:swo .3s cubic-bezier(.2,.8,.2,1) both}
+.exc.swin{animation:swin .7s cubic-bezier(.2,.8,.2,1)}@keyframes swin{0%{box-shadow:0 0 0 2px #FFFFFF;transform:scale(.97)}40%{transform:scale(1.01)}100%{box-shadow:0 0 0 2px transparent;transform:none}}
+/* barra Annulla/Termina: al primo tocco Annulla si allarga e Termina si fa da parte, così la scritta rossa non esce dallo schermo */
+.wab,.wtb{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;transition:flex-grow .3s cubic-bezier(.2,.8,.2,1),opacity .2s,padding .3s,background .2s,border-color .2s}
+.wbar:has(.wab.warn) .wtb{flex-grow:0;flex-basis:0;padding:0;opacity:0;margin-left:-10px;pointer-events:none}
+.wab.warn{flex-grow:1}
 </style></head><body>
 <div id="sp"></div>
 <div id="app"></div>
@@ -1188,7 +1221,7 @@ Object.assign(TX.en,{
 'IMPOSTAZIONI':'SETTINGS','Il tuo profilo':'Your profile','Obiettivi del giorno':'Daily goals','Problemi fisici':'Injuries','Samsung Health':'Samsung Health','nell\'app installata':'in the installed app','collegato':'connected','collega':'connect','nessuno':'none','Notifiche':'Notifications','spente':'off','App':'App','Lingua':'Language','Suoni':'Sounds','Vibrazione':'Vibration','Animazione di apertura':'Opening animation','I tuoi dati':'Your data','Backup':'Backup','Backup automatico':'Automatic backup','Automatico':'Automatic','ogni settimana e dopo un allenamento':'weekly and after a workout','Backup adesso':'Back up now','Ripristina':'Restore','Cancella dati…':'Delete data…','Cerca aggiornamenti':'Check for updates','Cosa c\'è di nuovo':'What\'s new','I dati restano su questo telefono':'Your data stays on this phone','Privacy':'Privacy','Termini d\'uso':'Terms of use','Licenze':'Licenses','Nessun backup ancora':'No backup yet','Ultimo backup non riuscito':'Last backup failed','Serve il permesso: tocca Backup adesso':'Permission needed: tap Back up now','Automatica':'Automatic','Italiano':'Italian','Inglese (USA e Regno Unito)':'English (US and UK)','Spagnolo':'Spanish','Francese':'French','Tedesco':'German','Portoghese':'Portuguese','Cambia testi, notifiche e frasi di Ghisa.':'Changes texts, notifications and Ghisa\'s lines.','Unità di peso':'Weight unit',
 'Da quanto ti alleni':'Training experience','Sesso, peso, età ed esperienza cambiano le soglie: quando salvi, i rank si ricalcolano.':'Sex, weight, age and experience change the thresholds: when you save, ranks are recalculated.','Sto iniziando ora':'Just starting','Prima volta in palestra':'First time at the gym','Meno di 6 mesi':'Less than 6 months','Da 6 mesi a 1 anno':'6 months to 1 year','Da 1 a 2 anni':'1 to 2 years','Più di 2 anni':'More than 2 years','Il bonus principianti non serve più':'The beginner bonus no longer applies','Riempiono gli anelli del cuore in Oggi.':'They fill the heart rings in Today.','Minuti':'Minutes','Calorie':'Calories','Ora del promemoria':'Reminder time','Solo nei giorni in cui non ti sei ancora allenato. Scorri per le altre ore (6–22).':'Only on days you haven\'t trained yet. Scroll for other times (6–22).','Tono di Ghisa':'Ghisa\'s tone','Gentile':'Kind','Cattivo':'Tough','Esempio':'Example','Ti aspetto quando vuoi.':'I\'ll be waiting whenever you\'re ready.','Il pump non si fa da solo.':'The pump won\'t happen by itself.',
 'Cancella dati':'Delete data','Sicuro? Ghisa ci tiene ai tuoi record.':'Sure? Ghisa cares about your records.','Cosa cancellare':'What to delete','Storico allenamenti':'Workout history','Tutto':'Everything','anche il profilo: ripartirai dal primo accesso':'profile included: you\'ll start from the first setup','Prima di cancellare faccio un backup, così puoi tornare indietro.':'Before deleting I make a backup, so you can go back.','Tieni premuto per cancellare':'Press and hold to delete',
-'Salva un file con profilo, schede e allenamenti.':'Save a file with your profile, plans and workouts.','Scarica il file':'Download file','Copia come testo':'Copy as text','Nascondi il testo':'Hide text','Copia':'Copy','Scegli un file di backup o incolla il codice copiato.':'Choose a backup file or paste the copied code.','Scegli un file…':'Choose a file…','Incolla un codice':'Paste a code','Incolla qui il codice di backup':'Paste the backup code here','Controlla codice':'Check code','Unisci':'Merge','Sostituisci':'Replace','Tocca ancora':'Tap again','Ripristina da backup':'Restore from backup','Scegli da quale backup ripartire.':'Choose which backup to restore.','File di backup':'Backup files','Scegli un file dal telefono…':'Choose a file from the phone…','File dal telefono':'File from phone',
+'Salva un file con profilo, schede e allenamenti.':'Save a file with your profile, plans and workouts.','Scarica il file':'Download file','Copia come testo':'Copy as text','Nascondi il testo':'Hide text','Copia':'Copy','Scegli un file di backup o incolla il codice copiato.':'Choose a backup file or paste the copied code.','Scegli un file…':'Choose a file…','Incolla un codice':'Paste a code','Incolla qui il codice di backup':'Paste the backup code here','Controlla codice':'Check code','Unisci':'Merge','Sostituisci':'Replace','Tocca ancora':'Tap again','Tocca ancora per annullare':'Tap again to cancel','Ripristina da backup':'Restore from backup','Scegli da quale backup ripartire.':'Choose which backup to restore.','File di backup':'Backup files','Scegli un file dal telefono…':'Choose a file from the phone…','File dal telefono':'File from phone',
 'Il testo arriva con la prossima versione.':'The text is coming in the next version.','Cosa c\'è di nuovo ':'What\'s new ',
 /* problemi fisici */
 'Sono guarito':'I\'m healed','Dove hai il problema?':'Where is the problem?','Spalla':'Shoulder','Gomito':'Elbow','Polso':'Wrist','Schiena':'Back','Anca':'Hip','Ginocchio':'Knee','Caviglia':'Ankle','Quanto ti limita?':'How much does it limit you?','Fastidio leggero':'Mild discomfort','Mi blocca':'It stops me','Segnala a Ghisa':'Tell Ghisa','Ghisa non fa diagnosi. Se il dolore è forte, peggiora o non passa, senti un medico o un fisioterapista.':'Ghisa doesn\'t diagnose. If the pain is strong, gets worse or doesn\'t go away, see a doctor or physiotherapist.',
@@ -2039,7 +2072,7 @@ function vWork(){
  let nx=pl.findIndex((y,k)=>k>ci&&!W.f[k]&&!xSk(k)&&!skip.has(k));if(nx<0)nx=pl.findIndex((y,k)=>!skip.has(k)&&!W.f[k]&&!xSk(k));
  h+=nx>=0?`<button class="nxt" onclick="W.ci=${nx};W.tm=null;W.sx=null;render()"><span><small>Dopo</small><b>${esc(pl[nx].e)}</b></span><em>${xs(pl[nx])}</em></button>`:`<div class="nxt"><span><small>Fine</small><b>${pl.every((y,k)=>W.f[k])?'Tutti gli esercizi sono salvati':'Ultimo esercizio'}</b></span><em>Tocca Termina</em></div>`;
  h+=`<div class="wrs"><span>Recupero</span>${[60,90,120,180].map(s=>`<button class="chip ${gRest()==s?'on':''}" onclick="T.d=${s};render()">${s}s</button>`).join('')}</div>`;
- h+=`<div style="height:24px"></div><div class="wbar"><button class="wab" onclick="cfm(this,abW,'Tocca ancora: annulla')">Annulla</button><button class="wtb" onclick="endW()">Termina</button></div>`;
+ h+=`<div style="height:24px"></div><div class="wbar"><button class="wab" onclick="cfm(this,abW,'Tocca ancora per annullare')">Annulla</button><button class="wtb" onclick="endW()">Termina</button></div>`;
  if(preNeed(ci))h+=preSheet(ci);
  if(topL()=='swp'&&SWP)h+=swSheet();
  return h}
@@ -2048,18 +2081,24 @@ function vWork(){
    ⋯ sulla card: Cambia esercizio · Fallo più tardi · Salta per oggi.
    Cambio = solo per oggi: le serie già spuntate restano salvate sul vecchio esercizio (log), le mancanti passano al nuovo.
    W.sw[ei] = {x, d, lg:[d del log], sv:{e,n,t}, pl} per Annulla. W.sk[ei]=1 = saltato per oggi (non conta per la streak). */
-let SWP=null;
+let SWP=null,SWIN=-1;
 const tt=(i,e)=>LANG=='en'?e:i;
 const xSk=ei=>!!(W.sk&&W.sk[ei]);
 const XMI={swap:'M4 8h13l-3-3M20 16H7l3 3',later:'M12 7v5l3 2M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17',skip:'M6 6l7 6-7 6zM17 6v12'};
 const xmIc=(d,c)=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+/* 1.9.4: ⋯ e menu più morbidi. XMA = il menu si è appena aperto (anima solo quella volta); xmGo chiude con l'animazione e poi esegue. */
+let XMA=0;
+function xmTog(ei){if(W.xm===ei)return xmGo('');W.xm=ei;W.tm=null;XMA=1;vib(8);render();XMA=0}
+function xmGo(f){let m=$('.xmn'),b=$('.stmb'),k=$('.exm.on');if(!m){W.xm=null;return f?Function(f)():render()}
+ if(m.classList.contains('out'))return;m.classList.add('out');if(b)b.classList.add('out');if(k)k.classList.add('off');
+ setTimeout(()=>{if(f)Function(f)();else{W.xm=null;render()}},150)}
 function xmBtn(ei){let on=W.xm===ei,ss=ssPart(ei);
- let h=`<button class="exm${on?' on':''}" aria-label="${tt('Altre opzioni','More options')}" aria-expanded="${on}" onclick="W.xm=W.xm===${ei}?null:${ei};W.tm=null;render()"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="${on?'#050608':'#C9CED6'}"/><circle cx="12" cy="12" r="2" fill="${on?'#050608':'#C9CED6'}"/><circle cx="19" cy="12" r="2" fill="${on?'#050608':'#C9CED6'}"/></svg></button>`;
+ let h=`<button class="exm${on?' on':''}${on&&XMA?' an':''}" aria-label="${tt('Altre opzioni','More options')}" aria-expanded="${on}" aria-haspopup="menu" onclick="xmTog(${ei})"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>`;
  if(!on)return h;
  let it=[['swap',tt('Cambia esercizio','Swap exercise'),tt('Scegline un altro, solo per oggi','Pick another one, today only'),`swOpen(${ei})`,1]];
  if(!ss)it.push(['later',tt('Fallo più tardi','Do it later'),tt('Passa in fondo alla lista','Moves to the end of the list'),`swLater(${ei})`]);
  it.push(['skip',tt('Salta per oggi','Skip for today'),tt('Non conta per la streak','Doesn’t count for the streak'),`swSkip(${ei})`]);
- return h+`<div class="stmb" onclick="W.xm=null;render()"></div><div class="stm xmn" role="menu">`+it.map(([k,n,d,f,o])=>`<button role="menuitem" class="${o?'on':''}" onclick="${f}"><span class="xi">${xmIc(XMI[k],o?'#050608':'#C9CED6')}</span><span><b>${n}</b><small>${d}</small></span></button>`).join('')+`</div>`}
+ return h+`<div class="stmb${XMA?' an':''}" onclick="xmGo('')"></div><div class="stm xmn${XMA?' an':''}" role="menu">`+it.map(([k,n,d,f,o],j)=>`<button role="menuitem" class="${o?'on':''}" style="--j:${j}" onclick="xmGo('${f}')"><span class="xi">${xmIc(XMI[k],o?'#050608':'#C9CED6')}</span><span><b>${n}</b><small>${d}</small></span></button>`).join('')+`</div>`}
 /* card di un esercizio saltato per oggi */
 function skCard(ei){let x=W.pl[ei];return `<div class="exc"><div class="skc"><span><b>${esc(LT(x.e))}</b><small>${tt('Saltato per oggi · non conta per la streak','Skipped for today · doesn’t count for the streak')}</small></span><button class="btn-secondary sm" style="width:auto;flex:none;padding:0 16px" onclick="delete W.sk[${ei}];sw();render()">${tt('Annulla','Undo')}</button></div></div>`}
 /* riga "X · N serie salvate" sopra la card e "Al posto di X · solo oggi" sotto il nome */
@@ -2084,7 +2123,18 @@ function swLast(e){let l=lastOf(e);if(!l||!l.s.length)return tt('Mai fatto','Nev
  let v=kd=='s'?t.r+' s':kd=='min'?t.r+' min':(kd=='nl'||(bwf(l.e)&&!t.k)?tt('corpo','bodyweight')+' × '+t.r:fw(t.k)+' '+UNL()+' × '+t.r);
  let a=d<=0?tt('oggi','today'):d==1?tt('ieri','yesterday'):d<7?tt(d+' giorni fa',d+' days ago'):d<14?tt('1 settimana fa','1 week ago'):d<60?tt(Math.floor(d/7)+' settimane fa',Math.floor(d/7)+' weeks ago'):tt(Math.floor(d/30)+' mesi fa',Math.floor(d/30)+' months ago');
  return tt('Ultima: ','Last: ')+v+' · '+a}
-function swOpen(ei){W.xm=null;let x=W.pl[ei],r=W.sw&&W.sw[ei];SWP={ei,q:'',all:0,g:(r?r.x.g:x.g),ng:(r?r.x.g:x.g),plan:0};openL('swp');setTimeout(()=>{let i=$('#swq');if(i)i.focus()},380)}
+function swOpen(ei){W.xm=null;let x=W.pl[ei],r=W.sw&&W.sw[ei];SWP={ei,q:'',all:0,g:(r?r.x.g:x.g),ng:(r?r.x.g:x.g),plan:0,an:1};openL('swp');SWP&&(SWP.an=0)}
+/* chiusura morbida del foglio (scende e sfuma), poi closeL */
+function swClose(){let s=$('.sws'),b=s&&s.previousElementSibling;if(!s||s.classList.contains('out'))return closeL();s.style.transform='';s.classList.add('out');if(b)b.classList.add('out');setTimeout(closeL,230)}
+/* filtro muscolo e interruttore aggiornati sul posto (prima render() rifaceva entrare tutto il foglio) */
+function swAll(v){SWP.all=v;document.querySelectorAll('.swg.swf0 button').forEach((b,i)=>b.classList.toggle('on',i==v));let l=$('#swl');if(l){l.classList.remove('rf');void l.offsetWidth;l.classList.add('rf')}swList()}
+function swPlan(el){SWP.plan=SWP.plan?0:1;el.setAttribute('aria-checked',!!SWP.plan);let t=el.querySelector('.tg2');if(t)t.classList.toggle('on',!!SWP.plan);vib(8)}
+/* trascina giù dalla maniglia o dal titolo per chiudere */
+function swDrag(ev){let s=ev.currentTarget.closest('.sws');if(!s||ev.target.closest('button'))return;let y0=ev.clientY,dy=0,t0=Date.now();s.style.transition='none';
+ const mv=e=>{dy=Math.max(0,e.clientY-y0);s.style.transform=`translateY(${dy}px)`};
+ const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);s.style.transition='';
+  if(dy>110||(dy>40&&dy/(Date.now()-t0)>.6))swClose();else s.style.transform=''};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
 /* candidati: esercizi della libreria + quelli scritti a mano nel registro */
 function swCands(){let x=W.pl[SWP.ei],cur=norm(x.e),seen=new Set([cur]),out=[];
  const add=(n,g)=>{let k=norm(n);if(seen.has(k))return;seen.add(k);out.push({n,g})};
@@ -2095,24 +2145,25 @@ function swCands(){let x=W.pl[SWP.ei],cur=norm(x.e),seen=new Set([cur]),out=[];
  m.sort((a,b)=>(b.g==SWP.g)-(a.g==SWP.g)||(ld[norm(b.n)]||0)-(ld[norm(a.n)]||0)||LT(a.n).localeCompare(LT(b.n)));
  let exact=q&&out.concat([{n:x.e}]).some(c=>norm(c.n)==q||norm(LT(c.n))==q);
  return{m:m.slice(0,q?6:30),exact}}
-function swRow(c){let lv=exLv(c.n,c.g),eq=eqOf(c.n),ix=JSON.stringify(c.n).replace(/"/g,'&quot;'),gx=JSON.stringify(c.g).replace(/"/g,'&quot;');
- return `<button class="swr" onclick="swApply(${ix},${gx},0)"><i>${lv?badgeSVG(GRD[dg(lv)],32):'<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" fill="none" stroke="#3A3F47" stroke-width="1.8" stroke-dasharray="3 2.5"/></svg>'}</i><span><b>${esc(LT(c.n))}</b><small>${esc(swLast(c.n))}${SWP.all||SWP.q?' · '+esc(LT(c.g)):''}</small></span>${eq?`<em>${eq}</em>`:''}</button>`}
+function swRow(c,j){let lv=exLv(c.n,c.g),eq=eqOf(c.n),ix=JSON.stringify(c.n).replace(/"/g,'&quot;'),gx=JSON.stringify(c.g).replace(/"/g,'&quot;');
+ return `<button class="swr swo" style="--j:${Math.min(j||0,8)}" onclick="this.classList.add('pk');swApply(${ix},${gx},0)"><i>${lv?badgeSVG(GRD[dg(lv)],32):'<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" fill="none" stroke="#3A3F47" stroke-width="1.8" stroke-dasharray="3 2.5"/></svg>'}</i><span><b>${esc(LT(c.n))}</b><small>${esc(swLast(c.n))}${SWP.all||SWP.q?' · '+esc(LT(c.g)):''}</small></span>${eq?`<em>${eq}</em>`:''}</button>`}
 function swListH(){let {m,exact}=swCands(),q=SWP.q.trim(),h='';
  if(q&&!exact){
   if(m.length)h+=`<span class="swt">${tt('Simili','Similar')}</span>`+m.map(swRow).join('');
-  h+=`<div class="swn"><div><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#050608" stroke-width="2.6" stroke-linecap="round"/></svg></i><span><b>${tt('Usa “'+esc(q)+'”','Use “'+esc(q)+'”')}</b><small>${tt('Esercizio nuovo, solo per oggi','New exercise, today only')}</small></span></div><p>${tt('Che muscolo allena?','Which muscle does it work?')}</p><div class="swc">`
+  h+=`<div class="swn"><div><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#050608" stroke-width="2.6" stroke-linecap="round"/></svg></i><span><b>${tt('Usa “'+esc(q)+'”','Use “'+esc(q)+'”')}</b><small>${tt('Esercizio nuovo, solo per oggi','New exercise, today only')}</small></span></div><p>${tt('Che muscolo allena?','Which muscle does it work?')}</p><div class="swg">`
    +[SWP.g,...DBG.filter(g=>g!=SWP.g)].map(g=>`<button class="${g==SWP.ng?'on':''}" onclick="SWP.ng=${JSON.stringify(g).replace(/"/g,'&quot;')};swList()">${esc(LT(g))}</button>`).join('')+`</div></div>`}
  else h+=m.length?m.map(swRow).join(''):`<span class="mu" style="font-size:13px">${tt('Nessun esercizio trovato','No exercises found')}</span>`;
  return h}
 function swList(){let l=$('#swl'),f=$('#swfb');if(l)l.innerHTML=swListH();if(f)f.innerHTML=swUseBtn()}
 const swUseBtn=()=>{let q=SWP.q.trim();return q&&!swCands().exact?`<button class="btn" style="height:54px;font-size:16px" onclick="swApply(${JSON.stringify(q).replace(/"/g,'&quot;')},SWP.ng,1)">${tt('Usa per oggi','Use for today')}</button>`:''};
 function swSheet(){let x=W.pl[SWP.ei],r=W.sw&&W.sw[SWP.ei],ox=r?r.x:x;
- return `<div class="shb" onclick="closeL()"></div><div class="sheet sws" role="dialog" aria-label="${tt('Cambia esercizio','Swap exercise')}"><div class="grab"></div>`
-  +`<div class="swh"><span><b>${tt('Cambia esercizio','Swap exercise')}</b><small>${tt('Al posto di '+esc(LT(ox.e))+' · solo oggi','Instead of '+esc(LT(ox.e))+' · today only')}</small></span><button class="swx" aria-label="${tt('Chiudi','Close')}" onclick="closeL()"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#A3A9B2" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>`
+ let a=SWP.an?' an':' na';
+ return `<div class="shb${a}" onclick="swClose()"></div><div class="sheet sws${a}" role="dialog" aria-label="${tt('Cambia esercizio','Swap exercise')}"><div class="grab" onpointerdown="swDrag(event)"></div>`
+  +`<div class="swh" onpointerdown="swDrag(event)"><span><b>${tt('Cambia esercizio','Swap exercise')}</b><small>${tt('Al posto di '+esc(LT(ox.e))+' · solo oggi','Instead of '+esc(LT(ox.e))+' · today only')}</small></span><button class="swx" aria-label="${tt('Chiudi','Close')}" onclick="swClose()"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#A3A9B2" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>`
   +`<label class="swq"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#8A9099" stroke-width="2.2"/><path d="M16 16l4 4" stroke="#8A9099" stroke-width="2.2" stroke-linecap="round"/></svg><input id="swq" type="text" autocomplete="off" aria-label="${tt('Cerca o scrivi un esercizio','Search or type an exercise')}" placeholder="${tt('Cerca o scrivi un esercizio','Search or type an exercise')}" value="${esc(SWP.q)}" oninput="SWP.q=this.value;swList()"></label>`
-  +`<div class="swc"><button class="${SWP.all?'':'on'}" onclick="SWP.all=0;render()">${esc(LT(SWP.g))}</button><button class="${SWP.all?'on':''}" onclick="SWP.all=1;render()">${tt('Tutti i muscoli','All muscles')}</button></div>`
+  +`<div class="swg swf0"><button class="${SWP.all?'':'on'}" onclick="swAll(0)">${esc(LT(SWP.g))}</button><button class="${SWP.all?'on':''}" onclick="swAll(1)">${tt('Tutti i muscoli','All muscles')}</button></div>`
   +`<div class="swl" id="swl">${swListH()}</div>`
-  +`<div class="swf"><button class="swp" role="switch" aria-checked="${!!SWP.plan}" onclick="SWP.plan=SWP.plan?0:1;render()"><span><b>${tt('Cambia anche nella scheda','Also change it in my plan')}</b><small>${tt('Da ora in poi, non solo oggi','From now on, not just today')}</small></span><i class="tg2${SWP.plan?' on':''}"><b></b></i></button><div id="swfb" style="display:flex;flex-direction:column">${swUseBtn()}</div></div></div>`}
+  +`<div class="swf"><button class="swp" role="switch" aria-checked="${!!SWP.plan}" onclick="swPlan(this)"><span><b>${tt('Cambia anche nella scheda','Also change it in my plan')}</b><small>${tt('Da ora in poi, non solo oggi','From now on, not just today')}</small></span><i class="tg2${SWP.plan?' on':''}"><b></b></i></button><div id="swfb" style="display:flex;flex-direction:column">${swUseBtn()}</div></div></div>`}
 /* applica il cambio */
 function swApply(n,g,custom){if(!SWP)return;n=String(n||'').trim();if(!n)return;let ei=SWP.ei,ox=W.pl[ei],oa=W.d[ei]||initSets(ox);W.sw=W.sw||{};
  let pv=W.sw[ei],rec={x:pv?pv.x:JSON.parse(JSON.stringify(ox)),d:pv?pv.d:JSON.parse(JSON.stringify(oa)),lg:pv?pv.lg.slice():[],sv:pv?pv.sv:null,pl:pv?pv.pl:0};
@@ -2121,7 +2172,7 @@ function swApply(n,g,custom){if(!SWP)return;n=String(n||'').trim();if(!n)return;
  let nx={e:n,g,s:left,r:ox.r,nt:''};if(g=='Cardio'){nx.u='min';nx.s=1}else if(tmEx(n))nx.u='s';if(custom&&reg(n)!=g)nx.gm=1;
  W.pl[ei]=nx;W.d[ei]=initSets(nx);W.sw[ei]=rec;
  if(SWP.plan){let pd=S.plan[W.day],k=pd?pd.findIndex(y=>norm(y.e)==norm(ox.e)):-1;if(k>=0){rec.pl={k,e:pd[k].e,g:pd[k].g,gm:pd[k].gm};pd[k]=Object.assign({},pd[k],{e:n,g});if(nx.gm)pd[k].gm=1;else delete pd[k].gm;if(nx.u)pd[k].u=nx.u}}
- W.ci=ei;W.la=Date.now();save();sw();vib(15);closeL();toast(tt('Cambiato con '+LT(n),'Swapped for '+LT(n)))}
+ W.ci=ei;W.la=Date.now();save();sw();vib(15);SWIN=ei;setTimeout(()=>{SWIN=-1},900);swClose();toast(tt('Cambiato con '+LT(n),'Swapped for '+LT(n)))}
 function swUndo(ei){let r=W.sw&&W.sw[ei];if(!r)return;
  if(r.lg.length)S.log=S.log.filter(l=>!(l.t0==W.t0&&r.lg.includes(l.d)));
  if(r.pl){let pd=S.plan[W.day];if(pd&&pd[r.pl.k]){pd[r.pl.k].e=r.pl.e;pd[r.pl.k].g=r.pl.g;if(r.pl.gm)pd[r.pl.k].gm=r.pl.gm;else delete pd[r.pl.k].gm}}
@@ -2133,7 +2184,7 @@ function swLater(ei){W.xm=null;if(ssPart(ei))return render();let n=W.pl.length,p
  let f=W.pl.findIndex((x,k)=>k>=ei&&!W.f[k]&&!xSk(k));W.ci=f<0?ei:f;sw();toast(tt('Lo fai alla fine','You’ll do it at the end'));render()}
 function swSkip(ei){W.xm=null;(W.sk=W.sk||{})[ei]=1;let f=W.pl.findIndex((x,k)=>k>ei&&!W.f[k]&&!xSk(k));if(f<0)f=W.pl.findIndex((x,k)=>!W.f[k]&&!xSk(k));if(f>=0)W.ci=f;sw();render()}
 function wCard(ei,o){if(xSk(ei)&&!o.ss)return skCard(ei);let x=W.pl[ei],a=W.d[ei],kd=kind(x),pv=lastOf(x.e),lk=W.f[ei],c=!!o.ss,g=lk?null:sugEff(ei),nxj=lk||(c&&!o.cur)?-1:a.findIndex(s=>!s.ok);
- let h=swSaved(ei)+`<div class="exc${lk?' lk':''}${c?' exs2':''}${o.cur?' cur':''}"><div class="exh"><b>${esc(x.e)}</b>${c?`<span class="sstg${o.cur?' on':''}">${o.ss}${o.cur&&!lk?' · ora tocca a te':''}</span>`:`<span class="gch">${esc(x.g)}</span>`}${lk?'':xmBtn(ei)}</div>`+swInfo(ei);
+ let h=swSaved(ei)+`<div class="exc${SWIN==ei?' swin':''}${lk?' lk':''}${c?' exs2':''}${o.cur?' cur':''}"><div class="exh"><b>${esc(x.e)}</b>${c?`<span class="sstg${o.cur?' on':''}">${o.ss}${o.cur&&!lk?' · ora tocca a te':''}</span>`:`<span class="gch">${esc(x.g)}</span>`}${lk?'':xmBtn(ei)}</div>`+swInfo(ei);
  if(!c)h+=(x.nt?`<div class="mu" style="font-size:13px;margin-top:-4px">${esc(x.nt)}</div>`:'')+rankGoal(x)
   +(pv?`<div class="mu" style="font-size:12px">Ultima volta: ${pv.s.map(s=>kd=='s'?s.r+' s':kd=='min'?s.r+' min':kd=='nl'?s.r+' rip':(bwf(x.e)&&!s.k?'corpo':fw(s.k))+'×'+s.r).join(' · ')}</div>`:'')
   +`<div class="sg4 hd4"><span>Serie</span><span>${kd?'':bwf(x.e)?'+ '+(isLb()?'Lb':'Kg'):isLb()?'Lb':'Kg'}</span><span>${kd=='s'?'Secondi':kd=='min'?'Minuti':'Rip'}</span><span></span></div>`;
