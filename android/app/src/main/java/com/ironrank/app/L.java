@@ -67,6 +67,10 @@ final class L {
             "Fine", "Finish",
             "Serie fatta", "Set done",
             "Salta", "Skip",
+            "Nuovo record", "New record",
+            "Serie %d fatta", "Set %d done",
+            "✓ Fatta", "✓ Done",
+            "Via!", "Go!",
         };
         for (int i = 0; i + 1 < a.length; i += 2) EN.put(a[i], a[i + 1]);
     }

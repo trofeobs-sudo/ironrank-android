@@ -29,7 +29,7 @@ Aggiornato: 5 dicembre 2026 · ultima pubblicata **1.9.0** (main).
 | 1.8.1 | nuova animazione di apertura (tavola Apertura del Design: luce sulla sbarra, dischi, collari, icona, nome; 2 vibrazioni a 0,9 e 1,05 s; con Riduci animazioni logo in dissolvenza) | pubblicata |
 | 1.8.2 | widget più nitidi (disegnati a 1,5× la densità, Ghisa PNG 1120×1024, badge 320) e Ghisa intera nel quadrato e nel largo (manico sotto al testo); ritaglio rotondo morbido nel widget settimana | pubblicata |
 | 1.9.0 | serie dalla schermata di blocco: notifica fissa nativa (SerieLive.java, canale "allenamento", id 77) con Serie fatta, ±2,5 kg, recupero con +15 s / Salta recupero / Fine; coda azioni "lsq" applicata da lsPull(); Live Update Android 16 (requestPromotedOngoing); interruttore ir_ls | in preparazione |
-| 1.9.1 | Now Bar: canale "allenamento_live" (importanza alta, muto), ProgressStyle a segmenti, setRequestPromotedOngoing + shortCriticalText, IRNative.lsLive()/lsLiveOpen() verso l'interruttore Aggiornamenti live (una volta, ir_lla); titolo recupero "Recupero · "; coriandoli verdi ckBurst() sul ✓ | in preparazione |
+| 1.9.1 | effetti Now Bar (celebrate/countdown in SerieLive: coriandoli bitmap, spunta, segmento verde, tracker manubrio, record pk, conto 3-2-1 con allarme a re-3s); Now Bar: canale "allenamento_live" (importanza alta, muto), ProgressStyle a segmenti, setRequestPromotedOngoing + shortCriticalText, IRNative.lsLive()/lsLiveOpen() verso l'interruttore Aggiornamenti live (una volta, ir_lla); titolo recupero "Recupero · "; coriandoli in app tolti (ckBurst non chiamata) | in preparazione |
 | 1.8.x | altre lingue | da fare |
 
 ## Schermate

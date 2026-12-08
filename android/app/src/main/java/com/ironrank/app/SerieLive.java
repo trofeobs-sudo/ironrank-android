@@ -199,7 +199,27 @@ public class SerieLive extends BroadcastReceiver {
         return PendingIntent.getActivity(c, 320 + rq, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
+    // ---------- 1.9.1: effetti nella Now Bar (tavola NowBarFx) ----------
+    // spunta · segmento · corre · coriandoli · record · conto: solo modello di sistema, aggiornando la notifica
+
+    static final int GREEN = 0xFF5BE08A, GOLD = 0xFFF2C14E;
+
+    /** Ritocchi di un singolo fotogramma dell'effetto. */
+    static class Fx {
+        android.graphics.Bitmap icon;
+        String chip, title;
+        int color = 0;
+        int segFill = -1; // terzi verdi del segmento della serie appena fatta (1..3)
+        int prog = -1;    // avanzamento in terzi (per il manubrio che corre)
+    }
+
+    static volatile int seq = 0;
+
     static void post(Context c, JSONObject o, boolean alert) {
+        post(c, o, alert, null);
+    }
+
+    static void post(Context c, JSONObject o, boolean alert, Fx fx) {
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(c, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
         L.load(c);
         channel(c);
@@ -208,10 +228,11 @@ public class SerieLive extends BroadcastReceiver {
         boolean resting = re > now + 500;
         JSONArray ex = o.optJSONArray("ex");
         int[] p = cur(o);
+        int lastE = o.optInt("le", -1), lastJ = o.optInt("lj", -1); // ultima serie fatta (per l'effetto segmento)
 
         NotificationCompat.Builder b = new NotificationCompat.Builder(c, CH)
                 .setSmallIcon(R.drawable.ic_stat_ironrank)
-                .setColor(0xFFFFFFFF)
+                .setColor(fx != null && fx.color != 0 ? fx.color : 0xFFFFFFFF)
                 .setColorized(false)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
@@ -225,7 +246,6 @@ public class SerieLive extends BroadcastReceiver {
         String chip;
         if (p == null) {
             b.setStyle(new NotificationCompat.BigTextStyle().bigText(L.t("Tutte le serie sono fatte. Apri il riepilogo per salvarlo.")));
-            // tutte le serie fatte
             b.setContentTitle(L.t("Allenamento finito"))
                     .setContentText(L.t("Tutte le serie sono fatte. Apri il riepilogo per salvarlo."))
                     .addAction(0, L.t("Apri il riepilogo"), open(c, A_FINE, 1));
@@ -235,33 +255,39 @@ public class SerieLive extends BroadcastReceiver {
             JSONObject x = ex.optJSONObject(p[0]);
             JSONObject s = x.optJSONArray("s").optJSONObject(p[1]);
             String name = x.optString("n");
-            int tot = 0, done = 0, exTot = 0, exDone = 0;
-            NotificationCompat.ProgressStyle ps = new NotificationCompat.ProgressStyle().setStyledByProgress(true);
+            int done = 0, exTot = 0, exDone = 0;
+            // un segmento per serie (lungo 3, così il verde si riempie a terzi); fatte verdi, da fare bianco tenue
+            NotificationCompat.ProgressStyle ps = new NotificationCompat.ProgressStyle().setStyledByProgress(false);
             for (int i = 0; i < ex.length(); i++) {
                 JSONArray a = ex.optJSONObject(i).optJSONArray("s");
-                int n = 0;
                 for (int j = 0; a != null && j < a.length(); j++) {
                     JSONObject t = a.optJSONObject(j);
                     if ("r".equals(t.optString("t"))) continue;
-                    n++;
-                    tot++;
-                    if (t.optInt("ok") == 1) done++;
-                    if (i == p[0]) { exTot++; if (t.optInt("ok") == 1) exDone++; }
+                    boolean ok = t.optInt("ok") == 1;
+                    if (ok) done++;
+                    if (i == p[0]) { exTot++; if (ok) exDone++; }
+                    if (ok && fx != null && fx.segFill > 0 && fx.segFill < 3 && i == lastE && j == lastJ) {
+                        ps.addProgressSegment(new NotificationCompat.ProgressStyle.Segment(fx.segFill).setColor(GREEN));
+                        ps.addProgressSegment(new NotificationCompat.ProgressStyle.Segment(3 - fx.segFill).setColor(0x55FFFFFF));
+                    } else {
+                        ps.addProgressSegment(new NotificationCompat.ProgressStyle.Segment(3).setColor(ok ? GREEN : 0x55FFFFFF));
+                    }
                 }
-                if (n > 0) ps.addProgressSegment(new NotificationCompat.ProgressStyle.Segment(n).setColor(0xFFFFFFFF));
             }
-            ps.setProgress(done);
+            ps.setProgress(fx != null && fx.prog >= 0 ? fx.prog : done * 3);
+            // "corre": il manubrio avanza sulla barra a ogni serie
+            ps.setProgressTrackerIcon(androidx.core.graphics.drawable.IconCompat.createWithResource(c, R.drawable.ic_stat_ironrank));
             b.setStyle(ps);
             if (resting) {
                 // il tempo che scende sta nel chip / Now Bar; nel pannello Samsung lo attacca al titolo: "Recupero · 1:21"
-                b.setContentTitle(L.t("Recupero") + " ·\u00A0")
+                b.setContentTitle(L.t("Recupero") + " · ")
                         .setContentText(L.t("Poi") + ": " + name + " · " + setLabel(x, p[1]).replace(" " + L.t("di") + " ", "/") + " · " + what(o, x, s))
                         .setWhen(re).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
                         .addAction(0, "+15 s", act(c, A_P15, 4))
                         .addAction(0, L.t("Salta recupero"), act(c, A_SR, 5))
                         .addAction(0, L.t("Fine"), open(c, A_FINE, 2));
                 chip = null;
-                scheduleAlarm(c, re);
+                scheduleAlarm(c, re - 3000);
             } else {
                 b.setContentTitle(name + " · " + setLabel(x, p[1]))
                         .setContentText(what(o, x, s))
@@ -278,25 +304,200 @@ public class SerieLive extends BroadcastReceiver {
                 cancelAlarm(c);
             }
         }
+        if (fx != null) {
+            if (fx.chip != null) chip = fx.chip;
+            if (fx.title != null) b.setContentTitle(fx.title);
+            if (fx.icon != null) b.setLargeIcon(fx.icon);
+        }
         // Android 16: Live Update (Now Bar / chip nella barra di stato) se il sistema lo consente
         if (chip != null) b.setShortCriticalText(chip);
         Bundle ex2 = new Bundle();
         ex2.putBoolean("android.requestPromotedOngoing", true);
         b.addExtras(ex2);
         android.app.Notification n = b.build();
-        if (alert) {
-            vibrate(c);
-        }
+        if (alert) vibrate(c, new long[]{0, 200, 100, 200});
         try {
             NotificationManagerCompat.from(c).notify(NID, n);
         } catch (SecurityException ignored) {
         }
     }
 
-    private static void vibrate(Context c) {
+    // ---------- disegni per l'icona grande ----------
+
+    private static android.graphics.Bitmap canvasBmp() {
+        return android.graphics.Bitmap.createBitmap(192, 192, android.graphics.Bitmap.Config.ARGB_8888);
+    }
+
+    /** "spunta": cerchio verde con la spunta nera */
+    static android.graphics.Bitmap checkBmp() {
+        android.graphics.Bitmap bm = canvasBmp();
+        android.graphics.Canvas cv = new android.graphics.Canvas(bm);
+        android.graphics.Paint pt = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        pt.setColor(GREEN);
+        cv.drawCircle(96, 96, 88, pt);
+        pt.setColor(0xFF050608);
+        pt.setStyle(android.graphics.Paint.Style.STROKE);
+        pt.setStrokeWidth(20);
+        pt.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+        pt.setStrokeJoin(android.graphics.Paint.Join.ROUND);
+        android.graphics.Path ph = new android.graphics.Path();
+        ph.moveTo(54, 100); ph.lineTo(84, 130); ph.lineTo(140, 68);
+        cv.drawPath(ph, pt);
+        return bm;
+    }
+
+    /** "record": coppa d'oro */
+    static android.graphics.Bitmap trophyBmp() {
+        android.graphics.Bitmap bm = canvasBmp();
+        android.graphics.Canvas cv = new android.graphics.Canvas(bm);
+        android.graphics.Paint pt = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        pt.setColor(0xFF1B1D22);
+        cv.drawCircle(96, 96, 92, pt);
+        pt.setColor(GOLD);
+        cv.drawRoundRect(new android.graphics.RectF(58, 40, 134, 66), 6, 6, pt);
+        cv.drawArc(new android.graphics.RectF(58, 18, 134, 118), 0, 180, true, pt);
+        pt.setStyle(android.graphics.Paint.Style.STROKE);
+        pt.setStrokeWidth(10);
+        cv.drawArc(new android.graphics.RectF(34, 48, 70, 92), 90, 180, false, pt);
+        cv.drawArc(new android.graphics.RectF(122, 48, 158, 92), 270, 180, false, pt);
+        pt.setStyle(android.graphics.Paint.Style.FILL);
+        cv.drawRect(88, 112, 104, 138, pt);
+        cv.drawRoundRect(new android.graphics.RectF(64, 136, 128, 156), 5, 5, pt);
+        return bm;
+    }
+
+    /** "coriandoli": 4 fotogrammi, i pezzi verdi esplodono dal centro */
+    static android.graphics.Bitmap confettiBmp(int f, boolean pr) {
+        android.graphics.Bitmap bm = canvasBmp();
+        android.graphics.Canvas cv = new android.graphics.Canvas(bm);
+        android.graphics.Paint pt = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        pt.setColor(0xFF1B1D22);
+        cv.drawCircle(96, 96, 92, pt);
+        int[] cols = pr ? new int[]{GOLD, 0xFFFFE48A, 0xFFC98A1E, 0xFFFFFFFF, GOLD, 0xFFFFE48A}
+                : new int[]{GREEN, 0xFF2FBF6A, 0xFF9AF0B8, 0xFF1F9D55, 0xFFC9F7D9, 0xFFFFFFFF};
+        java.util.Random r = new java.util.Random(7);
+        float q = (f + 1) / 4f;
+        for (int i = 0; i < 28; i++) {
+            double an = i / 28.0 * Math.PI * 2 + r.nextDouble() * .4;
+            float d = (float) ((22 + r.nextDouble() * 62) * q);
+            float x = 96 + (float) Math.cos(an) * d, y = 96 + (float) Math.sin(an) * d + 10 * q * q;
+            pt.setColor(cols[i % cols.length]);
+            pt.setAlpha(f == 3 ? 150 : 255);
+            cv.save();
+            cv.rotate((float) (r.nextDouble() * 360 * q), x, y);
+            float w = 6 + (i % 3) * 3;
+            if (i % 3 == 0) cv.drawCircle(x, y, w / 2 + 1, pt);
+            else cv.drawRect(x - w / 2, y - w, x + w / 2, y + w, pt);
+            cv.restore();
+        }
+        return bm;
+    }
+
+    /** Dopo "Serie fatta": coriandoli → spunta (o coppa) → stato normale, in circa 2 s. */
+    static void celebrate(Context c, BroadcastReceiver.PendingResult pr, int setN, boolean record, boolean lastOfEx) {
+        final int my = ++seq;
+        final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+        final JSONObject o0 = state(c);
+        if (o0 == null) { if (pr != null) pr.finish(); return; }
+        final int done3 = doneSets(o0) * 3;
+        final String title = record ? L.t("Nuovo record") : setN < 0 ? L.t("Serie fatta") : String.format(L.t("Serie %d fatta"), setN);
+        final String chip = record ? "PR" : L.t("✓ Fatta");
+        final int col = record ? GOLD : GREEN;
+        vibrate(c, record ? new long[]{0, 40, 60, 40, 60, 120} : lastOfEx ? new long[]{0, 40, 70, 60} : new long[]{0, 40});
+        long[] at = {0, 300, 600, 900, 1200, 2100};
+        for (int k = 0; k < at.length; k++) {
+            final int f = k;
+            h.postDelayed(() -> {
+                if (my != seq) { if (f == at.length - 1 && pr != null) pr.finish(); return; }
+                JSONObject o = state(c);
+                if (o == null) { if (f == at.length - 1 && pr != null) pr.finish(); return; }
+                if (f == at.length - 1) {
+                    post(c, o, false);
+                    if (pr != null) pr.finish();
+                    return;
+                }
+                Fx fx = new Fx();
+                fx.title = title;
+                fx.chip = chip;
+                fx.color = col;
+                fx.segFill = Math.min(3, f + 1);
+                fx.prog = Math.max(0, done3 - 3 + Math.min(3, f + 1));
+                fx.icon = f < 4 ? confettiBmp(f, record) : (record ? trophyBmp() : checkBmp());
+                post(c, o, false, fx);
+            }, at[k]);
+        }
+    }
+
+    private static int doneSets(JSONObject o) {
+        int d = 0;
+        JSONArray ex = o.optJSONArray("ex");
+        for (int i = 0; ex != null && i < ex.length(); i++) {
+            JSONArray a = ex.optJSONObject(i).optJSONArray("s");
+            for (int j = 0; a != null && j < a.length(); j++) {
+                JSONObject t = a.optJSONObject(j);
+                if (!"r".equals(t.optString("t")) && t.optInt("ok") == 1) d++;
+            }
+        }
+        return d;
+    }
+
+    /** "conto": negli ultimi 3 s del recupero il chip fa 3, 2, 1, poi "Via!" e torna la serie. */
+    static void countdown(Context c, BroadcastReceiver.PendingResult pr) {
+        final int my = ++seq;
+        final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+        JSONObject o0 = state(c);
+        if (o0 == null) { if (pr != null) pr.finish(); return; }
+        final long re = o0.optLong("re", 0);
+        long now = System.currentTimeMillis();
+        if (re <= 0) { if (pr != null) pr.finish(); return; }
+        String[] lab = {"3", "2", "1"};
+        for (int k = 0; k < 3; k++) {
+            final String t = lab[k];
+            long d = re - (3 - k) * 1000L - now;
+            if (d < -300) continue;
+            h.postDelayed(() -> {
+                if (my != seq) return;
+                JSONObject o = state(c);
+                if (o == null || o.optLong("re", 0) != re) return;
+                Fx fx = new Fx();
+                fx.chip = t;
+                fx.color = GREEN;
+                post(c, o, false, fx);
+                vibrate(c, new long[]{0, 25});
+            }, Math.max(0, d));
+        }
+        h.postDelayed(() -> {
+            JSONObject o = state(c);
+            if (my == seq && o != null && o.optLong("re", 0) == re) {
+                try {
+                    o.put("re", 0);
+                    save(c, o);
+                    queue(c, new JSONObject().put("a", "rest").put("end", 0));
+                } catch (Exception ignored) { }
+                Fx fx = new Fx();
+                fx.chip = L.t("Via!");
+                fx.color = GREEN;
+                post(c, o, false, fx);
+                vibrate(c, new long[]{0, 200, 100, 200});
+                pull();
+            }
+        }, Math.max(0, re - now));
+        h.postDelayed(() -> {
+            JSONObject o = state(c);
+            if (my == seq && o != null) post(c, o, false);
+            if (pr != null) pr.finish();
+        }, Math.max(0, re - now) + 1200);
+    }
+
+    static void pull() {
+        WebView w = web.get();
+        if (w != null) w.post(() -> w.evaluateJavascript("window.lsPull&&lsPull()", null));
+    }
+
+    private static void vibrate(Context c, long[] pat) {
         try {
             Vibrator v = (Vibrator) c.getSystemService(Context.VIBRATOR_SERVICE);
-            if (v != null) v.vibrate(VibrationEffect.createWaveform(new long[]{0, 200, 100, 200}, -1));
+            if (v != null) v.vibrate(VibrationEffect.createWaveform(pat, -1));
         } catch (Exception ignored) {
         }
     }
@@ -309,6 +510,7 @@ public class SerieLive extends BroadcastReceiver {
     }
 
     static void scheduleAlarm(Context c, long at) {
+        if (at <= System.currentTimeMillis()) return; // già negli ultimi 3 s: niente conto (evita giri a vuoto)
         try {
             AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
             PendingIntent pi = endPi(c, PendingIntent.FLAG_UPDATE_CURRENT);
@@ -345,12 +547,15 @@ public class SerieLive extends BroadcastReceiver {
             int[] p = cur(o);
             JSONArray ex = o.getJSONArray("ex");
             boolean alert = false;
+            int celN = -2;
+            boolean celPr = false, celLast = false;
             if (A_END.equals(a)) {
-                o.put("re", 0);
-                alert = true;
-                // il recupero è finito mentre l'app era chiusa: la pagina fermerà il suo timer
-                queue(c, new JSONObject().put("a", "rest").put("end", 0));
-            } else if (A_P15.equals(a)) {
+                // 3 s alla fine del recupero: conto 3, 2, 1, Via! (poi la pagina ferma il suo timer)
+                countdown(c, goAsync());
+                return;
+            }
+            seq++; // un tasto ferma l'effetto in corso
+            if (A_P15.equals(a)) {
                 long re = Math.max(o.optLong("re", 0), now) + 15000;
                 o.put("re", re);
                 queue(c, new JSONObject().put("a", "rest").put("end", re).put("add", 1));
@@ -388,6 +593,18 @@ public class SerieLive extends BroadcastReceiver {
                         re = now + rest * 1000L;
                     }
                     o.put("re", re);
+                    // effetti: numero della serie, record (peso più alto di sempre), ultima serie dell'esercizio
+                    boolean warm = "r".equals(s.optString("t"));
+                    int n = 0;
+                    for (int j = 0; j <= p[1]; j++) if (!"r".equals(ss.getJSONObject(j).optString("t"))) n++;
+                    celN = warm ? -1 : n;
+                    double kk = s.optDouble("k", 0), pk = x.optDouble("pk", 0);
+                    if (!warm && x.optString("kd", "").isEmpty() && !Double.isNaN(kk) && !Double.isNaN(pk) && pk > 0 && kk > pk + 0.01) {
+                        celPr = true;
+                        x.put("pk", kk);
+                    }
+                    celLast = nx == null || nx[0] != p[0];
+                    o.put("le", p[0]).put("lj", p[1]);
                     queue(c, new JSONObject().put("a", "ok").put("ei", ei).put("j", s.optInt("j", p[1]))
                             .put("k", s.opt("k")).put("r", s.opt("r")).put("nx", nx == null ? -1 : ex.getJSONObject(nx[0]).optInt("ei")).put("end", re));
                 } else if (A_DN.equals(a) || A_UP.equals(a)) {
@@ -413,9 +630,13 @@ public class SerieLive extends BroadcastReceiver {
                 }
             }
             save(c, o);
+            if (celN != -2) {
+                pull();
+                celebrate(c, goAsync(), celN, celPr, celLast);
+                return;
+            }
             post(c, o, alert);
-            WebView w = web.get();
-            if (w != null) w.post(() -> w.evaluateJavascript("window.lsPull&&lsPull()", null));
+            pull();
         } catch (Exception ignored) {
         }
     }
