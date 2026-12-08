@@ -1089,10 +1089,83 @@ body:not(.lm) #egg{transition:transform .2s ease}
 .wab,.wtb{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;transition:flex-grow .3s cubic-bezier(.2,.8,.2,1),opacity .2s,padding .3s,background .2s,border-color .2s}
 .wbar:has(.wab.warn) .wtb{flex-grow:0;flex-basis:0;padding:0;opacity:0;margin-left:-10px;pointer-events:none}
 .wab.warn{flex-grow:1}
+/* ===== 1.9.6 — ALLENAMENTO IN VETRO (design AllenamentoVetro + EffettiAllenamento) =====
+   Stesso layout; vetro leggero sulle card, aloni che si muovono sullo sfondo, pillola recupero in vetro scuro.
+   Animazioni solo con body.lm (effetti accesi e niente "riduci animazioni"). */
+#wamb{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;overflow:hidden;background:#07080B}
+body.wkv #wamb{display:block}
+#wamb i{position:absolute;border-radius:50%;will-change:transform}
+#wamb i:nth-child(1){left:-140px;top:120px;width:440px;height:440px;background:radial-gradient(closest-side,rgba(255,255,255,.06),rgba(255,255,255,0))}
+#wamb i:nth-child(2){right:-170px;top:430px;width:460px;height:460px;background:radial-gradient(closest-side,rgba(255,255,255,.045),rgba(255,255,255,0))}
+#wamb i:nth-child(3){left:90px;top:640px;width:300px;height:300px;background:radial-gradient(closest-side,rgba(255,255,255,.035),rgba(255,255,255,0))}
+body.lm #wamb i:nth-child(1){animation:vtD1 16s ease-in-out infinite alternate}
+body.lm #wamb i:nth-child(2){animation:vtD2 20s ease-in-out infinite alternate}
+body.lm #wamb i:nth-child(3){animation:vtD3 13s ease-in-out infinite alternate}
+@keyframes vtD1{to{transform:translate(70px,-60px)}}@keyframes vtD2{to{transform:translate(-80px,50px)}}@keyframes vtD3{to{transform:translate(40px,40px) scale(1.15)}}
+body.wkv{background:transparent}
+.wkv .wt2{background:rgba(7,8,11,.86)}
+.wkv .exc{position:relative;background:rgba(255,255,255,.045);border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.10),0 12px 28px rgba(0,0,0,.3)}
+.wkv .exc.lk{opacity:1}
+.exsh{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.exsh::before{content:'';position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0))}
+.exsh::after{content:'';position:absolute;top:-40px;bottom:-40px;left:0;width:70px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.035),rgba(255,255,255,0));transform:translateX(-140px) skewX(-18deg)}
+body.lm .exsh::after{animation:vtShine 6.5s ease-in-out infinite}
+@keyframes vtShine{0%,70%{transform:translateX(-140px) skewX(-18deg)}100%{transform:translateX(560px) skewX(-18deg)}}
+.wkv .exc>*:not(.exsh){position:relative}
+.wkv .sg4 input{background:rgba(255,255,255,.06);border-color:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}.wkv .sg4 input:focus{border-color:#FFFFFF}
+.wkv .exc .btn-secondary,.wkv .wrs .chip:not(.on),.wkv .wab,.wkv .sn2.stn,.wkv .gch{background:rgba(255,255,255,.035);border-color:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.wkv .sg4 .ck{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.16)}.wkv .sg4 .ck.nx{border-color:#FFFFFF}.wkv .sg4 .ck.ok{background:#FFFFFF;border-color:#FFFFFF;box-shadow:0 6px 18px rgba(255,255,255,.16)}
+.wkv .exc .btn.sm{box-shadow:0 8px 22px rgba(255,255,255,.12)}
+.wkv .nxt{position:relative;overflow:hidden;background:rgba(255,255,255,.045);border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.10),0 12px 28px rgba(0,0,0,.3)}
+.wkv .wbar{background:rgba(7,8,11,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.wkv .wtb{background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.18)}
+.wkv .exc button:active,.wkv .nxt:active,.wkv .wab:active,.wkv .wtb:active,#tm .tmb:active{transform:scale(.93);filter:brightness(1.15)}
+.wkv .exc button,.wkv .nxt,.wkv .wab,.wkv .wtb,#tm .tmb{transition:transform .18s cubic-bezier(.34,1.56,.64,1),filter .2s}
+/* pillola recupero: vetro scuro */
+#tm{background:rgba(22,24,30,.8);color:#FFFFFF;backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.18),0 18px 40px rgba(0,0,0,.5);border-radius:22px;min-height:72px;overflow:hidden}
+#tm::before{content:'';position:absolute;left:0;right:0;top:0;height:36px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0));pointer-events:none}
+#tm svg circle:first-child{stroke:#FFFFFF;stroke-opacity:.14}#trg{stroke:#FFFFFF;transition:stroke .3s}
+#tm b{color:#FFFFFF;transform-origin:0 50%;display:inline-block}.tmt small{color:#A3A9B2}
+#tm .tmb{background:rgba(255,255,255,.035);border:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12);color:#FFFFFF;border-radius:13px}
+#tm .tmb:last-of-type{background:#FFFFFF;color:#050608;box-shadow:none;font-weight:800;padding:0 16px}
+#tm.last{box-shadow:inset 0 0 0 1.5px rgba(240,80,106,.7),0 0 30px rgba(240,80,106,.35),0 18px 40px rgba(0,0,0,.5)}
+#tm.last b{color:#F0506A}#tm.last #trg{stroke:#F0506A}
+#tm.go b{color:#5BE08A}#tm.go #trg{stroke:#5BE08A}
+body.lm #tm.up{animation:vtUp .55s cubic-bezier(.22,1.2,.36,1) both}
+body.lm #tm.dn{animation:vtDown .38s cubic-bezier(.55,0,.75,.2) both}
+body.lm #tm.last b,body.lm #tm.last svg{animation:vtLast 1s ease-in-out infinite}
+body.lm #tm.go b{animation:vtPop .45s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes vtUp{0%{transform:translateY(120px) scale(.92);opacity:0}100%{transform:none;opacity:1}}
+@keyframes vtDown{0%{transform:none;opacity:1}100%{transform:translateY(110px) scale(.94);opacity:0}}
+@keyframes vtLast{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes vtPop{0%{transform:scale(.55);opacity:.2}100%{transform:scale(1);opacity:1}}
+/* spunta: campi che si illuminano, scintille bianche, prossima spunta che respira, contatore che pulsa */
+body.lm .sg4 input.vfl{animation:vtFlash .9s ease-out both}
+@keyframes vtFlash{0%{background:rgba(255,255,255,.22)}100%{background:rgba(255,255,255,.06)}}
+.ck .vsp{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.ck .vsp i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:3px;background:#FFFFFF;animation:vtSpark .7s cubic-bezier(.22,1,.36,1) both}
+.ck.tr .vsp i{background:#F5C443}
+@keyframes vtSpark{0%{transform:translateX(18px) scale(1);opacity:0}15%{opacity:1}100%{transform:translateX(52px) scale(.3);opacity:0}}
+body.lm .sg4 .ck.nx:not(.ok){animation:vtNow 1.6s ease-in-out infinite}
+@keyframes vtNow{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}50%{box-shadow:0 0 0 6px rgba(255,255,255,0)}}
+.wmeta b{font-weight:800;color:#FFFFFF;display:inline-block}
+body.lm .wmeta b.vbm{animation:vtBump .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes vtBump{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+body.lm .wsg i.c{animation:vtSeg 1.8s ease-in-out infinite}
+@keyframes vtSeg{0%,100%{opacity:1}50%{opacity:.45}}
+.wsg i{position:relative;overflow:hidden}.wsg i.vfi::after{content:'';position:absolute;inset:0;background:#FFFFFF;transform-origin:0 50%}
+body.lm .wsg i.vfi{background:rgba(255,255,255,.16)}body.lm .wsg i.vfi::after{animation:vtFill .7s cubic-bezier(.65,0,.35,1) both}
+@keyframes vtFill{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+/* esercizio salvato: card nuova che entra, "Dopo" che si illumina */
+body.lm .wkv .exc.vin,body.lm .exf.vin{animation:vtIn .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes vtIn{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+body.lm .nxt.vgl{animation:vtGlow 1.4s ease-in-out .3s 2}
+@keyframes vtGlow{0%,100%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 14px 34px rgba(0,0,0,.35)}50%{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),0 0 26px rgba(255,255,255,.18)}}
+@media (prefers-reduced-motion:reduce){#wamb i,.exsh::after,.ck .vsp{animation:none!important}.ck .vsp{display:none}}
 </style></head><body>
 <div id="sp"></div>
 <div id="app"></div>
-<div id="tm" role="timer" aria-live="off"><svg viewBox="0 0 240 240" width="44" height="44" aria-hidden="true"><circle cx="120" cy="120" r="96" fill="none" stroke="#050608" stroke-opacity="0.12" stroke-width="28"/><circle id="trg" cx="120" cy="120" r="96" fill="none" stroke="#050608" stroke-width="28" stroke-linecap="round" stroke-dasharray="603 603" transform="rotate(-90 120 120)"/></svg><div class="tmt"><small id="tml">Recupero</small><b id="tt">0:00</b></div><button class="tmb" onclick="rest(T.t+15,0,1)">+15s</button><button class="tmb" onclick="stopT()">Salta</button></div>
+<div id="wamb" aria-hidden="true"><i></i><i></i><i></i></div><div id="tm" role="timer" aria-live="off"><svg viewBox="0 0 240 240" width="44" height="44" aria-hidden="true"><circle cx="120" cy="120" r="96" fill="none" stroke="#050608" stroke-opacity="0.12" stroke-width="28"/><circle id="trg" cx="120" cy="120" r="96" fill="none" stroke="#050608" stroke-width="28" stroke-linecap="round" stroke-dasharray="603 603" transform="rotate(-90 120 120)"/></svg><div class="tmt"><small id="tml">Recupero</small><b id="tt">0:00</b></div><button class="tmb" onclick="rest(T.t+15,0,1)">+15s</button><button class="tmb" onclick="stopT()">Salta</button></div>
 <div id="toast"></div>
 <div id="rv" role="dialog" aria-modal="true" aria-label="Rank up"></div>
 <nav class="tabbar" id="nav" aria-label="Schede"></nav>
@@ -1288,6 +1361,7 @@ TXP.en.push(
  [/^come il telefono · ora (.+)$/,(m,l)=>'same as phone · now '+GRT(l)],
  [/^(.+) · dal (.+) · carichi ×(.+)$/,(m,a,d,x)=>GRT(a)+' · since '+d+' · loads ×'+x],
  [/^(\d+)\/(\d+) serie · esercizi fatti (\d+)\/(\d+) · per la streak ne servono (\d+)$/,'$1/$2 sets · exercises done $3/$4 · $5 needed for the streak'],
+ [/^\/(\d+) serie · esercizi fatti (\d+)\/(\d+) · per la streak ne servono (\d+)$/,'/$1 sets · exercises done $2/$3 · $4 needed for the streak'],
  [/^Esercizio (\d+): (.+)$/,(m,n,x)=>'Exercise '+n+': '+GRT(x)],
  [/^Ti mancano ([\d.,]+ (?:kg|lb)) \((\d+) rip\) per (\S+)$/,(m,k,r,g)=>k+' to go ('+r+' reps) for '+GRT(g)],
  [/^Ti mancano ([\d.,]+ (?:kg|lb)) su (.+) \((\d+) rip\) per (\S+)$/,(m,k,e,r,g)=>k+' to go on '+e+' ('+r+' reps) for '+GRT(g)],
@@ -1414,7 +1488,7 @@ function render(){
  {let ti=nv.querySelector('.tind');if(ti)ti.style.transform='translateX('+Math.max(0,TABS.findIndex(t=>t[0]==tab))*100+'%)'}
  nv.querySelectorAll('button').forEach(b=>{let on=b.dataset.t==tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  let a=$('#app'),s=scr();nv.style.display=s.full?'none':'';
- a.innerHTML=s.h;
+ a.innerHTML=s.h;document.body.classList.toggle('wkv',!!a.querySelector('.wt2'));W.jf=null;
  {let k=topL()+'|'+(EE||'');if(render.k==k){a.querySelectorAll('.sheet,.shb,.exed').forEach(e=>e.classList.add('na'))}render.k=k}
  if(W.jt){let b=a.querySelector(`[data-ck="${W.jt}"]`);if(b){if(W.jtr)trophy(b,W.jd);else ckFx(b)}W.jt=0;W.jtr=0;W.jd=0}
  a.classList.remove('out');sw();if(W.sa){W.sa=0;cup();if((W.pr||[]).length)setTimeout(()=>confetti(),500)}if(CUPN){CUPN=0;cup()}if(GDIR){a.classList.remove('inr','inl');void a.offsetWidth;a.classList.add(GDIR>0?'inr':'inl');GDIR=0}
@@ -1594,7 +1668,7 @@ function sugDown(ei){W.dn=W.dn||{};W.dn[ei]=1;let g=sugEff(ei);W.d[ei].forEach(s
 function initSets(x){let kd=kind(x),g=W.t0?sugW(x,W.t0):null;return Array.from({length:Math.max(1,+x.s||1)},()=>({k:kd?0:g?g.k:'',r:kd=='min'||kd=='s'?x.r:g?g.r:'',ok:0}))}
 const SGA={up:'↑',eq:'=',down:'↓'};
 /* ---- TIMER ---- */
-function stopT(){clearInterval(T.iv);Store.del('ir_t');$('#tm').style.display='none';setTimeout(()=>lsSync(),0);if(IRN&&IRN.cancel&&!document.hidden)IRN.cancel(1)}
+function stopT(){clearInterval(T.iv);clearTimeout(T.ho);Store.del('ir_t');{let tm=$('#tm');if(LM()&&tm.style.display=='flex'&&!tm.classList.contains('dn')){tm.classList.remove('up');tm.classList.add('dn');T.ho=setTimeout(()=>{tm.style.display='none';tm.classList.remove('dn','go','last')},380)}else{tm.style.display='none';tm.classList.remove('dn','go','last')}}setTimeout(()=>lsSync(),0);if(IRN&&IRN.cancel&&!document.hidden)IRN.cancel(1)}
 function beep(){let c=ac();if(!c)return;try{c.resume();let t=c.currentTime;[660,880,1100].forEach((f,i)=>{let o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.25,t+i*.18);g.gain.exponentialRampToValueAtTime(.001,t+i*.18+.16);o.start(t+i*.18);o.stop(t+i*.18+.17)})}catch(e){}}
 /* ---- REVEAL ---- */
 /* ---- SCHEDE ---- */
@@ -2061,8 +2135,8 @@ function vWork(){
  pl.forEach((x,ei)=>{let a=W.d[ei]||(W.d[ei]=initSets(x));a.forEach(s=>{if(s.t!='r'){tot++;if(s.ok)dd++}});if(exDone(x,a))nd++});
  if(W.ci===undefined||W.ci>=pl.length){let f=pl.findIndex((x,ei)=>!W.f[ei]&&!xSk(ei));W.ci=f<0?0:f}
  let ci=W.ci,need=Math.ceil(pl.filter((x,ei)=>!xSk(ei)).length*.8);
- let h=`<div class="wt2">${ibk('closeL()','Torna a Oggi')}<div class="wtt"><span>${esc(W.day)}</span><b id="el">${fmt(Date.now()-W.t0)}</b></div><div class="wsg">${pl.map((x,ei)=>`<button onclick="W.ci=${ei};W.tm=null;W.sx=null;render()"${ssFirst(ei)!=null?' class="wss"':''} aria-label="Esercizio ${ei+1}: ${esc(x.e)}${W.f[ei]?', fatto':''}"${ei==ci?' aria-current="true"':''}><i class="${W.f[ei]||xSk(ei)?'f':ei==ci?'c':''}"></i></button>`).join('')}</div></div>`;
- h+=`<div class="wmeta">${dd}/${tot} serie · esercizi fatti ${nd}/${pl.length} · per la streak ne servono ${need}</div>`;
+ let h=`<div class="wt2">${ibk('closeL()','Torna a Oggi')}<div class="wtt"><span>${esc(W.day)}</span><b id="el">${fmt(Date.now()-W.t0)}</b></div><div class="wsg">${pl.map((x,ei)=>`<button onclick="W.ci=${ei};W.tm=null;W.sx=null;render()"${ssFirst(ei)!=null?' class="wss"':''} aria-label="Esercizio ${ei+1}: ${esc(x.e)}${W.f[ei]?', fatto':''}"${ei==ci?' aria-current="true"':''}><i class="${W.f[ei]||xSk(ei)?'f':ei==ci?'c':''}${W.jf===ei?' vfi':''}"></i></button>`).join('')}</div></div>`;
+ {let bm=W.ddp!=null&&W.ddp!=dd;W.ddp=dd;h+=`<div class="wmeta"><b${bm?' class="vbm"':''}>${dd}</b>/${tot} serie · esercizi fatti ${nd}/${pl.length} · per la streak ne servono ${need}</div>`}
  let p=ssPart(ci),skip=new Set([ci]);
  if(p){let A=p.first?ci:p.o,B=A+1;skip=new Set([A,B]);
   h+=`<div class="wss2"><i class="ssl" aria-hidden="true"></i><i class="ssd t" aria-hidden="true"></i><i class="ssd b" aria-hidden="true"></i><span class="ssp">SUPERSERIE</span>${wCard(A,{ss:'A',cur:ci==A})}${wCard(B,{ss:'B',cur:ci==B})}</div>`;
@@ -2070,7 +2144,7 @@ function vWork(){
   h+=W.sx===A||W.sx===B?sugBubble(W.sx):''}
  else h+=wCard(ci,{})+(W.sx===ci?sugBubble(ci):'')+(kind(pl[ci])=='min'?'':`<div class="stlg"><span><i class="stq str">R</i>Riscaldamento</span><span><i class="stq std">D</i>Drop set</span><span><i class="stq stc">C</i>Cedimento</span><span>Tocca il numero per cambiare tipo</span></div>`);
  let nx=pl.findIndex((y,k)=>k>ci&&!W.f[k]&&!xSk(k)&&!skip.has(k));if(nx<0)nx=pl.findIndex((y,k)=>!skip.has(k)&&!W.f[k]&&!xSk(k));
- h+=nx>=0?`<button class="nxt" onclick="W.ci=${nx};W.tm=null;W.sx=null;render()"><span><small>Dopo</small><b>${esc(pl[nx].e)}</b></span><em>${xs(pl[nx])}</em></button>`:`<div class="nxt"><span><small>Fine</small><b>${pl.every((y,k)=>W.f[k])?'Tutti gli esercizi sono salvati':'Ultimo esercizio'}</b></span><em>Tocca Termina</em></div>`;
+ h+=nx>=0?`<button class="nxt${W.jf!=null?' vgl':''}" onclick="W.ci=${nx};W.tm=null;W.sx=null;render()"><span><small>Dopo</small><b>${esc(pl[nx].e)}</b></span><em>${xs(pl[nx])}</em></button>`:`<div class="nxt"><span><small>Fine</small><b>${pl.every((y,k)=>W.f[k])?'Tutti gli esercizi sono salvati':'Ultimo esercizio'}</b></span><em>Tocca Termina</em></div>`;
  h+=`<div class="wrs"><span>Recupero</span>${[60,90,120,180].map(s=>`<button class="chip ${gRest()==s?'on':''}" onclick="T.d=${s};render()">${s}s</button>`).join('')}</div>`;
  h+=`<div style="height:24px"></div><div class="wbar"><button class="wab" onclick="cfm(this,abW,'Tocca ancora per annullare')">Annulla</button><button class="wtb" onclick="endW()">Termina</button></div>`;
  if(preNeed(ci))h+=preSheet(ci);
@@ -2184,7 +2258,7 @@ function swLater(ei){W.xm=null;if(ssPart(ei))return render();let n=W.pl.length,p
  let f=W.pl.findIndex((x,k)=>k>=ei&&!W.f[k]&&!xSk(k));W.ci=f<0?ei:f;sw();toast(tt('Lo fai alla fine','You’ll do it at the end'));render()}
 function swSkip(ei){W.xm=null;(W.sk=W.sk||{})[ei]=1;let f=W.pl.findIndex((x,k)=>k>ei&&!W.f[k]&&!xSk(k));if(f<0)f=W.pl.findIndex((x,k)=>!W.f[k]&&!xSk(k));if(f>=0)W.ci=f;sw();render()}
 function wCard(ei,o){if(xSk(ei)&&!o.ss)return skCard(ei);let x=W.pl[ei],a=W.d[ei],kd=kind(x),pv=lastOf(x.e),lk=W.f[ei],c=!!o.ss,g=lk?null:sugEff(ei),nxj=lk||(c&&!o.cur)?-1:a.findIndex(s=>!s.ok);
- let h=swSaved(ei)+`<div class="exc${SWIN==ei?' swin':''}${lk?' lk':''}${c?' exs2':''}${o.cur?' cur':''}"><div class="exh"><b>${esc(x.e)}</b>${c?`<span class="sstg${o.cur?' on':''}">${o.ss}${o.cur&&!lk?' · ora tocca a te':''}</span>`:`<span class="gch">${esc(x.g)}</span>`}${lk?'':xmBtn(ei)}</div>`+swInfo(ei);
+ let h=swSaved(ei)+`<div class="exc${SWIN==ei?' swin':''}${lk?' lk':''}${c?' exs2':''}${o.cur?' cur':''}${W.jf!=null&&!c?' vin':''}"><i class="exsh" aria-hidden="true"></i><div class="exh"><b>${esc(x.e)}</b>${c?`<span class="sstg${o.cur?' on':''}">${o.ss}${o.cur&&!lk?' · ora tocca a te':''}</span>`:`<span class="gch">${esc(x.g)}</span>`}${lk?'':xmBtn(ei)}</div>`+swInfo(ei);
  if(!c)h+=(x.nt?`<div class="mu" style="font-size:13px;margin-top:-4px">${esc(x.nt)}</div>`:'')+rankGoal(x)
   +(pv?`<div class="mu" style="font-size:12px">Ultima volta: ${pv.s.map(s=>kd=='s'?s.r+' s':kd=='min'?s.r+' min':kd=='nl'?s.r+' rip':(bwf(x.e)&&!s.k?'corpo':fw(s.k))+'×'+s.r).join(' · ')}</div>`:'')
   +`<div class="sg4 hd4"><span>Serie</span><span>${kd?'':bwf(x.e)?'+ '+(isLb()?'Lb':'Kg'):isLb()?'Lb':'Kg'}</span><span>${kd=='s'?'Secondi':kd=='min'?'Minuti':'Rip'}</span><span></span></div>`;
@@ -2490,10 +2564,10 @@ function seSave(){let u=S.u,f=SE;
    Pagina: card profilo, gruppi Allenamento / Notifiche (APK) / App, card Backup, Cancella dati, piè di pagina.
    Fogli (livelli): spf profilo, sgo obiettivi del giorno, snt notifiche (APK), sdl cancella dati, slg lingua, sbk backup della webapp, snw novità, slx note legali.
    Chiavi nuove in u: tn tono di Ghisa ('g' | 'c', di base 'g'), vb vibrazione (0 = spenta, di base accesa), lg lingua, un unità (Fase 4). */
-const IR_VER='1.9.5';
+const IR_VER='1.9.6';
 const irVer=()=>{try{return IS_APP&&IRN.appVersion?String(IRN.appVersion()):IR_VER}catch(e){return IR_VER}};
 /* novità della versione installata (le stesse righe di NOVITA.md): "Cosa c'è di nuovo" funziona anche senza internet */
-const REL_NOTES=['Now Bar sui Samsung: Rankora compare con il suo nome e non più come Gemini Intelligence. Per attivarla serve un interruttore delle Opzioni sviluppatore: l\'app ti guida passo passo.'];
+const REL_NOTES=["Allenamento in vetro: card e pulsanti con effetto vetro, sfondo con luci che si muovono e recupero in una pillola scura. Nuove animazioni per spunta, record, ultimi 3 secondi, \"Via!\" ed esercizio salvato."];
 const SSH=['sed','spf','sgo','snt','sdl','slg','sbk','snw','slx'];
 const SI={obiettivi:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12h.01',problemi:'M8.5 3.5l12 12-5 5-12-12zM6 11l7-7M11 18l7-7M10.5 10.5h.01M13.5 13.5h.01',health:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM7.5 12h2.5l1.5-2.5 2 4 1.5-1.5h1.5',notifiche:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',lingua:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z',suoni:'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',vibrazione:'M8 3h8v18H8zM4 8v8M20 8v8M11 18h2',animazione:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z',cancella:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',ok:'M5 12.5l4.5 4.5L19 7',down:'M12 3v12M7 10l5 5 5-5M5 20h14',restore:'M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4',folder:'M4 7h6l2 2h8v10H4z',arrow:'M12 11v5M9.5 13.5L12 16l2.5-2.5'};
 const sic=(d,c='#FFFFFF',z=18,w=2)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true" style="flex:none"><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -2763,7 +2837,7 @@ function endW(){
  W.dur=Date.now()-W.t0;W.sum=1;W.sa=1;Store.del('ir_w');setTimeout(abCheck,2500);if(topL()=='wk')LAY[LAY.length-1]='sum';else LAY.push('sum');window.scrollTo(0,0);render()}
 function fin(ei){
  let r=logEx(ei);if(!r)return toast('Spunta ✓ almeno una serie');W.la=Date.now();vib(20);
- stopT();let x=r.x,pre=r.pr?'Nuovo PR! ':'';
+ stopT();W.jf=ei;let x=r.x,pre=r.pr?'Nuovo PR! ':'';
  if(r.rg){let c=rk(x.g);toast(c.i>r.b&&dgI(c.i)>dgI(r.b)?(r.pr?'Nuovo PR!':'Esercizio salvato ✓'):pre+x.g+': '+(dg(c)<0?'ancora senza rank':gN(c)+' '+dgp(c)+'%'+(gNx(c)?' verso '+gNx(c):'')))}else toast(pre+'Esercizio salvato ✓');
  let n=W.pl.findIndex((y,k)=>k>ei&&!W.f[k]);if(n<0)n=W.pl.findIndex((y,k)=>!W.f[k]);if(n>=0)W.ci=n;sw();
  render()}
@@ -2941,9 +3015,10 @@ function confetti(n=44,cl){if(!LM())return;let c=document.createElement('div'),c
  c.innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${(i*37+Math.random()*20)%100}%;width:${6+(i%3)*2}px;background:${cols[i%6]};--x:${(Math.random()*160-80)|0}px;--r:${(Math.random()*720+200)|0}deg;animation-duration:${(1.8+Math.random()*1.2).toFixed(2)}s;animation-delay:${(Math.random()*.5).toFixed(2)}s"></i>`).join('');
  document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
 /* ✓ spuntata: spunta che si disegna + scatto + onda */
-function ckFx(b){b.classList.add('dw');b.insertAdjacentHTML('beforeend','<i class="rpl"></i><i class="rpl b"></i>');setTimeout(()=>{if(b.isConnected)b.querySelectorAll('.rpl').forEach(e=>e.remove())},1400)}
+function vSpk(b){if(!LM())return;b.querySelectorAll('.vsp').forEach(e=>e.remove());b.insertAdjacentHTML('beforeend','<i class="vsp" aria-hidden="true">'+[0,45,90,135,180,225,270,315].map(d=>`<span style="position:absolute;transform:rotate(${d}deg)"><i></i></span>`).join('')+'</i>');let r=b.closest('.sg4');if(r)r.querySelectorAll('input').forEach(e=>e.classList.add('vfl'));setTimeout(()=>{if(b.isConnected)b.querySelectorAll('.vsp').forEach(e=>e.remove())},900)}
+function ckFx(b){b.classList.add('dw');vSpk(b);b.insertAdjacentHTML('beforeend','<i class="rpl"></i><i class="rpl b"></i>');setTimeout(()=>{if(b.isConnected)b.querySelectorAll('.rpl').forEach(e=>e.remove())},1400)}
 /* record: trofeo con scintille e bagliore oro, poi "+X kg" / "NUOVO PR" che sale */
-function trophy(b,dk){b.classList.add('tr');
+function trophy(b,dk){b.classList.add('tr');setTimeout(()=>{if(b.isConnected)vSpk(b)},0);
  b.innerHTML=`<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v3M9 16h6v4H9z" fill="none" stroke="#4A2F04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
   +Array.from({length:12},(_,k)=>`<i class="spk" style="--a:${k*30}deg;background:${['#FFE48A','#F2C14E','#FFFFFF','#C98A1E'][k%4]};animation-delay:${(k%3)*.12}s"></i>`).join('');
  let r=b.closest('.sg4');if(r){r.insertAdjacentHTML('beforeend',(dk>0?`<span class="flt">+${KG(dk)}</span>`:'')+`<span class="flt pr"${dk>0?' style="animation-delay:.5s"':''}>NUOVO PR</span>`);setTimeout(()=>r.querySelectorAll('.flt').forEach(e=>e.remove()),2900)}
@@ -2977,10 +3052,10 @@ function lpDown(ev,di){if(ev.target.closest('button,input,select,.swr,.exed'))re
 function dupDay(di){let ks=Object.keys(S.plan),d=ks[di],n=d+' (copia)',k=2;while(S.plan[n])n=d+' (copia '+(k++)+')';let np={};ks.forEach(x=>{np[x]=S.plan[x];if(x==d)np[n]=JSON.parse(JSON.stringify(S.plan[d]))});S.plan=np;save();LPD=null;toast('Giorno duplicato');render()}
 const lpMenu=di=>`<div class="lpb" onclick="LPD=null;render()"></div><div class="lpm" role="menu"><button role="menuitem" onclick="LPD=null;RD=${di};render()">Modifica nome</button><button role="menuitem" onclick="dupDay(${di})">Duplica</button><button role="menuitem" class="red" onclick="cfm(this,()=>{LPD=null;delDay(${di})},'Tocca ancora: elimina')">Elimina</button></div>`;
 /* recupero: ultimi 3 secondi rossi che pulsano (+ vibrazione a 3, 2, 1) */
-function rest(n,end,add){setTimeout(()=>lsSync(),0);clearInterval(T.iv);T.t=n||gRest();T.end=end||Date.now()+T.t*1000;T.tot=add?(T.tot||T.t)+15:Math.max(1,Math.ceil((T.end-Date.now())/1000));Store.set('ir_t',T.end);let tm=$('#tm');$('#tml').textContent=LANG=='en'?'Rest':'Recupero';tm.querySelectorAll('.tmb')[1].textContent=LANG=='en'?'Skip':'Salta';tm.style.display='flex';tm.classList.remove('last');let lt=-1;
+function rest(n,end,add){setTimeout(()=>lsSync(),0);clearInterval(T.iv);T.t=n||gRest();T.end=end||Date.now()+T.t*1000;T.tot=add?(T.tot||T.t)+15:Math.max(1,Math.ceil((T.end-Date.now())/1000));Store.set('ir_t',T.end);let tm=$('#tm');$('#tml').textContent=LANG=='en'?'Rest':'Recupero';tm.querySelectorAll('.tmb')[1].textContent=LANG=='en'?'Skip':'Salta';clearTimeout(T.ho);let sh=tm.style.display!='flex'||tm.classList.contains('dn');tm.classList.remove('last','go','dn');tm.style.display='flex';if(sh){tm.classList.remove('up');void tm.offsetWidth;tm.classList.add('up')}let lt=-1;
  let u=()=>{T.t=Math.max(0,Math.ceil((T.end-Date.now())/1000));$('#tt').textContent=Math.floor(T.t/60)+':'+String(T.t%60).padStart(2,'0');let g=$('#trg');if(g)g.setAttribute('stroke-dasharray',(603*Math.min(1,T.t/T.tot)).toFixed(1)+' 603');
   let l=T.t>0&&T.t<=3;tm.classList.toggle('last',l);if(l&&T.t!=lt){lt=T.t;vib(35);tm.classList.remove('bt');void tm.offsetWidth;tm.classList.add('bt')}return T.t};u();
- T.iv=setInterval(()=>{if(u()<=0){tm.classList.remove('last','bt');stopT();beep();vib([200,100,200]);toast('Recupero finito! Prossima serie 💪')}},250)}
+ T.iv=setInterval(()=>{if(u()<=0){tm.classList.remove('last','bt');beep();vib([200,100,200]);if(LM()){clearInterval(T.iv);$('#tt').textContent=LANG=='en'?'Go!':'Via!';tm.classList.add('go');T.ho=setTimeout(()=>stopT(),900)}else{stopT();toast('Recupero finito! Prossima serie 💪')}}},250)}
 
 /* ===== FASE 8 — GHISA NELL'APP ===== */
 /* umore di Ghisa nella riga streak di Oggi */
@@ -3364,7 +3439,7 @@ Object.assign(TX.en,{'Widget più nitidi su tutte le misure.':'Sharper widgets a
 Object.assign(TX.en,{'Cambia esercizio durante l\'allenamento: tocca ⋯ sulla card per sceglierne un altro (solo per oggi o anche nella scheda), farlo più tardi o saltarlo per oggi.':'Swap exercises mid-workout: tap ⋯ on the card to pick another one (today only or in your plan too), do it later or skip it for today.'});
 Object.assign(TX.en,{'Now Bar più affidabile sui Samsung: la serie in corso può comparire sulla schermata di blocco anche dove prima restava tra le notifiche.':'More reliable Now Bar on Samsung: your current set can show on the lock screen even where it used to stay among notifications.','Effetti della Now Bar più puliti: spunta verde o coppa del record e \"Via!\" a fine recupero, senza scatti.':'Cleaner Now Bar effects: a green check or a record trophy, and "Go!" when your rest ends, with no stutter.'});
 Object.assign(TX.en,{'Il menu ⋯ e il foglio Cambia esercizio ora entrano ed escono in modo più morbido; il foglio si chiude anche trascinandolo giù.':'The ⋯ menu and Swap exercise sheet now open and close more smoothly; you can also drag the sheet down to close it.','Corretto: in allenamento la conferma di Annulla usciva dal pulsante su schermi stretti.':'Fixed: during a workout, the Cancel confirmation text spilled out of its button on narrow screens.'});
-Object.assign(TX.en,{'Now Bar sui Samsung: Rankora compare con il suo nome e non più come Gemini Intelligence. Per attivarla serve un interruttore delle Opzioni sviluppatore: l\'app ti guida passo passo.':'Now Bar on Samsung: Rankora shows with its own name, no longer as Gemini Intelligence. It needs one switch in Developer options: the app walks you through it.'});
+Object.assign(TX.en,{"Allenamento in vetro: card e pulsanti con effetto vetro, sfondo con luci che si muovono e recupero in una pillola scura. Nuove animazioni per spunta, record, ultimi 3 secondi, \"Via!\" ed esercizio salvato.":"Glass workout: glass cards and buttons, a background with moving lights and rest in a dark pill. New animations for checks, records, the last 3 seconds, \"Go!\" and saved exercises.",'Now Bar sui Samsung: Rankora compare con il suo nome e non più come Gemini Intelligence. Per attivarla serve un interruttore delle Opzioni sviluppatore: l\'app ti guida passo passo.':'Now Bar on Samsung: Rankora shows with its own name, no longer as Gemini Intelligence. It needs one switch in Developer options: the app walks you through it.'});
 Object.assign(TX.en,{'Nuova chat':'New chat'});
 Object.assign(TX.en,{'come attivarla':'how to turn it on','Now Bar (schermata di blocco)':'Now Bar (lock screen)','attiva':'on','da attivare':'turn on','La notifica dell\'allenamento può comparire nella Now Bar della schermata di blocco: Rankora ti porta all\'interruttore Aggiornamenti live la prima volta.':'The workout notification can appear in the lock screen Now Bar: the first time, Rankora takes you to the Live updates switch.','Il timer del recupero non si sovrappone più al titolo.':'The rest timer no longer overlaps the title.','Effetti nella Now Bar: coriandoli e spunta verde dopo una serie, coppa per un nuovo record, conto 3, 2, 1 a fine recupero.':'Now Bar effects: confetti and a green check after each set, a trophy for a new record, a 3, 2, 1 countdown at the end of your rest.','Coriandoli verdi quando completi una serie.':'Green confetti when you complete a set.'});
 Object.assign(TX.en,{'Serie dalla schermata di blocco':'Sets from the lock screen','Segna le serie dalla schermata di blocco: durante l\'allenamento una notifica mostra esercizio, serie, peso e ripetizioni, con Serie fatta e peso ±2,5 kg senza sbloccare.':'Log sets from the lock screen: during a workout a notification shows exercise, set, weight and reps, with Set done and weight ±2.5 kg without unlocking.','Il recupero scende da solo nella notifica, con +15 s, Salta recupero e Fine.':'Your rest counts down in the notification, with +15 s, Skip rest and Finish.','Su Android 16 compare come aggiornamento live, dove il telefono lo supporta. Si spegne in Impostazioni.':'On Android 16 it shows as a live update, where the phone supports it. You can turn it off in Settings.'});

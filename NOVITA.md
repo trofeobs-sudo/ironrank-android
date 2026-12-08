@@ -1,3 +1,9 @@
+Rankora 1.9.6
+- Allenamento in corso in vetro (tavole AllenamentoVetro ed EffettiAllenamento): stesso layout, card/campi/pulsanti con vetro leggero, sfondo #07080B con 3 aloni che si muovono, riflesso che passa sulla card, barra Annulla/Termina in vetro.
+- Pillola del recupero in vetro scuro (non più bianca): sale ed esce con un'animazione, ultimi 3 s in rosso che pulsano, "Via!" verde a fine recupero.
+- Spunta: scintille (oro per il record), campi kg/rip che si illuminano, prossima spunta che respira, contatore serie che pulsa. Esercizio salvato: trattino in alto che si riempie, card nuova che entra, "Dopo" che si illumina.
+- Tutto si spegne con "Riduci animazioni" del telefono o con gli effetti spenti in Impostazioni.
+
 Rankora 1.9.5
 - Now Bar sui Samsung: tolta la chiave "automation" della 1.9.4, che su One UI 8.5 faceva comparire la pillola come "Gemini Intelligence" (strada di Gemini, non dell'app).
 - Ora la serie compare nella Now Bar con il nome Rankora dopo aver attivato Opzioni sviluppatore › "Notifiche live per tutte le app": al primo allenamento (e in Impostazioni › Allenamento › Now Bar) Rankora mostra i passi e apre la pagina giusta.

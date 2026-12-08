@@ -2,7 +2,7 @@
 
 Riferimento unico su com'è fatta l'app oggi. **Si aggiorna a ogni versione** (anche se non pubblicata): versione, novità, dati, esercizi. Più dettagli storici in `stato-progetto.md`, `app-android.md`, `backlog.md` e nei `versione-X.Y.Z.md`.
 
-Aggiornato: 8 dicembre 2026 · ultima pubblicata **1.9.5** (main).
+Aggiornato: 8 dicembre 2026 · ultima pubblicata **1.9.6** (main).
 
 **Nome:** dal 5 dic 2026 l'app si chiama **Rankora** (testi, nome sul telefono, widget, notifiche, condivisione). Restano col vecchio nome, apposta, le parti tecniche: ID `com.ironrank.app`, repo `ironrank-android`, chiave di firma, chiavi dei dati salvati (`ir`, `ir_*`), `window.IronRankNative`, cartella e nomi dei backup (`Download/IronRank`, `ironrank-backup-…`, `app:'IronRank'` nel file), così i dati e i backup vecchi continuano a funzionare. Le foto salvate vanno ora in `Immagini/Rankora`.
 
@@ -34,6 +34,7 @@ Aggiornato: 8 dicembre 2026 · ultima pubblicata **1.9.5** (main).
 | 1.9.3 | cambio esercizio in allenamento: xmBtn/swOpen/swSheet/swApply/swUndo/swLater/swSkip; W.sw (per Annulla, log parziale del vecchio esercizio), W.sk (saltato per oggi, escluso da tot streak in recSes), layer "swp" | pubblicata (1.9.3) |
 | 1.9.4 | Now Bar Samsung: extra "android.ongoingActivityNoti.automation"=true (salta la lista di One UI); effetti ridotti a un fotogramma (spunta/coppa), "Via!" all'allarme di fine recupero; tolti coriandoli a fotogrammi, tracker e 3-2-1 | pubblicata |
 | 1.9.5 | tolta "ongoingActivityNoti.automation" (su One UI 8.5 = Gemini intelligence); guida nbHelp() verso Opzioni sviluppatore › Notifiche live per tutte le app (IRNative.lsSam/lsDevOpen, Store ir_lls) | pubblicata 8 dic |
+| 1.9.6 | allenamento in vetro: #wamb (aloni), body.wkv, .exsh (riflesso), #tm vetro scuro con .up/.dn/.go ("Via!"), vSpk() scintille + campi .vfl, .ck.nx che respira, .wmeta b.vbm, W.jf (trattino .vfi, card .vin, Dopo .vgl); animazioni solo con body.lm | pubblicata 8 dic |
 | 1.8.x | altre lingue | da fare |
 
 ## Schermate
