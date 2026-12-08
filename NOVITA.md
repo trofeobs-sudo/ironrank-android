@@ -1,3 +1,7 @@
+Rankora 1.9.7 (sul ramo, NON pubblicata)
+- Scheda: il tasto rosso del cestino (scorrendo la riga) era più alto della riga e la tagliava. Causa: le classi .swc/.swr del foglio Cambia esercizio (1.9.3) coprivano quelle delle righe della Scheda; ora il foglio usa .xwr e la regola .swc vecchia è tolta.
+- Nomi degli esercizi: tolti i numeri dell'elenco incollato ("4. Pectoral machine" → "Pectoral machine") anche quando sono separati da virgole; le schede e lo storico già salvati vengono puliti all'apertura.
+
 Rankora 1.9.6
 - Allenamento in corso in vetro (tavole AllenamentoVetro ed EffettiAllenamento): stesso layout, card/campi/pulsanti con vetro leggero, sfondo #07080B con 3 aloni che si muovono, riflesso che passa sulla card, barra Annulla/Termina in vetro.
 - Pillola del recupero in vetro scuro (non più bianca): sale ed esce con un'animazione, ultimi 3 s in rosso che pulsano, "Via!" verde a fine recupero.
