@@ -1,6 +1,8 @@
 Rankora 1.9.4
 - Now Bar sui Samsung (Galaxy A57, One UI 8.5): la notifica dell'allenamento aggiunge la chiave Samsung che permette alle app di terzi di comparire come notifica live nella Now Bar e sulla schermata di blocco.
 - Effetti della Now Bar semplificati (andavano a scatti e si sovrapponevano): dopo una serie un solo cambio con spunta verde e "✓ Fatta" (coppa e "PR" per un record), segmenti delle serie fatte verdi, "Via!" con vibrazione a fine recupero. Tolti coriandoli a fotogrammi, manubrio che corre e conto 3-2-1.
+- Menu ⋯ e foglio Cambia esercizio più morbidi; il foglio si chiude anche trascinandolo giù.
+- Corretto: la conferma di Annulla in allenamento usciva dal pulsante su schermi stretti.
 
 Rankora 1.9.3
 - Cambio esercizio in allenamento (tavola CambioMenu/Scegli/Scrivi/Fatto): tasto ⋯ sulla card con Cambia esercizio, Fallo più tardi (in fondo alla lista) e Salta per oggi (non conta per la streak).
