@@ -2,7 +2,7 @@
 
 Riferimento unico su com'è fatta l'app oggi. **Si aggiorna a ogni versione** (anche se non pubblicata): versione, novità, dati, esercizi. Più dettagli storici in `stato-progetto.md`, `app-android.md`, `backlog.md` e nei `versione-X.Y.Z.md`.
 
-Aggiornato: 5 dicembre 2026 · ultima pubblicata **1.9.4** (main).
+Aggiornato: 8 dicembre 2026 · ultima pubblicata **1.9.5** (main).
 
 **Nome:** dal 5 dic 2026 l'app si chiama **Rankora** (testi, nome sul telefono, widget, notifiche, condivisione). Restano col vecchio nome, apposta, le parti tecniche: ID `com.ironrank.app`, repo `ironrank-android`, chiave di firma, chiavi dei dati salvati (`ir`, `ir_*`), `window.IronRankNative`, cartella e nomi dei backup (`Download/IronRank`, `ironrank-backup-…`, `app:'IronRank'` nel file), così i dati e i backup vecchi continuano a funzionare. Le foto salvate vanno ora in `Immagini/Rankora`.
 
@@ -33,7 +33,7 @@ Aggiornato: 5 dicembre 2026 · ultima pubblicata **1.9.4** (main).
 | 1.9.2 | calibrazione rank: bicipiti F 0,59→0,65; muscoli secondari (`SEC`, `secOf`, `scG`: quota del rank dell'esercizio a un altro gruppo, anche per il recupero se ≥0,6); valori sicuri in `sc` (`nv`, `bwU`, `KMAX` 700 kg, `RMAX` 999 rip, serie oltre `RTOP` 3,5× intermedio ignorate); `EXF` corretti: dip alla macchina (b 0, e 0,385), squat bulgaro manubri (e 4, x 0,82), affondi camminati 4,12, shoulder press macchina (0,85, x 0,55), military seduto 0,9, panca inclinata manubri 2,55, leg curl sdraiato 1,8, chest press x 0,5, pectoral x 0,55; secondo giro: curl manubri/alternato 1,9, martello 1,85, alzate laterali 2,8 (x 0,54), calf in piedi x 0,75, curl ai cavi x 0,6, military seduto e shoulder press macchina x 0,55. 2.262 test ok su 2.269. Report: /mnt/project-files/claude/calibrazione/ | ramo claude/project-thread-6whjx2, non pubblicata |
 | 1.9.3 | cambio esercizio in allenamento: xmBtn/swOpen/swSheet/swApply/swUndo/swLater/swSkip; W.sw (per Annulla, log parziale del vecchio esercizio), W.sk (saltato per oggi, escluso da tot streak in recSes), layer "swp" | pubblicata (1.9.3) |
 | 1.9.4 | Now Bar Samsung: extra "android.ongoingActivityNoti.automation"=true (salta la lista di One UI); effetti ridotti a un fotogramma (spunta/coppa), "Via!" all'allarme di fine recupero; tolti coriandoli a fotogrammi, tracker e 3-2-1 | pubblicata |
-| 1.9.5 | tolta "ongoingActivityNoti.automation" (su One UI 8.5 = Gemini intelligence); guida nbHelp() verso Opzioni sviluppatore › Notifiche live per tutte le app (IRNative.lsSam/lsDevOpen, Store ir_lls) | non pubblicata |
+| 1.9.5 | tolta "ongoingActivityNoti.automation" (su One UI 8.5 = Gemini intelligence); guida nbHelp() verso Opzioni sviluppatore › Notifiche live per tutte le app (IRNative.lsSam/lsDevOpen, Store ir_lls) | pubblicata 8 dic |
 | 1.8.x | altre lingue | da fare |
 
 ## Schermate
