@@ -1,3 +1,8 @@
+Rankora 1.9.3
+- Cambio esercizio in allenamento (tavola CambioMenu/Scegli/Scrivi/Fatto): tasto ⋯ sulla card con Cambia esercizio, Fallo più tardi (in fondo alla lista) e Salta per oggi (non conta per la streak).
+- Cambia esercizio: ricerca, filtro stesso muscolo / tutti i muscoli, badge del livello raggiunto con quell'esercizio, ultima volta e attrezzo; nome scritto a mano con scelta del muscolo; interruttore "Cambia anche nella scheda" spento di base.
+- Le serie già spuntate restano salvate sul vecchio esercizio; le mancanti passano al nuovo col suo peso consigliato. "Al posto di X · solo oggi" con Annulla (toglie anche il salvataggio parziale).
+
 Rankora 1.9.2
 - Rank ricalibrati con 2.269 test su carichi reali (Strength Level): bicipiti più difficili (curl con bilanciere e cavi +10%, manubri un po' meno), alzate laterali più giuste, dip alla macchina corretta (contava il peso corporeo e regalava Campione), squat bulgaro con manubri, panca inclinata manubri, military seduto, shoulder press macchina e leg curl sdraiato riallineati; chest press, pectoral e shoulder press macchina più giuste per le donne.
 - Muscoli secondari: gli esercizi composti contano anche per i muscoli che aiutano, con una quota (leg press e squat → glutei ×0,7; stacco → femorali e glutei; panca → tricipiti e spalle; trazioni e lat → bicipiti; rematori → dorsali). Anche il recupero dei glutei parte dopo la leg press.
