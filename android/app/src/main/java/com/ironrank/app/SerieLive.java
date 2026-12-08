@@ -275,8 +275,6 @@ public class SerieLive extends BroadcastReceiver {
                 }
             }
             ps.setProgress(fx != null && fx.prog >= 0 ? fx.prog : done * 3);
-            // "corre": il manubrio avanza sulla barra a ogni serie
-            ps.setProgressTrackerIcon(androidx.core.graphics.drawable.IconCompat.createWithResource(c, R.drawable.ic_stat_ironrank));
             b.setStyle(ps);
             if (resting) {
                 // il tempo che scende sta nel chip / Now Bar; nel pannello Samsung lo attacca al titolo: "Recupero · 1:21"
@@ -287,7 +285,7 @@ public class SerieLive extends BroadcastReceiver {
                         .addAction(0, L.t("Salta recupero"), act(c, A_SR, 5))
                         .addAction(0, L.t("Fine"), open(c, A_FINE, 2));
                 chip = null;
-                scheduleAlarm(c, re - 3000);
+                scheduleAlarm(c, re);
             } else {
                 b.setContentTitle(name + " · " + setLabel(x, p[1]))
                         .setContentText(what(o, x, s))
@@ -313,6 +311,9 @@ public class SerieLive extends BroadcastReceiver {
         if (chip != null) b.setShortCriticalText(chip);
         Bundle ex2 = new Bundle();
         ex2.putBoolean("android.requestPromotedOngoing", true);
+        // 1.9.4: One UI tiene le Live Update delle app di terzi dietro una lista; questa chiave (letta da
+        // isAutomation() di Samsung) la salta, senza permessi speciali. NON mettere "android.ongoingActivityNoti.style".
+        ex2.putBoolean("android.ongoingActivityNoti.automation", true);
         b.addExtras(ex2);
         android.app.Notification n = b.build();
         if (alert) vibrate(c, new long[]{0, 200, 100, 200});
@@ -404,28 +405,22 @@ public class SerieLive extends BroadcastReceiver {
         final String chip = record ? "PR" : L.t("✓ Fatta");
         final int col = record ? GOLD : GREEN;
         vibrate(c, record ? new long[]{0, 40, 60, 40, 60, 120} : lastOfEx ? new long[]{0, 40, 70, 60} : new long[]{0, 40});
-        long[] at = {0, 300, 600, 900, 1200, 2100};
-        for (int k = 0; k < at.length; k++) {
-            final int f = k;
-            h.postDelayed(() -> {
-                if (my != seq) { if (f == at.length - 1 && pr != null) pr.finish(); return; }
-                JSONObject o = state(c);
-                if (o == null) { if (f == at.length - 1 && pr != null) pr.finish(); return; }
-                if (f == at.length - 1) {
-                    post(c, o, false);
-                    if (pr != null) pr.finish();
-                    return;
-                }
-                Fx fx = new Fx();
-                fx.title = title;
-                fx.chip = chip;
-                fx.color = col;
-                fx.segFill = Math.min(3, f + 1);
-                fx.prog = Math.max(0, done3 - 3 + Math.min(3, f + 1));
-                fx.icon = f < 4 ? confettiBmp(f, record) : (record ? trophyBmp() : checkBmp());
-                post(c, o, false, fx);
-            }, at[k]);
-        }
+        // 1.9.4: un solo fotogramma (gli aggiornamenti rapidi andavano a scatti sul Galaxy A57)
+        h.post(() -> {
+            JSONObject o = state(c);
+            if (my != seq || o == null) return;
+            Fx fx = new Fx();
+            fx.title = title;
+            fx.chip = chip;
+            fx.color = col;
+            fx.icon = record ? trophyBmp() : checkBmp();
+            post(c, o, false, fx);
+        });
+        h.postDelayed(() -> {
+            JSONObject o = state(c);
+            if (my == seq && o != null) post(c, o, false);
+            if (pr != null) pr.finish();
+        }, 1800);
     }
 
     private static int doneSets(JSONObject o) {
@@ -441,52 +436,28 @@ public class SerieLive extends BroadcastReceiver {
         return d;
     }
 
-    /** "conto": negli ultimi 3 s del recupero il chip fa 3, 2, 1, poi "Via!" e torna la serie. */
+    /** Fine recupero: chip verde "Via!" con vibrazione, poi torna la serie (1.9.4: niente più 3-2-1 a scatti). */
     static void countdown(Context c, BroadcastReceiver.PendingResult pr) {
         final int my = ++seq;
         final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
-        JSONObject o0 = state(c);
-        if (o0 == null) { if (pr != null) pr.finish(); return; }
-        final long re = o0.optLong("re", 0);
-        long now = System.currentTimeMillis();
-        if (re <= 0) { if (pr != null) pr.finish(); return; }
-        String[] lab = {"3", "2", "1"};
-        for (int k = 0; k < 3; k++) {
-            final String t = lab[k];
-            long d = re - (3 - k) * 1000L - now;
-            if (d < -300) continue;
-            h.postDelayed(() -> {
-                if (my != seq) return;
-                JSONObject o = state(c);
-                if (o == null || o.optLong("re", 0) != re) return;
-                Fx fx = new Fx();
-                fx.chip = t;
-                fx.color = GREEN;
-                post(c, o, false, fx);
-                vibrate(c, new long[]{0, 25});
-            }, Math.max(0, d));
-        }
+        JSONObject o = state(c);
+        if (o == null || o.optLong("re", 0) <= 0) { if (pr != null) pr.finish(); return; }
+        try {
+            o.put("re", 0);
+            save(c, o);
+            queue(c, new JSONObject().put("a", "rest").put("end", 0));
+        } catch (Exception ignored) { }
+        Fx fx = new Fx();
+        fx.chip = L.t("Via!");
+        fx.color = GREEN;
+        post(c, o, false, fx);
+        vibrate(c, new long[]{0, 200, 100, 200});
+        pull();
         h.postDelayed(() -> {
-            JSONObject o = state(c);
-            if (my == seq && o != null && o.optLong("re", 0) == re) {
-                try {
-                    o.put("re", 0);
-                    save(c, o);
-                    queue(c, new JSONObject().put("a", "rest").put("end", 0));
-                } catch (Exception ignored) { }
-                Fx fx = new Fx();
-                fx.chip = L.t("Via!");
-                fx.color = GREEN;
-                post(c, o, false, fx);
-                vibrate(c, new long[]{0, 200, 100, 200});
-                pull();
-            }
-        }, Math.max(0, re - now));
-        h.postDelayed(() -> {
-            JSONObject o = state(c);
-            if (my == seq && o != null) post(c, o, false);
+            JSONObject o2 = state(c);
+            if (my == seq && o2 != null) post(c, o2, false);
             if (pr != null) pr.finish();
-        }, Math.max(0, re - now) + 1200);
+        }, 1500);
     }
 
     static void pull() {
