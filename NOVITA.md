@@ -1,3 +1,7 @@
+Rankora 1.9.5
+- Now Bar sui Samsung: tolta la chiave "automation" della 1.9.4, che su One UI 8.5 faceva comparire la pillola come "Gemini Intelligence" (strada di Gemini, non dell'app).
+- Ora la serie compare nella Now Bar con il nome Rankora dopo aver attivato Opzioni sviluppatore › "Notifiche live per tutte le app": al primo allenamento (e in Impostazioni › Allenamento › Now Bar) Rankora mostra i passi e apre la pagina giusta.
+
 Rankora 1.9.4
 - Now Bar sui Samsung (Galaxy A57, One UI 8.5): la notifica dell'allenamento aggiunge la chiave Samsung che permette alle app di terzi di comparire come notifica live nella Now Bar e sulla schermata di blocco.
 - Effetti della Now Bar semplificati (andavano a scatti e si sovrapponevano): dopo una serie un solo cambio con spunta verde e "✓ Fatta" (coppa e "PR" per un record), segmenti delle serie fatte verdi, "Via!" con vibrazione a fine recupero. Tolti coriandoli a fotogrammi, manubrio che corre e conto 3-2-1.

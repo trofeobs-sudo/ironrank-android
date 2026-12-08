@@ -174,6 +174,29 @@ public class SerieLive extends BroadcastReceiver {
         }
     }
 
+    static boolean samsung() {
+        return "samsung".equalsIgnoreCase(Build.MANUFACTURER);
+    }
+
+    /** Opzioni sviluppatore (sui Samsung c'è "Notifiche live per tutte le app"); se sono spente, Info sul telefono. */
+    static void openDev(Context c) {
+        boolean on = false;
+        try {
+            on = android.provider.Settings.Global.getInt(c.getContentResolver(), android.provider.Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1;
+        } catch (Exception ignored) { }
+        Intent i = new Intent(on ? android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS : android.provider.Settings.ACTION_DEVICE_INFO_SETTINGS);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try { c.startActivity(i); } catch (Exception e) { openLive(c); }
+    }
+
+    static boolean devOn(Context c) {
+        try {
+            return android.provider.Settings.Global.getInt(c.getContentResolver(), android.provider.Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     static void openLive(Context c) {
         Intent i = new Intent(Build.VERSION.SDK_INT >= 36 ? "android.settings.APP_NOTIFICATION_PROMOTION_SETTINGS" : android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS);
         i.putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, c.getPackageName());
@@ -311,9 +334,8 @@ public class SerieLive extends BroadcastReceiver {
         if (chip != null) b.setShortCriticalText(chip);
         Bundle ex2 = new Bundle();
         ex2.putBoolean("android.requestPromotedOngoing", true);
-        // 1.9.4: One UI tiene le Live Update delle app di terzi dietro una lista; questa chiave (letta da
-        // isAutomation() di Samsung) la salta, senza permessi speciali. NON mettere "android.ongoingActivityNoti.style".
-        ex2.putBoolean("android.ongoingActivityNoti.automation", true);
+        // 1.9.5: NIENTE "android.ongoingActivityNoti.automation": su One UI 8.5 è la strada di Gemini e la pillola
+        // compariva come "Gemini intelligence". Sui Samsung serve Opzioni sviluppatore › "Notifiche live per tutte le app".
         b.addExtras(ex2);
         android.app.Notification n = b.build();
         if (alert) vibrate(c, new long[]{0, 200, 100, 200});
