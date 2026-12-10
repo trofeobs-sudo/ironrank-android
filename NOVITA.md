@@ -1,4 +1,6 @@
-Rankora 1.9.7 (sul ramo, NON pubblicata)
+Rankora 1.9.7
+- Feedback a fine allenamento (design feedback-allenamento, versione B): sotto il box della streak Ghisa chiede "Com'è andato l'allenamento?" con Bene / Discreto / Male; cambiano faccia e frase di Ghisa; con Male chip facoltativi (Stanchezza, Dormito poco, Dolore, Poco tempo, Carichi pesanti, Testa altrove). È SOLO UN APPUNTO: salvato sulla seduta (S.ses[].fb, .fc) e mostrato nel calendario, non cambia i pesi suggeriti. Tradotto in inglese.
+- Aggiornamento durante l'allenamento: ir_w e ir_t si scrivono subito su disco (commit), il foglio automatico dell'aggiornamento aspetta la fine dell'allenamento, prima di scaricare si salva lo stato; al riavvio l'allenamento si riapre con il recupero e la Now Bar.
 - Scheda: il tasto rosso del cestino (scorrendo la riga) era più alto della riga e la tagliava. Causa: le classi .swc/.swr del foglio Cambia esercizio (1.9.3) coprivano quelle delle righe della Scheda; ora il foglio usa .xwr e la regola .swc vecchia è tolta.
 - Nomi degli esercizi: tolti i numeri dell'elenco incollato ("4. Pectoral machine" → "Pectoral machine") anche quando sono separati da virgole; le schede e lo storico già salvati vengono puliti all'apertura.
 

@@ -304,6 +304,9 @@ public class IRNativePlugin extends Plugin {
 
         @JavascriptInterface
         public boolean set(String key, String value) {
+            // 1.9.7: l'allenamento in corso (ir_w) e il recupero (ir_t) si scrivono subito su disco,
+            // così sopravvivono anche se un aggiornamento dell'app chiude il processo.
+            if ("ir_w".equals(key) || "ir_t".equals(key)) return prefs.edit().putString(key, value).commit();
             prefs.edit().putString(key, value).apply();
             return true;
         }
