@@ -3058,7 +3058,7 @@ function amNew(){if(!(AM.fr||[]).length){AMS='inv';return render()}AMX.nw={k:'vo
 function amPick(id){let m=AMX.nw.m;if(m.includes(id))m.splice(m.indexOf(id),1);else m.push(id);render()}
 /* ---- server ---- */
 async function amF(path,body,auth=1){if(auth&&AM.acc&&AM.acc.exp<Date.now()+60000)await amRefresh();
- let r=await fetch(AMSB.url+path,{method:'POST',headers:{apikey:AMSB.key,'Content-Type':'application/json',Authorization:'Bearer '+(auth&&AM.acc?AM.acc.tok:AMSB.key)},body:JSON.stringify(body||{})});
+ let hd={apikey:AMSB.key,'Content-Type':'application/json'};if(auth&&AM.acc)hd.Authorization='Bearer '+AM.acc.tok;else if(!/^sb_/.test(AMSB.key))hd.Authorization='Bearer '+AMSB.key;let r=await fetch(AMSB.url+path,{method:'POST',headers:hd,body:JSON.stringify(body||{})});
  let t=await r.text(),j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw Object.assign(new Error((j&&(j.msg||j.message||j.error_description))||r.status),{st:r.status});return j}
 const amAcc=j=>{AM.acc={id:j.user&&j.user.id,tok:j.access_token,ref:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};amSave()};
 async function amRefresh(){try{let j=await amF('/auth/v1/token?grant_type=refresh_token',{refresh_token:AM.acc.ref},0);amAcc(j)}catch(e){if(e.st==400||e.st==401){AM.acc=null;amSave()}throw e}}
