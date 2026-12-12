@@ -3039,10 +3039,11 @@ function amInvTxt(){let c=amCodeF(AM.me&&AM.me.code);return (LANG=='en'?'Train w
 function amCopy(){let t=amCodeF(AM.me&&AM.me.code);try{navigator.clipboard.writeText(t).then(()=>toast('Codice copiato ✓'),()=>toast(t))}catch(e){toast(t)}}
 function amShare(){let t=amInvTxt();if(IRN&&IRN.shareText&&IRN.shareText(t))return;try{if(navigator.share)return navigator.share({text:t}).catch(()=>{})}catch(e){}amCopy()}
 /* ---- fogli ---- */
+function amPv(){let p=AMX.peek;return (p?`<div class="amc" style="display:flex;align-items:center;gap:12px;background:#16191E;border-color:#262B32">${amAV(p,44)}<div><div style="font-size:15px;font-weight:800">${esc(p.n)}</div><div class="sb" style="font-size:12px;color:var(--mu);font-weight:600;display:flex;align-items:center;gap:6px;margin-top:2px">${amBdg((p.snap||{}).r,16)}<span>${(p.snap||{}).r>=0?GRN[(p.snap||{}).r]:''}</span><span style="white-space:nowrap">· ${(p.snap||{}).n||0} allenamenti</span></div></div><button class="amfz on" style="margin-left:auto" onclick="amAdd()">${amI(AMI.plus,16,'#000',2.4)}Aggiungi</button></div>`:AMX.pk==2?`<div class="amnote" style="margin:-4px 0 12px">Nessuno con questo codice</div>`:'')}
 function amSheet(){if(!AMS)return '';let h='';
  if(AMS=='inv'){let p=AMX.peek;h=`<h3>Aggiungi un amico</h3><div class="sub">Scrivi il suo codice o mandagli il tuo.</div>`
   +`<input id="amcd" class="amfld amin" maxlength="7" autocomplete="off" autocapitalize="characters" placeholder="ABC 123" aria-label="Codice dell'amico" value="${esc(AMX.cd||'')}" oninput="AMX.cd=this.value;amPeek()">`
-  +(p?`<div class="amc" style="display:flex;align-items:center;gap:12px;background:#16191E;border-color:#262B32">${amAV(p,44)}<div><div style="font-size:15px;font-weight:800">${esc(p.n)}</div><div class="sb" style="font-size:12px;color:var(--mu);font-weight:600;display:flex;align-items:center;gap:6px;margin-top:2px">${amBdg((p.snap||{}).r,16)}<span>${(p.snap||{}).r>=0?GRN[(p.snap||{}).r]:''}</span><span style="white-space:nowrap">· ${(p.snap||{}).n||0} allenamenti</span></div></div><button class="amfz on" style="margin-left:auto" onclick="amAdd()">${amI(AMI.plus,16,'#000',2.4)}Aggiungi</button></div>`:AMX.pk==2?`<div class="amnote" style="margin:-4px 0 12px">Nessuno con questo codice</div>`:'')
+  +`<div id="ampv">${amPv()}</div>`
   +`<div class="amlbl" style="margin-top:16px">Oppure invia il tuo</div><div class="amrow2"><div class="amfld" style="margin:0;justify-content:center;color:#fff;font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:3px">${amCodeF(AM.me&&AM.me.code)}</div><button class="ambtn" style="height:52px" onclick="amShare()">${amI(AMI.share,18,'#000')}Condividi</button></div>`
   +`<div class="amnote">${amI(AMI.lock,14,'#8A9099')}<span>Gli amici vedono solo rank, streak e sfide</span></div>`}
  if(AMS=='new'){let n=AMX.nw,fr=AM.fr||[];h=`<h3>Nuova sfida</h3><div class="sub">Scegli cosa, con chi e per quanto.</div><div class="amopt">`
@@ -3072,7 +3073,7 @@ async function amName(){let n=String(AMX.nm||(S.u&&S.u.n)||'').trim();if(!n)retu
 let AMPT=0;function amPeek(){clearTimeout(AMPT);AMX.peek=null;AMX.pk=0;let c=String(AMX.cd||'').toUpperCase().replace(/\s/g,'');if(c.length<6)return amRedraw();
  AMPT=setTimeout(async()=>{if(AM.demo){AMX.peek={id:'d'+c,n:c.slice(0,1)+c.slice(1,3).toLowerCase(),c:AMC[c.charCodeAt(0)%AMC.length],snap:amFake(c.charCodeAt(1)%4)};return amRedraw()}
   try{let p=await amRpc('am_peek',{p_code:c});if(p)AMX.peek={id:p.id,n:p.name,c:p.color,snap:p.snap||{}};else AMX.pk=2}catch(e){AMX.pk=2}amRedraw()},350)}
-function amRedraw(){let i=$('#amcd'),pos=i?i.selectionStart:0;render();let j=$('#amcd');if(j){j.focus();try{j.setSelectionRange(pos,pos)}catch(e){}}}
+function amRedraw(){let d=$('#ampv');if(d){d.innerHTML=amPv();return}render()}
 async function amAdd(){let p=AMX.peek;if(!p)return;if((AM.fr||[]).some(f=>f.id==p.id)){AMS='';return render()}
  if(!AM.demo){try{let r=await amRpc('am_add',{p_code:String(AMX.cd).replace(/\s/g,'')});if(!r)return toast('Codice non valido')}catch(e){return toast('Non riesco ad aggiungerlo: controlla la connessione')}}
  (AM.fr=AM.fr||[]).push(p);amSave();AMS='';AMX.cd='';AMX.peek=null;vib(20);toast(p.n+' è nella tua squadra ✓');render()}
