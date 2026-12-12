@@ -2966,7 +2966,7 @@ const TROPHY=`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
    Tutto passa dalle RPC am_* (file amici/supabase.sql): gli amici vedono solo nome, colore e il riepilogo amSnap()
    (allenamenti e volume per giorno, rank complessivo, record), mai i pesi.
    Prova senza server: "amici di esempio" (AM.demo) con dati finti locali. Stato in Store 'ir_am'. */
-const AMSB=Object.assign({url:'',key:'',mail:0},(()=>{try{return JSON.parse(Store.get('ir_amsb'))||{}}catch(e){return{}}})());/* ir_amsb: solo per le prove */
+const AMSB=Object.assign({url:'https://qhzdenrxxurqljkoynis.supabase.co',key:'sb_publishable_HofMgtbunc8X03vxah0OBw_xRNe88Oy',mail:0},(()=>{try{return JSON.parse(Store.get('ir_amsb'))||{}}catch(e){return{}}})());/* ir_amsb: solo per le prove */
 const AMC=['#5B8CF0','#E2475F','#6FD0DC','#F2C14E','#9B7BFF','#3FCB6B','#FF8A34'];
 let AM=(()=>{try{return JSON.parse(Store.get('ir_am'))||{}}catch(e){return{}}})(),AMS='',AMX={},AMT=0;
 const amSave=()=>Store.set('ir_am',JSON.stringify(AM));
