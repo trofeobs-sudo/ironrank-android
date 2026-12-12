@@ -1,3 +1,9 @@
+Rankora 2.0.1
+- Nuovo benvenuto: domande più chiare, con Ghisa che ti segue passo per passo.
+- Account con Google o con email e password: entri su un nuovo telefono e ritrovi allenamenti, backup e amici.
+- Chi non vuole un account può continuare senza: i dati restano legati al telefono e si recuperano con il codice RK-.
+- In Impostazioni › Backup puoi creare un account anche se usi già l'app: backup e amici passano al nuovo account.
+
 Rankora 2.0.0
 - Nuova schermata Aggiungi esercizio: cerchi per nome, filtri per muscolo e attrezzo, vedi i tuoi ultimi pesi e ne aggiungi più di uno alla volta.
 - Ogni esercizio ha il suo disegno, e ci sono 108 esercizi nuovi: ora sono 318.

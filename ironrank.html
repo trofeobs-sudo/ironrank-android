@@ -1426,6 +1426,95 @@ body.lm .amsheet{animation:amUp .35s cubic-bezier(.2,.8,.2,1) both}body.lm .amsc
 .agsh input{margin-top:8px}
 .agprv .agsb{white-space:normal}.agprv{display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px;border-radius:18px;background:var(--c2)}
 .aggo2{all:unset;cursor:pointer;box-sizing:border-box;width:100%;text-align:center;margin-top:16px;height:54px;line-height:54px;border-radius:18px;background:linear-gradient(180deg,#fff,#d4d6db);color:#000;font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}
+/* 2.0.1 — nuovo benvenuto e accesso (design "Nuovo benvenuto e accesso") */
+.nb{position:fixed;inset:0;z-index:10;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);display:flex;flex-direction:column;padding:14px 20px 18px;box-sizing:border-box}
+.nb>*{position:relative}
+.nb .top{display:flex;align-items:center;gap:12px;min-height:8px}
+.nb .top .ibk{flex:none}
+.nb .seg{flex:1;display:flex;gap:4px}.nb .seg i{flex:1;height:5px;border-radius:3px;background:#22262e;transition:background .3s}.nb .seg i.on{background:#fff}.nb .seg i.cu{background:#F2C14E}
+.nb .stp{font-size:12px;font-weight:800;color:var(--mu);letter-spacing:1.4px;text-transform:uppercase;margin:20px 0 6px}
+.nb h1.q{font-size:31px;font-weight:800;line-height:1.08;letter-spacing:-.5px;margin:0 0 6px;text-wrap:balance}
+.nb .sub{font-size:14.5px;color:var(--mu);line-height:1.45;margin:0 0 16px}
+.nb .an{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase}
+.nb .gb{display:flex;align-items:flex-end;gap:8px;margin:4px 0 14px}
+.nb .gb .gh{flex:none;width:60px;display:grid;place-items:end center}
+.nb .bub{position:relative;background:#14171d;border:1px solid #23272f;border-radius:18px 18px 18px 6px;padding:11px 14px;font-size:14px;line-height:1.4;color:#d9dde4;transition:border-color .3s}
+.nb .bub b{color:#F2C14E;font-weight:700}
+.nb .gbB{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:auto;padding-top:16px}
+.nb .gbB .bub{border-radius:18px;padding:11px 16px;font-size:15px}
+.nb .gbB .bub>i{position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#14171d;border-right:1px solid;border-bottom:1px solid;border-color:inherit;transform:translateX(-50%) rotate(45deg)}
+.nb .gbB .gw{margin-top:12px}
+.nb .bub.bad{border-color:rgba(226,71,95,.45)}.nb .bub.good{border-color:rgba(52,211,153,.4)}
+.nb .card{background:var(--c1);border:1px solid #1d2028;border-radius:22px;padding:16px}
+.nb .lab{font-size:11.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--mu);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.nb .foot{margin-top:auto;display:flex;gap:10px;padding-top:14px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%)}
+.nb .foot .btn{flex:1;height:58px;border-radius:18px;font-size:17px;font-weight:800;margin:0}
+.nb .foot.col{flex-direction:column}
+.nb .fld{display:flex;align-items:center;gap:12px;height:60px;border-radius:18px;background:var(--c1);border:1.5px solid #262a33;padding:0 16px;margin-bottom:10px;color:var(--mu);transition:border-color .2s}
+.nb .fld:focus-within{border-color:#fff;color:#fff}.nb .fld.bad,.nb .fld.bad:focus-within{border-color:#E2475F;color:#E2475F}
+.nb .fld input{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:0;color:var(--tx);font:inherit;font-size:17px;font-weight:600;padding:0}
+.nb .fld input::placeholder{color:#5c616b;font-weight:500}
+.nb .fld .ok{color:#34d399;display:none}.nb .fld.good .ok{display:block}
+.nb .fld .eye{background:none;border:0;color:var(--mu);padding:6px;margin-right:-6px;cursor:pointer;display:grid}
+.nb .fld.nm{height:64px;margin-top:10px}.nb .fld.nm input{font-size:22px}
+.nb .row{display:flex;align-items:center;gap:12px}
+.nb .ben{display:flex;gap:12px;align-items:center;padding:9px 0;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left}
+.nb .ben+.ben{border-top:1px solid #1b1e25}
+.nb .ben .bi{width:38px;height:38px;border-radius:12px;background:rgba(242,193,78,.12);color:#F2C14E;display:grid;place-items:center;flex:none}
+.nb .ben b{display:block;font-size:15px}
+.nb button.ben{cursor:pointer}.nb button.ben .bi{color:#fff;background:#1a1d24}.nb button.ben b{flex:1}
+.nb .gbtn{height:58px;border-radius:18px;background:#fff;color:#111;border:0;font:inherit;font-size:16.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;cursor:pointer}
+.nb .dbtn{height:58px;border-radius:18px;background:#15181e;color:#fff;border:1.5px solid #2a2e37;font:inherit;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;cursor:pointer}
+.nb .gbtn:active,.nb .dbtn:active{transform:scale(.98)}
+.nb .lnk{background:none;border:0;color:#fff;font:inherit;font-size:15px;font-weight:700;padding:12px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#4a4f59;cursor:pointer}
+.nb .fine{font-size:12px;color:#6b7079;text-align:center;line-height:1.45;margin:6px 4px 0}
+.nb .fine button{background:none;border:0;padding:0;font:inherit;color:#9aa0a9;text-decoration:underline;text-decoration-color:#4a4f59;cursor:pointer}
+.nb .or{display:flex;align-items:center;gap:12px;color:#5c616b;font-size:12.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin:14px 0}
+.nb .or:before,.nb .or:after{content:'';flex:1;height:1px;background:#22262e}
+.nb .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nb .tile{background:var(--c1);border:0;color:var(--tx);font:inherit;text-align:left;border-radius:20px;padding:14px;min-height:118px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 0 0 2px transparent;position:relative;cursor:pointer;transition:box-shadow .2s,background .2s}
+.nb .tile.on{box-shadow:inset 0 0 0 2px #fff;background:#1c1d21}
+.nb .tile .ti{width:40px;height:40px;border-radius:13px;background:var(--c2);display:grid;place-items:center}
+.nb .tile.on .ti{background:#fff;color:#08090b}
+.nb .tile b{font-size:15.5px}.nb .tile small{color:var(--mu);font-size:12.5px;line-height:1.3}
+.nb .tile.w{grid-column:span 2;min-height:0;flex-direction:row;align-items:center;gap:12px}
+.nb .tile .ck{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:11px;background:#fff;color:#08090b;display:none;place-items:center}.nb .tile.on .ck{display:grid}
+.nb .opt{animation:none}
+.nb .lv{display:flex;align-items:flex-end;gap:3px;height:22px;width:26px}.nb .lv i{width:6px;border-radius:2px;background:#3a3f49}.nb .lv i.f{background:#fff}.nb .opt.on .lv i.f{background:#F2C14E}
+.nb .opt .xdot{width:12px!important;min-width:12px;height:12px;padding:0!important;border-radius:6px;flex:0 0 12px!important;background:#2a2e37;transition:background .2s,box-shadow .2s}.nb .opt.on .xdot{background:#F2C14E;box-shadow:0 0 0 4px rgba(242,193,78,.18)}
+.nb .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:#1a1d24;border:0;font:inherit;font-size:13px;font-weight:700;color:#d9dde4;cursor:pointer}
+.nb .ntf{background:#1e2129;border-radius:22px;padding:13px 14px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.nb .ntf .ap{width:38px;height:38px;border-radius:12px;background:#0b0c0f;display:grid;place-items:center;flex:none}
+.nb .ntf .h{font-size:12px;color:#9aa0a9;display:flex;gap:6px}.nb .ntf b{display:block;font-size:14.5px;margin-top:2px}.nb .ntf p{margin:2px 0 0;font-size:13.5px;color:#c9ced6;line-height:1.35}
+.nb .ladder{display:flex;justify-content:space-between;align-items:flex-end;margin-top:4px}
+.nb .tog{display:flex;background:#14171d;border-radius:14px;padding:4px;gap:4px;width:max-content}
+.nb .tog button{padding:7px 16px;border-radius:10px;border:0;background:none;font:inherit;font-size:13.5px;font-weight:800;color:var(--mu);cursor:pointer}.nb .tog button.on{background:#fff;color:#08090b}
+.nb .sumr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;font-size:14.5px}
+.nb .sumr+.sumr{border-top:1px solid #1b1e25}.nb .sumr span{color:var(--mu)}.nb .sumr b{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 40% at 50% 24%,rgba(242,193,78,.13),transparent 70%)}
+.nb .feat{display:flex;gap:12px;align-items:center;padding:11px 0}
+.nb .feat+.feat{border-top:1px solid #1b1e25}
+.nb .feat .fi{width:44px;height:44px;border-radius:14px;background:#14171d;display:grid;place-items:center;flex:none}
+.nb .feat b{font-size:15px;display:block}.nb .feat small{font-size:13px;color:var(--mu);display:block;margin-top:2px;line-height:1.3}
+.nb .str{height:6px;border-radius:3px;display:flex;gap:4px;margin:2px 2px 4px}.nb .str i{flex:1;border-radius:3px;background:#22262e;transition:background .25s}
+.nb .av{width:56px;height:56px;border-radius:18px;background:linear-gradient(160deg,#2a2e37,#15181e);display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:28px;color:#F2C14E;flex:none}
+.nb .pc{background:linear-gradient(160deg,#16191f,#0d0f13);border:1px solid #262a33;border-radius:24px;padding:18px;position:relative;overflow:hidden}
+.nb .pc:after{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(242,193,78,.16),transparent 70%)}
+.nb .bar{height:8px;border-radius:4px;background:#22262e;flex:1;overflow:hidden}.nb .bar i{display:block;height:100%;border-radius:4px;background:#7C838D}
+.nb .whl.dz{margin:0}
+.nb .err{color:#FF6B7F;font-size:13.5px;font-weight:600;margin:-2px 4px 8px}
+.nbs{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;justify-content:flex-end}
+.nbs .bg{position:absolute;inset:0;background:rgba(0,0,0,.6);animation:nbf .25s both}
+.nbs .nbsh{position:relative;background:#101217;border-radius:28px 28px 0 0;padding:10px 20px 22px;border-top:1px solid #23272f;animation:nbu .32s cubic-bezier(.2,.9,.3,1) both}
+.nbs .gr{width:40px;height:5px;border-radius:3px;background:#2e323b;margin:0 auto 18px}
+.nbs h2{margin:0;font-size:23px;font-weight:800;line-height:1.15}
+.nbs .sub{font-size:14.5px;color:var(--mu);line-height:1.45;margin:12px 0 14px}
+.nbs .code{font-family:ui-monospace,'JetBrains Mono',monospace;font-size:19px;font-weight:700;letter-spacing:1px}
+.nbs .card{background:var(--c1);border:1px solid #1d2028;border-radius:22px;text-align:center;padding:14px}
+.nbs .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:#1a1d24;border:0;font:inherit;font-size:13px;font-weight:700;color:#d9dde4;cursor:pointer}
+.nbs .lnk{background:none;border:0;color:#fff;font:inherit;font-size:15px;font-weight:700;padding:12px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#4a4f59;cursor:pointer}
+@keyframes nbf{from{opacity:0}}@keyframes nbu{from{transform:translateY(100%)}}
+body.lm .nb .in{animation:nbi .4s cubic-bezier(.2,.9,.3,1) both}@keyframes nbi{from{opacity:0;transform:translateY(10px)}}
 </style></head><body>
 <div id="sp"></div>
 <div id="app"></div>
@@ -1748,6 +1837,7 @@ function scr(){
  if(t=='imf')return{full:1,h:vImpF()};
  if(t=='cal')return{full:1,h:vCal()};
  if(t=='amf')return{full:1,h:vAmF()};
+ if(t=='acc')return{full:1,h:`<div class="nb nbl">${vAu()}</div>`};
  if(t=='amsk')return{full:1,h:vAmSk()};
  if(t=='amch')return{full:1,h:vAmCh()};
  if(t=='exd')return{full:1,h:vExd()};
@@ -1784,7 +1874,7 @@ const OBG=[['Ipertrofia','Costruire muscoli','Serie medio-alte, più volume','M6
 const OBL=[['Principiante','Meno di un anno di allenamenti regolari'],['Intermedio','Conosci gli esercizi, carichi in crescita'],['Avanzato','Anni di allenamento, progressi lenti']];
 const OBX=[['Sto iniziando ora',0,'Prima volta in palestra'],['Meno di 6 mesi',3,''],['Da 6 mesi a 1 anno',9,''],['Da 1 a 2 anni',18,''],['Più di 2 anni',36,'Il bonus principianti non serve più']];
 function obNt(v){vib(12);OB.dir=1;let o=document.querySelector('.ob');o.classList.add('out');setTimeout(()=>{OB.nt=v;render()},170)}
-function start(){let xm=OBX[OB.x||0][1];S.u={n:OB.n.slice(0,40),sx:OB.sx||'m',w:OB.w,g:OB.g||'Forza',lv:OB.lv,a:OB.a,ts:Date.now()-xm*2.63e9,nt:OB.nt?1:0,wh:[{d:Date.now(),w:OB.w}]};save();LAY=[];tab='oggi';anim=1;render();window.scrollTo(0,0);toast('Benvenuto in Rankora, '+S.u.n+'!');if(IS_APP&&S.u.nt&&IRN.askNotif)setTimeout(()=>IRN.askNotif(),1500)}
+function start(){S.u=obMkU();save();if(IS_APP)setTimeout(()=>{try{obUp(1)}catch(e){}},3000);LAY=[];tab='oggi';anim=1;render();window.scrollTo(0,0);toast('Benvenuto in Rankora, '+S.u.n+'!');if(IS_APP&&S.u.nt&&IRN.askNotif)setTimeout(()=>IRN.askNotif(),1500)}
 const dn=t=>{let d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const fmt=ms=>{let t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60);return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(t%60).padStart(2,'0')};
 const bwf=e=>{let q=norm(e);if(/assistit/.test(q))return 0;if(/hyperext|iperest|back extension/.test(q))return .45;if(/push-?up|piegament/.test(q))return .64;if(/dip su panca/.test(q))return .6;if(/dip alla macchina|seated dip|dip machine/.test(q))return 0;if(/dip alle parallele|\bdip\b/.test(q))return .95;if(/trazioni|pull-?up|\bchin-?ups?\b/.test(q))return 1;if(/leg raise/.test(q))return .25;if(/ab wheel/.test(q))return .3;if(/criss cross/.test(q))return .12;if(/crunch(?! ai cavi)/.test(q))return .15;if(/bridge a terra/.test(q))return .5;return 0};
@@ -2450,7 +2540,7 @@ const GI={Ipertrofia:'M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12',Forza:'M13 3L5 14h6l
 const fk=k=>String(Math.round((+k||0)*10)/10).replace('.',DEC());
 /* 1.7.0 (Fase 4): unità kg/lb. I dati restano in kg; si convertono solo visualizzazione e inserimento. */
 const LB=0.45359237;
-function UNL(){let u=S&&S.u&&S.u.un;if(u=='kg'||u=='lb')return u;let l=S&&S.u&&S.u.lg;if(l&&l!='auto')return 'kg';let n=String((navigator.languages&&navigator.languages[0])||navigator.language||'');return /^en-US$/i.test(n)?'lb':'kg'}
+function UNL(){let u=S&&S.u?S.u.un:OB.un;if(u=='kg'||u=='lb')return u;let l=S&&S.u&&S.u.lg;if(l&&l!='auto')return 'kg';let n=String((navigator.languages&&navigator.languages[0])||navigator.language||'');return /^en-US$/i.test(n)?'lb':'kg'}
 const isLb=()=>UNL()=='lb';
 const k2u=k=>isLb()?Math.round((+k||0)/LB*2)/2:Math.round((+k||0)*10)/10;
 const fw=k=>String(k2u(k)).replace('.',DEC());
@@ -2939,10 +3029,10 @@ function seSave(){let u=S.u,f=SE;
    Pagina: card profilo, gruppi Allenamento / Notifiche (APK) / App, card Backup, Cancella dati, piè di pagina.
    Fogli (livelli): spf profilo, sgo obiettivi del giorno, snt notifiche (APK), sdl cancella dati, slg lingua, sbk backup della webapp, snw novità, slx note legali.
    Chiavi nuove in u: tn tono di Ghisa ('g' | 'c', di base 'g'), vb vibrazione (0 = spenta, di base accesa), lg lingua, un unità (Fase 4). */
-const IR_VER='2.0.0';
+const IR_VER='2.0.1';
 const irVer=()=>{try{return IS_APP&&IRN.appVersion?String(IRN.appVersion()):IR_VER}catch(e){return IR_VER}};
 /* novità della versione installata (le stesse righe di NOVITA.md): "Cosa c'è di nuovo" funziona anche senza internet */
-const REL_NOTES=["Nuova schermata Aggiungi esercizio: cerchi per nome, filtri per muscolo e attrezzo, vedi i tuoi ultimi pesi e ne aggiungi più di uno alla volta.","Ogni esercizio ha il suo disegno, e ci sono 108 esercizi nuovi: ora sono 318.","Backup online automatico: i tuoi dati si salvano da soli. Con il codice di recupero (Impostazioni › Backup) li riavrai su un nuovo telefono.","Corretta in inglese la scritta del sesso, che compariva come \"Bad\"."];
+const REL_NOTES=["Nuovo benvenuto: domande più chiare, con Ghisa che ti segue passo per passo.","Account con Google o con email e password: entri su un nuovo telefono e ritrovi allenamenti, backup e amici."];
 const SSH=['sed','spf','sgo','snt','sdl','slg','sbk','snw','slx','sob'];
 const SI={obiettivi:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12h.01',problemi:'M8.5 3.5l12 12-5 5-12-12zM6 11l7-7M11 18l7-7M10.5 10.5h.01M13.5 13.5h.01',health:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM7.5 12h2.5l1.5-2.5 2 4 1.5-1.5h1.5',notifiche:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',lingua:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z',suoni:'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',vibrazione:'M8 3h8v18H8zM4 8v8M20 8v8M11 18h2',animazione:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z',cancella:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',ok:'M5 12.5l4.5 4.5L19 7',down:'M12 3v12M7 10l5 5 5-5M5 20h14',restore:'M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4',folder:'M4 7h6l2 2h8v10H4z',arrow:'M12 11v5M9.5 13.5L12 16l2.5-2.5'};
 const sic=(d,c='#FFFFFF',z=18,w=2)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true" style="flex:none"><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -2998,7 +3088,7 @@ function bkCard(){let ap=IS_APP&&IRN.bkWrite,a=ap?ABK():{t:S.bk||0,e:''},t=a.t,s
   tx=a.e=='perm'?'Serve il permesso: tocca Backup adesso':a.e?'Ultimo backup non riuscito':!t?'Nessun backup ancora':'Ultimo: '+bkWhen(t).toLowerCase().replace(' · ',' ');
  return `<div class="bkc"><div class="bkt"><span class="bki" id="bki2">${sic(SI.folder,'#3FCB6B',22)}<svg class="ar" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="${SI.arrow}" fill="none" stroke="#3FCB6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="bkrg" viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#3FCB6B" stroke-width="3" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="126"/></svg><span class="dn">${sic(SI.ok,'#050608',15,3.2)}</span></span>`
   +`<span class="bkx"><b>Backup</b><span style="color:${c}"><i class="bkd ${st}"></i>${tx}</span></span><span class="bkn2">${n}<br>allenament${n==1?'o':'i'}</span></div>`
-  +(ap?`<button class="bka" role="switch" aria-checked="${abOn()}" aria-label="Backup automatico" onclick="stg(this,'tgAb')"><span><b>Automatico</b><small>ogni settimana e dopo un allenamento</small></span><i class="tg2 sm${abOn()?' on':''}"><b></b></i></button>`+(ap&&AMSB.url?(()=>{let [k,t]=obSub(),c={g:'#8A9099',y:'#F2C23A',r:'#FF6B7F'}[k];if(k=='g'&&OBK().t&&obOn())c='#3FCB6B';return `<button class="bka" role="switch" aria-checked="${obOn()}" aria-label="Backup online" onclick="stg(this,'obT')"${OBK().mv?' disabled':''}><span><b>Online</b><small style="color:${c}">${t}</small></span><i class="tg2 sm${obOn()?' on':''}"><b></b></i></button><button class="bka" onclick="obOpen()"><span><b>Codice di recupero</b><small>per riavere i dati su un nuovo telefono</small></span>${CHEV}</button>`})():''):'')
+  +(ap?`<button class="bka" role="switch" aria-checked="${abOn()}" aria-label="Backup automatico" onclick="stg(this,'tgAb')"><span><b>Automatico</b><small>ogni settimana e dopo un allenamento</small></span><i class="tg2 sm${abOn()?' on':''}"><b></b></i></button>`+(ap&&AMSB.url?(()=>{let [k,t]=obSub(),c={g:'#8A9099',y:'#F2C23A',r:'#FF6B7F'}[k];if(k=='g'&&OBK().t&&obOn())c='#3FCB6B';return auRow()+`<button class="bka" role="switch" aria-checked="${obOn()}" aria-label="Backup online" onclick="stg(this,'obT')"${OBK().mv?' disabled':''}><span><b>Online</b><small style="color:${c}">${t}</small></span><i class="tg2 sm${obOn()?' on':''}"><b></b></i></button><button class="bka" onclick="obOpen()"><span><b>Codice di recupero</b><small>per riavere i dati su un nuovo telefono</small></span>${CHEV}</button>`})():''):'')
   +`<div class="bkbt"><button class="w" onclick="bkGo()">${sic(SI.down,'#050608',18,2.4)}Backup adesso</button><button onclick="${ap?'bkrOpen()':"BKM='r';BI=null;BP=0;sOpen('sbk')"}">${sic(SI.restore,'#FFFFFF',18,2.2)}Ripristina</button></div></div>`}
 /* Backup adesso: freccia nella cartella (0,6 s), anello (almeno 0,8 s), ✓ con onda verde */
 function bkGo(){if(BKRUN)return;if(!(IS_APP&&IRN.bkWrite)){BKM='s';BK=0;return sOpen('sbk')}
@@ -3707,32 +3797,81 @@ function vCal(){
   +(ix.length?ix.map(i=>{let l=S.log[i],pr=P.ls.has(l);return HE&&HE.i==i?heForm(i):`<button class="cdr" onclick="he(${i})" aria-label="Modifica ${esc(l.e)}"><span>${esc(l.e)}</span><b${pr?' class="pr"':''}>${lsum(l)}${pr?' · PR':''}</b></button>`}).join(''):`<div class="mu">${sel==today?'Nessun allenamento ancora oggi.':'Giorno di riposo: nessun allenamento registrato.'}</div>`)+`</div>`;
  return h}
 
-/* ---- PRIMO ACCESSO ---- */
+/* ---- PRIMO ACCESSO (2.0.1, design "Nuovo benvenuto e accesso") ----
+   OB.s: 0 benvenuto · 1–8 domande · 9 salva i progressi (account) · 10 tutto pronto · 11 accedi (Ho già un account)
+   Le schermate dell'account sono in vAu() (usate anche in Impostazioni, livello 'acc'). */
+const NBD={mail:'M3 6h18v12H3zM3 7l9 6 9-6',lock:'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',eye:'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+ cloud:'M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18zM12 11v5M9.5 13.5 12 11l2.5 2.5',phone:'M8 3h8v18H8zM11 18h2',users:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14a6.5 6.5 0 0 1 3.5 6',
+ key:'M14.5 9.5a4.5 4.5 0 1 1-1.3-3.2M13.2 6.3 21 14l-2 2-1.5-1.5L16 16l-1.5-1.5M7 14l-4 4v3h3l4-4',file:'M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6',
+ chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',check:'M5 12.5l4.5 4.5L19 7.5',chev:'M9 6l6 6-6 6',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',belloff:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4M3 3l18 18'};
+const nsv=(d,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" style="flex:none"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const GLG=(s=22)=>`<svg viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" style="flex:none"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
+const OBRK=['ferro','bronzo','argento','oro','platino','diamante','campione'];
+const obBand=a=>a<18?0:a<=35?1:a<=50?2:a<=65?3:4;
 function onb(){
- let s=OB.s,h='',ent=`onkeydown="if(event.key=='Enter'){event.preventDefault();obGo(1)}"`,
-  prog=n=>`<div class="obpr" aria-hidden="true">${Array.from({length:9},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`,
-  q=(n,t)=>`<div class="obq"><span>Passo ${n} di 9</span><h1>${t}</h1></div>`,
-  foot=(t='Avanti')=>`<div class="obf2">${ibk('obGo(-1)','Indietro',icon('indietro',22),' lg')}<button class="btn" onclick="obGo(1)">${t}</button></div>`,
-  ico=d=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="flex:none"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  opt=(f,v,t,d,i)=>`<button class="opt${OB[f]===v?' on':''}" data-f="${f}" data-v="${v}" onclick="obPick(this)">${i||''}<span class="ot"><b>${t}</b>${d?`<small>${d}</small>`:''}</span>${CHKD}</button>`;
- if(s==0){let L='RANKORA'.split('').map((c,i)=>{let a=Math.random()*6.28,d=120+Math.random()*120;return `<span style="--x:${Math.cos(a)*d|0}px;--y:${Math.sin(a)*d|0}px;--r:${Math.random()*160-80|0}deg;--i:${i}">${c}</span>`}).join(''),pts=Array.from({length:18},(_,k)=>`<i class="pt" style="left:${Math.random()*100|0}%;--s:${2+Math.random()*4|0}px;--t:${5+Math.random()*4}s;--dl:${-Math.random()*5}s;--c:${GRC[k%7]}"></i>`).join('');
-  h=`<div class="pts" style="position:fixed">${pts}</div><div class="obb wel2"><div class="sw">${logoSVG(150,'#FFFFFF','#F2C14E','obmk')}<div class="sn w">${L}</div><p class="obsl rt" style="animation-delay:2.4s">Allenati. Sali di rank.</p><div class="obbd">${['bronzo','argento','oro','platino','diamante'].map((g,i)=>`<span style="animation-delay:${1.9+i*.14}s">${badgeSVG(g,44)}</span>`).join('')}</div></div></div><div class="obf3 rt" style="animation-delay:2.8s"><button class="btn" onclick="obGo(1)">Inizia</button><button class="btn-secondary" onclick="${IS_APP?'bkrOpen()':"$('#bkf').click()"}">Ho già un backup</button><input type="file" id="bkf" accept=".json,application/json" style="display:none" onchange="bkFile(this)"></div>`}
- if(s==1)h=prog(1)+`<div class="obb">${q(1,'Come ti chiami?')}<input id="obn" class="obn" maxlength="40" autocomplete="given-name" aria-label="Nome" placeholder="Il tuo nome" value="${esc(OB.n)}" ${ent}><p class="obh">Lo vedi solo tu e sulla card che condividi.</p></div>`+foot();
- if(s==2)h=prog(2)+`<div class="obb">${q(2,'Sei un uomo o una donna?')}<div class="sx3">${opt('sx','m','Uomo','',`<svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path d="M10 20a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM14.5 9.5L20 4M15 4h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`)}${opt('sx','f','Donna','',`<svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 15v7M9 19h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`)}</div><p class="obh">Serve a tarare le soglie dei rank.</p></div>`+foot();
- if(s==3)h=prog(3)+`<div class="obb">${q(3,'Quanto pesi?')}${wheel('obw',30,200,OB.w,'kg',{st:.5,ih:54,rows:5,cls:'dz',lb:1})}<p class="obh">Potrai cambiarlo quando vuoi.</p></div>`+foot();
- if(s==4)h=prog(4)+`<div class="obb">${q(4,'Quanti anni hai?')}${wheel('oba',12,90,OB.a,'anni',{ih:54,rows:5,cls:'dz'})}<p class="obh">I rank tengono conto della fascia d'età.</p></div>`+foot();
- if(s==5)h=prog(5)+`<div class="obb">${q(5,'Qual è il tuo obiettivo?')}<div class="ol">${OBG.map(o=>opt('g',o[0],o[1],'',ico(GI[o[0]]||o[3]))).join('')}</div></div>`+foot();
- if(s==6)h=prog(6)+`<div class="obb">${q(6,'Che livello sei?')}<div class="ol">${OBL.map(o=>opt('lv',o[0],o[0],o[1])).join('')}</div></div>`+foot();
- if(s==7)h=prog(7)+`<div class="obb">${q(7,'Da quanto ti alleni?')}<div class="ol">${OBX.map((o,i)=>opt('x',i,o[0],o[2])).join('')}</div></div>`+foot();
- if(s==8)h=prog(8)+`<div class="obb"><svg class="bell" viewBox="0 0 24 24" width="64" height="64" aria-hidden="true" style="margin-top:6px"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${q(8,'Vuoi un promemoria per allenarti?')}<div class="ol">${opt('nt',1,'Sì, nei giorni di allenamento',IS_APP?'Ghisa ti scrive se non ti sei ancora allenato':'Arriverà con l\'app installata sul telefono')}${opt('nt',0,'No, grazie','')}</div></div>`+foot();
- if(s==9)h=prog(9)+`<div class="obb obd"><div class="obg">${badgeSVG('ferro',190)}<span class="gh">${ghisaSVG('felice',96,LM())}</span></div><h1>Tutto pronto, ${esc(OB.n)}</h1><p>Parti da Ferro. Ogni serie spuntata ti avvicina al rank successivo.</p></div><div class="obf3"><button class="btn" onclick="start();setTimeout(()=>{SS='sch';go('scheda')},80)">Crea la mia scheda</button><button class="btn-secondary" onclick="start()">Vai alla home</button></div>`;
- $('#app').innerHTML=`<div class="ob ob2${s==0?' g0':s==9?' g9':''}">${h}</div>`+(BKR&&s==0?sheet(vBkr()).replace('onclick="closeL()"','onclick="bkrClose()"'):'');
- if(OB.dir<0){let b=document.querySelector('.obb');if(b)b.classList.add('bk')}}
+ let s=OB.s,h='',G=LM(),
+  seg=n=>`<div class="seg" aria-hidden="true">${Array.from({length:9},(_,i)=>`<i class="${i<n-1?'on':i==n-1?'cu':''}"></i>`).join('')}</div>`,
+  top=(n,bk=1)=>`<div class="top">${bk?ibk('obGo(-1)','Indietro',icon('indietro',22),' lg'):''}${seg(n)}</div><div class="stp"><span>Passo</span> <span>${n}</span> <span>di 9</span></div>`,
+  gbB=(id,txt,mood,z=100)=>`<div class="gbB in" id="${id}"><div class="bub">${txt}<i></i></div><div class="gw">${ghisaSVG(mood,z,G)}</div></div>`,
+  foot=(t='Avanti')=>`<div class="foot">${ibk('obGo(-1)','Indietro',icon('indietro',22),' lg')}<button class="btn" onclick="obGo(1)">${t}</button></div>`,
+  opt=(f,v,inner,st='')=>`<button class="opt${OB[f]===v?' on':''}" data-f="${f}" data-v="${v}" onclick="obPick(this)" style="${st}">${inner}${CHKD}</button>`;
+ if(s==0){let pts=Array.from({length:14},(_,k)=>`<i class="pt" style="left:${(k*37)%100}%;top:${(k*53)%70}%;--s:${2+k%4}px;--t:${5+k%4}s;--dl:${-k*.4}s;--c:${GRC[k%7]}"></i>`).join('');
+  h=`<div class="glow"></div><div class="pts" style="position:fixed">${pts}</div>
+<div class="in" style="display:flex;flex-direction:column;align-items:center;padding-top:34px;gap:10px">${logoSVG(96,'#FFFFFF','#F2C14E','')}
+<div class="an" style="font-size:54px;line-height:1;margin-top:6px">RANKORA</div><div style="color:#c9ced6;font-size:15px;font-weight:600">Allenati. Sali di rank.</div>
+<div style="display:flex;gap:8px;margin-top:6px">${OBRK.map(g=>badgeSVG(g,36)).join('')}</div></div>
+<div class="card in" style="margin-top:22px;padding:6px 16px;animation-delay:.1s">
+<div class="feat"><span class="fi">${icon('serie',22)}</span><div><b>Segna ogni serie in un tocco</b><small>Peso, ripetizioni e recupero, anche dalla schermata di blocco</small></div></div>
+<div class="feat"><span class="fi" style="color:#F2C14E">${nsv(NBD.chart)}</span><div><b>Sali di rank, muscolo per muscolo</b><small>Da Ferro a Campione, in base al tuo peso e alla tua età</small></div></div>
+<div class="feat"><span class="fi">${nsv(NBD.users)}</span><div><b>Allenati con gli amici</b><small>Aggiungili con un codice e guarda i loro rank</small></div></div></div>
+<div class="foot col"><button class="btn" onclick="obGo(1)">Inizia</button><button class="dbtn" onclick="auOpen('in')">Ho già un account</button><input type="file" id="bkf" accept=".json,application/json" style="display:none" onchange="bkFile(this)"></div>`}
+ if(s==1){let n=OB.n||'';h=top(1)+`<h1 class="q">Come ti chiami?</h1>
+<div class="fld nm"><input id="obn" maxlength="40" autocomplete="given-name" aria-label="Nome" placeholder="Il tuo nome" value="${esc(n)}" oninput="obNm(this.value)" onkeydown="if(event.key=='Enter'){event.preventDefault();obGo(1)}"></div>
+<div class="gb"><span class="gh">${ghisaSVG('felice',58,G)}</span><div class="bub" id="obnb">${obNmB(n)}</div></div>
+<div class="lab">Così ti vedranno</div>
+<div class="pc"><div class="row"><span class="av" id="obav">${esc((n[0]||'?').toUpperCase())}</span><div style="flex:1;min-width:0"><div class="an" id="obnn" style="font-size:26px;line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n||'Atleta')}</div><div style="color:var(--mu);font-size:13px;margin-top:4px"><span>Rank Ferro</span> · <span>0 allenamenti</span></div></div>${badgeSVG('ferro',54)}</div>
+<div style="display:flex;gap:8px;margin-top:14px"><span class="chip">${nsv(NBD.users,16)}<span>Amici</span></span><span class="chip">${icon('condividi',16)}<span>Card da condividere</span></span></div></div>`+foot()}
+ if(s==2)h=top(2)+`<h1 class="q">Sei un uomo o una donna?</h1><p class="sub">Serve a tarare le soglie dei rank.</p><div class="sx3">${opt('sx','m',`<svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path d="M10 20a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM14.5 9.5L20 4M15 4h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ot"><b>Uomo</b></span>`,'height:150px;margin:0')}${opt('sx','f',`<svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 15v7M9 19h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ot"><b>Donna</b></span>`,'height:150px;margin:0')}</div>`+gbB('obg2','Le soglie cambiano. La fatica no.','fiero')+foot();
+ if(s==3){let lb=UNL()=='lb';h=top(3)+`<h1 class="q">Quanto pesi?</h1><div class="row" style="justify-content:space-between;margin:2px 0 14px"><p class="sub" style="margin:0">Potrai cambiarlo quando vuoi.</p><div class="tog" role="radiogroup" aria-label="Unità"><button role="radio" aria-checked="${!lb}" class="${lb?'':'on'}" onclick="obUn('kg')">kg</button><button role="radio" aria-checked="${lb}" class="${lb?'on':''}" onclick="obUn('lb')">lb</button></div></div>
+${wheel('obw',30,200,OB.w,'kg',{st:.5,ih:50,rows:5,cls:'dz',lb:1})}
+<div class="card" style="margin-top:14px"><div class="lab">I rank seguono il tuo peso</div><div class="ladder">${OBRK.map((g,i)=>badgeSVG(g,i==0?40:34)).join('')}</div><div style="font-size:13.5px;color:var(--mu);margin-top:12px;line-height:1.45">Più pesi, più alta l'asticella.</div></div>`+foot()}
+ if(s==4)h=top(4)+`<h1 class="q">Quanti anni hai?</h1><p class="sub">I rank tengono conto della fascia d'età.</p>${wheel('oba',12,90,OB.a,'anni',{ih:44,rows:5,cls:'dz',cb:'obAge'})}<div class="card" style="margin-top:14px" id="obab">${obAgeH()}</div>`+gbB('obg4','L\'età è solo un numero. Il bilanciere no.','occhiolino',76)+foot();
+ if(s==5){let T={Ipertrofia:['Costruire muscoli','Più volume, serie medio-alte'],Forza:['Più forte','Carichi alti, poche ripetizioni'],Resistenza:['Resistere di più','Serie lunghe, recuperi brevi'],Dimagrimento:['Dimagrire','Bruciare di più, restare costante']},ic=k=>nsv(GI[k]||OBG.find(x=>x[0]==k)[3]);
+  h=top(5)+`<h1 class="q">Qual è il tuo obiettivo?</h1><p class="sub">Decide la scheda consigliata e i pesi che ti proponiamo.</p><div class="tiles">${Object.keys(T).map(k=>`<button class="tile${OB.g==k?' on':''}" data-f="g" data-v="${k}" onclick="obPick(this)"><span class="ti">${ic(k)}</span><b>${T[k][0]}</b><small>${T[k][1]}</small><span class="ck">${nsv(NBD.check,14)}</span></button>`).join('')}
+<button class="tile w${OB.g=='Salute'?' on':''}" data-f="g" data-v="Salute" onclick="obPick(this)"><span class="ti">${ic('Salute')}</span><div><b>Forma generale</b><small style="display:block">Stare bene e sentirsi in forma</small></div><span class="ck">${nsv(NBD.check,14)}</span></button></div>`+foot()}
+ if(s==6)h=top(6)+`<h1 class="q">Che livello sei?</h1><div class="ol">${OBL.map((o,i)=>opt('lv',o[0],`<span class="oi"><span class="lv">${[1,2,3].map(k=>`<i class="${k<=i+1?'f':''}" style="height:${6+k*5}px"></i>`).join('')}</span></span><span class="ot" style="flex:1"><b>${o[0]}</b><small>${o[1]}</small></span>`,'flex-direction:row;min-height:76px;justify-content:flex-start;gap:14px;margin-bottom:9px')).join('')}</div>`+gbB('obg6','Nel dubbio, <b>Principiante</b>. Al resto penso io.','occhiolino')+foot();
+ if(s==7)h=top(7)+`<h1 class="q">Da quanto ti alleni?</h1><div class="ol" style="margin-top:12px">${OBX.map((o,i)=>opt('x',i,`<span class="xdot"></span><span class="ot" style="flex:1"><b>${o[0]}</b>${o[2]&&i==0?`<small>${o[2]}</small>`:''}</span>`,'flex-direction:row;min-height:58px;justify-content:flex-start;gap:14px;margin-bottom:8px')).join('')}</div>`+foot();
+ if(s==8){let n=esc(OB.n||'Atleta');h=top(8)+`<h1 class="q">Vuoi un promemoria per allenarti?</h1><p class="sub">Solo nei giorni di allenamento, e solo se non ti sei ancora allenato.</p>
+<div style="position:relative;padding:18px 0 8px"><div style="position:absolute;inset:0 -20px;background:radial-gradient(60% 70% at 50% 50%,rgba(242,193,78,.10),transparent 70%)"></div>
+<div class="ntf" style="position:relative"><span class="ap">${logoSVG(26,'#FFFFFF','#F2C14E','')}</span><div style="flex:1"><div class="h"><span>Rankora</span><span>·</span><span>18:30</span></div><b>Oggi tocca a te</b><p><span>Ghisa ti aspetta,</span> <span>${n}</span>. <span>Bastano 45 minuti per non perdere la streak.</span></p></div><span style="width:44px;flex:none;margin-top:-6px">${ghisaSVG('felice',44,G)}</span></div></div>
+<div class="ol" style="margin-top:14px">${opt('nt',1,`<span class="oi">${nsv(NBD.bell)}</span><span class="ot" style="flex:1"><b>Sì, nei giorni di allenamento</b><small>${IS_APP?'Ghisa ti scrive se non ti sei ancora allenato':'Arriverà con l\'app installata sul telefono'}</small></span>`,'flex-direction:row;min-height:64px;justify-content:flex-start;gap:14px;margin-bottom:9px')}${opt('nt',0,`<span class="oi">${nsv(NBD.belloff)}</span><span class="ot" style="flex:1"><b>No, grazie</b></span>`,'flex-direction:row;min-height:58px;justify-content:flex-start;gap:14px')}</div>`+foot()}
+ if(s==9||s==11)h=vAu();
+ if(s==10){let n=esc(OB.n||(S.u&&S.u.n)||''),A=AM.acc&&AM.acc.em,AP=AUP().em,g=OBG.find(x=>x[0]==OB.g),acc=A?`${AM.acc.pv=='google'?GLG(16):nsv(NBD.mail,16)}<span>${esc(A)}</span>`:AP?`${nsv(NBD.mail,16)}<span>${esc(AP)}</span>`:`<span>Senza account</span>`;
+  h=`<div class="glow" style="background:radial-gradient(80% 32% at 50% 20%,rgba(164,171,180,.2),transparent 70%)"></div>
+<div class="in" style="display:flex;flex-direction:column;align-items:center;padding-top:18px"><div style="position:relative">${badgeSVG('ferro',124)}<span style="position:absolute;right:-34px;bottom:-6px">${ghisaSVG('felice',80,G)}</span></div>
+<h1 class="q" style="text-align:center;margin-top:16px"><span>Tutto pronto,</span> <span>${n}</span></h1><p class="sub" style="text-align:center;margin:0 10px 14px">Parti da Ferro. Ogni serie spuntata ti avvicina al rank successivo.</p></div>
+<div class="card" style="padding:4px 16px">
+<div class="sumr"><span>Obiettivo</span><b>${g?g[1]:''}</b></div><div class="sumr"><span>Livello</span><b>${esc(OB.lv||'')}</b></div>
+<div class="sumr"><span>Promemoria</span><b>${OB.nt?'Nei giorni di allenamento':'No'}</b></div><div class="sumr"><span>Account</span><b>${acc}</b></div></div>
+<div class="card" style="margin-top:10px;padding:14px 16px"><div class="row" style="justify-content:space-between"><div class="lab" style="margin:0">Prossimo rank</div><span style="font-size:13px;color:var(--mu)">Bronzo</span></div><div class="row" style="margin-top:10px">${badgeSVG('ferro',30)}<div class="bar"><i style="width:4%"></i></div>${badgeSVG('bronzo',30)}</div></div>
+<div class="foot col"><button class="btn" style="flex:none" onclick="start();setTimeout(()=>{SS='sch';go('scheda')},80)">Crea la mia scheda</button><button class="btn-secondary" style="height:50px" onclick="start()">Vai alla home</button></div>`}
+ $('#app').innerHTML=`<div class="nb">${h}</div>`+(AUV.sh?auSheet():'')+(BKR&&(s==0||s==11)?sheet(vBkr()).replace('onclick="closeL()"','onclick="bkrClose()"'):'');
+ if(s==1&&!OB.n)setTimeout(()=>{let i=$('#obn');if(i)i.focus()},350)}
+const obNmB=n=>n?`<span>Piacere,</span> <b>${esc(n)}</b>! <span>Io sono Ghisa e ti seguo a ogni serie.</span>`:'<span>Io sono Ghisa. E tu?</span>';
+function obNm(v){OB.n=v;let n=v.trim(),b=$('#obnb'),a=$('#obav'),t=$('#obnn');if(b)b.innerHTML=obNmB(n);if(a)a.textContent=(n[0]||'?').toUpperCase();if(t)t.textContent=n||'Atleta'}
+function obAgeH(){let b=obBand(OB.a||25),L=['<18','18–35','36–50','51–65','65+'],T=['Soglie ridotte','Soglie piene','Soglie un po\' più basse','Soglie più basse','Soglie più basse'];
+ return `<div class="row" style="justify-content:space-between"><div><div class="lab" style="margin:0 0 4px">La tua fascia</div><div class="an" style="font-size:28px">${L[b].replace('–',' – ')}</div></div><span class="chip" style="background:rgba(242,193,78,.12);color:#F2C14E;cursor:default">${T[b]}</span></div>
+<div style="display:flex;gap:4px;margin-top:12px">${L.map((a,i)=>`<div style="flex:1;text-align:center"><div style="height:6px;border-radius:3px;background:${i==b?'#F2C14E':'#22262e'};transition:background .25s"></div><div style="font-size:11px;color:${i==b?'#fff':'#6b7079'};margin-top:6px;font-weight:700">${a}</div></div>`).join('')}</div>`}
+function obAge(){let e=$('#obab');if(e)e.innerHTML=obAgeH()}
+function obUn(u){OB.un=u;vib(8);render()}
 function obGo(k){let s=OB.s,e=v=>toast(v);
- if(s==1)OB.n=(($('#obn')||{}).value||OB.n).trim();
- if(k>0){if(s==1&&!OB.n)return e('Scrivi il tuo nome');if(s==2&&!OB.sx)return e('Scegli un\'opzione');if(s==5&&!OB.g)return e('Scegli il tuo obiettivo');if(s==6&&!OB.lv)return e('Scegli il tuo livello');if(s==7&&OB.x===null)return e('Scegli da quanto ti alleni');if(s==8&&OB.nt===null)return e('Scegli un\'opzione');if(s==9)return start()}
- let ns=Math.max(0,Math.min(9,s+k));if(ns==s)return;vib(8);OB.dir=k;let o=document.querySelector('.ob');if(o){o.classList.add('out');if(k<0)o.classList.add('bk')}setTimeout(()=>{OB.s=ns;render()},o?170:0);if(ns==1)setTimeout(()=>{let i=$('#obn');if(i)i.focus()},400)}
-const obPick=el=>{let f=el.dataset.f,v=el.dataset.v;OB[f]=f=='x'||f=='nt'?+v:v;vib(10);document.querySelectorAll(`.opt[data-f="${f}"]`).forEach(b=>b.classList.toggle('on',b==el))};
+ if(s==1)OB.n=(($('#obn')||{}).value||OB.n||'').trim();
+ if(k>0){if(s==1&&!OB.n)return e('Scrivi il tuo nome');if(s==2&&!OB.sx)return e('Scegli un\'opzione');if(s==5&&!OB.g)return e('Scegli il tuo obiettivo');if(s==6&&!OB.lv)return e('Scegli il tuo livello');if(s==7&&OB.x===null)return e('Scegli da quanto ti alleni');if(s==8&&OB.nt===null)return e('Scegli un\'opzione');if(s>=10)return start()}
+ if(k<0&&s==9&&AUV.v!='save'){AUV.v='save';return render()}
+ if(k<0&&s==11){if(AUV.v=='fg'){AUV.v='in';return render()}return obJump(0,-1)}
+ let ns=Math.max(0,Math.min(10,s+k));if(ns==9&&k>0&&AM.acc&&AM.acc.em)ns=10;if(ns==9&&k<0&&AM.acc&&AM.acc.em)ns=8;if(ns==9)AUV.v='save';obJump(ns,k)}
+function obJump(ns,k){if(ns==OB.s)return;vib(8);OB.dir=k;let o=document.querySelector('.nb');if(o&&LM()){o.style.transition='opacity .16s,transform .16s';o.style.opacity=0;o.style.transform=`translateX(${k<0?18:-18}px)`}setTimeout(()=>{OB.s=ns;render();window.scrollTo(0,0)},o&&LM()?160:0)}
+const obPick=el=>{let f=el.dataset.f,v=el.dataset.v;OB[f]=f=='x'||f=='nt'?+v:v;vib(10);document.querySelectorAll(`[data-f="${f}"]`).forEach(b=>b.classList.toggle('on',b==el))};
 
 /* rotella: rows = righe visibili (3 o 5); la riga accanto alla scelta prende la classe n1 */
 function wheel(id,from,to,val,unit,o){o=o||{};let cv=1;if(o.lb&&isLb()){from=66;to=440;val=Math.round(val/LB);unit='lb';o=Object.assign({},o,{st:1});cv=LB}let st=o.st||1,ih=o.ih||72,rw=o.rows||3,pd=ih*(rw-1)/2,tg=o.tg||OB,key=o.k||id.slice(2),n=Math.round((to-from)/st),vi=Math.max(0,Math.min(n,Math.round((val-from)/st))),it='';
@@ -3926,7 +4065,7 @@ function bkrClose(){BKR=0;BI=null;BKS=null;OLX={};render()}
 function bkrSel(i){let f=BKL[i];if(!f)return;let t=null;try{t=IRN.bkRead(f.id)}catch(e){}if(t==null)return toast('Non riesco a leggere questo file');let c=null;try{c=bkClean(JSON.parse(t))}catch(e){}if(!c)return toast('Questo file non è un backup di Rankora');BI=c;BKS=i;render()}
 async function bkrGo(){if(!BI)return toast('Scegli un backup');if(W.day&&!W.sum)return toast('Finisci prima l\'allenamento in corso, poi ripristina');let fromOb=!S.u;
  if(!fromOb&&S.log.length&&bkDev(0,'a')!='ok'&&!bkrGo.f){bkrGo.f=1;return toast('Non riesco a salvare una copia dei dati di adesso: tocca di nuovo Ripristina per continuare lo stesso')}
- if(BKS==='o'){if(OLX.go)return;OLX.go=1;let ok=await obClaim();OLX.go=0;if(!ok)return}
+ if(BKS==='o'&&!(OLX.lk&&OLX.lk.own)){if(OLX.go)return;OLX.go=1;let ok=await obClaim();OLX.go=0;if(!ok)return}
  bkrGo.f=0;bkApply(0);BKR=0;BKS=null;if(!fromOb&&topL()=='bkr')closeL()}
 function vBkr(){BKL=bkList();if(BI&&BKS==null)BKS='f';let sel=BKS==='o'?'questo backup online':BKS==='f'?'questo file':BKS!=null&&BKL[BKS]?bkWhen(bkMeta(BKL[BKS]).t).toLowerCase():null;if(BI&&BKS==null)BKS='f';
  let h=`<div class="bkh"><b>Ripristina da backup</b><span>Scegli da quale backup ripartire.</span></div>${AMSB.url?`<div class="obh">Con il codice di recupero</div><div class="bkl obl">${obRows()}</div><div class="obh">Dal telefono</div>`:''}<div class="bkl" role="radiogroup" aria-label="File di backup">`;
@@ -3950,7 +4089,7 @@ const obHash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;r
 async function obAcc(){if(!AM.acc){let j=await amF('/auth/v1/signup',{data:{}},0);amAcc(j)}}
 const obFmt=c=>{let x=String(c||'').toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/^RK/,'');return x.length==16?'RK-'+x.match(/.{4}/g).join('-'):String(c||'').trim()};
 const obData=()=>JSON.stringify({app:'IronRank',v:2,data:S});
-async function obUp(force){if(OBRUN||!AMSB.url||!S.u||!(S.log.length||Object.keys(S.plan||{}).length))return;let o=OBK();if(o.mv||(!force&&!obOn()))return;
+async function obUp(force){if(OBRUN||!AMSB.url||!S.u||(!force&&!(S.log.length||Object.keys(S.plan||{}).length)))return;let o=OBK();if(o.mv||(!force&&!obOn()))return;
  let js=obData(),h=obHash(js);if(!force&&o.h==h&&!o.e)return;
  OBRUN=1;try{await obAcc();let d=JSON.parse(js),r=await amRpc('bk_put',{p_data:d,p_n:nSes()});
   if(r&&r.moved)obSet({mv:1,e:''});
@@ -3985,9 +4124,132 @@ async function obClaim(){let l=OLX.lk;if(!l)return false;try{let r=await amRpc('
 function obRows(){let l=OLX.lk,on=BKS==='o'&&BI&&l;
  if(on)return `<button role="radio" aria-checked="true" class="on"><i class="rd"></i><span><b>Backup online</b><small>${l.t?bkWhen(l.t)+' · ':''}${l.n!=null?l.n+' allenament'+(l.n==1?'o':'i'):''}</small></span><em class="mn">online</em></button>`;
  return `<div class="obin"><input class="amfld" id="obrc" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="RK-XXXX-XXXX-XXXX-XXXX" aria-label="Codice di recupero" value="${esc(OLX.rc||'')}" oninput="OLX.rc=this.value"><button onclick="obLook()"${OLX.busy?' disabled':''}>${OLX.busy?'…':'Cerca'}</button></div>`}
+/* ===== 2.0.1 — ACCOUNT (Supabase Auth): Google, email e password, oppure senza account (telefono + codice RK-) =====
+   AM.acc {id,tok,ref,exp, em = email (vuota = account anonimo del telefono), pv google|email}.
+   Ritorno da Google e dai link delle email: com.ironrank.app://auth#access_token=…&type=… → IRNative.takeAuth() → auPull().
+   Nuovo account: se il telefono aveva un account anonimo, backup e amici passano al nuovo con il codice RK- (bk_claim).
+   Account che ha già un backup: dal benvenuto si ripristina, in Impostazioni si sceglie nel foglio Ripristina.
+   Pendenti in ir_aup {m:'ob'|'set', em}. SQL: /mnt/project-files/amici/account.sql (bk_mine). */
+let AUV={};
+const AURD='com.ironrank.app://auth';
+const AUP=()=>{try{return JSON.parse(Store.get('ir_aup'))||{}}catch(e){return{}}};
+const AUPs=o=>Store.set('ir_aup',JSON.stringify(o||{}));
+const auMail=e=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(String(e||'').trim());
+async function auF(m,path,body,tok){let hd={apikey:AMSB.key,'Content-Type':'application/json'};if(tok)hd.Authorization='Bearer '+tok;
+ let r=await fetch(AMSB.url+path,{method:m,headers:hd,body:body?JSON.stringify(body):undefined}),t=await r.text(),j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok)throw Object.assign(new Error((j&&(j.msg||j.message||j.error_description||j.error))||r.status),{st:r.status,code:j&&(j.error_code||j.code)});return j}
+/* errori di battitura nel dominio: gmial.com → gmail */
+const AUDOM=['gmail.com','hotmail.com','hotmail.it','outlook.com','outlook.it','yahoo.com','yahoo.it','libero.it','icloud.com','live.com','live.it','virgilio.it','alice.it','tiscali.it','me.com','proton.me'];
+function auLev(a,b){let m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[m][n]}
+function auTypo(e){let d=String(e||'').toLowerCase().split('@')[1];if(!d||AUDOM.includes(d))return null;let best=null,bd=3;AUDOM.forEach(x=>{let k=auLev(d,x);if(k<bd){bd=k;best=x}});return best&&bd<=2?{w:d.split('.')[0],r:best.split('.')[0]}:null}
+function auPwS(p){p=String(p||'');if(!p)return 0;if(p.length<8)return 1;let v=[/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/].filter(r=>r.test(p)).length;return p.length>=12&&v>=2||p.length>=10&&v>=3?4:p.length>=10||v>=3?3:2}
+function auState(){let e=String(AUV.em||'').trim(),p=AUV.pw||'',ty=auTypo(e),s=auPwS(p);
+ if(!e)return{m:'serio',t:'<span>Scrivi la tua email.</span>',s};
+ if(ty)return{m:'sorpreso',t:`<span>«${esc(ty.w)}»?</span> <span>Mi sa che intendevi</span> <b>${esc(ty.r)}</b>.`,bad:1,ty,s};
+ if(!auMail(e))return{m:'serio',t:'<span>Manca qualcosa nell\'email.</span>',s};
+ if(!p)return{m:'felice',t:'<span>Ora una password.</span> <span>Almeno</span> <b>8 caratteri</b>.',okE:1,s};
+ if(s<2)return{m:'preoccupato',t:'<span>Troppo corta.</span> <span>Almeno</span> <b>8 caratteri</b>.',okE:1,bad:2,s};
+ if(s<4)return{m:'felice',t:'<span>Va bene.</span> <span>Più lunga è, meglio regge.</span>',okE:1,ok:1,s};
+ return{m:'fiero',t:'Perfetta. Questa regge anche il massimale.',okE:1,ok:1,good:1,s}}
+const AUSC=['#22262e','#E2475F','#F2C14E','#9BD36A','#34d399'];
+function auBub(st){return `<div class="bub${st.bad?' bad':st.good?' good':''}">${st.t}<i></i></div><div class="gw">${ghisaSVG(st.m,110,LM())}</div>`}
+function auChk(){AUV.em=($('#aue')||{}).value||'';AUV.pw=($('#aup')||{}).value||'';let st=auState(),fe=$('#auef'),fp=$('#aupf'),g=$('#auG'),b=$('#aub');
+ if(fe){fe.classList.toggle('bad',st.bad==1);fe.classList.toggle('good',!!st.okE)}if(fp)fp.classList.toggle('bad',st.bad==2);
+ document.querySelectorAll('#aus i').forEach((x,i)=>x.style.background=i<st.s?AUSC[st.s]:'#22262e');
+ if(g&&g.dataset.k!=st.m+st.t){g.dataset.k=st.m+st.t;g.innerHTML=auBub(st)}if(b){b.style.opacity=st.ok?1:.35;b.setAttribute('aria-disabled',!st.ok)}}
+function auEye(id){let i=$('#'+id);if(i)i.type=i.type=='password'?'text':'password'}
+function auOpen(v){AUV={v:v||'save'};if(!S.u){OB.s=v=='in'||v=='fg'?11:9;render()}else{anim=0;openL('acc')}}
+function auBack(){let v=AUV.v;if(!S.u)return obGo(-1);if(v=='em'||v=='in'){AUV.v='save';return render()}if(v=='fg'){AUV.v='in';return render()}closeL()}
+function vAu(){let v=AUV.v||'save',ob=!S.u,G=LM(),fld=(id,ic,ph,ty,val,ex='')=>`<div class="fld" id="${id}f"><span>${nsv(ic)}</span><input id="${id}" type="${ty}" placeholder="${ph}" value="${esc(val||'')}" autocomplete="${ty=='password'?(v=='em'||v=='np'?'new-password':'current-password'):'email'}" autocapitalize="off" spellcheck="false" ${ex}>${ty=='password'?`<button class="eye" type="button" onclick="auEye('${id}')" aria-label="Mostra la password">${nsv(NBD.eye)}</button>`:`<span class="ok">${nsv(NBD.check,20)}</span>`}</div>`,
+  seg=`<div class="seg" aria-hidden="true">${Array.from({length:9},(_,i)=>`<i class="${i<8?'on':'cu'}"></i>`).join('')}</div>`,
+  bk=ibk(ob?'obGo(-1)':'auBack()','Indietro',icon('indietro',22),' lg'),
+  hd=ob&&OB.s==9?`<div class="top">${bk}${seg}</div>${v=='chk'?'':'<div class="stp"><span>Passo</span> <span>9</span> <span>di 9</span></div>'}`:`<div class="top">${bk}</div>`,
+  legal=S.u?`<div class="fine"><span>Continuando accetti</span> <button onclick="LEG='t';sOpen('slx')">Termini</button> <span>e</span> <button onclick="LEG='p';sOpen('slx')">Privacy</button>.</div>`:`<div class="fine">Continuando accetti Termini e Privacy di Rankora.</div>`,
+  busy=AUV.busy?' disabled':'';
+ if(v=='save')return hd+`<div class="glow" style="background:radial-gradient(80% 35% at 50% 18%,rgba(242,193,78,.12),transparent 70%)"></div>
+<div class="in" style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:14px">${ghisaSVG('fiero',96,G)}<h1 class="q" style="margin-top:14px">Salva i tuoi progressi</h1><p class="sub" style="margin:0">Allenamenti e rank al sicuro, su ogni telefono.</p></div>
+<div class="card" style="padding:4px 16px;margin-top:20px"><div class="ben"><span class="bi">${nsv(NBD.cloud,20)}</span><b>Backup automatico</b></div><div class="ben"><span class="bi">${nsv(NBD.phone,20)}</span><b>Cambi telefono, ritrovi tutto</b></div><div class="ben"><span class="bi">${nsv(NBD.users,20)}</span><b>Amici sempre con te</b></div></div>
+<div class="foot col" style="gap:8px"><button class="gbtn" onclick="auGoogle()"${busy}>${GLG()}<span>Continua con Google</span></button><button class="dbtn" onclick="AUV.v='em';render();setTimeout(()=>{let i=$('#aue');if(i)i.focus()},300)">${nsv(NBD.mail)}<span>Continua con l'email</span></button>${ob?`<button class="lnk" style="padding:8px" onclick="auNak()">Continua senza account</button>`:`<button class="lnk" style="padding:8px" onclick="AUV.v='in';render()">Ho già un account</button>`}</div>`;
+ if(v=='em'){let st=auState();return hd+`<h1 class="q">Crea il tuo account</h1><div style="height:14px"></div>
+${fld('aue',NBD.mail,'La tua email','email',AUV.em,'inputmode="email" oninput="auChk()" onkeydown="if(event.key==\'Enter\'){event.preventDefault();$(\'#aup\').focus()}"')}
+${fld('aup',NBD.lock,'Password','password',AUV.pw,'oninput="auChk()" onkeydown="if(event.key==\'Enter\'){event.preventDefault();auSignup()}"')}
+<div class="str" id="aus">${[1,2,3,4].map(i=>`<i style="background:${i<=st.s?AUSC[st.s]:'#22262e'}"></i>`).join('')}</div>
+<div class="gbB" id="auG" style="margin-top:22px;padding-top:0">${auBub(st)}</div>
+<div class="foot col"><button class="btn" id="aub" style="flex:none;opacity:${st.ok?1:.35}" aria-disabled="${!st.ok}" onclick="auSignup()"${busy}>${AUV.busy?'…':'Crea account'}</button>${legal}</div>`}
+ if(v=='chk'){let em=AUP().em||AUV.em||'',w=Math.max(0,60-Math.round((Date.now()-(AUV.rs||0))/1000));if(w)setTimeout(()=>{let b=$('#aurs');if(b&&AUV.v=='chk')b.outerHTML=auRsB()},1000);
+  return hd+`<div class="glow" style="background:radial-gradient(70% 35% at 50% 30%,rgba(242,193,78,.12),transparent 70%)"></div>
+<div class="in" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:70px">
+<div style="position:relative;width:150px;height:130px"><div style="position:absolute;left:8px;top:22px;width:120px;height:86px;border-radius:20px;background:#15181e;border:1.5px solid #2a2e37;display:grid;place-items:center;color:#F2C14E">${nsv(NBD.mail,54)}</div><span style="position:absolute;right:-6px;bottom:-6px">${ghisaSVG('felice',64,G)}</span></div>
+<h1 class="q" style="margin-top:22px">Controlla la tua email</h1><p class="sub"><span>Link inviato a</span> <b style="color:#fff">${esc(em)}</b></p>${auRsB()}</div>
+<div class="foot col"><button class="btn" style="flex:none;display:flex;align-items:center;justify-content:center;gap:10px" onclick="auMailApp()">${nsv(NBD.mail)}<span>Apri l'email</span></button><button class="btn-secondary" style="height:52px" onclick="${ob?'obJump(10,1)':'closeL()'}">Continua</button></div>`}
+ if(v=='in')return (ob?`<div class="top">${bk}</div>`:hd)+`<div style="display:flex;align-items:center;gap:14px;margin-top:18px"><span style="flex:none">${ghisaSVG('felice',76,G)}</span><h1 class="q" style="margin:0">Bentornato!</h1></div>
+<div style="margin-top:24px"><button class="gbtn" onclick="auGoogle()"${busy}>${GLG()}<span>Continua con Google</span></button></div><div class="or">oppure</div>
+${fld('ali',NBD.mail,'Email','email',AUV.em,'inputmode="email" oninput="AUV.em=this.value"')}${fld('alp',NBD.lock,'Password','password','','onkeydown="if(event.key==\'Enter\'){event.preventDefault();auLogin()}"')}
+<div style="text-align:right"><button class="lnk" style="padding:6px 2px;font-size:14px" onclick="AUV.em=$('#ali').value;AUV.v='fg';render()">Password dimenticata?</button></div>
+<button class="btn" style="width:100%;height:58px;border-radius:18px;margin-top:6px" onclick="auLogin()"${busy}>${AUV.busy?'…':'Accedi'}</button>
+${ob?`<div class="card" style="margin-top:auto;padding:2px 16px"><button class="ben" onclick="bkrOpen()"><span class="bi">${nsv(NBD.key,20)}</span><b>Codice di recupero</b><span style="color:#5c616b">${nsv(NBD.chev,18)}</span></button><button class="ben" onclick="${IS_APP?'bkrOpen()':"$('#bkf').click()"}"><span class="bi">${nsv(NBD.file,20)}</span><b>File di backup</b><span style="color:#5c616b">${nsv(NBD.chev,18)}</span></button></div><input type="file" id="bkf" accept=".json,application/json" style="display:none" onchange="bkFile(this)">`:''}`;
+ if(v=='fg')return `<div class="top">${bk}</div><div style="margin-top:22px">${ghisaSVG('preoccupato',80,G)}</div><h1 class="q" style="margin-top:12px">Password dimenticata?</h1><p class="sub">Ti mandiamo un link per cambiarla.</p>
+${fld('afg',NBD.mail,'Email','email',AUV.em,'inputmode="email"')}<div class="foot col"><button class="btn" style="flex:none" onclick="auForgot()"${busy}>${AUV.busy?'…':'Manda il link'}</button></div>`;
+ if(v=='np')return `<div class="top"></div><div style="margin-top:22px">${ghisaSVG('fiero',80,G)}</div><h1 class="q" style="margin-top:12px">Nuova password</h1><p class="sub">Almeno 8 caratteri.</p>
+${fld('anp',NBD.lock,'Nuova password','password','')}<div class="foot col"><button class="btn" style="flex:none" onclick="auNewPw()"${busy}>${AUV.busy?'…':'Salva'}</button></div>`;
+ return ''}
+const auRsB=()=>{let w=Math.max(0,60-Math.round((Date.now()-(AUV.rs||0))/1000));return w?`<button class="lnk" id="aurs" style="color:var(--mu);text-decoration:none;font-size:14px" disabled><span>Rimanda tra</span> <span>0:${String(w).padStart(2,'0')}</span></button>`:`<button class="lnk" id="aurs" style="font-size:14px" onclick="auResend()">Rimanda il link</button>`};
+function auMailApp(){if(IRN&&IRN.openMail&&IRN.openMail())return;toast('Apri la tua app della posta')}
+/* foglio "Continui senza account?" (solo nel benvenuto) */
+function auSheet(){let c=OBK().c;return `<div class="nbs"><div class="bg" onclick="AUV.sh=null;render()"></div><div class="nbsh" role="dialog" aria-modal="true"><div class="gr"></div>
+<div style="display:flex;align-items:center;gap:14px"><span style="flex:none">${ghisaSVG('serio',62,LM())}</span><h2>Continui senza account?</h2></div>
+<p class="sub">Salva questo codice: serve per recuperare i dati.</p>
+<div class="card">${c?`<div class="code">${esc(c)}</div><div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button class="chip" onclick="obCopy()">Copia</button><button class="chip" onclick="obShare()">${icon('condividi',15)}<span>Condividi</span></button></div>`:AUV.ce?`<div style="font-size:14px;color:#C9CED6;line-height:1.45">Il codice arriverà appena sei online: lo trovi in Impostazioni › Backup.</div>`:`<div class="code" style="color:#5c616b">RK-····-····-····-····</div>`}</div>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:14px"><button class="btn" style="height:56px;border-radius:18px;width:100%;margin:0" onclick="AUV.sh=null;obJump(10,1)">Continua</button><button class="lnk" onclick="AUV.sh=null;render()">Crea un account</button></div></div></div>`}
+function obMkU(){let xm=OBX[OB.x||0][1],u={n:String(OB.n||'').slice(0,40),sx:OB.sx||'m',w:OB.w,g:OB.g||'Forza',lv:OB.lv,a:OB.a,ts:Date.now()-xm*2.63e9,nt:OB.nt?1:0,wh:[{d:Date.now(),w:OB.w}]};if(OB.un)u.un=OB.un;return u}
+async function auNak(){AUV.sh='nak';AUV.ce=0;render();if(OBK().c)return;
+ try{S.u=obMkU();let p=obUp(1);S.u=undefined;await p;if(OBK().e)throw 0;let c=await amRpc('bk_code',{});obSet({c:String(c)})}catch(e){S.u=undefined;AUV.ce=1}if(AUV.sh)render()}
+/* Google: pagina di accesso nel browser, poi ritorno in app */
+function auGoogle(){if(!(IS_APP&&IRN.openAuth))return toast('Disponibile nell\'app sul telefono');AUPs(Object.assign(AUP(),{m:S.u?'set':'ob'}));
+ if(!IRN.openAuth(AMSB.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(AURD)))toast('Non riesco ad aprire Google')}
+async function auSignup(){let st=auState();if(!st.ok||AUV.busy)return;let em=String(AUV.em).trim().toLowerCase();AUV.busy=1;render();
+ try{let j=await auF('POST','/auth/v1/signup?redirect_to='+encodeURIComponent(AURD),{email:em,password:AUV.pw,data:{name:(S.u&&S.u.n)||OB.n||''}});AUV.busy=0;
+  if(j&&j.access_token)return auDone(j,'signup');
+  let u=j&&(j.user||j);if(u&&Array.isArray(u.identities)&&!u.identities.length){AUV.v='in';toast('Questa email ha già un account: accedi');return render()}
+  AUPs({m:S.u?'set':'ob',em});AUV.pw='';AUV.v='chk';AUV.rs=Date.now();render()}
+ catch(e){AUV.busy=0;render();toast(/registered|exists/i.test(e.message)?'Questa email ha già un account: accedi':e.st==429?'Troppe richieste: riprova tra qualche minuto':/password/i.test(e.message)?'Password troppo debole: allungala':'Non riesco a creare l\'account: controlla la connessione')}}
+async function auResend(){let em=AUP().em||AUV.em;if(!em)return;AUV.rs=Date.now();render();try{await auF('POST','/auth/v1/resend?redirect_to='+encodeURIComponent(AURD),{type:'signup',email:em});toast('Link inviato di nuovo')}catch(e){toast(e.st==429?'Aspetta un attimo prima di rimandarlo':'Non riesco a rimandarlo: controlla la connessione')}}
+async function auLogin(){let em=String(($('#ali')||{}).value||'').trim().toLowerCase(),pw=($('#alp')||{}).value||'';AUV.em=em;if(!auMail(em))return toast('Scrivi un\'email valida');if(!pw)return toast('Scrivi la password');if(AUV.busy)return;AUV.busy=1;render();
+ try{let j=await auF('POST','/auth/v1/token?grant_type=password',{email:em,password:pw});AUV.busy=0;await auDone(j,'login')}
+ catch(e){AUV.busy=0;render();toast(/not confirmed/i.test(e.message)?'Conferma prima l\'email: apri il link che ti abbiamo mandato':e.st==400||e.st==401?'Email o password sbagliate':e.st==429?'Troppi tentativi: riprova tra qualche minuto':'Non riesco ad accedere: controlla la connessione')}}
+async function auForgot(){let em=String(($('#afg')||{}).value||'').trim().toLowerCase();if(!auMail(em))return toast('Scrivi un\'email valida');AUV.busy=1;render();
+ try{await auF('POST','/auth/v1/recover?redirect_to='+encodeURIComponent(AURD),{email:em});AUV.busy=0;AUV.em=em;AUV.v='in';render();toast('Link inviato a '+em)}catch(e){AUV.busy=0;render();toast(e.st==429?'Aspetta un attimo prima di riprovare':'Non riesco a mandarlo: controlla la connessione')}}
+async function auNewPw(){let pw=($('#anp')||{}).value||'';if(pw.length<8)return toast('Almeno 8 caratteri');let n=AUV.rec;if(!n)return;AUV.busy=1;render();
+ try{await auF('PUT','/auth/v1/user',{password:pw},n.tok);AUV.busy=0;toast('Password cambiata ✓');await auLink(n)}catch(e){AUV.busy=0;render();toast(/different/i.test(e.message)?'Usa una password diversa da quella di prima':'Non riesco a salvarla: riprova')}}
+/* ritorno da Google o dai link delle email */
+function auPull(){let u='';try{u=IRN&&IRN.takeAuth?String(IRN.takeAuth()||''):''}catch(e){}if(!u)return;let q=u.split(/[#?]/).slice(1).join('&'),p={};q.split('&').forEach(x=>{let [k,v]=x.split('=');if(k)p[decodeURIComponent(k)]=decodeURIComponent((v||'').replace(/\+/g,' '))});
+ if(p.error||p.error_code){let d=p.error_description||'';toast(/expired|invalid/i.test(d+p.error_code)?'Il link è scaduto: chiedine uno nuovo':'Accesso non riuscito: riprova');return}
+ if(p.access_token)auDone({access_token:p.access_token,refresh_token:p.refresh_token,expires_in:p.expires_in},p.type||'')}
+async function auDone(j,type){let n={tok:j.access_token,ref:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000},u=j.user;
+ try{if(!u)u=await auF('GET','/auth/v1/user',null,n.tok)}catch(e){return toast('Accesso non riuscito: riprova')}
+ n.id=u.id;n.em=u.email||'';n.pv=(u.app_metadata&&u.app_metadata.provider)=='google'?'google':'email';
+ if(type=='recovery'){AUV={v:'np',rec:n};if(S.u){if(topL()!='acc'){anim=0;openL('acc')}else render()}else{OB.s=11;render()}return}
+ return auLink(n)}
+async function auLink(n){let prev=AM.acc,code=OBK().c;
+ if(prev&&prev.id==n.id){AM.acc=n;amSave();AUPs({});AUV={};if(topL()=='acc')closeL();else render();return toast('Email confermata ✓')}
+ if(prev&&!prev.em&&S.u&&!code){try{await obUp(1);code=String(await amRpc('bk_code',{}));obSet({c:code})}catch(e){code=null}}
+ AM.acc=n;AM.demo=0;amSave();let mine=null;try{mine=await amRpc('bk_mine',{})}catch(e){}
+ let b=mine&&mine.data?bkClean(mine.data):null;
+ if(b){if(mine.me){AM.me=mine.me;AM.fr=[];amSave()}AUPs({});AUV={};
+  if(!S.u){S={u:b.u,plan:b.plan,log:b.log,chk:b.chk,ses:b.ses,steps:b.steps,amin:b.amin,kcal:b.kcal,inj:b.inj,sesFrom:b.sesFrom,bk:b.bk};mig();save();obSet({h:'',e:'',mv:0});OB.s=0;LAY=[];tab='oggi';anim=1;render();window.scrollTo(0,0);toast('Bentornato, '+S.u.n+'!');setTimeout(()=>{try{amSync(1)}catch(e){}},1500);return}
+  if(topL()=='acc')closeL();setTimeout(()=>{BI=b;BKS='o';OLX={lk:{n:mine.n,t:mine.t?+new Date(mine.t):0,own:1}};anim=0;openL('bkr');toast('Questo account ha già un backup: scegli se ripristinarlo')},350);return}
+ if(prev&&!prev.em&&code&&prev.id!=n.id){try{let r=await amRpc('bk_claim',{p_code:code});if(r&&r.me){AM.me=r.me;amSave()}}catch(e){}}
+ AUPs({});obSet({mv:0,h:'',e:''});
+ if(!S.u){let wasIn=OB.s==11;AUV={};OB.s=wasIn?1:10;render();window.scrollTo(0,0);toast(wasIn?'Account collegato: completa il profilo':'Account collegato ✓');return}
+ AUV={};if(topL()=='acc')closeL();else render();toast('Account collegato ✓');obUp(1)}
+function auRow(){let a=AM.acc,p=AUP();
+ if(a&&a.em)return `<div class="bka" style="cursor:default"><span><b>Account</b><small>${esc(a.em)}</small></span>${a.pv=='google'?GLG(18):nsv(NBD.mail,18)}</div>`;
+ if(p.em)return `<button class="bka" onclick="AUV={v:'chk',rs:0};anim=0;openL('acc')"><span><b>Conferma l'email</b><small>${esc(p.em)}</small></span>${CHEV}</button>`;
+ return `<button class="bka" onclick="auOpen('save')"><span><b>Crea un account</b><small>Google o email: ritrovi tutto su ogni telefono</small></span>${CHEV}</button>`}
 if(IS_APP){
- document.addEventListener('visibilitychange',()=>{if(document.hidden){ntRest();ntPlan();irWidget();obUp()}else{if(IRN.cancel)IRN.cancel(1);hcSync();if(Date.now()-UPDT>216e5)updCheck();if(topL()=='set')render()}});
- setTimeout(()=>{ghisaPngs();hcSync();updCheck();ntPlan();if(IRN.takeStart&&IRN.takeStart())irFromWidget()},1500);setTimeout(abCheck,5000);setTimeout(obUp,7000)}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){ntRest();ntPlan();irWidget();obUp()}else{auPull();if(IRN.cancel)IRN.cancel(1);hcSync();if(Date.now()-UPDT>216e5)updCheck();if(topL()=='set')render()}});
+ setTimeout(()=>{ghisaPngs();hcSync();updCheck();ntPlan();if(IRN.takeStart&&IRN.takeStart())irFromWidget()},1500);setTimeout(abCheck,5000);setTimeout(obUp,7000);setTimeout(auPull,1300)}
+window.auPull=auPull;
 render();splash();
 TX.en['Recupero']='Recovery';Object.assign(TX.en,{'Fragile':'Fragile','Debole':'Weak','In forma':'Fit','Forte':'Strong','Atletico':'Athletic','Cuore':'Heart',
 'Scrivi passi, minuti attivi e calorie in Oggi per risvegliare il cuore.':'Log steps, active minutes and calories in Today to wake up your heart.',
@@ -4056,6 +4318,9 @@ TXP.en.push([/^· (\d+) allenamenti$/,(m,a)=>'· '+a+' workouts'],[/^Carica mand
 
 Object.assign(TX.en,{"Spostato su un altro telefono": "Moved to another phone", "Spento": "Off", "In attesa di connessione": "Waiting for a connection", "Non ancora salvato": "Not saved yet", "Codice di recupero": "Recovery code", "per riavere i dati su un nuovo telefono": "to get your data back on a new phone", "Il backup online di questo telefono è passato su un altro telefono con il codice di recupero. Qui il backup online è fermo.": "This phone's online backup moved to another phone with the recovery code. Online backup is stopped here.", "Con questo codice riavrai i tuoi dati su un nuovo telefono o dopo aver reinstallato l'app. Tienilo in un posto sicuro e non darlo a nessuno.": "With this code you'll get your data back on a new phone or after reinstalling the app. Keep it somewhere safe and don't give it to anyone.", "Salva o invia": "Save or send", "Crea un nuovo codice": "Create a new code", "Tocca ancora: il codice vecchio non varrà più": "Tap again: the old code will stop working", "Non riesco a creare il codice: controlla la connessione.": "I can't create the code: check your connection.", "Lo creo…": "Creating…", "Scrivi tutto il codice: RK e 16 caratteri": "Type the whole code: RK and 16 characters", "Nessun backup con questo codice": "No backup with this code", "Troppi tentativi: riprova tra un'ora": "Too many attempts: try again in an hour", "Non riesco a controllare il codice: controlla la connessione": "I can't check the code: check your connection", "Codice non più valido": "This code is no longer valid", "Non riesco a recuperare il backup: controlla la connessione": "I can't get the backup: check your connection", "Finisci prima l'allenamento in corso, poi ripristina": "Finish your current workout first, then restore", "Backup online": "Online backup", "Cerca": "Find", "Con il codice di recupero": "With the recovery code", "Dal telefono": "From this phone"});
 TXP.en.push([/^Salvato oggi (.+)$/,'Saved today $1'],[/^Salvato ieri (.+)$/,'Saved yesterday $1'],[/^Salvato (.+)$/,'Saved $1'],[/^I dati di adesso vengono sostituiti da quelli di (.+)\. Prima ne salvo una copia, così puoi tornare indietro\.$/,(m,x)=>'Your current data will be replaced by '+(x=='questo backup online'?'this online backup':x=='questo file'?'this file':x=='questo backup'?'this backup':'the backup from '+x)+'. I\'ll save a copy first, so you can go back.']);
+Object.assign(TX.en,{"Segna ogni serie in un tocco": "Log every set in one tap", "Peso, ripetizioni e recupero, anche dalla schermata di blocco": "Weight, reps and rest, even from the lock screen", "Sali di rank, muscolo per muscolo": "Rank up, muscle by muscle", "Da Ferro a Campione, in base al tuo peso e alla tua età": "From Iron to Champion, based on your weight and age", "Allenati con gli amici": "Train with friends", "Aggiungili con un codice e guarda i loro rank": "Add them with a code and see their ranks", "Ho già un account": "I already have an account", "Passo": "Step", "di 9": "of 9", "Piacere,": "Nice to meet you,", "Io sono Ghisa e ti seguo a ogni serie.": "I'm Ghisa and I'll be with you every set.", "Io sono Ghisa. E tu?": "I'm Ghisa. And you?", "Così ti vedranno": "How others will see you", "Rank Ferro": "Iron rank", "0 allenamenti": "0 workouts", "Card da condividere": "Shareable card", "Atleta": "Athlete", "Le soglie cambiano. La fatica no.": "Thresholds change. The effort doesn't.", "Più pesi, più alta l'asticella.": "The more you weigh, the higher the bar.", "I rank seguono il tuo peso": "Ranks follow your weight", "La tua fascia": "Your age group", "Soglie ridotte": "Lower thresholds", "Soglie piene": "Full thresholds", "Soglie un po' più basse": "Slightly lower thresholds", "Soglie più basse": "Lower thresholds", "L'età è solo un numero. Il bilanciere no.": "Age is just a number. The barbell isn't.", "Decide la scheda consigliata e i pesi che ti proponiamo.": "It shapes your suggested plan and the weights we propose.", "Più forte": "Get stronger", "Più volume, serie medio-alte": "More volume, mid-high reps", "Carichi alti, poche ripetizioni": "Heavy loads, low reps", "Serie lunghe, recuperi brevi": "Long sets, short rest", "Bruciare di più, restare costante": "Burn more, stay consistent", "Stare bene e sentirsi in forma": "Feel good and stay fit", "Nel dubbio,": "When in doubt,", "Al resto penso io.": "I'll handle the rest.", "Solo nei giorni di allenamento, e solo se non ti sei ancora allenato.": "Only on training days, and only if you haven't trained yet.", "Oggi tocca a te": "Today's your day", "Ghisa ti aspetta,": "Ghisa is waiting,", "Bastano 45 minuti per non perdere la streak.": "45 minutes keeps your streak alive.", "Tutto pronto,": "All set,", "Obiettivo": "Goal", "Livello": "Level", "Promemoria": "Reminder", "Account": "Account", "Nei giorni di allenamento": "On training days", "Senza account": "No account", "Prossimo rank": "Next rank", "Salva i tuoi progressi": "Save your progress", "Allenamenti e rank al sicuro, su ogni telefono.": "Workouts and ranks safe, on any phone.", "Backup automatico": "Automatic backup", "Cambi telefono, ritrovi tutto": "New phone, everything's there", "Amici sempre con te": "Friends always with you", "Continua con Google": "Continue with Google", "Continua con l'email": "Continue with email", "Continua senza account": "Continue without an account", "Crea il tuo account": "Create your account", "La tua email": "Your email", "Crea account": "Create account", "Scrivi la tua email.": "Enter your email.", "Mi sa che intendevi": "I think you meant", "Manca qualcosa nell'email.": "Something's missing in the email.", "Ora una password.": "Now a password.", "Almeno": "At least", "8 caratteri": "8 characters", "Troppo corta.": "Too short.", "Va bene.": "Good.", "Più lunga è, meglio regge.": "The longer, the stronger.", "Perfetta. Questa regge anche il massimale.": "Perfect. This one could hold a 1RM.", "Continuando accetti": "By continuing you accept the", "Termini": "Terms", "e": "and", "Continuando accetti Termini e Privacy di Rankora.": "By continuing you accept Rankora's Terms and Privacy.", "Controlla la tua email": "Check your email", "Link inviato a": "Link sent to", "Rimanda tra": "Resend in", "Rimanda il link": "Resend link", "Apri l'email": "Open email", "Bentornato!": "Welcome back!", "oppure": "or", "Password dimenticata?": "Forgot password?", "Accedi": "Sign in", "Codice di recupero": "Recovery code", "File di backup": "Backup file", "Ti mandiamo un link per cambiarla.": "We'll send you a link to reset it.", "Manda il link": "Send link", "Nuova password": "New password", "Almeno 8 caratteri.": "At least 8 characters.", "Continui senza account?": "Continue without an account?", "Salva questo codice: serve per recuperare i dati.": "Save this code: you need it to recover your data.", "Condividi": "Share", "Crea un account": "Create an account", "Il codice arriverà appena sei online: lo trovi in Impostazioni › Backup.": "You'll get the code as soon as you're online: find it in Settings › Backup.", "Mostra la password": "Show password", "Unità": "Unit", "Disponibile nell'app sul telefono": "Available in the phone app", "Non riesco ad aprire Google": "I can't open Google", "Questa email ha già un account: accedi": "This email already has an account: sign in", "Troppe richieste: riprova tra qualche minuto": "Too many requests: try again in a few minutes", "Password troppo debole: allungala": "Password too weak: make it longer", "Non riesco a creare l'account: controlla la connessione": "I can't create the account: check your connection", "Link inviato di nuovo": "Link sent again", "Aspetta un attimo prima di rimandarlo": "Wait a moment before resending", "Non riesco a rimandarlo: controlla la connessione": "I can't resend it: check your connection", "Scrivi un'email valida": "Enter a valid email", "Scrivi la password": "Enter your password", "Conferma prima l'email: apri il link che ti abbiamo mandato": "Confirm your email first: open the link we sent you", "Email o password sbagliate": "Wrong email or password", "Troppi tentativi: riprova tra qualche minuto": "Too many attempts: try again in a few minutes", "Non riesco ad accedere: controlla la connessione": "I can't sign in: check your connection", "Aspetta un attimo prima di riprovare": "Wait a moment before trying again", "Non riesco a mandarlo: controlla la connessione": "I can't send it: check your connection", "Password cambiata ✓": "Password changed ✓", "Usa una password diversa da quella di prima": "Use a different password from the old one", "Non riesco a salvarla: riprova": "I can't save it: try again", "Il link è scaduto: chiedine uno nuovo": "The link has expired: ask for a new one", "Accesso non riuscito: riprova": "Sign-in failed: try again", "Email confermata ✓": "Email confirmed ✓", "Questo account ha già un backup: scegli se ripristinarlo": "This account already has a backup: choose whether to restore it", "Account collegato: completa il profilo": "Account linked: finish your profile", "Account collegato ✓": "Account linked ✓", "Conferma l'email": "Confirm your email", "Google o email: ritrovi tutto su ogni telefono": "Google or email: everything on every phone", "Apri la tua app della posta": "Open your email app"});
+Object.assign(TX.en,{'Continua':'Continue','Nuovo benvenuto: domande più chiare, con Ghisa che ti segue passo per passo.':'New welcome: clearer questions, with Ghisa guiding you step by step.','Account con Google o con email e password: entri su un nuovo telefono e ritrovi allenamenti, backup e amici.':'Google or email-and-password accounts: sign in on a new phone and get your workouts, backup and friends back.'});
+TXP.en.push([/^Link inviato a (.+)$/,'Link sent to $1'],[/^Bentornato, (.+)!$/,'Welcome back, $1!']);
 Object.assign(TX.en,{"L'allenamento in corso resta salvato: lo ritrovi aperto quando riapri Rankora.":"Your workout in progress stays saved: it'll be open when you reopen Rankora.","Com'è andato l'allenamento?": "How did the workout go?", "Grande! Me lo segno, si vede che eri carico.": "Great! Noted, you were clearly fired up.", "Ok, segnato. Non tutti i giorni sono da record.": "Ok, noted. Not every day is a record day.", "Capita a tutti. Cosa non è andato?": "It happens to everyone. What went wrong?", "Bene": "Good", "Discreto": "Okay",  "Facoltativo, puoi sceglierne più di uno": "Optional, you can pick more than one", "Stanchezza": "Tiredness", "Dormito poco": "Poor sleep", "Dolore": "Pain", "Poco tempo": "Short on time", "Carichi pesanti": "Heavy loads", "Testa altrove": "Distracted"});
 Object.assign(TX.en,{"Allenamento in vetro: card e pulsanti con effetto vetro, sfondo con luci che si muovono e recupero in una pillola scura. Nuove animazioni per spunta, record, ultimi 3 secondi, \"Via!\" ed esercizio salvato.":"Glass workout: glass cards and buttons, a background with moving lights and rest in a dark pill. New animations for checks, records, the last 3 seconds, \"Go!\" and saved exercises.",'Now Bar sui Samsung: Rankora compare con il suo nome e non più come Gemini Intelligence. Per attivarla serve un interruttore delle Opzioni sviluppatore: l\'app ti guida passo passo.':'Now Bar on Samsung: Rankora shows with its own name, no longer as Gemini Intelligence. It needs one switch in Developer options: the app walks you through it.'});
 Object.assign(TX.en,{'Nuova chat':'New chat'});

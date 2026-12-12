@@ -58,6 +58,12 @@ public class MainActivity extends BridgeActivity {
 
     /** Pulsante "Inizia allenamento" del widget: la pagina lo legge con IRNative.takeStart() */
     private void markStart(Intent i) {
+        // 2.0.1: com.ironrank.app://auth#... (accesso con Google o link delle email): la pagina lo legge con IRNative.takeAuth()
+        if (i != null && Intent.ACTION_VIEW.equals(i.getAction()) && i.getData() != null && "com.ironrank.app".equals(i.getData().getScheme())) {
+            getSharedPreferences(IRWidget.PREFS, Context.MODE_PRIVATE).edit().putString("auth", i.getData().toString()).apply();
+            i.setAction(Intent.ACTION_MAIN);
+            i.setData(null);
+        }
         if (i != null && IRWidget.ACTION_START.equals(i.getAction()))
             getSharedPreferences(IRWidget.PREFS, Context.MODE_PRIVATE).edit().putBoolean("start", true).apply();
         // 1.9.0: "Fine" / "Apri il riepilogo" dalla notifica dell'allenamento
@@ -71,7 +77,12 @@ public class MainActivity extends BridgeActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         boolean fin = intent != null && SerieLive.A_FINE.equals(intent.getAction());
+        boolean au = intent != null && Intent.ACTION_VIEW.equals(intent.getAction()) && intent.getData() != null;
         markStart(intent);
+        if (au && getBridge() != null) {
+            WebView w = getBridge().getWebView();
+            w.post(() -> w.evaluateJavascript("window.auPull&&auPull()", null));
+        }
         if (fin && getBridge() != null) {
             WebView w = getBridge().getWebView();
             w.post(() -> w.evaluateJavascript("window.lsPull&&lsPull()", null));

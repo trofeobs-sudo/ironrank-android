@@ -385,6 +385,48 @@ public class IRNativePlugin extends Plugin {
             }
         }
 
+        /** 2.0.1: indirizzo di ritorno dall'accesso (una volta sola), vedi MainActivity. */
+        @JavascriptInterface
+        public String takeAuth() {
+            String u = priv.getString("auth", "");
+            if (!u.isEmpty()) priv.edit().remove("auth").apply();
+            return u;
+        }
+
+        /** 2.0.1: apre nel browser la pagina di accesso di Supabase (solo quel server). */
+        @JavascriptInterface
+        public boolean openAuth(String url) {
+            if (url == null || !url.startsWith("https://") || !url.contains(".supabase.co/auth/v1/")) return false;
+            try {
+                act.runOnUiThread(() -> {
+                    Intent i = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    act.startActivity(i);
+                });
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        /** 2.0.1: apre l'app della posta ("Apri l'email"). */
+        @JavascriptInterface
+        public boolean openMail() {
+            try {
+                act.runOnUiThread(() -> {
+                    Intent i = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_EMAIL);
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    try { act.startActivity(i); } catch (Exception e) {
+                        Intent g = act.getPackageManager().getLaunchIntentForPackage("com.google.android.gm");
+                        if (g != null) act.startActivity(g);
+                    }
+                });
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
         /** 1.9.8: condivide un testo (codice amico / invito). */
         @JavascriptInterface
         public boolean shareText(String text) {
