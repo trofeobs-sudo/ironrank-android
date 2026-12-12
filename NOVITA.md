@@ -1,3 +1,9 @@
+Rankora 1.9.8 (sul ramo, NON pubblicata: serve il server Supabase)
+- Sezione Amici (Progressi › Amici, design "La squadra" A): streak di squadra a settimane (tutti almeno 3 allenamenti), sfide (più volume, più allenamenti, corsa al rank, più record; 3 giorni / 1 settimana / 1 mese), la settimana di ognuno a pallini, "carica" agli amici, accesso con codice via email, codice amico tipo TRF482 da copiare o condividere, schermate streak e dettaglio sfida.
+- Server: Supabase (AMSB in ironrank.html, schema in /mnt/project-files/amici/supabase.sql, solo RPC am_*). Gli amici vedono solo nome, colore e amSnap() (allenamenti e volume per giorno, rank, record).
+- "Prova con amici di esempio": amici finti locali per provarla senza account.
+- Nativo: IRNative.shareText per mandare il codice.
+
 Rankora 1.9.7
 - Feedback a fine allenamento (design feedback-allenamento, versione B): sotto il box della streak Ghisa chiede "Com'è andato l'allenamento?" con Bene / Discreto / Male; cambiano faccia e frase di Ghisa; con Male chip facoltativi (Stanchezza, Dormito poco, Dolore, Poco tempo, Carichi pesanti, Testa altrove). È SOLO UN APPUNTO: salvato sulla seduta (S.ses[].fb, .fc) e mostrato nel calendario, non cambia i pesi suggeriti. Tradotto in inglese.
 - Aggiornamento durante l'allenamento: ir_w e ir_t si scrivono subito su disco (commit), il foglio automatico dell'aggiornamento aspetta la fine dell'allenamento, prima di scaricare si salva lo stato; al riavvio l'allenamento si riapre con il recupero e la Now Bar.

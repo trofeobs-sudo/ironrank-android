@@ -385,6 +385,22 @@ public class IRNativePlugin extends Plugin {
             }
         }
 
+        /** 1.9.8: condivide un testo (codice amico / invito). */
+        @JavascriptInterface
+        public boolean shareText(String text) {
+            try {
+                act.runOnUiThread(() -> {
+                    Intent i = new Intent(Intent.ACTION_SEND);
+                    i.setType("text/plain");
+                    i.putExtra(Intent.EXTRA_TEXT, text);
+                    act.startActivity(Intent.createChooser(i, "Condividi"));
+                });
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
         /** Salva un PNG nella galleria (Immagini/IronRank). Android 10+. */
         @JavascriptInterface
         public boolean saveImage(String b64, String name) {
