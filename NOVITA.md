@@ -1,3 +1,10 @@
+Rankora 1.9.9 (sul ramo, NON pubblicata)
+- Backup online automatico: i dati si salvano da soli sul server di Rankora quando apri l'app, a fine allenamento e quando esci dall'app (solo se sono cambiati). Si spegne in Impostazioni › Backup › Online.
+- Codice di recupero (Impostazioni › Backup › Codice di recupero): serve per riavere i dati su un nuovo telefono o dopo una reinstallazione, da Ripristina o dal benvenuto con "Ho già un backup". Con il recupero passano anche il profilo e gli amici.
+- Il ripristino non parte mai durante un allenamento e prima salva una copia dei dati del telefono.
+- Inglese: la scritta del sesso "Male" compariva come "Bad".
+- Privacy e termini aggiornati con backup online e Amici.
+
 Rankora 1.9.8 (pubblicata 12 dic 2026)
 - Sezione Amici SEMPLICE (Progressi › Amici, design v3; 12 dic Trofeo ha messo in pausa streak di squadra, sfide e cariche): lista amici (avatar, "allenato oggi/ieri/N giorni fa", badge rank), il tuo codice tipo TRF 482 con Invita, foglio Aggiungi (codice grande, Manda a un amico, campo "hai un codice?" con anteprima dell'amico), profilo amico (rank e barra verso il prossimo, allenamenti totali, questa settimana, record del mese, calendario degli ultimi 5 mesi), Rimuovi dal menu ⋯, schermata vuota.
 - Il codice di streak e sfide resta nel file ma non è usato.
