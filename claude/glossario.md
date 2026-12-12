@@ -38,7 +38,7 @@ Aggiornato: 10 dicembre 2026 · ultima pubblicata **1.9.7** (main).
 | 1.9.7 | feedback fine allenamento fbCard/fbSet/fbChip/fbLine (S.ses[].fb, fc; solo appunto), commit nativo per ir_w/ir_t, window.UPDW (foglio aggiornamento dopo l'allenamento), fix .swc/.swr (foglio cambio usa .xwr), exNoNum | pubblicata 10 dic |
 | 1.9.8 | Amici semplice (lista, codice, profilo amico) | pubblicata |
 | 1.9.9 | backup online automatico su Supabase con codice di recupero | confluita nella 2.0.0 |
-| 2.0.0 | **Aggiungi esercizio** a tutto schermo (layer "add", `vAdd`/`agBody`/`agRow`/`agSheet`, stato `AG`: d, q, f muscolo, a attrezzo, sel, s, r, nw): ricerca it+en, chip muscolo/attrezzo (`exEq`), Usati di recente con "Ultima" (`agLast`), scelta multipla, Crea (attrezzo in `S.cxa`). Disegni Open Exercise Art (`window.OEI` WebP 112 px, `OEAMAP`, `exIc`; senza disegno `exMapIc`). **108 esercizi nuovi** (`NEWX2`, con EXF e inglese): totale 318 | sul ramo, non pubblicata |
+| 2.0.0 | **Aggiungi esercizio** a tutto schermo (layer "add", `vAdd`/`agBody`/`agRow`/`agSheet`, stato `AG`: d, q, f muscolo, a attrezzo, sel, s, r, nw): ricerca it+en, chip muscolo/attrezzo (`exEq`), Usati di recente con "Ultima" (`agLast`), scelta multipla, Crea (attrezzo in `S.cxa`). Disegni Open Exercise Art (`window.OEI` WebP 112 px, `OEAMAP`, `exIc`; senza disegno `exMapIc`). **108 esercizi nuovi** (`NEWX2`, con EXF e inglese): totale 318 | pubblicata |
 | 1.8.x | altre lingue | da fare |
 
 ## Schermate

@@ -4,12 +4,12 @@ Rankora 2.0.0
 - Backup online automatico: i tuoi dati si salvano da soli. Con il codice di recupero (Impostazioni › Backup) li riavrai su un nuovo telefono.
 - Corretta in inglese la scritta del sesso, che compariva come "Bad".
 
-Note tecniche 2.0.0 (sul ramo, NON pubblicata)
+Note tecniche 2.0.0
 - Aggiungi esercizio a tutto schermo (design "Ridisegna aggiungi esercizio con icone", versione B con Open-Exercise-Art): ricerca in italiano e inglese, chip muscolo e attrezzo, Usati di recente con "Ultima: kg × rip", esercizi già nel giorno spenti, scelta multipla con serie × ripetizioni, "Crea" con foglio Nuovo esercizio (nome, muscolo, attrezzo; l'attrezzo degli esercizi creati va in S.cxa). Cardio = minuti, isometrie = secondi in automatico.
 - Disegni: Open Exercise Art / Alex Mollard, CC BY-SA 4.0 (in Licenze). 282 WebP 112 px in window.OEI (~580 KB). Farmer walk, Pendulum squat, V-squat, Plate pinch ed esercizi creati: mappa muscoli + simbolo attrezzo.
 - 108 esercizi nuovi (NEWX2: gruppo, nome, inglese, attrezzo, disegno, fattori rank). Tirate al mento ai cavi/manubri/multipower in Spalle come la Tirate al mento di prima. Senza carico (elastico, bird dog, dead bug, fire hydrant, donkey kick, tibiali). Test rank: calibrazione 1328/1335 (i 7 "no" voluti), suite e casi limite tutti ok.
 
-Rankora 1.9.9 (sul ramo, confluita nella 2.0.0)
+Rankora 1.9.9 (confluita nella 2.0.0)
 - Backup online automatico: i dati si salvano da soli sul server di Rankora quando apri l'app, a fine allenamento e quando esci dall'app (solo se sono cambiati). Si spegne in Impostazioni › Backup › Online.
 - Codice di recupero (Impostazioni › Backup › Codice di recupero): serve per riavere i dati su un nuovo telefono o dopo una reinstallazione, da Ripristina o dal benvenuto con "Ho già un backup". Con il recupero passano anche il profilo e gli amici.
 - Il ripristino non parte mai durante un allenamento e prima salva una copia dei dati del telefono.
