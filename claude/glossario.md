@@ -36,6 +36,9 @@ Aggiornato: 10 dicembre 2026 · ultima pubblicata **1.9.7** (main).
 | 1.9.5 | tolta "ongoingActivityNoti.automation" (su One UI 8.5 = Gemini intelligence); guida nbHelp() verso Opzioni sviluppatore › Notifiche live per tutte le app (IRNative.lsSam/lsDevOpen, Store ir_lls) | pubblicata 8 dic |
 | 1.9.6 | allenamento in vetro: #wamb (aloni), body.wkv, .exsh (riflesso), #tm vetro scuro con .up/.dn/.go ("Via!"), vSpk() scintille + campi .vfl, .ck.nx che respira, .wmeta b.vbm, W.jf (trattino .vfi, card .vin, Dopo .vgl); animazioni solo con body.lm | pubblicata 8 dic |
 | 1.9.7 | feedback fine allenamento fbCard/fbSet/fbChip/fbLine (S.ses[].fb, fc; solo appunto), commit nativo per ir_w/ir_t, window.UPDW (foglio aggiornamento dopo l'allenamento), fix .swc/.swr (foglio cambio usa .xwr), exNoNum | pubblicata 10 dic |
+| 1.9.8 | Amici semplice (lista, codice, profilo amico) | pubblicata |
+| 1.9.9 | backup online automatico su Supabase con codice di recupero | confluita nella 2.0.0 |
+| 2.0.0 | **Aggiungi esercizio** a tutto schermo (layer "add", `vAdd`/`agBody`/`agRow`/`agSheet`, stato `AG`: d, q, f muscolo, a attrezzo, sel, s, r, nw): ricerca it+en, chip muscolo/attrezzo (`exEq`), Usati di recente con "Ultima" (`agLast`), scelta multipla, Crea (attrezzo in `S.cxa`). Disegni Open Exercise Art (`window.OEI` WebP 112 px, `OEAMAP`, `exIc`; senza disegno `exMapIc`). **108 esercizi nuovi** (`NEWX2`, con EXF e inglese): totale 318 | sul ramo, non pubblicata |
 | 1.8.x | altre lingue | da fare |
 
 ## Schermate
@@ -84,297 +87,405 @@ Aggiornato: 10 dicembre 2026 · ultima pubblicata **1.9.7** (main).
 - Nell'APK i dati stanno nella memoria nativa (`window.IRNative`); nella webapp in localStorage.
 
 ## Note legali
-Privacy, Termini d'uso e Licenze in `LEGAL.it` / `LEGAL.en`. Sono **bozze**: da far controllare prima di una pubblicazione sugli store. Licenze: react-native-body-highlighter (MIT), Anton e Inter (OFL 1.1), Capacitor (MIT), AndroidX/Health Connect e Kotlin (Apache 2.0).
+Privacy, Termini d'uso e Licenze in `LEGAL.it` / `LEGAL.en`. Sono **bozze**: da far controllare prima di una pubblicazione sugli store. Licenze: Open Exercise Art / Alex Mollard (disegni degli esercizi, CC BY-SA 4.0, dalla 2.0.0), react-native-body-highlighter (MIT), Anton e Inter (OFL 1.1), Capacitor (MIT), AndroidX/Health Connect e Kotlin (Apache 2.0).
 
-## Esercizi (210)
-Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando la lingua è English. Chi scrive un nome diverso viene riconosciuto lo stesso (alias e nomi inglesi).
+## Esercizi (318)
+Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando la lingua è English e l'attrezzo usato nei filtri di Aggiungi esercizio. Chi scrive un nome diverso viene riconosciuto lo stesso (alias e nomi inglesi). Il disegno (Open Exercise Art) è in `OEAMAP`; ★ = nuovo nella 2.0.0, ◇ = senza disegno (mappa muscoli).
 
-### Petto (Chest) · 21
+### Petto (Chest) · 33
 
-| Italiano | English |
-|---|---|
-| Panca piana | Bench press |
-| Panca inclinata manubri | Incline dumbbell press |
-| Croci ai cavi | Cable fly |
-| Chest press | Chest press |
-| Dip alle parallele | Parallel bar dips |
-| Push-up | Push-up |
-| Pectoral machine | Pec deck |
-| Panca piana manubri | Dumbbell bench press |
-| Panca inclinata bilanciere | Incline bench press |
-| Panca declinata | Decline bench press |
-| Panca declinata manubri | Decline dumbbell press |
-| Panca piana multipower | Smith machine bench press |
-| Panca inclinata multipower | Smith machine incline press |
-| Chest press inclinata | Incline chest press |
-| Croci manubri panca piana | Dumbbell fly |
-| Croci panca inclinata manubri | Incline dumbbell fly |
-| Croci ai cavi dal basso | Low cable fly |
-| Floor press | Floor press |
-| Push-up piedi rialzati | Decline push-up |
-| Push-up sulle ginocchia | Knee push-up |
-| Dip assistite | Assisted dips |
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Panca piana | Bench press | Bilanciere |
+| Panca inclinata manubri | Incline dumbbell press | Manubri |
+| Croci ai cavi | Cable fly | Cavi |
+| Chest press | Chest press | Macchina |
+| Dip alle parallele | Parallel bar dips | Corpo libero |
+| Push-up | Push-up | Corpo libero |
+| Pectoral machine | Pec deck | Macchina |
+| Panca piana manubri | Dumbbell bench press | Manubri |
+| Panca inclinata bilanciere | Incline bench press | Bilanciere |
+| Panca declinata | Decline bench press | Bilanciere |
+| Panca declinata manubri | Decline dumbbell press | Manubri |
+| Panca piana multipower | Smith machine bench press | Multipower |
+| Panca inclinata multipower | Smith machine incline press | Multipower |
+| Chest press inclinata | Incline chest press | Macchina |
+| Croci manubri panca piana | Dumbbell fly | Manubri |
+| Croci panca inclinata manubri | Incline dumbbell fly | Manubri |
+| Croci ai cavi dal basso | Low cable fly | Cavi |
+| Floor press | Floor press | Bilanciere |
+| Push-up piedi rialzati | Decline push-up | Corpo libero |
+| Push-up sulle ginocchia | Knee push-up | Corpo libero |
+| Dip assistite | Assisted dips | Corpo libero |
+| Panca piana presa larga ★ | Wide-grip bench press | Bilanciere |
+| Chest press declinata ★ | Decline chest press | Macchina |
+| Croci ai cavi su panca ★ | Flat bench cable fly | Cavi |
+| Croci manubri panca declinata ★ | Decline dumbbell fly | Manubri |
+| Panca manubrio monolaterale ★ | Single-arm dumbbell bench press | Manubri |
+| Panca inclinata manubri presa neutra ★ | Neutral-grip incline dumbbell press | Manubri |
+| Croci monolaterali panca piana ★ | Single-arm dumbbell fly | Manubri |
+| Push-up presa larga ★ | Wide push-up | Corpo libero |
+| Push-up inclinati ★ | Incline push-up | Corpo libero |
+| Push-up zavorrati ★ | Weighted push-up | Corpo libero |
+| Dip ★ | Dips | Corpo libero |
+| Dip zavorrate ★ | Weighted dips | Corpo libero |
 
-### Dorsali (Lats) · 15
+### Dorsali (Lats) · 22
 
-| Italiano | English |
-|---|---|
-| Trazioni | Pull-up |
-| Lat machine | Lat pulldown |
-| Lat machine avanti | Front lat pulldown |
-| Lat machine presa inversa | Reverse-grip lat pulldown |
-| Lat pulley | Lat pulldown |
-| Pullover ai cavi | Cable pullover |
-| Trazioni presa inversa | Chin-up |
-| Trazioni presa neutra | Neutral-grip pull-up |
-| Trazioni assistite | Assisted pull-up |
-| Lat machine presa stretta | Close-grip lat pulldown |
-| Lat machine monolaterale | Single-arm lat pulldown |
-| Lat machine presa neutra | Neutral-grip lat pulldown |
-| Lat machine convergente | Converging lat pulldown |
-| Pullover manubrio | Dumbbell pullover |
-| Pulldown braccia tese | Straight-arm pulldown |
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Trazioni | Pull-up | Corpo libero |
+| Lat machine | Lat pulldown | Macchina |
+| Lat machine avanti | Front lat pulldown | Macchina |
+| Lat machine presa inversa | Reverse-grip lat pulldown | Macchina |
+| Lat pulley | Lat pulldown | Cavi |
+| Pullover ai cavi | Cable pullover | Cavi |
+| Trazioni presa inversa | Chin-up | Corpo libero |
+| Trazioni presa neutra | Neutral-grip pull-up | Corpo libero |
+| Trazioni assistite | Assisted pull-up | Corpo libero |
+| Lat machine presa stretta | Close-grip lat pulldown | Macchina |
+| Lat machine monolaterale | Single-arm lat pulldown | Macchina |
+| Lat machine presa neutra | Neutral-grip lat pulldown | Macchina |
+| Lat machine convergente | Converging lat pulldown | Macchina |
+| Pullover manubrio | Dumbbell pullover | Manubri |
+| Pulldown braccia tese | Straight-arm pulldown | Cavi |
+| Trazioni zavorrate ★ | Weighted pull-up | Corpo libero |
+| Trazioni inverse zavorrate ★ | Weighted chin-up | Corpo libero |
+| Trazioni presa larga supina ★ | Wide-grip chin-up | Corpo libero |
+| Trazioni negative ★ | Negative pull-up | Corpo libero |
+| Trazioni inverse assistite ★ | Assisted chin-up | Corpo libero |
+| Pullover bilanciere ★ | Barbell pullover | Bilanciere |
+| Muscle-up ★ | Muscle-up | Corpo libero |
 
-### Dorso medio (Mid back) · 17
+### Dorso medio (Mid back) · 22
 
-| Italiano | English |
-|---|---|
-| Rematore bilanciere | Barbell row |
-| Rematore manubrio | Dumbbell row |
-| Pulley basso | Seated cable row |
-| Pulley basso triangolo | Seated cable row (V-bar) |
-| T-bar row | T-bar row |
-| Rematore al cavo | Cable row |
-| Chest supported row | Chest-supported row |
-| Rematore manubrio panca inclinata | Incline bench dumbbell row |
-| Rematore manubri | Dumbbell row (two arms) |
-| Pendlay row | Pendlay row |
-| Rematore presa inversa | Reverse-grip row |
-| Rematore multipower | Smith machine row |
-| Rematore alla macchina | Machine row |
-| Low row monolaterale | Single-arm low row |
-| Seal row | Seal row |
-| Meadows row | Meadows row |
-| Rematore inverso | Inverted row |
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Rematore bilanciere | Barbell row | Bilanciere |
+| Rematore manubrio | Dumbbell row | Manubri |
+| Pulley basso | Seated cable row | Cavi |
+| Pulley basso triangolo | Seated cable row (V-bar) | Cavi |
+| T-bar row | T-bar row | Macchina |
+| Rematore al cavo | Cable row | Cavi |
+| Chest supported row | Chest-supported row | Corpo libero |
+| Rematore manubrio panca inclinata | Incline bench dumbbell row | Manubri |
+| Rematore manubri | Dumbbell row (two arms) | Manubri |
+| Pendlay row | Pendlay row | Bilanciere |
+| Rematore presa inversa | Reverse-grip row | Bilanciere |
+| Rematore multipower | Smith machine row | Multipower |
+| Rematore alla macchina | Machine row | Macchina |
+| Low row monolaterale | Single-arm low row | Macchina |
+| Seal row | Seal row | Manubri |
+| Meadows row | Meadows row | Manubri |
+| Rematore inverso | Inverted row | Corpo libero |
+| Rematore agli anelli ★ | Ring row | Corpo libero |
+| Rematore manubrio deltoide posteriore ★ | Dumbbell rear delt row | Manubri |
+| Rematore bilanciere al petto alto ★ | Barbell rear delt row | Bilanciere |
+| Band pull apart ★ | Band pull-apart | Corpo libero |
+| Alzate a T ★ | Prone T raise | Manubri |
+
+### Spalle (Shoulders) · 37
+
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Shoulder press | Shoulder press | Corpo libero |
+| Military press | Military press | Bilanciere |
+| Alzate laterali | Lateral raise | Manubri |
+| Alzate posteriori | Rear delt raise | Manubri |
+| Arnold press | Arnold press | Manubri |
+| Face pull | Face pull | Cavi |
+| Lento avanti manubri | Seated dumbbell press | Manubri |
+| Extrarotazioni stile L in piedi bastone | Standing L external rotation (stick) | Corpo libero |
+| Croci inverse busto 90° seduto 2 manubri | Seated bent-over reverse fly | Manubri |
+| Volare seduto 2 manubri | Seated bent-over lateral raise | Manubri |
+| Shoulder press macchina | Machine shoulder press | Macchina |
+| Military press seduto | Seated military press | Bilanciere |
+| Lento dietro | Behind-the-neck press | Bilanciere |
+| Push press | Push press | Bilanciere |
+| Lento multipower | Smith machine shoulder press | Multipower |
+| Alzate laterali ai cavi | Cable lateral raise | Cavi |
+| Alzate laterali macchina | Machine lateral raise | Macchina |
+| Alzate frontali manubri | Dumbbell front raise | Manubri |
+| Alzate frontali disco | Plate front raise | Disco |
+| Reverse pec deck | Reverse pec deck | Macchina |
+| Tirate al mento | Upright row | Bilanciere |
+| Landmine press | Landmine press | Bilanciere |
+| Pike push-up | Pike push-up | Corpo libero |
+| Handstand push-up | Handstand push-up | Corpo libero |
+| Tirate al mento ai cavi ★ | Cable upright row | Cavi |
+| Tirate al mento manubri ★ | Dumbbell upright row | Manubri |
+| Tirate al mento multipower ★ | Smith machine upright row | Multipower |
+| Lento in piedi manubri ★ | Standing dumbbell press | Manubri |
+| Shoulder press panca inclinata ★ | Incline dumbbell shoulder press | Manubri |
+| Lento manubrio monolaterale ★ | Single-arm dumbbell shoulder press | Manubri |
+| Alzate frontali ai cavi ★ | Cable front raise | Cavi |
+| Alzate posteriori ai cavi ★ | Bent-over cable rear delt raise | Cavi |
+| Croci inverse ai cavi ★ | Cable rear delt fly | Cavi |
+| Alzate posteriori sdraiato ★ | Lying rear delt raise | Manubri |
+| Croci inverse manubri ★ | Dumbbell reverse fly | Manubri |
+| Intrarotazioni ai cavi ★ | Cable internal rotation | Cavi |
+| Pike push-up piedi rialzati ★ | Feet-elevated pike push-up | Corpo libero |
+
+### Bicipiti (Biceps) · 28
+
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Curl bilanciere | Barbell curl | Bilanciere |
+| Curl manubri | Dumbbell curl | Manubri |
+| Curl a martello | Hammer curl | Manubri |
+| Curl panca scott | Preacher curl | Bilanciere |
+| Curl ai cavi | Cable curl | Cavi |
+| Curl panca inclinata 1 manubrio | Single-arm incline curl | Manubri |
+| Curl hammer al cavo basso corda | Rope cable hammer curl | Cavi |
+| Curl EZ | EZ-bar curl | Bilanciere |
+| Curl alternato manubri | Alternating dumbbell curl | Manubri |
+| Curl concentrato | Concentration curl | Manubri |
+| Curl spider | Spider curl | Bilanciere |
+| Curl alla macchina | Machine curl | Macchina |
+| Curl Bayesian al cavo | Bayesian cable curl | Cavi |
+| Curl scott manubrio | Dumbbell preacher curl | Manubri |
+| Curl 21 | 21s curl | Bilanciere |
+| Drag curl | Drag curl | Bilanciere |
+| Curl panca inclinata ★ | Incline dumbbell curl | Manubri |
+| Curl manubri seduto ★ | Seated dumbbell curl | Manubri |
+| Curl a martello alternato ★ | Alternating hammer curl | Manubri |
+| Curl a martello incrociato ★ | Cross-body hammer curl | Manubri |
+| Curl scott a martello ★ | Hammer preacher curl | Manubri |
+| Curl scott ai cavi ★ | Cable preacher curl | Cavi |
+| Curl scott bilanciere ★ | Barbell preacher curl | Bilanciere |
+| Curl ai cavi alti ★ | High cable curl | Cavi |
+| Curl ai cavi sopra la testa ★ | Overhead cable curl | Cavi |
+| Curl bilanciere presa stretta ★ | Close-grip barbell curl | Bilanciere |
+| Curl EZ presa stretta ★ | Close-grip EZ-bar curl | Bilanciere |
+| Curl Zottman ★ | Zottman curl | Manubri |
+
+### Tricipiti (Triceps) · 25
+
+| Italiano | English | Attrezzo |
+|---|---|---|
+| French press | Skull crusher | Bilanciere |
+| French press panca piana 1 manubrio | Single-arm lying triceps extension | Manubri |
+| Push down ai cavi | Cable pushdown | Cavi |
+| Estensioni al cavo alto | Overhead cable extension | Cavi |
+| Estensioni sopra la testa | Overhead extension | Corpo libero |
+| Panca presa stretta | Close-grip bench press | Bilanciere |
+| Dip su panca | Bench dips | Corpo libero |
+| Push down corda | Rope pushdown | Cavi |
+| Push down monolaterale | Single-arm pushdown | Cavi |
+| Skull crusher | Skull crusher | Bilanciere |
+| Kickback manubrio | Dumbbell kickback | Manubri |
+| Dip alla macchina | Machine dips | Macchina |
+| JM press | JM press | Bilanciere |
+| Estensioni alla macchina | Machine triceps extension | Macchina |
+| Push-up presa stretta | Close-grip push-up | Corpo libero |
+| Push down barra a V ★ | V-bar pushdown | Cavi |
+| Push down presa inversa ★ | Reverse-grip pushdown | Cavi |
+| Estensioni ai cavi sdraiato ★ | Lying cable triceps extension | Cavi |
+| Estensioni ai cavi in ginocchio ★ | Kneeling cable triceps extension | Cavi |
+| Skull crusher manubri ★ | Dumbbell skull crusher | Manubri |
+| Estensioni panca inclinata manubri ★ | Incline dumbbell triceps extension | Manubri |
+| French press declinata EZ ★ | Decline EZ-bar skull crusher | Bilanciere |
+| French press seduto bilanciere ★ | Seated overhead barbell extension | Bilanciere |
+| Panca presa stretta multipower ★ | Smith machine close-grip bench press | Multipower |
+| Tate press ★ | Tate press | Manubri |
+
+### Quadricipiti (Quads) · 35
+
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Squat | Squat | Bilanciere |
+| Squat fitball a parete | Wall ball squat | Corpo libero |
+| Leg press | Leg press | Macchina |
+| Leg press orizzontale | Horizontal leg press | Macchina |
+| Leg press orizzontale monopodalica | Single-leg horizontal leg press | Macchina |
+| Leg extension | Leg extension | Macchina |
+| Affondi | Lunges | Corpo libero |
+| Hack squat | Hack squat | Macchina |
+| Squat bulgaro | Bulgarian split squat | Corpo libero |
+| Front squat | Front squat | Bilanciere |
+| Squat multipower | Smith machine squat | Multipower |
+| Goblet squat | Goblet squat | Manubri |
+| Pendulum squat ◇ | Pendulum squat | Macchina |
+| Belt squat | Belt squat | Macchina |
+| V-squat ◇ | V-squat | Macchina |
+| Affondi con manubri | Dumbbell lunges | Manubri |
+| Affondi camminati | Walking lunges | Corpo libero |
+| Squat bulgaro manubri | Dumbbell Bulgarian split squat | Manubri |
+| Step-up | Step-up | Corpo libero |
+| Leg extension monopodalica | Single-leg extension | Macchina |
+| Sissy squat | Sissy squat | Bilanciere |
+| Pistol squat | Pistol squat | Bilanciere |
+| Squat a corpo libero | Bodyweight squat | Corpo libero |
+| Split squat ★ | Split squat | Corpo libero |
+| Affondi indietro ★ | Reverse lunge | Corpo libero |
+| Affondi con bilanciere ★ | Barbell lunge | Bilanciere |
+| Affondi laterali ★ | Lateral lunge | Corpo libero |
+| Affondi incrociati ★ | Curtsy lunge | Corpo libero |
+| Squat bulgaro multipower ★ | Smith machine Bulgarian split squat | Multipower |
+| Hack squat multipower ★ | Smith machine hack squat | Multipower |
+| Leg press piedi stretti ★ | Narrow-stance leg press | Macchina |
+| Step-up con bilanciere ★ | Barbell step-up | Bilanciere |
+| Goblet squat talloni rialzati ★ | Heel-elevated goblet squat | Manubri |
+| Zercher squat ★ | Zercher squat | Bilanciere |
+| Landmine squat ★ | Landmine squat | Bilanciere |
+
+### Femorali (Hamstrings) · 15
+
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Stacco rumeno | Romanian deadlift | Bilanciere |
+| Leg curl | Leg curl | Macchina |
+| Standing leg curl | Standing leg curl | Macchina |
+| Nordic curl | Nordic curl | Corpo libero |
+| Stacco a gambe tese | Stiff-leg deadlift | Bilanciere |
+| Stacco rumeno manubri | Dumbbell Romanian deadlift | Manubri |
+| Stacco rumeno monopodalico | Single-leg Romanian deadlift | Bilanciere |
+| Leg curl sdraiato | Lying leg curl | Macchina |
+| Leg curl seduto | Seated leg curl | Macchina |
+| Glute ham raise | Glute ham raise | Macchina |
+| Leg curl fitball | Stability ball leg curl | Macchina |
+| Stacco rumeno kettlebell ★ | Kettlebell Romanian deadlift | Kettlebell |
+| Stacco rumeno multipower ★ | Smith machine Romanian deadlift | Multipower |
+| Stacco rumeno landmine ★ | Landmine Romanian deadlift | Bilanciere |
+| Pull through ai cavi ★ | Cable pull-through | Cavi |
+
+### Glutei (Glutes) · 16
+
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Hip thrust | Hip thrust | Bilanciere |
+| Bridge a terra con piastra | Plate glute bridge | Disco |
+| Glute kickback ai cavi | Cable glute kickback | Cavi |
+| Hip thrust macchina | Machine hip thrust | Macchina |
+| Glute bridge bilanciere | Barbell glute bridge | Bilanciere |
+| Hip thrust monopodalico | Single-leg hip thrust | Corpo libero |
+| Kickback alla macchina | Machine glute kickback | Macchina |
+| Swing kettlebell | Kettlebell swing | Kettlebell |
+| Hip thrust manubrio ★ | Dumbbell hip thrust | Manubri |
+| Glute bridge ★ | Glute bridge | Corpo libero |
+| Frog pump ★ | Frog pump | Corpo libero |
+| Hyperextension per glutei ★ | Glute-focused back extension | Macchina |
+| Donkey kick ★ | Donkey kick | Corpo libero |
+| Fire hydrant ★ | Fire hydrant | Corpo libero |
+| Passi laterali con elastico ★ | Banded lateral walk | Corpo libero |
+| Stacco sumo manubrio ★ | Dumbbell sumo deadlift | Manubri |
+
+### Polpacci (Calves) · 12
+
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Calf in piedi | Standing calf raise | Bilanciere |
+| Calf seduto | Seated calf raise | Macchina |
+| Calf machine seduto | Seated calf machine | Macchina |
+| Calf alla leg press | Leg press calf raise | Macchina |
+| Calf multipower | Smith machine calf raise | Multipower |
+| Donkey calf | Donkey calf raise | Corpo libero |
+| Calf monopodalico | Single-leg calf raise | Corpo libero |
+| Calf a corpo libero | Bodyweight calf raise | Corpo libero |
+| Calf in piedi bilanciere ★ | Barbell standing calf raise | Bilanciere |
+| Calf seduto bilanciere ★ | Barbell seated calf raise | Bilanciere |
+| Calf seduto monopodalico ★ | Single-leg seated calf raise | Manubri |
+| Tibiali al muro ★ | Wall tibialis raise | Corpo libero |
+
+### Addome (Abs) · 26
+
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Crunch | Crunch | Corpo libero |
+| Plank | Plank | Corpo libero |
+| Leg raise | Leg raise | Corpo libero |
+| Ab wheel | Ab wheel | Corpo libero |
+| Crunch ai cavi | Cable crunch | Cavi |
+| Criss cross a terra | Criss cross crunch | Corpo libero |
+| Crunch inverso | Reverse crunch | Corpo libero |
+| Sit-up | Sit-up | Corpo libero |
+| Leg raise alla sbarra | Hanging leg raise | Corpo libero |
+| Toes to bar | Toes to bar | Corpo libero |
+| Dragon flag | Dragon flag | Corpo libero |
+| Russian twist | Russian twist | Corpo libero |
+| Crunch alla macchina | Machine crunch | Macchina |
+| Wood chop ai cavi | Cable wood chop | Cavi |
+| Plank laterale | Side plank | Corpo libero |
+| Hollow hold | Hollow hold | Corpo libero |
+| Knee raise alla sbarra ★ | Hanging knee raise | Corpo libero |
+| Knee raise alla sedia romana ★ | Captain's chair knee raise | Macchina |
+| Crunch su panca declinata ★ | Decline crunch | Corpo libero |
+| Sit-up su panca declinata ★ | Decline sit-up | Corpo libero |
+| V-up ★ | V-up | Corpo libero |
+| Dead bug ★ | Dead bug | Corpo libero |
+| Pallof press ★ | Pallof press | Cavi |
+| Russian twist zavorrato ★ | Weighted Russian twist | Disco |
+| Rollout con bilanciere ★ | Barbell rollout | Bilanciere |
+| Flessioni laterali manubrio ★ | Dumbbell side bend | Manubri |
+
+### Lombari (Lower back) · 12
+
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Stacco da terra | Deadlift | Bilanciere |
+| Hyperextension | Back extension | Macchina |
+| Good morning | Good morning | Bilanciere |
+| Superman a terra | Superman | Corpo libero |
+| Stacco sumo | Sumo deadlift | Bilanciere |
+| Stacco trap bar | Trap bar deadlift | Bilanciere |
+| Rack pull | Rack pull | Bilanciere |
+| Reverse hyperextension | Reverse hyperextension | Macchina |
+| Stacco multipower ★ | Smith machine deadlift | Multipower |
+| Stacco con manubri ★ | Dumbbell deadlift | Manubri |
+| Good morning multipower ★ | Smith machine good morning | Multipower |
+| Bird dog ★ | Bird dog | Corpo libero |
 
 ### Trapezi (Traps) · 6
 
-| Italiano | English |
-|---|---|
-| Shrug manubri | Dumbbell shrug |
-| Shrug bilanciere | Barbell shrug |
-| Alzate a Y | Y raise |
-| Shrug alla macchina | Machine shrug |
-| Shrug multipower | Smith machine shrug |
-| Shrug ai cavi | Cable shrug |
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Shrug manubri | Dumbbell shrug | Manubri |
+| Shrug bilanciere | Barbell shrug | Bilanciere |
+| Alzate a Y | Y raise | Corpo libero |
+| Shrug alla macchina | Machine shrug | Macchina |
+| Shrug multipower | Smith machine shrug | Multipower |
+| Shrug ai cavi | Cable shrug | Cavi |
 
-### Lombari (Lower back) · 8
+### Adduttori (Adductors) · 7
 
-| Italiano | English |
-|---|---|
-| Stacco da terra | Deadlift |
-| Hyperextension | Back extension |
-| Good morning | Good morning |
-| Superman a terra | Superman |
-| Stacco sumo | Sumo deadlift |
-| Stacco trap bar | Trap bar deadlift |
-| Rack pull | Rack pull |
-| Reverse hyperextension | Reverse hyperextension |
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Adductor machine | Adductor machine | Macchina |
+| Abductor machine | Abductor machine | Macchina |
+| Adduttori ai cavi | Cable hip adduction | Cavi |
+| Copenhagen plank | Copenhagen plank | Corpo libero |
+| Abduttori ai cavi | Cable hip abduction | Cavi |
+| Sumo squat manubrio | Dumbbell sumo squat | Manubri |
+| Cossack squat ★ | Cossack squat | Corpo libero |
 
-### Spalle (Shoulders) · 24
+### Avambracci (Forearms) · 8
 
-| Italiano | English |
-|---|---|
-| Shoulder press | Shoulder press |
-| Military press | Military press |
-| Alzate laterali | Lateral raise |
-| Alzate posteriori | Rear delt raise |
-| Arnold press | Arnold press |
-| Face pull | Face pull |
-| Lento avanti manubri | Seated dumbbell press |
-| Extrarotazioni stile L in piedi bastone | Standing L external rotation (stick) |
-| Croci inverse busto 90° seduto 2 manubri | Seated bent-over reverse fly |
-| Volare seduto 2 manubri | Seated bent-over lateral raise |
-| Shoulder press macchina | Machine shoulder press |
-| Military press seduto | Seated military press |
-| Lento dietro | Behind-the-neck press |
-| Push press | Push press |
-| Lento multipower | Smith machine shoulder press |
-| Alzate laterali ai cavi | Cable lateral raise |
-| Alzate laterali macchina | Machine lateral raise |
-| Alzate frontali manubri | Dumbbell front raise |
-| Alzate frontali disco | Plate front raise |
-| Reverse pec deck | Reverse pec deck |
-| Tirate al mento | Upright row |
-| Landmine press | Landmine press |
-| Pike push-up | Pike push-up |
-| Handstand push-up | Handstand push-up |
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Wrist curl | Wrist curl | Bilanciere |
+| Reverse curl | Reverse curl | Bilanciere |
+| Farmer walk ◇ | Farmer walk | Corpo libero |
+| Wrist curl manubri | Dumbbell wrist curl | Manubri |
+| Reverse wrist curl | Reverse wrist curl | Bilanciere |
+| Dead hang | Dead hang | Corpo libero |
+| Plate pinch ◇ | Plate pinch | Disco |
+| Curl inverso con disco ★ | Reverse plate curl | Disco |
 
-### Quadricipiti (Quads) · 23
+### Cardio (Cardio) · 14
 
-| Italiano | English |
-|---|---|
-| Squat | Squat |
-| Squat fitball a parete | Wall ball squat |
-| Leg press | Leg press |
-| Leg press orizzontale | Horizontal leg press |
-| Leg press orizzontale monopodalica | Single-leg horizontal leg press |
-| Leg extension | Leg extension |
-| Affondi | Lunges |
-| Hack squat | Hack squat |
-| Squat bulgaro | Bulgarian split squat |
-| Front squat | Front squat |
-| Squat multipower | Smith machine squat |
-| Goblet squat | Goblet squat |
-| Pendulum squat | Pendulum squat |
-| Belt squat | Belt squat |
-| V-squat | V-squat |
-| Affondi con manubri | Dumbbell lunges |
-| Affondi camminati | Walking lunges |
-| Squat bulgaro manubri | Dumbbell Bulgarian split squat |
-| Step-up | Step-up |
-| Leg extension monopodalica | Single-leg extension |
-| Sissy squat | Sissy squat |
-| Pistol squat | Pistol squat |
-| Squat a corpo libero | Bodyweight squat |
-
-### Adduttori (Adductors) · 6
-
-| Italiano | English |
-|---|---|
-| Adductor machine | Adductor machine |
-| Abductor machine | Abductor machine |
-| Adduttori ai cavi | Cable hip adduction |
-| Copenhagen plank | Copenhagen plank |
-| Abduttori ai cavi | Cable hip abduction |
-| Sumo squat manubrio | Dumbbell sumo squat |
-
-### Femorali (Hamstrings) · 11
-
-| Italiano | English |
-|---|---|
-| Stacco rumeno | Romanian deadlift |
-| Leg curl | Leg curl |
-| Standing leg curl | Standing leg curl |
-| Nordic curl | Nordic curl |
-| Stacco a gambe tese | Stiff-leg deadlift |
-| Stacco rumeno manubri | Dumbbell Romanian deadlift |
-| Stacco rumeno monopodalico | Single-leg Romanian deadlift |
-| Leg curl sdraiato | Lying leg curl |
-| Leg curl seduto | Seated leg curl |
-| Glute ham raise | Glute ham raise |
-| Leg curl fitball | Stability ball leg curl |
-
-### Glutei (Glutes) · 8
-
-| Italiano | English |
-|---|---|
-| Hip thrust | Hip thrust |
-| Bridge a terra con piastra | Plate glute bridge |
-| Glute kickback ai cavi | Cable glute kickback |
-| Hip thrust macchina | Machine hip thrust |
-| Glute bridge bilanciere | Barbell glute bridge |
-| Hip thrust monopodalico | Single-leg hip thrust |
-| Kickback alla macchina | Machine glute kickback |
-| Swing kettlebell | Kettlebell swing |
-
-### Bicipiti (Biceps) · 16
-
-| Italiano | English |
-|---|---|
-| Curl bilanciere | Barbell curl |
-| Curl manubri | Dumbbell curl |
-| Curl a martello | Hammer curl |
-| Curl panca scott | Preacher curl |
-| Curl ai cavi | Cable curl |
-| Curl panca inclinata 1 manubrio | Single-arm incline curl |
-| Curl hammer al cavo basso corda | Rope cable hammer curl |
-| Curl EZ | Curl EZ |
-| Curl alternato manubri | Alternating dumbbell curl |
-| Curl concentrato | Concentration curl |
-| Curl spider | Curl spider |
-| Curl alla macchina | Machine curl |
-| Curl Bayesian al cavo | Bayesian cable curl |
-| Curl scott manubrio | Dumbbell preacher curl |
-| Curl 21 | Curl 21 |
-| Drag curl | Drag curl |
-
-### Tricipiti (Triceps) · 15
-
-| Italiano | English |
-|---|---|
-| French press | Skull crusher |
-| French press panca piana 1 manubrio | Single-arm lying triceps extension |
-| Push down ai cavi | Cable pushdown |
-| Estensioni al cavo alto | Overhead cable extension |
-| Estensioni sopra la testa | Overhead extension |
-| Panca presa stretta | Close-grip bench press |
-| Dip su panca | Bench dips |
-| Push down corda | Rope pushdown |
-| Push down monolaterale | Single-arm pushdown |
-| Skull crusher | Skull crusher |
-| Kickback manubrio | Dumbbell kickback |
-| Dip alla macchina | Machine dips |
-| JM press | JM press |
-| Estensioni alla macchina | Machine triceps extension |
-| Push-up presa stretta | Close-grip push-up |
-
-### Avambracci (Forearms) · 7
-
-| Italiano | English |
-|---|---|
-| Wrist curl | Wrist curl |
-| Reverse curl | Reverse curl |
-| Farmer walk | Farmer walk |
-| Wrist curl manubri | Dumbbell wrist curl |
-| Reverse wrist curl | Reverse wrist curl |
-| Dead hang | Dead hang |
-| Plate pinch | Plate pinch |
-
-### Addome (Abs) · 16
-
-| Italiano | English |
-|---|---|
-| Crunch | Crunch |
-| Plank | Plank |
-| Leg raise | Leg raise |
-| Ab wheel | Ab wheel |
-| Crunch ai cavi | Cable crunch |
-| Criss cross a terra | Criss cross crunch |
-| Crunch inverso | Reverse crunch |
-| Sit-up | Sit-up |
-| Leg raise alla sbarra | Hanging leg raise |
-| Toes to bar | Toes to bar |
-| Dragon flag | Dragon flag |
-| Russian twist | Russian twist |
-| Crunch alla macchina | Machine crunch |
-| Wood chop ai cavi | Cable wood chop |
-| Plank laterale | Side plank |
-| Hollow hold | Hollow hold |
-
-### Polpacci (Calves) · 8
-
-| Italiano | English |
-|---|---|
-| Calf in piedi | Standing calf raise |
-| Calf seduto | Seated calf raise |
-| Calf machine seduto | Seated calf machine |
-| Calf alla leg press | Leg press calf raise |
-| Calf multipower | Smith machine calf raise |
-| Donkey calf | Donkey calf |
-| Calf monopodalico | Single-leg calf raise |
-| Calf a corpo libero | Bodyweight calf raise |
-
-### Cardio (Cardio) · 9
-
-| Italiano | English |
-|---|---|
-| Bike seduto | Seated bike |
-| Corsa su tappeto | Treadmill run |
-| Ellittica | Elliptical |
-| Vogatore | Rowing machine |
-| Cyclette | Stationary bike |
-| Mountain climber | Mountain climber |
-| Camminata inclinata | Incline walk |
-| Stair climber | Stair climber |
-| Corda | Jump rope |
+| Italiano | English | Attrezzo |
+|---|---|---|
+| Bike seduto | Seated bike | Cardio |
+| Corsa su tappeto | Treadmill run | Cardio |
+| Ellittica | Elliptical | Cardio |
+| Vogatore | Rowing machine | Cardio |
+| Cyclette | Stationary bike | Cardio |
+| Mountain climber | Mountain climber | Cardio |
+| Camminata inclinata | Incline walk | Cardio |
+| Stair climber | Stair climber | Cardio |
+| Corda | Jump rope | Cardio |
+| Air bike ★ | Air bike | Cardio |
+| SkiErg ★ | SkiErg | Cardio |
+| Battle rope ★ | Battle ropes | Cardio |
+| Burpee ★ | Burpees | Cardio |
+| Jumping jack ★ | Jumping jacks | Cardio |
