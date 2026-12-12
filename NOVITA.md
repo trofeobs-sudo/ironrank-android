@@ -1,4 +1,4 @@
-Rankora 1.9.8 (sul ramo, NON pubblicata: serve il server Supabase)
+Rankora 1.9.8 (pubblicata 12 dic 2026)
 - Sezione Amici SEMPLICE (Progressi › Amici, design v3; 12 dic Trofeo ha messo in pausa streak di squadra, sfide e cariche): lista amici (avatar, "allenato oggi/ieri/N giorni fa", badge rank), il tuo codice tipo TRF 482 con Invita, foglio Aggiungi (codice grande, Manda a un amico, campo "hai un codice?" con anteprima dell'amico), profilo amico (rank e barra verso il prossimo, allenamenti totali, questa settimana, record del mese, calendario degli ultimi 5 mesi), Rimuovi dal menu ⋯, schermata vuota.
 - Il codice di streak e sfide resta nel file ma non è usato.
 - Server: Supabase, account legato al telefono (accesso anonimo). Schema in /mnt/project-files/amici/supabase.sql, solo RPC am_*. Gli amici vedono solo nome, colore e amSnap() (allenamenti e volume per giorno, rank, record).
