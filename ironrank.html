@@ -1211,7 +1211,7 @@ body.lm .fbq,body.lm .fbc{animation:fbBub .3s ease-out both}
 .amch{background:var(--c1);border:1px solid var(--bd);border-radius:20px;padding:14px;margin-bottom:12px}
 .amch .hd{display:flex;align-items:center;gap:10px}
 .amch .ti{font-size:15px;font-weight:800;color:#fff}
-.amch .st{font-size:12px;font-weight:600;color:var(--mu);margin-top:2px}
+.amch .amst{font-size:12px;font-weight:600;color:var(--mu);margin-top:2px}
 .amch .ampl{margin-left:auto;font-size:12px;font-weight:700;color:#fff;background:#1C2026;border-radius:10px;padding:6px 9px;white-space:nowrap}
 .amic{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
 .ambar{margin-top:12px;display:flex;flex-direction:column;gap:9px}
@@ -3013,7 +3013,7 @@ function amSkCard(){let k=amStreak(),T=amTeam();
   +`<div class="amskp"><div class="amskb"><b style="width:${Math.round(k.ok/k.tot*100)}%"></b></div><span>${k.ok}</span><span>su</span><span>${k.tot}</span><span>ce l'hanno fatta</span></div>`
   +(k.miss?`<div class="amskm"><span>Manca</span> <span>${esc(k.miss.n)}</span><span>:</span> <span>${k.need}</span> <span>${k.need==1?'allenamento':'allenamenti'}</span> <span>entro domenica</span></div>`:`<div class="amskm">Settimana fatta: tutti almeno 3 allenamenti</div>`)+`</button>`}
 function amChCard(c){let M=amMem(c).map(f=>({f,v:amScore(f,c)})).sort((a,b)=>b.v-a.v),mx=Math.max(1,...M.map(x=>x.v)),ic=c.kind=='rank'?amBdg(Math.max(0,amMe().snap.r),30):amI(c.kind=='vol'?AMI.dumb:c.kind=='ses'?AMI.cal:AMI.star,22,'#fff');
- return `<button class="amch" onclick="AMX.ch='${String(c.id)}';openL('amch')"><div class="hd"><div class="amic" style="background:${c.kind=='rank'?'#F2C14E1f':'#ffffff12'}">${ic}</div><div><div class="ti">${AMK[c.kind]}</div><div class="st">${M.map(x=>`<span>${amNm(x.f)}</span>`).join(' · ')}</div></div><div class="ampl">${amLeft(c)}</div></div>`
+ return `<button class="amch" onclick="AMX.ch='${String(c.id)}';openL('amch')"><div class="hd"><div class="amic" style="background:${c.kind=='rank'?'#F2C14E1f':'#ffffff12'}">${ic}</div><div><div class="ti">${AMK[c.kind]}</div><div class="amst">${M.map(x=>`<span>${amNm(x.f)}</span>`).join(' · ')}</div></div><div class="ampl">${amLeft(c)}</div></div>`
   +`<div class="ambar">${M.slice(0,4).map(x=>`<div class="ln">${amAV(x.f,24,false)}<div class="tr"><b style="width:${Math.max(3,Math.round(x.v/mx*100))}%;background:${x.f.me?'#fff':x.f.c}"></b></div><span class="vv">${amVal(c,x.v)}</span></div>`).join('')}</div></button>`}
 function vAmi(){
  if(!amOn())return amLogin();
