@@ -1,8 +1,11 @@
+Rankora 2.0.2
+- Note di aggiornamento più brevi: solo le novità della nuova versione.
+- Codici amico: la casella accetta anche i codici più lunghi.
+
 Rankora 2.0.1
-- Nuovo benvenuto: domande più chiare, con Ghisa che ti segue passo per passo.
-- Account con Google o con email e password: entri su un nuovo telefono e ritrovi allenamenti, backup e amici.
-- Chi non vuole un account può continuare senza: i dati restano legati al telefono e si recuperano con il codice RK-.
-- In Impostazioni › Backup puoi creare un account anche se usi già l'app: backup e amici passano al nuovo account.
+- Nuovo benvenuto, con Ghisa che ti segue passo per passo.
+- Account con Google o con email: ritrovi tutto su un nuovo telefono.
+- Puoi continuare anche senza account.
 
 Rankora 2.0.0
 - Nuova schermata Aggiungi esercizio: cerchi per nome, filtri per muscolo e attrezzo, vedi i tuoi ultimi pesi e ne aggiungi più di uno alla volta.

@@ -4015,11 +4015,11 @@ let UPD=null,UPDT=0;
 async function updCheck(man){if(!IRN||!IRN.startUpdate)return;UPDT=Date.now();
  try{let r=await fetch(UPD_API,{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw r.status;let j=await r.json(),cur=IRN.appVersion(),a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name));
   if(a&&vnum(j.tag_name)>vnum(cur)){let v=String(j.tag_name).replace(/^v/,'');if(!UPD||UPD.v!=v){UPD={v,cur,url:a.browser_download_url,sz:a.size||0,rel:[{v,b:j.body||''}],st:0};
-    try{let q=await fetch(UPD_API.replace(/\/latest$/,'?per_page=15'),{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});if(q.ok){let L=(await q.json()).filter(x=>!x.draft&&!x.prerelease&&vnum(x.tag_name)>vnum(cur)).map(x=>({v:String(x.tag_name).replace(/^v/,''),b:x.body||''})).sort((p,q)=>vnum(q.v)-vnum(p.v));if(L.length)UPD.rel=L.slice(0,6)}}catch(e){}}
+    try{let q=await fetch(UPD_API.replace(/\/latest$/,'?per_page=15'),{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});if(q.ok){let L=(await q.json()).filter(x=>!x.draft&&!x.prerelease&&vnum(x.tag_name)>vnum(cur)).map(x=>({v:String(x.tag_name).replace(/^v/,''),b:x.body||''})).sort((p,q)=>vnum(q.v)-vnum(p.v));if(L.length)UPD.rel=L.slice(0,3)}}catch(e){}}
    if(!man&&W.day&&!W.sum){window.UPDW=1}else updShow()}else if(man)toast('Hai già l\'ultima versione ('+cur+')')}
  catch(e){if(man)toast('Non riesco a controllare gli aggiornamenti: serve internet')}}
 /* punti di una nota di versione: solo le righe "- …", senza titolo; testo semplice */
-const updPts=b=>String(b||'').split(/\r?\n/).map(l=>l.trim()).filter(l=>/^[-*•]\s+/.test(l)).map(l=>l.replace(/^[-*•]\s+/,'').replace(/\*\*(.+?)\*\*/g,'$1'));
+const updPts=b=>{let o=[];for(let l of String(b||'').split(/\r?\n/).map(l=>l.trim())){if(/^[-*•]\s+/.test(l))o.push(l.replace(/^[-*•]\s+/,'').replace(/\*\*(.+?)\*\*/g,'$1'));else if(l&&o.length)break}return o.slice(0,5)};
 const UCK=`<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#050608" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function updShow(){let d=$('#upd');if(!d){d=document.createElement('div');d.id='upd';document.body.appendChild(d)}
  let R=(UPD.rel||[{v:UPD.v,b:UPD.body||''}]).map(x=>({v:x.v,p:updPts(x.b)})).filter(x=>x.p.length),many=R.length>1,mb=UPD.sz?' · '+(UPD.sz/1048576).toFixed(1).replace('.',DEC())+' MB':'';

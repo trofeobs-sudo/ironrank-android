@@ -62,6 +62,9 @@ jobs:
         with:
           name: Rankora-${{ env.IR_VERSION_NAME }}
           path: out/*.apk
+      - name: Note della versione (solo la prima sezione di NOVITA.md)
+        if: env.IR_PUBLISH == '1' && hashFiles('NOVITA.md') != ''
+        run: awk 'NR==1{print;next} /^[[:space:]]*$/{exit} {print}' NOVITA.md > out/NOTE.md && cat out/NOTE.md
       - name: Pubblica in Releases
         if: env.IR_PUBLISH == '1'
         uses: softprops/action-gh-release@v2
@@ -71,4 +74,4 @@ jobs:
           files: out/*.apk
           name: Rankora ${{ env.IR_VERSION_NAME }}
           generate_release_notes: false
-          body_path: ${{ hashFiles('NOVITA.md') != '' && 'NOVITA.md' || '' }}
+          body_path: ${{ hashFiles('NOVITA.md') != '' && 'out/NOTE.md' || '' }}
