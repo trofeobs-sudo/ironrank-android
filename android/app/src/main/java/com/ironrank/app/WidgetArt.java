@@ -221,6 +221,180 @@ final class WidgetArt {
         return bm;
     }
 
+    /**
+     * 2.0.2 — widget "congelato" (design "Congelamento della streak", Widget 1): giorno coperto da un congelamento.
+     * Fondo azzurro ghiaccio con neve in alto, ghiaccioli e fiocchi, Ghisa dentro il cubo di ghiaccio (ghiaccio.png), "Brrr…".
+     * medio = 360×170, altrimenti 170×170 (come il formato grande).
+     */
+    static Bitmap drawIce(Context ctx, int num, boolean medio, float scale) {
+        int W = medio ? 360 : 170, H = 170;
+        Bitmap bm = Bitmap.createBitmap(Math.round(W * scale), Math.round(H * scale), Bitmap.Config.ARGB_8888);
+        Canvas cv = new Canvas(bm);
+        cv.scale(scale, scale);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        RectF r = new RectF(0, 0, W, H);
+        p.setColor(c("#BFEAFF"));
+        cv.drawRoundRect(r, 34, 34, p);
+        int layer = cv.saveLayer(r, null);
+        p.setColor(Color.BLACK);
+        cv.drawRoundRect(r, 34, 34, p);
+        p.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        // fondo a 165° (come il CSS: linea che va dall'alto a sinistra verso il basso)
+        double a = Math.toRadians(165);
+        float dx = (float) Math.sin(a), dy = (float) -Math.cos(a), half = (Math.abs(W * dx) + Math.abs(H * dy)) / 2f;
+        p.setShader(new LinearGradient(W / 2f - dx * half, H / 2f - dy * half, W / 2f + dx * half, H / 2f + dy * half,
+                new int[]{c("#E9F8FF"), c("#BFEAFF"), c("#86D6FF")}, new float[]{0, .5f, 1}, Shader.TileMode.CLAMP));
+        cv.drawRect(r, p);
+        p.setShader(null);
+        // Ghisa nel cubo
+        float gz = medio ? 160 : 112, gl = medio ? W - gz - 14 : (W - gz) / 2f, gt = (medio ? 14 : 72) - 28f * gz / 200f + (medio ? 6 : 4);
+        File f = new File(new File(ctx.getFilesDir(), "ghisa"), "ghiaccio.png");
+        Bitmap g = BitmapFactory.decodeFile(f.getPath());
+        if (g == null) g = ghisa(ctx, "sorpreso");
+        drawGhisa(cv, g, gl, gt, gz, 0, p);
+        if (!medio) {
+            int fc = c("#F2E9F8FF");
+            p.setShader(new LinearGradient(0, 36, 0, 80, fc, fc & 0x00FFFFFF, Shader.TileMode.CLAMP));
+            cv.drawRect(0, 0, W, 80, p);
+            p.setShader(null);
+            p.setColor(fc);
+            cv.drawRect(0, 0, W, 36, p);
+        }
+        // ghiaccioli
+        p.setColor(c("#A8E3FF"));
+        float[][] ic = medio ? new float[][]{{30, 22}, {52, 12}, {118, 26}, {140, 14}, {196, 18}} : new float[][]{{18, 18}, {34, 10}, {146, 20}, {158, 11}};
+        for (float[] q : ic) {
+            float x = q[0], l = q[1], y = 14;
+            Path t = new Path();
+            t.moveTo(x - 6, y);
+            t.quadTo(x, y + l * 1.15f, x, y + l);
+            t.quadTo(x, y + l * 1.15f, x + 6, y);
+            t.close();
+            cv.drawPath(t, p);
+        }
+        // neve in alto
+        Path sn = new Path();
+        sn.moveTo(0, 0);
+        sn.lineTo(W, 0);
+        sn.lineTo(W, 10);
+        int x = W;
+        while (x > 0) {
+            int st = 22 + ((x * 5) % 17);
+            sn.quadTo(x - st / 2f, 18 + ((x * 3) % 8), Math.max(0, x - st), 10);
+            x -= st;
+        }
+        sn.lineTo(0, 0);
+        sn.close();
+        p.setColor(Color.WHITE);
+        cv.drawPath(sn, p);
+        // fiocchi
+        float[][] fl = medio ? new float[][]{{22, 132, 16}, {184, 40, 12}, {200, 140, 10}} : new float[][]{{12, 134, 14}, {146, 62, 11}};
+        for (float[] q : fl) drawFlake(cv, q[0], q[1], q[2], c("#E65CC4F8"));
+        p.setXfermode(null);
+        cv.restoreToCount(layer);
+        // bordo bianco interno (3)
+        Paint b = new Paint(Paint.ANTI_ALIAS_FLAG);
+        b.setStyle(Paint.Style.STROKE);
+        b.setStrokeWidth(3);
+        b.setColor(Color.WHITE);
+        cv.drawRoundRect(new RectF(1.5f, 1.5f, W - 1.5f, H - 1.5f), 32.5f, 32.5f, b);
+        // fiamma di ghiaccio + numero, "Brrr…"
+        float fs = medio ? 34 : 22, ns = medio ? 44 : 25, mz = medio ? 19 : 12, ty = medio ? 38 : 16;
+        TextPaint tn = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        tn.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
+        tn.setTextSize(ns);
+        tn.setColor(c("#0A73B4"));
+        String n = String.valueOf(num);
+        float nw = tn.measureText(n), rowW = fs + 6 + nw, rowH = Math.max(fs, ns);
+        float rx = medio ? 24 : (W - rowW) / 2f;
+        drawIceFlame(cv, rx, ty + (rowH - fs) / 2f, fs);
+        Paint.FontMetrics fm = tn.getFontMetrics();
+        cv.drawText(n, rx + fs + 6, ty + rowH / 2f - (fm.ascent + fm.descent) / 2f, tn);
+        TextPaint tm = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        tm.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        tm.setFakeBoldText(true);
+        tm.setTextSize(mz);
+        tm.setColor(c("#0A5E94"));
+        String msg = "Brrr…";
+        float mw = tm.measureText(msg);
+        Paint.FontMetrics mm = tm.getFontMetrics();
+        cv.drawText(msg, medio ? 24 : (W - mw) / 2f, ty + rowH + 5 - mm.ascent, tm);
+        return bm;
+    }
+
+    static void drawFlake(Canvas cv, float x, float y, float size, int color) {
+        float k = size / 24f;
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(2.6f);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setStrokeJoin(Paint.Join.ROUND);
+        p.setColor(color);
+        Path f = new Path();
+        f.moveTo(12, 2.5f); f.lineTo(12, 21.5f);
+        f.moveTo(3.8f, 7.2f); f.lineTo(20.2f, 16.8f);
+        f.moveTo(3.8f, 16.8f); f.lineTo(20.2f, 7.2f);
+        f.moveTo(9.2f, 4.6f); f.lineTo(12, 7); f.lineTo(14.8f, 4.6f);
+        f.moveTo(9.2f, 19.4f); f.lineTo(12, 17); f.lineTo(14.8f, 19.4f);
+        cv.save();
+        cv.translate(x, y);
+        cv.scale(k, k);
+        cv.drawPath(f, p);
+        cv.restore();
+    }
+
+    /** fiamma di ghiaccio del design (FLP in ironrank.html), riquadro 24×24 */
+    static void drawIceFlame(Canvas cv, float x, float y, float size) {
+        float k = size / 24f;
+        RectF ov = new RectF(5.6f, 6.8f, 18.4f, 19.6f);
+        Path f = new Path();
+        f.moveTo(12, 1.6f);
+        f.cubicTo(13.4f, 5.5f, 18.4f, 7.5f, 18.4f, 13.2f);
+        f.arcTo(ov, 0, 180, false);
+        f.cubicTo(5.6f, 10.1f, 7.4f, 8.1f, 8.7f, 7.0f);
+        f.cubicTo(8.8f, 9.3f, 9.9f, 10.5f, 11.1f, 10.6f);
+        f.cubicTo(10.9f, 7, 10.4f, 4.3f, 12, 1.6f);
+        f.close();
+        Path sh = new Path();
+        sh.moveTo(12, 19.6f);
+        sh.arcTo(ov, 90, -90, false);
+        sh.cubicTo(18.4f, 11.2f, 17.8f, 9.7f, 16.9f, 8.4f);
+        sh.cubicTo(17.2f, 9.6f, 17.3f, 10.8f, 17.1f, 12.0f);
+        sh.cubicTo(16.6f, 15.7f, 14.1f, 18.2f, 10.4f, 19.2f);
+        sh.cubicTo(10.9f, 19.4f, 11.4f, 19.6f, 12, 19.6f);
+        sh.close();
+        Path hl = new Path();
+        hl.moveTo(8.4f, 10.2f);
+        hl.cubicTo(7.2f, 11.5f, 6.8f, 13.0f, 7.0f, 14.6f);
+        hl.moveTo(9.4f, 16.4f);
+        hl.lineTo(9.6f, 16.7f);
+        Path dm = new Path();
+        dm.moveTo(12.2f, 12.6f);
+        dm.lineTo(13.9f, 14.9f);
+        dm.lineTo(12.2f, 17.3f);
+        dm.lineTo(10.5f, 14.9f);
+        dm.close();
+        cv.save();
+        cv.translate(x, y);
+        cv.scale(k, k);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setColor(c("#1CB0F6"));
+        cv.drawPath(f, p);
+        p.setColor(c("#0E8ED0"));
+        cv.drawPath(sh, p);
+        p.setColor(c("#B8ECFF"));
+        cv.drawPath(dm, p);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setStrokeJoin(Paint.Join.ROUND);
+        p.setColor(Color.WHITE);
+        p.setStrokeWidth(1.6f);
+        cv.drawPath(f, p);
+        p.setStrokeWidth(1.7f);
+        cv.drawPath(hl, p);
+        cv.restore();
+    }
+
     static void drawFlame(Canvas cv, float x, float y, float size, int color) {
         float k = size / 24f;
         Path f = new Path();

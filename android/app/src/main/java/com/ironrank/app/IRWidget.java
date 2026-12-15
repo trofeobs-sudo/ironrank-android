@@ -97,7 +97,7 @@ public class IRWidget extends AppWidgetProvider {
 
     static RemoteViews views(Context c, String tipo) {
         int cur = 0, left = 3;
-        boolean done = false, plan = false, ever = false, restDay = false, pr = false;
+        boolean done = false, plan = false, ever = false, restDay = false, pr = false, frz = false;
         JSONObject o = new JSONObject();
         try {
             o = new JSONObject(c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("widget", "{}"));
@@ -107,6 +107,9 @@ public class IRWidget extends AppWidgetProvider {
             plan = o.optBoolean("plan", false);
             ever = o.optBoolean("ever", cur > 0);
             left = o.optInt("left", 3);
+            // 2.0.2: giorno coperto da un congelamento (fzb = congelamenti da parte all'ultimo allenamento)
+            frz = o.optBoolean("frz", false);
+            int fzb = o.optInt("fzb", 0);
             String date = o.optString("date", ""), last = o.optString("last", "");
             LocalDate today = LocalDate.now();
             // dati scritti in un altro giorno: si fanno avanzare
@@ -119,7 +122,8 @@ public class IRWidget extends AppWidgetProvider {
                     JSONObject nx = o.optJSONObject("nx");
                     if (nx != null && o.optBoolean("today", false)) nx.put("t", L.t("Oggi tocca"));
                     left -= (int) passed;
-                    if (left < 0) cur = 0;
+                    frz = left < 0 && -left <= fzb && cur > 0;
+                    if (left < 0 && !frz) cur = 0;
                 }
             }
             if (!last.isEmpty()) restDay = LocalDate.parse(last).equals(today.minusDays(1));
@@ -142,8 +146,9 @@ public class IRWidget extends AppWidgetProvider {
                 img = WidgetX.week(c, o, tipo.equals("settimanaq"), density);
                 break;
             default: {
-                String key = WidgetArt.pick(cur, done, left, restDay, ever, now.get(Calendar.HOUR_OF_DAY), slot, pr);
-                img = WidgetArt.draw(c, key, cur, tipo.equals("medio") ? 1 : 2, density);
+                String key = frz && !done && cur > 0 ? "gelo" : WidgetArt.pick(cur, done, left, restDay, ever, now.get(Calendar.HOUR_OF_DAY), slot, pr);
+                img = key.equals("gelo") ? WidgetArt.drawIce(c, cur, tipo.equals("medio"), density)
+                        : WidgetArt.draw(c, key, cur, tipo.equals("medio") ? 1 : 2, density);
                 start = true;
             }
         }

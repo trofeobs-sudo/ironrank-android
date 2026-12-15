@@ -39,6 +39,7 @@ Aggiornato: 10 dicembre 2026 · ultima pubblicata **1.9.7** (main).
 | 1.9.8 | Amici semplice (lista, codice, profilo amico) | pubblicata |
 | 1.9.9 | backup online automatico su Supabase con codice di recupero | confluita nella 2.0.0 |
 | 2.0.0 | **Aggiungi esercizio** a tutto schermo (layer "add", `vAdd`/`agBody`/`agRow`/`agSheet`, stato `AG`: d, q, f muscolo, a attrezzo, sel, s, r, nw): ricerca it+en, chip muscolo/attrezzo (`exEq`), Usati di recente con "Ultima" (`agLast`), scelta multipla, Crea (attrezzo in `S.cxa`). Disegni Open Exercise Art (`window.OEI` WebP 112 px, `OEAMAP`, `exIc`; senza disegno `exMapIc`). **108 esercizi nuovi** (`NEWX2`, con EXF e inglese): totale 318 | pubblicata |
+| 2.0.2 | **congelamento della streak** (in `streaks()`: `FRZ_OGNI` 4, `FRZ_MAX` 2, `S.frzFrom`; ritorna `frz`, `fzb`, `fd`, `lf`): barra `.skl.fzA` con `FZ.cap`/`FZ.icicles`, `iceFlame`, `ghCube`; casella `.wd2.fzd`; widget `WidgetArt.drawIce` con `ghiaccio.png` (`ghIceSVG`), JSON widget `frz`/`fzb`; codici amico più lunghi, note di aggiornamento solo della versione nuova | sul ramo |
 | 1.8.x | altre lingue | da fare |
 
 ## Schermate
@@ -64,6 +65,7 @@ Aggiornato: 10 dicembre 2026 · ultima pubblicata **1.9.7** (main).
 ## Regole
 - Si salvano solo le serie con ✓. Esercizio valido: tutte le serie meno una. Allenamento valido: 80% degli esercizi.
 - Streak: giorni di allenamento di fila secondo la scheda; widget e notifiche "a rischio" alle 20 e alle 23.
+- Congelamento (2.0.2): 1 ogni 4 allenamenti di fila, massimo 2 da parte, usato da solo quando la pausa supera quella della scheda (1 per giorno in più). Mai scritto né contato nell'app: si vede solo quando è in uso (barra azzurra con neve e ghiaccioli, caselle di ghiaccio nella settimana, widget con Ghisa nel cubo e "Brrr…"). Vale per le pause dal giorno dell'aggiornamento (`S.frzFrom`).
 - Peso consigliato: doppia progressione (prima le ripetizioni al massimo della scheda, poi si sale di peso).
 - Backup: automatico settimanale in Download/IronRank (giallo dopo 7 giorni), manuale quando vuoi.
 

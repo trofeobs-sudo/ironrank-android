@@ -1,6 +1,12 @@
 Rankora 2.0.2
-- Note di aggiornamento più brevi: solo le novità della nuova versione.
+- Streak più resistente: allenarsi con costanza ora ha un vantaggio in più.
 - Codici amico: la casella accetta anche i codici più lunghi.
+- Note di aggiornamento più brevi: solo le novità della nuova versione.
+
+Note tecniche 2.0.2
+- Congelamento della streak (design "Congelamento della streak", Barra A + Widget 1): 1 congelamento ogni 4 allenamenti di fila, massimo 2 da parte, usato in automatico quando la pausa supera quella permessa dalla scheda (un congelamento per ogni giorno in più). Nessuna scritta e nessun contatore: si vede solo quando viene usato.
+- Quando un congelamento è in uso: barra della streak in Oggi azzurra con neve, ghiaccioli, fiamma di ghiaccio e Ghisa nel cubo; i giorni saltati coperti diventano caselle di ghiaccio nella settimana; widget azzurro con Ghisa nel cubo di ghiaccio e "Brrr…". Torna normale al primo allenamento.
+- Vale solo per le pause che si spezzano dal giorno dell'aggiornamento in poi (S.frzFrom): nessuna streak vecchia torna in vita da sola. I congelamenti si calcolano dalla storia, quindi passano con backup e ripristino.
 
 Rankora 2.0.1
 - Nuovo benvenuto, con Ghisa che ti segue passo per passo.
