@@ -70,6 +70,9 @@ public class IRNativePlugin extends Plugin {
         private final WebView wv;
         private final SharedPreferences prefs;
         private final SharedPreferences priv;
+        // 2.0.2: allenamento in corso e recupero in un file piccolo a parte: scriverli subito su disco
+        // non riscrive più tutto lo storico (chiave "ir", centinaia di KB) a ogni tocco durante l'allenamento.
+        private final SharedPreferences live;
         private volatile File updFile = null;
 
         Api(Activity act, WebView wv) {
@@ -77,6 +80,7 @@ public class IRNativePlugin extends Plugin {
             this.wv = wv;
             this.prefs = act.getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
             this.priv = act.getSharedPreferences(IRWidget.PREFS, Context.MODE_PRIVATE);
+            this.live = act.getSharedPreferences("IRLive", Context.MODE_PRIVATE);
             SerieLive.web = new java.lang.ref.WeakReference<>(wv);
         }
 
@@ -299,20 +303,38 @@ public class IRNativePlugin extends Plugin {
 
         @JavascriptInterface
         public String get(String key) {
+            if (isLive(key)) {
+                String v = live.getString(key, null);
+                // versioni fino alla 2.0.1: il valore era ancora nella memoria grande
+                return v != null ? v : prefs.getString(key, null);
+            }
             return prefs.getString(key, null);
+        }
+
+        private static boolean isLive(String key) {
+            return "ir_w".equals(key) || "ir_t".equals(key);
         }
 
         @JavascriptInterface
         public boolean set(String key, String value) {
             // 1.9.7: l'allenamento in corso (ir_w) e il recupero (ir_t) si scrivono subito su disco,
             // così sopravvivono anche se un aggiornamento dell'app chiude il processo.
-            if ("ir_w".equals(key) || "ir_t".equals(key)) return prefs.edit().putString(key, value).commit();
+            if (isLive(key)) {
+                boolean ok = live.edit().putString(key, value).commit();
+                if (ok && prefs.contains(key)) prefs.edit().remove(key).apply();
+                return ok;
+            }
             prefs.edit().putString(key, value).apply();
             return true;
         }
 
         @JavascriptInterface
         public void del(String key) {
+            if (isLive(key)) {
+                if (live.contains(key)) live.edit().remove(key).commit();
+                if (prefs.contains(key)) prefs.edit().remove(key).apply();
+                return;
+            }
             prefs.edit().remove(key).apply();
         }
 

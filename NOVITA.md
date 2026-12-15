@@ -1,9 +1,15 @@
 Rankora 2.0.2
 - Streak più resistente: allenarsi con costanza ora ha un vantaggio in più.
 - Codici amico: la casella accetta anche i codici più lunghi.
+- App più veloce: le schermate si aprono subito anche con tanti allenamenti salvati.
+- Si apre senza attese anche con poca rete, e i caratteri restano gli stessi offline.
 - Note di aggiornamento più brevi: solo le novità della nuova versione.
 
 Note tecniche 2.0.2
+- Velocità: i rank restano in memoria finché non cambiano storico, profilo, problemi fisici o giorno (prima si ricalcolavano a ogni tocco); un solo passaggio sullo storico per tutti i muscoli; nomi puliti, fattori esercizio e peso corporeo degli esercizi tenuti in memoria. Oggi/Progressi/Profilo su telefono medio simulato: da ~110 ms a ~10 ms con 1 anno di dati, da ~270 ms a ~13 ms con 3 anni. Test dei rank (calibrazione 1.335, suite, casi limite) identici a prima.
+- Caratteri Anton e Inter dentro l'app (latin e latin-ext, ~220 KB): niente più attesa di Google Fonts all'apertura (prima, con rete lenta, schermo nero finché la rete rispondeva). Privacy: tolto Google Fonts dai collegamenti a internet, aggiunto l'accesso con Google.
+- Allenamento in corso (ir_w) e recupero (ir_t) in un file di memoria a parte (IRLive), scritti solo se cambiati: prima ogni ridisegno riscriveva tutta la memoria con lo storico. Lettura di riserva dalla posizione vecchia per gli allenamenti iniziati con la 2.0.1.
+- Cambio scheda in basso più rapido (dissolvenza da 150 a 90 ms).
 - Congelamento della streak (design "Congelamento della streak", Barra A + Widget 1): 1 congelamento ogni 4 allenamenti di fila, massimo 2 da parte, usato in automatico quando la pausa supera quella permessa dalla scheda (un congelamento per ogni giorno in più). Nessuna scritta e nessun contatore: si vede solo quando viene usato.
 - Quando un congelamento è in uso: barra della streak in Oggi azzurra con neve, ghiaccioli, fiamma di ghiaccio e Ghisa nel cubo; i giorni saltati coperti diventano caselle di ghiaccio nella settimana; widget azzurro con Ghisa nel cubo di ghiaccio e "Brrr…". Torna normale al primo allenamento.
 - Vale solo per le pause che si spezzano dal giorno dell'aggiornamento in poi (S.frzFrom): nessuna streak vecchia torna in vita da sola. I congelamenti si calcolano dalla storia, quindi passano con backup e ripristino.
