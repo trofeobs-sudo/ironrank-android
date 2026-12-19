@@ -1,3 +1,15 @@
+Rankora 2.0.3
+- Rankora si veste per le feste: neve leggera, Ghisa col berretto e un'apertura di Natale. Si spegne da Impostazioni.
+- Dal 24 al 26 dicembre c'è un regalo per te in Oggi.
+- Dal 25 dicembre: i 12 giorni di Natale, con un badge nuovo da prendere.
+
+Note tecniche 2.0.3
+- Aggiornamento di Natale (design: riga "Aggiornamento di Natale" del canvas). Tutto sparisce da solo dal 7 gennaio 2027.
+- Interruttore "Effetti natalizi" in Impostazioni › App (ir_xmo): neve in Oggi (15 fiocchi dietro al saluto, si ferma scorrendo), berretto Twemoji su Ghisa negli umori contenti (senza manico; anche widget e notifiche: le immagini si rifanno quando cambia), coriandoli di fiocchi e stelline, apertura con lucine, fiocchi oro e neve. Le animazioni seguono Riduci animazioni e Animazione di apertura.
+- Regalo 24–26 dic (S.xg = giorno di apertura): +1 congelamento della streak, anche oltre il massimo di 2 (fino a 3). Funziona anche senza account.
+- Sfida dei 12 giorni (25 dic–5 gen): scheda in Oggi, una casella per giorno che si apre se ti alleni; obiettivo dai giorni della scheda (2–3 → 4, 4 → 6, 5+ → 8). Badge Renna di ferro (S.xb) con schermata a sorpresa, poi per sempre nel Profilo.
+- Disegni Microsoft Fluent Emoji (MIT) e Twemoji (CC BY 4.0) aggiunti in Licenze.
+
 Rankora 2.0.2
 - Streak più resistente: allenarsi con costanza ora ha un vantaggio in più.
 - Codici amico: la casella accetta anche i codici più lunghi.
