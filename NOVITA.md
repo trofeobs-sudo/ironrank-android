@@ -1,7 +1,14 @@
 Rankora 2.0.3
 - Nevica su Rankora: fiocchi leggeri in Oggi fino all'8 gennaio. Si spengono da Impostazioni.
+- Gli esercizi scritti a mano si capiscono molto meglio: "panca con manubri", plurali ed errori di battitura.
+- Corpo libero: anche le ripetizioni oltre 15 ora fanno salire il rank.
+- Rank più giusti per trazioni, esercizi con un manubrio e farmer walk.
 
 Note tecniche 2.0.3
+- Riconoscimento esercizi a parole (exTokM): toglie con/al/da, sinonimi e plurali (EXSYN), attrezzo (EXEQ) e muscolo (EXMU); 168/168 frasi di prova (prima 118). Ricerca di Aggiungi esercizio a parole. Se l'attrezzo scritto non c'è nell'esercizio trovato, il fattore viene dal nome scritto.
+- Corpo libero: e1rB, ripetizioni oltre 15 all'82% di Epley (fino a 150).
+- Ricalibrazioni: trazioni donna x .74 in tutte le prese; panca/lento/croci monolaterali manubrio, farmer walk .8. Test rank invariati (1.328/1.335).
+- Tolto "Da foto" (Crea scheda o Importa da testo); "Crea la mia scheda" apre Aggiungi esercizio; benvenuto senza "scheda consigliata"; rotella età non si schiaccia sugli schermi bassi; due frasi inglesi corrette.
 - Neve di Natale in Oggi (design NatOggi): ~15 fiocchi piccoli e trasparenti dietro al saluto, si fermano quando scorri. Dal 20 dicembre 2026 all'8 gennaio 2027 compresi, poi spariscono da soli. Interruttore "Neve di Natale" in Impostazioni › App (ir_xmo), visibile solo in quei giorni. Seguono Riduci animazioni e Animazione di apertura.
 - Berretto di Ghisa, regalo, sfida dei 12 giorni, apertura e coriandoli di Natale: disegnati e provati, ma tolti su richiesta di Trofeo (20 dic). Restano nella storia del ramo (commit b1dfe53).
 
