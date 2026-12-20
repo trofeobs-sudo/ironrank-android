@@ -1,3 +1,10 @@
+Rankora 2.0.3
+- Nevica su Rankora: fiocchi leggeri in Oggi fino all'8 gennaio. Si spengono da Impostazioni.
+
+Note tecniche 2.0.3
+- Neve di Natale in Oggi (design NatOggi): ~15 fiocchi piccoli e trasparenti dietro al saluto, si fermano quando scorri. Dal 20 dicembre 2026 all'8 gennaio 2027 compresi, poi spariscono da soli. Interruttore "Neve di Natale" in Impostazioni › App (ir_xmo), visibile solo in quei giorni. Seguono Riduci animazioni e Animazione di apertura.
+- Berretto di Ghisa, regalo, sfida dei 12 giorni, apertura e coriandoli di Natale: disegnati e provati, ma tolti su richiesta di Trofeo (20 dic). Restano nella storia del ramo (commit b1dfe53).
+
 Rankora 2.0.2
 - Streak più resistente: allenarsi con costanza ora ha un vantaggio in più.
 - Codici amico: la casella accetta anche i codici più lunghi.
