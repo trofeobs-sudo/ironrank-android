@@ -1,13 +1,9 @@
 Rankora 2.0.3
-- Rankora si veste per le feste: neve leggera, Ghisa col berretto e un'apertura di Natale. Si spegne da Impostazioni.
-- Dal 24 al 26 dicembre c'è un regalo per te in Oggi.
+- Nevica su Rankora: fiocchi leggeri in Oggi fino all'8 gennaio. Si spengono da Impostazioni.
 
 Note tecniche 2.0.3
-- Aggiornamento di Natale (design: riga "Aggiornamento di Natale" del canvas). Tutto sparisce da solo dal 7 gennaio 2027.
-- Interruttore "Effetti natalizi" in Impostazioni › App (ir_xmo): neve in Oggi (15 fiocchi dietro al saluto, si ferma scorrendo), berretto Twemoji su Ghisa negli umori contenti (senza manico; anche widget e notifiche: le immagini si rifanno quando cambia), coriandoli di fiocchi e stelline, apertura con lucine, fiocchi oro e neve. Le animazioni seguono Riduci animazioni e Animazione di apertura.
-- Regalo 24–26 dic (S.xg = giorno di apertura): +1 congelamento della streak, anche oltre il massimo di 2 (fino a 3). Funziona anche senza account.
-- Sfida dei 12 giorni e badge Renna di ferro: disegnati ma tolti su richiesta di Trofeo (19 dic), non sono nell'app.
-- Disegni Microsoft Fluent Emoji (MIT) e Twemoji (CC BY 4.0) aggiunti in Licenze.
+- Neve di Natale in Oggi (design NatOggi): ~15 fiocchi piccoli e trasparenti dietro al saluto, si fermano quando scorri. Dal 20 dicembre 2026 all'8 gennaio 2027 compresi, poi spariscono da soli. Interruttore "Neve di Natale" in Impostazioni › App (ir_xmo), visibile solo in quei giorni. Seguono Riduci animazioni e Animazione di apertura.
+- Berretto di Ghisa, regalo, sfida dei 12 giorni, apertura e coriandoli di Natale: disegnati e provati, ma tolti su richiesta di Trofeo (20 dic). Restano nella storia del ramo (commit b1dfe53).
 
 Rankora 2.0.2
 - Streak più resistente: allenarsi con costanza ora ha un vantaggio in più.
