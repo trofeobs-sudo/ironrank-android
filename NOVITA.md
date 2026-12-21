@@ -1,3 +1,19 @@
+Rankora 2.0.4
+- Note sugli esercizi: segna il setup della macchina e lo ritrovi ogni volta.
+- Allenamento più pulito: meno scritte, recupero in basso e Termina che chiede conferma.
+- Completa ti avvisa se hai serie scritte ma non spuntate.
+- Nuova animazione di partenza: si accendono tutti i muscoli del giorno.
+- Oggi più ordinato: gli esercizi si aprono con un tocco.
+- Profilo: tocca Attività per vedere tutti i tuoi anni.
+
+Note tecniche 2.0.4
+- Allenamento (design "Allenamento rifatto"): tolte riga serie/streak, legenda R/D/C, chip 60/90/120/180 e Copia ultima; il "=" nel campo kg diventa una riga sotto ("Il peso resta ›"); pulsanti [−][+][Completa]; Completa con serie scritte e non spuntate chiede "Salva solo N / Sì, salva tutte"; Termina con esercizi mancanti apre "Termini qui?" con quanti ne mancano per la streak; il foglio "Prima di iniziare" non si apre più da solo: è la voce "Riscaldamento e superserie" del menu ⋯; il recupero è una barra in basso con −15, +15 e Salta.
+- Animazione di partenza: solo il corpo davanti, tutti i muscoli del giorno uno dopo l'altro; quelli dietro (glutei, dorsali, femorali…) sono le loro forme viste da dietro, con alone e bordo tratteggiato che pulsa. Nessun testo. Il cronometro parte alla fine; la domanda della schermata di blocco arriva dopo l'animazione.
+- Note: testo libero fino a 200 caratteri, una per esercizio e valida in tutte le schede (S.nts), nella card dell'allenamento e in cima alla pagina esercizio. Vanno nel backup.
+- Oggi: "Oggi · N esercizi" con nome del giorno e muscoli, lista a tendina. Riquadro attività vuoto nascosto (resta Collega Samsung Health / Scrivi a mano).
+- Profilo: Attività apre una pagina con tutti gli anni (chip anno, allenamenti, ore, settimane attive, 12 mesi a quadretti).
+- Scheda: giorni chiudibili (aperto quello di oggi), Importa da testo in fondo quando la scheda c'è già. Impostazioni: la scritta in fondo dice "Dati sul telefono, con una copia nel backup online" se il backup online è acceso. Pagina esercizio: "da nov 2025" se non è quest'anno. Percorso: la settimana vuota in corso è tratteggiata ("in corso") invece di "0,0". Progressi: griglia dei rank a 2 colonne, nomi interi. Aggiungi esercizio: nomi su due righe. Telefoni piccoli: meno righe che vanno a capo in Impostazioni e Profilo.
+
 Rankora 2.0.3
 - Nevica su Rankora: fiocchi leggeri in Oggi fino all'8 gennaio. Si spengono da Impostazioni.
 - Gli esercizi scritti a mano si capiscono molto meglio: "panca con manubri", plurali ed errori di battitura.
