@@ -1,13 +1,8 @@
 Rankora 2.0.4
-- Nuove lingue: spagnolo, francese, tedesco e portoghese. Si scelgono in Impostazioni › Lingua.
-- Chili e libbre: lo stesso peso è uguale ovunque, anche cambiando unità o lingua.
-- Note sugli esercizi: segna il setup della macchina e lo ritrovi ogni volta.
-- Allenamento più pulito: meno scritte, recupero in basso e Termina che chiede conferma.
-- Completa ti avvisa se hai serie scritte ma non spuntate.
-- Nuova animazione di partenza: si accendono tutti i muscoli del giorno.
-- Oggi più ordinato: gli esercizi si aprono con un tocco.
-- Profilo: tocca Attività per vedere tutti i tuoi anni.
+- Allenamento rifatto: schermata più pulita, nuova animazione di partenza e note su ogni esercizio.
 - 144 esercizi nuovi, ognuno col suo disegno: ora sono 462, anche con l'elastico.
+- Nuove lingue: spagnolo, francese, tedesco e portoghese. Si scelgono in Impostazioni › Lingua.
+- Correzioni a rank, allenamento e backup online, più affidabile con due telefoni.
 
 Note tecniche 2.0.4
 - Allenamento (design "Allenamento rifatto"): tolte riga serie/streak, legenda R/D/C, chip 60/90/120/180 e Copia ultima; il "=" nel campo kg diventa una riga sotto ("Il peso resta ›"); pulsanti [−][+][Completa]; Completa con serie scritte e non spuntate chiede "Salva solo N / Sì, salva tutte"; Termina con esercizi mancanti apre "Termini qui?" con quanti ne mancano per la streak; il foglio "Prima di iniziare" non si apre più da solo: è la voce "Riscaldamento e superserie" del menu ⋯; il recupero è una barra in basso con −15, +15 e Salta.
