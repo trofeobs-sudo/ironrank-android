@@ -101,7 +101,7 @@ public class IRWidget extends AppWidgetProvider {
         JSONObject o = new JSONObject();
         try {
             o = new JSONObject(c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("widget", "{}"));
-            L.en = "en".equals(o.optString("lg", "it"));
+            L.set(o.optString("lg", "it"));
             cur = o.optInt("cur", 0);
             done = o.optBoolean("today", false);
             plan = o.optBoolean("plan", false);
@@ -153,7 +153,7 @@ public class IRWidget extends AppWidgetProvider {
             }
         }
         v.setImageViewBitmap(R.id.w_img, img);
-        v.setContentDescription(R.id.w_img, "Rankora: " + cur + (L.en ? " workouts in a row" : " allenamenti di fila"));
+        v.setContentDescription(R.id.w_img, "Rankora: " + L.n("%d allenamenti di fila", cur));
         Intent open = new Intent(c, MainActivity.class)
                 .setAction(start && plan && !done ? ACTION_START : Intent.ACTION_MAIN)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);

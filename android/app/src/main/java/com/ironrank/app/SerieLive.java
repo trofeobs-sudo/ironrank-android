@@ -116,10 +116,14 @@ public class SerieLive extends BroadcastReceiver {
         return null;
     }
 
-    private static String num(double k) {
-        double r = Math.round(k * 10) / 10.0;
-        String s = r == Math.floor(r) ? String.valueOf((long) r) : String.format(Locale.US, "%.1f", r);
-        return L.en ? s : s.replace('.', ',');
+    /** Peso (in kg) nell'unità scelta: stesse regole di k2u() nella pagina, così app e notifica mostrano lo stesso numero. */
+    private static String num(double k, double f, boolean lb) {
+        double x = k * f, d = Math.round(x * 10) / 10.0, q = Math.round(x * 4) / 4.0, r;
+        if (Math.abs(x - q) < 0.0006) r = q;
+        else if (!lb || Math.abs(x - d) < 0.0006) r = d;
+        else r = Math.round(x * 2) / 2.0;
+        String s = new java.text.DecimalFormat("0.##", java.text.DecimalFormatSymbols.getInstance(Locale.US)).format(r);
+        return L.punto() ? s : s.replace('.', ',');
     }
 
     /** "80 kg × 8", "× 12", "45 s" */
@@ -132,7 +136,7 @@ public class SerieLive extends BroadcastReceiver {
         String u = o.optString("u", "kg");
         double f = o.optDouble("f", 1);
         if (Double.isNaN(k) || k <= 0) return x.optInt("bw") == 1 ? "× " + r : "– " + u + " × " + r;
-        return num(k * f) + " " + u + " × " + r;
+        return num(k, f, "lb".equals(u)) + " " + u + " × " + r;
     }
 
     private static String setLabel(JSONObject x, int j) {
@@ -316,7 +320,7 @@ public class SerieLive extends BroadcastReceiver {
                 boolean canKg = x.optString("kd", "").isEmpty() && !(x.optInt("bw") == 1 && s.optDouble("k", 0) <= 0);
                 String u = o.optString("u", "kg");
                 if (canKg) {
-                    String st = num(o.optDouble("st", 2.5) * o.optDouble("f", 1));
+                    String st = num(o.optDouble("st", 2.5), o.optDouble("f", 1), "lb".equals(u));
                     b.addAction(0, "−" + st + " " + u, act(c, A_DN, 2)).addAction(0, "+" + st + " " + u, act(c, A_UP, 3));
                 } else {
                     b.addAction(0, L.t("Salta"), act(c, A_SK, 6));
@@ -604,7 +608,7 @@ public class SerieLive extends BroadcastReceiver {
                     double st = o.optDouble("st", 2.5) * (A_DN.equals(a) ? -1 : 1);
                     double old = s.optDouble("k", 0);
                     if (Double.isNaN(old)) old = 0;
-                    double k = Math.max(0, Math.round((old + st) * 1000) / 1000.0);
+                    double k = Math.max(0, Math.round((old + st) * 10000) / 10000.0);
                     // cambia questa serie e le seguenti con lo stesso peso
                     for (int j = p[1]; j < ss.length(); j++) {
                         JSONObject t = ss.getJSONObject(j);

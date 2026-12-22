@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_desc">Ghisa e sua sequência (grande)</string>
+    <string name="widget_desc_small">Ghisa e sua sequência (quadrado)</string>
+    <string name="widget_desc_streak">Sua sequência em destaque, com o Ghisa</string>
+    <string name="widget_desc_next">O próximo treino da sua ficha</string>
+    <string name="widget_desc_rank">O grupo mais perto do próximo rank</string>
+    <string name="widget_desc_record">Seu último recorde</string>
+    <string name="widget_desc_week">A semana do Ghisa (largo)</string>
+    <string name="widget_desc_week_small">A semana do Ghisa (quadrado)</string>
+</resources>

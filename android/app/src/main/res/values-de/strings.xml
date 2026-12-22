@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_desc">Ghisa und dein Streak (groß)</string>
+    <string name="widget_desc_small">Ghisa und dein Streak (quadratisch)</string>
+    <string name="widget_desc_streak">Dein Streak groß, mit Ghisa</string>
+    <string name="widget_desc_next">Das nächste Training aus deinem Plan</string>
+    <string name="widget_desc_rank">Die Muskelgruppe kurz vor dem nächsten Rang</string>
+    <string name="widget_desc_record">Dein letzter Rekord</string>
+    <string name="widget_desc_week">Ghisas Woche (breit)</string>
+    <string name="widget_desc_week_small">Ghisas Woche (quadratisch)</string>
+</resources>

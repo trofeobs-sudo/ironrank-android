@@ -1,4 +1,6 @@
 Rankora 2.0.4
+- Nuove lingue: spagnolo, francese, tedesco e portoghese. Si scelgono in Impostazioni › Lingua.
+- Chili e libbre: lo stesso peso è uguale ovunque, anche cambiando unità o lingua.
 - Note sugli esercizi: segna il setup della macchina e lo ritrovi ogni volta.
 - Allenamento più pulito: meno scritte, recupero in basso e Termina che chiede conferma.
 - Completa ti avvisa se hai serie scritte ma non spuntate.

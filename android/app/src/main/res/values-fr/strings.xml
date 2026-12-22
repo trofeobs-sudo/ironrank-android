@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_desc">Ghisa et ta streak (grand)</string>
+    <string name="widget_desc_small">Ghisa et ta streak (carré)</string>
+    <string name="widget_desc_streak">Ta streak en grand, avec Ghisa</string>
+    <string name="widget_desc_next">La prochaine séance de ton programme</string>
+    <string name="widget_desc_rank">Le groupe le plus proche du rang suivant</string>
+    <string name="widget_desc_record">Ton dernier record</string>
+    <string name="widget_desc_week">La semaine de Ghisa (large)</string>
+    <string name="widget_desc_week_small">La semaine de Ghisa (carré)</string>
+</resources>

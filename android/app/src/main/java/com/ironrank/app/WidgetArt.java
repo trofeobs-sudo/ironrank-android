@@ -57,7 +57,7 @@ final class WidgetArt {
             case "panico": return s("#D53A78", "panico", L.t("Poche ore! Muovi quel sedere!"), "#E6D53A78", true);
             case "fatto": return light("#E6F7EB", "felice", L.t("Pump fatto. Streak salva!"), "#FF8A1F", "#1E6B3A", "#F2E6F7EB");
             case "ritmo": return light("#E2EDFF", "musica", L.t("Un altro allenamento in tasca"), "#FF8A1F", "#2446A8", "#F2E2EDFF");
-            case "fuoco": return light("#FFEFD6", "infuocato", n + (L.en ? " in a row. Absolute beast" : " di fila. Sei una bestia"), "#FF7A00", "#9A4A00", "#F2FFEFD6");
+            case "fuoco": return light("#FFEFD6", "infuocato", L.n("%d di fila. Sei una bestia", n), "#FF7A00", "#9A4A00", "#F2FFEFD6");
             case "massimale": return s("#FF6A2C", "sollevamento", L.t("Oggi si spinge pesante"), "#EBFF6A2C", false);
             case "coppa": return s("#178A57", "trofeo", L.t("Nuovo PR. Chi ti ferma?"), "#EB178A57", false);
             case "fradicio": return s("#1F9BE0", "sudato", L.t("Sudore fatto. Streak salva"), "#EB1F9BE0", false);

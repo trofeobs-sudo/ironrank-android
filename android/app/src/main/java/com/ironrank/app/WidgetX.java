@@ -126,7 +126,7 @@ final class WidgetX {
                 line(cv, spaced(nx.optString("t", L.t("Domani tocca"))), 16, 16, l);
                 fit(cv, nx.optString("n", ""), 16, 32, 140, tp(28, true, W), 15);
                 int e = nx.optInt("e"), s = nx.optInt("s");
-                line(cv, e + (L.en ? (e == 1 ? " exercise" : " exercises") : (e == 1 ? " esercizio" : " esercizi")) + (s > 0 ? " · " + s + (L.en ? " sets" : " serie") : ""), 16, 63, tp(12, false, a(W, 0.85f)));
+                line(cv, L.n(e == 1 ? "%d esercizio" : "%d esercizi", e) + (s > 0 ? " · " + L.n("%d serie", s) : ""), 16, 63, tp(12, false, a(W, 0.85f)));
             }
         } else if (tipo.equals("rank")) {
             JSONObject rk = o.optJSONObject("rk");
@@ -194,12 +194,12 @@ final class WidgetX {
             bg = "#178A57"; mood = "trofeo"; msg = L.t("Settimana perfetta! Sei una macchina"); shortT = "perfetta";
         } else if (st.equals("rischio")) {
             bg = "#D8561E"; mood = "supplica";
-            msg = L.en ? need + (need == 1 ? " workout and " : " workouts and ") + remaining + (remaining == 1 ? " day left. Go." : " days left. Go.")
-                : "Mancano " + need + (need == 1 ? " allenamento e " : " allenamenti e ") + remaining + (remaining == 1 ? " giorno. Forza." : " giorni. Forza.");
+            msg = L.n(need == 1 ? "Manca %d allenamento e" : "Mancano %d allenamenti e", need) + " "
+                + L.n(remaining == 1 ? "%d giorno. Forza." : "%d giorni. Forza.", remaining);
             shortT = "a rischio";
         } else {
             bg = "#2F5BFF"; mood = "occhiolino";
-            msg = L.en ? need + " more for a perfect week" : "Ancora " + need + " e la settimana è perfetta";
+            msg = L.n("Ancora %d e la settimana è perfetta", need);
             shortT = need == 1 ? "quasi" : "in corso";
         }
         int W = quadrato ? 170 : 360;
@@ -264,7 +264,7 @@ final class WidgetX {
         cv.translate(18, base + 10);
         sl.draw(cv);
         cv.restore();
-        String[] L = com.ironrank.app.L.en ? new String[]{"M", "T", "W", "T", "F", "S", "S"} : new String[]{"L", "M", "M", "G", "V", "S", "D"};
+        String gg = L.t("LMMGVSD");
         float dy = 170 - 16 - 26 - 3 - 12;
         Paint dp = new Paint(Paint.ANTI_ALIAS_FLAG);
         TextPaint dl = tp(10, true, white);
@@ -303,7 +303,7 @@ final class WidgetX {
                 cv.drawCircle(cx + 2.6f, cy - 2.2f, 4.2f, mp);
             }
             dl.setColor(a(white, kk == 'f' ? 0.55f : 1f));
-            cv.drawText(L[i], cx, cy + 13 + 3 + 9, dl);
+            cv.drawText(gg.substring(i, i + 1), cx, cy + 13 + 3 + 9, dl);
         }
         return bm;
     }
