@@ -48,7 +48,7 @@ Aggiornato: 10 dicembre 2026 · ultima pubblicata **1.9.7** (main).
 - **Barra in basso:** Oggi · Scheda (con Ghisa) · Progressi · Profilo.
 - **Oggi:** data (→ calendario), saluto, badge complessivo, settimana a 7 caselle, attività (passi, minuti attivi, kcal), streak, Inizia allenamento, esercizi del giorno.
 - **Allenamento:** un esercizio alla volta, serie con kg/rip/✓, riscaldamento, superserie, "Ti mancano X kg", recupero con anello e +15s/Salta, fine allenamento, rank up.
-- **Scheda:** giorni ed esercizi, import Da testo / Da foto; segmento **Ghisa** (coach a domande pronte: analizza scheda, cosa migliorare, prossimo rank, mese, cosa alleno oggi, devo aumentare il peso, recupero/problemi fisici).
+- **Scheda:** giorni ed esercizi, import Da testo; segmento **Ghisa** (coach a domande pronte: analizza scheda, cosa migliorare, prossimo rank, mese, cosa alleno oggi, devo aumentare il peso, recupero/problemi fisici).
 - **Progressi:** Panoramica (rank complessivo, mappa muscolare Rank/Recupero, griglia gruppi, cuore, come funziona il rank) e Percorso (totali, mese, volume settimanale, Tracker per esercizio).
 - **Profilo:** anello col badge, dati, griglia attività 20 settimane, peso, Condividi profilo.
 - **Impostazioni (1.5.3):** profilo in alto; Allenamento (obiettivi giornalieri, problemi fisici, Samsung Health); Notifiche (ora promemoria, tono Gentile/Cattivo); App (Lingua, suoni, vibrazione, animazione di apertura); Dati (backup, cancella dati con pressione lunga); piè di pagina con versione, novità, Privacy, Termini, Licenze; easter egg con 7 tocchi sulla versione.
@@ -71,7 +71,7 @@ Aggiornato: 10 dicembre 2026 · ultima pubblicata **1.9.7** (main).
 - Backup: automatico settimanale in Download/IronRank (giallo dopo 7 giorni), manuale quando vuoi.
 
 ## Ghisa
-- Mascotte kettlebell giallo oro, 13+ umori. Coach a domande pronte (niente chat libera nell'APK).
+- Mascotte kettlebell giallo oro, 13+ umori. Coach a domande stabilite (`GQ`, `GA`, `spAsk`): risposte calcolate sul telefono, nessuna AI (codice AI tolto nella 2.0.4).
 - Tono notifiche: **Gentile** (di base, `GHISA_GENTILE`) o **Cattivo** (`GHISA_TESTI`); in inglese `GHISA_EN.g` / `GHISA_EN.c`.
 - Categorie di notifica: promemoria, rischio, ultima, fatto, recupero, record, rank, riposo, ritorno, traguardo.
 

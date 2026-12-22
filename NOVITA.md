@@ -13,6 +13,7 @@ Note tecniche 2.0.4
 - Oggi: "Oggi · N esercizi" con nome del giorno e muscoli, lista a tendina. Riquadro attività vuoto nascosto (resta Collega Samsung Health / Scrivi a mano).
 - Profilo: Attività apre una pagina con tutti gli anni (chip anno, allenamenti, ore, settimane attive, 12 mesi a quadretti).
 - Scheda: giorni chiudibili (aperto quello di oggi), Importa da testo in fondo quando la scheda c'è già. Impostazioni: la scritta in fondo dice "Dati sul telefono, con una copia nel backup online" se il backup online è acceso. Pagina esercizio: "da nov 2025" se non è quest'anno. Percorso: la settimana vuota in corso è tratteggiata ("in corso") invece di "0,0". Progressi: griglia dei rank a 2 colonne, nomi interi. Aggiungi esercizio: nomi su due righe. Telefoni piccoli: meno righe che vanno a capo in Impostazioni e Profilo.
+- Ghisa: tolto il codice della chat con l'AI e della lettura della scheda da foto (usava la stessa AI e non aveva più pulsanti dalla 2.0.3). Restano le domande stabilite, con risposte calcolate sul telefono. Tolta la frase su Claude dalla privacy; corretta l'unità in lb in una risposta inglese.
 
 Rankora 2.0.3
 - Nevica su Rankora: fiocchi leggeri in Oggi fino all'8 gennaio. Si spengono da Impostazioni.
