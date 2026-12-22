@@ -5,6 +5,7 @@ Rankora 2.0.4
 - Nuova animazione di partenza: si accendono tutti i muscoli del giorno.
 - Oggi più ordinato: gli esercizi si aprono con un tocco.
 - Profilo: tocca Attività per vedere tutti i tuoi anni.
+- 144 esercizi nuovi, ognuno col suo disegno: ora sono 462, anche con l'elastico.
 
 Note tecniche 2.0.4
 - Allenamento (design "Allenamento rifatto"): tolte riga serie/streak, legenda R/D/C, chip 60/90/120/180 e Copia ultima; il "=" nel campo kg diventa una riga sotto ("Il peso resta ›"); pulsanti [−][+][Completa]; Completa con serie scritte e non spuntate chiede "Salva solo N / Sì, salva tutte"; Termina con esercizi mancanti apre "Termini qui?" con quanti ne mancano per la streak; il foglio "Prima di iniziare" non si apre più da solo: è la voce "Riscaldamento e superserie" del menu ⋯; il recupero è una barra in basso con −15, +15 e Salta.
@@ -14,6 +15,8 @@ Note tecniche 2.0.4
 - Profilo: Attività apre una pagina con tutti gli anni (chip anno, allenamenti, ore, settimane attive, 12 mesi a quadretti).
 - Scheda: giorni chiudibili (aperto quello di oggi), Importa da testo in fondo quando la scheda c'è già. Impostazioni: la scritta in fondo dice "Dati sul telefono, con una copia nel backup online" se il backup online è acceso. Pagina esercizio: "da nov 2025" se non è quest'anno. Percorso: la settimana vuota in corso è tratteggiata ("in corso") invece di "0,0". Progressi: griglia dei rank a 2 colonne, nomi interi. Aggiungi esercizio: nomi su due righe. Telefoni piccoli: meno righe che vanno a capo in Impostazioni e Profilo.
 - Ghisa: tolto il codice della chat con l'AI e della lettura della scheda da foto (usava la stessa AI e non aveva più pulsanti dalla 2.0.3). Restano le domande stabilite, con risposte calcolate sul telefono. Tolta la frase su Claude dalla privacy; corretta l'unità in lb in una risposta inglese.
+- Esercizi: 144 nuovi da Open Exercise Art (`NEWX3`, 120 da palestra e 24 con l'elastico), nomi it/en, muscolo, attrezzo e fattori rank stimati a partire da esercizi simili. Elastico e pochi altri sono senza carico (niente rank). `EXKD` e `BWX` danno tipo (kg, secondi, senza carico) e quota di corpo libero dei nuovi senza leggerli dal nome. Nuovo filtro attrezzo "Elastico". 5 disegni del pacchetto erano doppioni: niente voce nuova; Leg press orizzontale e Push down monolaterale hanno ora il disegno giusto.
+- Riconoscimento: "inclinata" e "declinata" non si confondono più ("panca inclinata" diventava Panca declinata). Test rank invariati (1.328/1.335).
 
 Rankora 2.0.3
 - Nevica su Rankora: fiocchi leggeri in Oggi fino all'8 gennaio. Si spengono da Impostazioni.

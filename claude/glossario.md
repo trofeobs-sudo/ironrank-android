@@ -40,7 +40,7 @@ Aggiornato: 10 dicembre 2026 · ultima pubblicata **1.9.7** (main).
 | 1.9.9 | backup online automatico su Supabase con codice di recupero | confluita nella 2.0.0 |
 | 2.0.0 | **Aggiungi esercizio** a tutto schermo (layer "add", `vAdd`/`agBody`/`agRow`/`agSheet`, stato `AG`: d, q, f muscolo, a attrezzo, sel, s, r, nw): ricerca it+en, chip muscolo/attrezzo (`exEq`), Usati di recente con "Ultima" (`agLast`), scelta multipla, Crea (attrezzo in `S.cxa`). Disegni Open Exercise Art (`window.OEI` WebP 112 px, `OEAMAP`, `exIc`; senza disegno `exMapIc`). **108 esercizi nuovi** (`NEWX2`, con EXF e inglese): totale 318 | pubblicata |
 | 2.0.2 | **congelamento della streak** (in `streaks()`: `FRZ_OGNI` 4, `FRZ_MAX` 2, `S.frzFrom`; ritorna `frz`, `fzb`, `fd`, `lf`): barra `.skl.fzA` con `FZ.cap`/`FZ.icicles`, `iceFlame`, `ghCube`; casella `.wd2.fzd`; widget `WidgetArt.drawIce` con `ghiaccio.png` (`ghIceSVG`), JSON widget `frz`/`fzb`; codici amico più lunghi, note di aggiornamento solo della versione nuova | sul ramo |
-| 2.0.4 | allenamento rifatto: niente riga meta/legenda/chip recupero/Copia ultima; riga del perché del peso `.wrn`; [−][+][Completa] con `finAsk`/`faBox` (serie scritte non spuntate); Termina → `endAsk`/`endSheet` "Termini qui?"; Riscaldamento e superserie solo dal menu ⋯ (`wuCan`/`wuOpen`, W.wu); recupero nella barra in basso (−15 +15 Salta). Animazione di partenza: solo corpo davanti, muscoli dietro (`BACKG`) specchiati con alone e tratteggio, cronometro parte dopo, lsLiveAsk dopo l'animazione. **Note** per esercizio (`S.nts`, `ntGet`/`ntRow`/`ntOpen`/`ntSave`, max 200, in card e pagina esercizio). Oggi a tendina (`OGT`), **Attività di tutti gli anni** (layer "atv", `vAtv`, `ATY`), giorni della Scheda chiudibili (`PLO`) e Importa da testo in fondo, scritta dati che segue il backup, "da nov 2025", settimana in corso "in corso", griglia rank a 2 colonne, nomi su 2 righe in Aggiungi esercizio | sul ramo |
+| 2.0.4 | allenamento rifatto: niente riga meta/legenda/chip recupero/Copia ultima; riga del perché del peso `.wrn`; [−][+][Completa] con `finAsk`/`faBox` (serie scritte non spuntate); Termina → `endAsk`/`endSheet` "Termini qui?"; Riscaldamento e superserie solo dal menu ⋯ (`wuCan`/`wuOpen`, W.wu); recupero nella barra in basso (−15 +15 Salta). Animazione di partenza: solo corpo davanti, muscoli dietro (`BACKG`) specchiati con alone e tratteggio, cronometro parte dopo, lsLiveAsk dopo l'animazione. **Note** per esercizio (`S.nts`, `ntGet`/`ntRow`/`ntOpen`/`ntSave`, max 200, in card e pagina esercizio). Oggi a tendina (`OGT`), **Attività di tutti gli anni** (layer "atv", `vAtv`, `ATY`), giorni della Scheda chiudibili (`PLO`) e Importa da testo in fondo, scritta dati che segue il backup, "da nov 2025", settimana in corso "in corso", griglia rank a 2 colonne, nomi su 2 righe in Aggiungi esercizio; 144 esercizi nuovi (`NEWX3`, `EXKD` tipo, `BWX` corpo libero), attrezzo Elastico, totale 462 | sul ramo |
 | 1.8.x | altre lingue | da fare |
 
 ## Schermate
@@ -92,10 +92,10 @@ Aggiornato: 10 dicembre 2026 · ultima pubblicata **1.9.7** (main).
 ## Note legali
 Privacy, Termini d'uso e Licenze in `LEGAL.it` / `LEGAL.en`. Sono **bozze**: da far controllare prima di una pubblicazione sugli store. Licenze: Open Exercise Art / Alex Mollard (disegni degli esercizi, CC BY-SA 4.0, dalla 2.0.0), react-native-body-highlighter (MIT), Anton e Inter (OFL 1.1), Capacitor (MIT), AndroidX/Health Connect e Kotlin (Apache 2.0).
 
-## Esercizi (318)
-Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando la lingua è English e l'attrezzo usato nei filtri di Aggiungi esercizio. Chi scrive un nome diverso viene riconosciuto lo stesso (alias e nomi inglesi). Il disegno (Open Exercise Art) è in `OEAMAP`; ★ = nuovo nella 2.0.0, ◇ = senza disegno (mappa muscoli).
+## Esercizi (462)
+Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando la lingua è English e l'attrezzo usato nei filtri di Aggiungi esercizio. Chi scrive un nome diverso viene riconosciuto lo stesso (alias e nomi inglesi). Il disegno (Open Exercise Art) è in `OEAMAP`; ★ = nuovo nella 2.0.0, ✦ = nuovo nella 2.0.4, ◇ = senza disegno (mappa muscoli).
 
-### Petto (Chest) · 33
+### Petto (Chest) · 44
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -132,8 +132,19 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Push-up zavorrati ★ | Weighted push-up | Corpo libero |
 | Dip ★ | Dips | Corpo libero |
 | Dip zavorrate ★ | Weighted dips | Corpo libero |
+| Push-up su bosu ✦ | Bosu ball push-up | Corpo libero |
+| Push-up piedi su fitball ✦ | Feet-on-ball push-up | Corpo libero |
+| Push-up esplosivi ✦ | Explosive push-up | Corpo libero |
+| Push-up hindu ✦ | Hindu push-up | Corpo libero |
+| Push-up con tocco spalla ✦ | Push-up with shoulder tap | Corpo libero |
+| Push-up al muro ✦ | Wall push-up | Corpo libero |
+| Croci inclinate con rotazione ✦ | Incline dumbbell fly with twist | Manubri |
+| Panca declinata presa larga ✦ | Wide-grip decline bench press | Bilanciere |
+| Panca inclinata con elastico ✦ | Banded incline press | Elastico |
+| Crossover con elastico ✦ | Banded crossover | Elastico |
+| Iron cross con elastico agli anelli ✦ | Banded iron cross | Elastico |
 
-### Dorsali (Lats) · 22
+### Dorsali (Lats) · 31
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -159,8 +170,17 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Trazioni inverse assistite ★ | Assisted chin-up | Corpo libero |
 | Pullover bilanciere ★ | Barbell pullover | Bilanciere |
 | Muscle-up ★ | Muscle-up | Corpo libero |
+| Trazioni commando ✦ | Commando pull-up | Corpo libero |
+| Trazioni con asciugamano ✦ | Towel pull-up | Corpo libero |
+| Trazioni scapolari ✦ | Scapular pull-up | Corpo libero |
+| Pullover manubrio braccia piegate ✦ | Bent-arm dumbbell pullover | Manubri |
+| Pullover manubrio su fitball ✦ | Stability ball dumbbell pullover | Manubri |
+| Alzata frontale e pullover bilanciere ✦ | Barbell front raise and pullover | Bilanciere |
+| Pullover declinato presa larga ✦ | Wide-grip decline barbell pullover | Bilanciere |
+| Pulldown braccia tese su panca inclinata ✦ | Incline straight-arm cable pulldown | Cavi |
+| Lat machine con elastico ✦ | Banded lat pulldown | Elastico |
 
-### Dorso medio (Mid back) · 22
+### Dorso medio (Mid back) · 28
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -184,10 +204,16 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Rematore agli anelli ★ | Ring row | Corpo libero |
 | Rematore manubrio deltoide posteriore ★ | Dumbbell rear delt row | Manubri |
 | Rematore bilanciere al petto alto ★ | Barbell rear delt row | Bilanciere |
-| Band pull apart ★ | Band pull-apart | Corpo libero |
+| Band pull apart ★ | Band pull-apart | Elastico |
 | Alzate a T ★ | Prone T raise | Manubri |
+| Rematore alla porta con asciugamano ✦ | Door towel row | Corpo libero |
+| Rematore inverso con asciugamano ✦ | Towel inverted row | Corpo libero |
+| Rematore inverso in tenuta ✦ | Inverted row hold | Corpo libero |
+| Rematore multipower al petto alto ✦ | Smith machine rear delt row | Multipower |
+| Angeli inversi a terra ✦ | Reverse snow angel | Corpo libero |
+| Rematore con elastico ✦ | Banded row | Elastico |
 
-### Spalle (Shoulders) · 37
+### Spalle (Shoulders) · 47
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -228,8 +254,18 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Croci inverse manubri ★ | Dumbbell reverse fly | Manubri |
 | Intrarotazioni ai cavi ★ | Cable internal rotation | Cavi |
 | Pike push-up piedi rialzati ★ | Feet-elevated pike push-up | Corpo libero |
+| Iron cross con manubri ✦ | Dumbbell iron cross | Manubri |
+| Alzate posteriori testa appoggiata ✦ | Head-supported rear delt raise | Manubri |
+| Alzate posteriori sdraiato a un braccio ✦ | Single-arm lying rear delt raise | Manubri |
+| Tirate al mento manubrio a un braccio ✦ | Single-arm dumbbell upright row | Manubri |
+| Snatch bilanciere a un braccio ✦ | One-arm barbell snatch | Bilanciere |
+| Alzate posteriori ai cavi seduto ✦ | Seated cable rear delt raise | Cavi |
+| Push-up scapolari ✦ | Scapular push-up | Corpo libero |
+| Face pull con elastico ✦ | Banded face pull | Elastico |
+| Croci inverse con elastico ✦ | Banded reverse fly | Elastico |
+| Tirate al mento con elastico ✦ | Banded upright row | Elastico |
 
-### Bicipiti (Biceps) · 28
+### Bicipiti (Biceps) · 36
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -261,8 +297,16 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Curl bilanciere presa stretta ★ | Close-grip barbell curl | Bilanciere |
 | Curl EZ presa stretta ★ | Close-grip EZ-bar curl | Bilanciere |
 | Curl Zottman ★ | Zottman curl | Manubri |
+| Curl panca inclinata a due braccia ✦ | Two-arm incline dumbbell curl | Manubri |
+| Curl ai cavi sdraiato ✦ | Lying cable curl | Cavi |
+| Curl bilanciere prono su panca inclinata ✦ | Prone incline barbell curl | Bilanciere |
+| Curl manubri prono su panca inclinata ✦ | Prone incline dumbbell curl | Manubri |
+| Curl bilanciere a un braccio ✦ | One-arm barbell curl | Bilanciere |
+| Curl manubri su una gamba ✦ | Single-leg stance dumbbell curl | Manubri |
+| Curl bilanciere presa larga ✦ | Wide-grip barbell curl | Bilanciere |
+| Curl alternato con elastico ✦ | Banded alternating curl | Elastico |
 
-### Tricipiti (Triceps) · 25
+### Tricipiti (Triceps) · 37
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -291,8 +335,20 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | French press seduto bilanciere ★ | Seated overhead barbell extension | Bilanciere |
 | Panca presa stretta multipower ★ | Smith machine close-grip bench press | Multipower |
 | Tate press ★ | Tate press | Manubri |
+| Panca declinata presa stretta e skull crusher ✦ | Decline close-grip bench to skull crusher | Bilanciere |
+| Estensioni panca declinata manubri ✦ | Decline dumbbell triceps extension | Manubri |
+| French press panca inclinata bilanciere ✦ | Incline barbell triceps extension | Bilanciere |
+| Estensioni ai cavi su panca inclinata ✦ | Incline cable triceps extension | Cavi |
+| French press dietro la testa ✦ | Lying behind-the-head triceps extension | Bilanciere |
+| Estensioni manubrio incrociate al viso ✦ | Cross-face dumbbell triceps extension | Manubri |
+| Estensioni sopra la testa a un braccio ✦ | Single-arm overhead triceps extension | Manubri |
+| Estensioni manubrio a un braccio presa prona ✦ | Pronated single-arm triceps extension | Manubri |
+| Estensioni manubrio a un braccio presa supina ✦ | Supinated single-arm triceps extension | Manubri |
+| Panca presa inversa ✦ | Reverse-grip bench press | Bilanciere |
+| French press in piedi bilanciere ✦ | Standing overhead barbell extension | Bilanciere |
+| Estensioni tricipiti con asciugamano ✦ | Partner towel triceps extension | Corpo libero |
 
-### Quadricipiti (Quads) · 35
+### Quadricipiti (Quads) · 66
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -331,8 +387,39 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Goblet squat talloni rialzati ★ | Heel-elevated goblet squat | Manubri |
 | Zercher squat ★ | Zercher squat | Bilanciere |
 | Landmine squat ★ | Landmine squat | Bilanciere |
+| Hack squat bilanciere ✦ | Barbell hack squat | Bilanciere |
+| Affondi indietro con bilanciere ✦ | Barbell reverse lunge | Bilanciere |
+| Affondi laterali con bilanciere ✦ | Barbell side lunge | Bilanciere |
+| Squat su una gamba con bilanciere ✦ | Barbell single-leg squat | Bilanciere |
+| Box squat con bilanciere ✦ | Barbell box squat | Bilanciere |
+| Cobra squat ✦ | Cobra squat | Corpo libero |
+| Affondi indietro dal rialzo con manubri ✦ | Deficit reverse lunge | Manubri |
+| Affondi incrociati con manubri ✦ | Dumbbell curtsy lunge | Manubri |
+| Affondi laterali con manubri ✦ | Dumbbell lateral lunge | Manubri |
+| Squat con manubri ✦ | Dumbbell squat | Manubri |
+| Box squat con manubri ✦ | Dumbbell box squat | Manubri |
+| Squat e curl con manubri ✦ | Dumbbell squat to curl | Manubri |
+| Affondi e curl con manubri ✦ | Forward lunge to curl | Manubri |
+| Affondi laterali e curl con manubri ✦ | Lateral lunge to curl | Manubri |
+| Step-up e curl con manubri ✦ | Step-up to curl | Manubri |
+| Split squat piede avanti rialzato ✦ | Front-foot elevated split squat | Manubri |
+| Front box squat ✦ | Front box squat | Bilanciere |
+| Jefferson squat ✦ | Jefferson squat | Bilanciere |
+| Squat jump ✦ | Jump squat | Corpo libero |
+| Squat piedi stretti ✦ | Narrow-stance squat | Bilanciere |
+| Squat sumo con bilanciere ✦ | Wide-stance barbell squat | Bilanciere |
+| Speed squat ✦ | Speed squat | Bilanciere |
+| Overhead squat ✦ | Overhead squat | Bilanciere |
+| Hack squat piedi stretti ✦ | Narrow-stance hack squat | Macchina |
+| Squat monopodalico sulla box ✦ | Single-leg box squat | Corpo libero |
+| Skater squat ✦ | Skater squat | Corpo libero |
+| Affondi indietro multipower ✦ | Smith machine reverse lunge | Multipower |
+| Split squat multipower ✦ | Smith machine split squat | Multipower |
+| Step-down ✦ | Step-down | Corpo libero |
+| Sissy squat zavorrato ✦ | Weighted sissy squat | Disco |
+| Squat con elastico ✦ | Banded squat | Elastico |
 
-### Femorali (Hamstrings) · 15
+### Femorali (Hamstrings) · 19
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -351,8 +438,12 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Stacco rumeno multipower ★ | Smith machine Romanian deadlift | Multipower |
 | Stacco rumeno landmine ★ | Landmine Romanian deadlift | Bilanciere |
 | Pull through ai cavi ★ | Cable pull-through | Cavi |
+| Ponte per femorali ✦ | Hamstring bridge | Corpo libero |
+| Walkout per femorali a terra ✦ | Hamstring walkout | Corpo libero |
+| Leg curl a terra con asciugamano ✦ | Towel hamstring curl | Corpo libero |
+| Nordic curl negativo ✦ | Negative Nordic curl | Corpo libero |
 
-### Glutei (Glutes) · 16
+### Glutei (Glutes) · 31
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -370,10 +461,25 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Hyperextension per glutei ★ | Glute-focused back extension | Macchina |
 | Donkey kick ★ | Donkey kick | Corpo libero |
 | Fire hydrant ★ | Fire hydrant | Corpo libero |
-| Passi laterali con elastico ★ | Banded lateral walk | Corpo libero |
+| Passi laterali con elastico ★ | Banded lateral walk | Elastico |
 | Stacco sumo manubrio ★ | Dumbbell sumo deadlift | Manubri |
+| Slancio indietro in piedi ✦ | Standing rear leg lift | Corpo libero |
+| Clamshell ✦ | Clamshell | Corpo libero |
+| Abduzioni sdraiato sul fianco ✦ | Side-lying hip abduction | Corpo libero |
+| Glute bridge con manubrio ✦ | Dumbbell glute bridge | Manubri |
+| Glute bridge marciato ✦ | Glute bridge march | Corpo libero |
+| Hip thrust con elastico ✦ | Banded hip thrust | Elastico |
+| Glute bridge con elastico ✦ | Banded glute bridge | Elastico |
+| Frog pump con elastico ✦ | Banded frog pump | Elastico |
+| Kickback glutei con elastico ✦ | Banded glute kickback | Elastico |
+| Donkey kick con elastico ✦ | Banded donkey kick | Elastico |
+| Fire hydrant con elastico ✦ | Banded fire hydrant | Elastico |
+| Clamshell con elastico ✦ | Banded clamshell | Elastico |
+| Monster walk con elastico ✦ | Banded monster walk | Elastico |
+| Abduzioni seduto con elastico ✦ | Banded seated hip abduction | Elastico |
+| Abduzioni in piedi con elastico ✦ | Banded standing hip abduction | Elastico |
 
-### Polpacci (Calves) · 12
+### Polpacci (Calves) · 14
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -389,8 +495,10 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Calf seduto bilanciere ★ | Barbell seated calf raise | Bilanciere |
 | Calf seduto monopodalico ★ | Single-leg seated calf raise | Manubri |
 | Tibiali al muro ★ | Wall tibialis raise | Corpo libero |
+| Rocking calf raise bilanciere ✦ | Rocking barbell calf raise | Bilanciere |
+| Calf con elastico ✦ | Banded calf raise | Elastico |
 
-### Addome (Abs) · 26
+### Addome (Abs) · 49
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -420,8 +528,31 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Russian twist zavorrato ★ | Weighted Russian twist | Disco |
 | Rollout con bilanciere ★ | Barbell rollout | Bilanciere |
 | Flessioni laterali manubrio ★ | Dumbbell side bend | Manubri |
+| Vacuum addominale ✦ | Abdominal draw-in | Corpo libero |
+| Bear plank ✦ | Bear plank | Corpo libero |
+| Plank zavorrato ✦ | Weighted plank | Disco |
+| Pallof hold ai cavi ✦ | Cable Pallof hold | Cavi |
+| Pallof press in ginocchio ✦ | Half-kneeling Pallof press | Cavi |
+| Crunch incrociato ✦ | Cross-body crunch | Corpo libero |
+| Crunch obliquo su panca declinata ✦ | Decline oblique crunch | Corpo libero |
+| Crunch con gambe su fitball ✦ | Legs-on-ball crunch | Corpo libero |
+| Crunch su fitball ✦ | Stability ball crunch | Corpo libero |
+| Ginocchia al petto su fitball ✦ | Stability ball knee tuck | Corpo libero |
+| Leg raise su panca ✦ | Bench leg raise | Corpo libero |
+| Flutter kick ✦ | Flutter kicks | Corpo libero |
+| Knee raise obliqui alla sbarra ✦ | Hanging oblique knee raise | Corpo libero |
+| Hollow rock ✦ | Hollow rock | Corpo libero |
+| Inchworm ✦ | Inchworm | Corpo libero |
+| Plank jack ✦ | Plank jack | Corpo libero |
+| Plank con tocco spalla ✦ | Plank shoulder tap | Corpo libero |
+| Plank laterale con discesa del bacino ✦ | Side plank hip dip | Corpo libero |
+| Knee tuck su panca ✦ | Seated knee tuck | Corpo libero |
+| Flessioni laterali su fitball ✦ | Weighted stability ball side bend | Corpo libero |
+| Dead bug con elastico ✦ | Banded dead bug | Elastico |
+| Pallof press con elastico ✦ | Banded Pallof press | Elastico |
+| Wood chop con elastico ✦ | Banded woodchop | Elastico |
 
-### Lombari (Lower back) · 12
+### Lombari (Lower back) · 15
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -437,8 +568,11 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Stacco con manubri ★ | Dumbbell deadlift | Manubri |
 | Good morning multipower ★ | Smith machine good morning | Multipower |
 | Bird dog ★ | Bird dog | Corpo libero |
+| Stacco e curl con bilanciere ✦ | Barbell deadlift to curl | Bilanciere |
+| Stacco laterale a una mano ✦ | One-arm side deadlift | Bilanciere |
+| Hyperextension su fitball ✦ | Stability ball back extension | Corpo libero |
 
-### Trapezi (Traps) · 6
+### Trapezi (Traps) · 8
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -448,6 +582,8 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Shrug alla macchina | Machine shrug | Macchina |
 | Shrug multipower | Smith machine shrug | Multipower |
 | Shrug ai cavi | Cable shrug | Cavi |
+| Isometria collo avanti e indietro ✦ | Isometric neck flexion and extension | Corpo libero |
+| Isometria collo laterale ✦ | Isometric neck side flexion | Corpo libero |
 
 ### Adduttori (Adductors) · 7
 
@@ -461,7 +597,7 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Sumo squat manubrio | Dumbbell sumo squat | Manubri |
 | Cossack squat ★ | Cossack squat | Corpo libero |
 
-### Avambracci (Forearms) · 8
+### Avambracci (Forearms) · 9
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -473,8 +609,9 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Dead hang | Dead hang | Corpo libero |
 | Plate pinch ◇ | Plate pinch | Disco |
 | Curl inverso con disco ★ | Reverse plate curl | Disco |
+| Appeso attivo alla sbarra ✦ | Active bar hang | Corpo libero |
 
-### Cardio (Cardio) · 14
+### Cardio (Cardio) · 21
 
 | Italiano | English | Attrezzo |
 |---|---|---|
@@ -492,3 +629,10 @@ Elenco del database `DB` in `ironrank.html`, con il nome inglese mostrato quando
 | Battle rope ★ | Battle ropes | Cardio |
 | Burpee ★ | Burpees | Cardio |
 | Jumping jack ★ | Jumping jacks | Cardio |
+| Bear crawl ✦ | Bear crawl | Cardio |
+| Crab walk ✦ | Crab walk | Cardio |
+| Skip ginocchia alte ✦ | High knees | Cardio |
+| Passi laterali veloci ✦ | Lateral shuffle | Cardio |
+| Sprawl ✦ | Sprawl | Cardio |
+| VersaClimber ✦ | VersaClimber | Cardio |
+| Corda con zavorra ✦ | Weighted jump rope | Cardio |
