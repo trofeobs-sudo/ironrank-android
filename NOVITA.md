@@ -1,3 +1,15 @@
+Rankora 2.0.5
+- App più fluida: le schermate non si ricaricano più quando apri, chiudi o cambi qualcosa.
+- Mappa muscolare: i muscoli di grado Ferro ora si distinguono da quelli non allenati.
+- Profilo: i pulsanti Impostazioni e Condividi rispondono su tutta la superficie.
+
+Note tecniche 2.0.5
+- `render()` non riscrive più tutta la pagina: `paint()` confronta il nuovo HTML con quello a schermo e aggiorna solo ciò che cambia (`moKids`/`moNode`). Si riscrive tutto solo se cambia la schermata (`scrK`) o se serve l'animazione di ingresso (`anim`). Le classi in `MO1` (animazioni una volta sola) fanno sostituire l'elemento.
+- I fogli (`FGL`, `SSH`) non spostano la pagina; chiudendo una schermata si torna al punto di prima (`LYS`). Ghisa segue un orologio unico (`ghSync`).
+- Recupero: i pulsanti usavano la classe `rc` del riepilogo finale e ne prendevano l'animazione; ora `rcb`.
+- Mappa: muscolo senza rank `MOFF` (#262A31), prima era quasi uguale al Ferro.
+- Profilo: dopo l'animazione di ingresso la card copriva i pulsanti in alto; ora `.pft` sta sopra e l'animazione non lascia livelli (`backwards`).
+
 Rankora 2.0.4
 - Allenamento rifatto: schermata più pulita, nuova animazione di partenza e note su ogni esercizio.
 - 144 esercizi nuovi, ognuno col suo disegno: ora sono 462, anche con l'elastico.

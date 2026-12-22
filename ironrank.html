@@ -194,7 +194,7 @@ details.hw p{line-height:1.6;margin:10px 0 0}
 .gc b{font-size:11.5px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gc span{font-size:10.5px;display:block;white-space:nowrap}
 .rs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--c2)}.rs:first-child{border-top:0}
 .rs .rh{font-size:12px;font-weight:700;width:100%;display:flex;align-items:center;gap:6px}
-.rc{border:0;font:inherit;font-size:12.5px;font-weight:600;border-radius:99px;padding:6px 11px;cursor:pointer;min-height:34px}
+.rcb{border:0;font:inherit;font-size:12.5px;font-weight:600;border-radius:99px;padding:6px 11px;cursor:pointer;min-height:34px}
 label.btn{display:flex;align-items:center;justify-content:center;gap:6px}
 .ob{min-height:calc(100vh - 32px);min-height:calc(100dvh - 32px);display:flex;flex-direction:column;padding-bottom:20px}
 .obt{display:flex;align-items:center;gap:12px;min-height:48px}.obp{flex:1;height:6px;border-radius:9px;background:var(--c2);overflow:hidden}.obp i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
@@ -449,7 +449,7 @@ textarea.mono{height:168px;min-height:168px;resize:none;border-radius:16px;borde
 .mxr{min-height:50px;padding:0 14px;border-radius:14px;background:var(--c1);border:1px solid var(--bd);display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .mxr span{flex:1;font-size:15px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mxr b{width:74px;text-align:right;font-size:16px;font-weight:800;white-space:nowrap}
 /* Profilo */
-.pft{display:flex;justify-content:space-between}
+.pft{display:flex;justify-content:space-between;position:relative;z-index:1}
 .pfc{display:flex;flex-direction:column;align-items:center;gap:8px;margin:-30px 0 16px}
 .pfr{position:relative;width:132px;height:132px;display:grid;place-items:center}.pfr>svg:first-child{position:absolute;inset:0}
 .pfn{font-size:26px;font-weight:800;letter-spacing:-.5px;text-align:center}
@@ -653,6 +653,8 @@ body.lm .bfx.holo{animation:tilt 4s ease-in-out infinite}body.lm .bfx .bhl{anima
 .tind{position:absolute;left:0;top:-1px;width:25%;height:3px;display:flex;justify-content:center;transition:transform .25s cubic-bezier(.4,0,.2,1);pointer-events:none}.tind::before{content:'';width:25px;height:3px;border-radius:2px;background:#FFFFFF}
 /* nulla deve sbordare di lato (es. l'ingresso da destra): su Android la pagina verrebbe rimpicciolita per un attimo */
 html,body{overflow-x:hidden;overflow-x:clip}
+#app.bkin{animation:bkIn .2s ease-out}@keyframes bkIn{from{opacity:.4}}.mpb .c4 use{transition:fill .25s}
+@media (prefers-reduced-motion:reduce){#app.bkin{animation:none!important}.mpb .c4 use{transition:none}}
 #app.inr{animation:inR .25s ease-out}#app.inl{animation:inL .25s ease-out}
 @keyframes inR{from{opacity:0;transform:translateX(24px)}}@keyframes inL{from{opacity:0;transform:translateX(-24px)}}
 /* animazione di apertura (5 s, un tocco salta) */
@@ -2823,6 +2825,9 @@ Aggiungi una serie|Añadir una serie|Ajouter une série|Satz hinzufügen|Adicion
 Gli esercizi scritti a mano si capiscono molto meglio: "panca con manubri", plurali ed errori di battitura.|Los ejercicios escritos a mano se entienden mucho mejor: variantes, plurales y errores al teclear.|Les exercices saisis à la main sont bien mieux compris : variantes, pluriels et fautes de frappe.|Von Hand eingegebene Übungen werden viel besser erkannt: Varianten, Mehrzahl und Tippfehler.|Os exercícios digitados à mão são entendidos muito melhor: variações, plurais e erros de digitação.
 Nuove lingue: spagnolo, francese, tedesco e portoghese. Si scelgono in Impostazioni › Lingua.|Nuevos idiomas: español, francés, alemán y portugués. Se eligen en Ajustes › Idioma.|Nouvelles langues : espagnol, français, allemand et portugais. À choisir dans Réglages › Langue.|Neue Sprachen: Spanisch, Französisch, Deutsch und Portugiesisch. Auswahl unter Einstellungen › Sprache.|Novos idiomas: espanhol, francês, alemão e português. Escolha em Configurações › Idioma.
 Allenamento rifatto: schermata più pulita, nuova animazione di partenza e note su ogni esercizio.|Entrenamiento renovado: pantalla más limpia, nueva animación de inicio y notas en cada ejercicio.|Entraînement repensé : écran plus clair, nouvelle animation de départ et notes sur chaque exercice.|Training neu gestaltet: klarerer Bildschirm, neue Startanimation und Notizen zu jeder Übung.|Treino renovado: tela mais limpa, nova animação de início e notas em cada exercício.
+App più fluida: le schermate non si ricaricano più quando apri, chiudi o cambi qualcosa.|App más fluida: las pantallas ya no se recargan al abrir, cerrar o cambiar algo.|App plus fluide : les écrans ne se rechargent plus quand tu ouvres, fermes ou changes quelque chose.|Flüssigere App: Bildschirme laden nicht mehr neu, wenn du etwas öffnest, schließt oder änderst.|App mais fluido: as telas não recarregam mais quando você abre, fecha ou muda algo.
+Mappa muscolare: i muscoli di grado Ferro ora si distinguono da quelli non allenati.|Mapa muscular: los músculos de rango Hierro ya se distinguen de los no entrenados.|Carte musculaire : les muscles de rang Fer se distinguent maintenant de ceux non entraînés.|Muskelkarte: Muskeln mit Rang Eisen heben sich jetzt von untrainierten ab.|Mapa muscular: os músculos de rank Ferro agora se distinguem dos não treinados.
+Profilo: i pulsanti Impostazioni e Condividi rispondono su tutta la superficie.|Perfil: los botones Ajustes y Compartir responden en toda su superficie.|Profil : les boutons Réglages et Partager réagissent sur toute leur surface.|Profil: Die Tasten Einstellungen und Teilen reagieren auf der ganzen Fläche.|Perfil: os botões Configurações e Compartilhar respondem em toda a superfície.
 144 esercizi nuovi, ognuno col suo disegno: ora sono 462, anche con l'elastico.|144 ejercicios nuevos, cada uno con su dibujo: ya son 462, también con banda elástica.|144 nouveaux exercices, chacun avec son dessin : 462 au total, élastique compris.|144 neue Übungen, jede mit eigener Zeichnung: jetzt 462, auch mit Widerstandsband.|144 exercícios novos, cada um com seu desenho: agora são 462, também com elástico.
 Correzioni a rank, allenamento e backup online, più affidabile con due telefoni.|Correcciones en rangos, entrenamiento y copia en línea, más fiable con dos teléfonos.|Corrections sur les rangs, l'entraînement et la sauvegarde en ligne, plus fiable avec deux téléphones.|Korrekturen bei Rängen, Training und Online-Backup, das mit zwei Handys zuverlässiger ist.|Correções em ranks, treino e backup online, mais confiável com dois celulares.
 Chili e libbre: lo stesso peso è uguale ovunque, anche cambiando unità o lingua.|Kilos y libras: el mismo peso es igual en todas partes, aunque cambies de unidad o de idioma.|Kilos et livres : un même poids est identique partout, même en changeant d'unité ou de langue.|Kilo und Pfund: Dasselbe Gewicht ist überall gleich, auch wenn du Einheit oder Sprache wechselst.|Quilos e libras: o mesmo peso é igual em todo lugar, mesmo trocando a unidade ou o idioma.
@@ -3382,14 +3387,14 @@ const trM=s=>typeof s!='string'||!s.includes('\n')||LANG=='it'?trS(s):s.split('\
 /* I(it,en) sceglie in base a LANG; nelle altre lingue traduce il testo italiano con le tabelle */
 const I=(it,en)=>LANG=='it'?it:LANG=='en'?en:Array.isArray(it)?it.map(trM):trM(it);
 /* testo già tradotto: non va ritradotto quando l'osservatore lo rivede */
-const TRD=new WeakMap();
+const TRD=new WeakMap(),TRE=new WeakSet();
 const TR_ATTR=['aria-label','placeholder','title'];
 function trDom(root){if(LANG=='it'||!root)return;
  if(root.nodeType==3){let v=root.nodeValue;if(TRD.get(root)===v)return;let n=trS(v);if(n!==v){TRD.set(root,n);root.nodeValue=n}return}
  if(root.nodeType!=1)return;if(root.closest&&root.closest('[data-nt],textarea,script,style'))return;
- TR_ATTR.forEach(a=>{let v=root.getAttribute&&root.getAttribute(a);if(v){let n=trS(v);if(n!==v)root.setAttribute(a,n)}});
+ if(!TRE.has(root))TR_ATTR.forEach(a=>{let v=root.getAttribute&&root.getAttribute(a);if(v){let n=trS(v);if(n!==v)root.setAttribute(a,n)}});
  let w=document.createTreeWalker(root,5,{acceptNode:n=>n.nodeType==1?(/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.tagName)||n.hasAttribute('data-nt')?2:1):1}),n;
- while(n=w.nextNode()){if(n.nodeType==3){let v=n.nodeValue;if(/[A-Za-zÀ-ÿ]/.test(v)&&TRD.get(n)!==v){let x=trS(v);if(x!==v){TRD.set(n,x);n.nodeValue=x}}}else TR_ATTR.forEach(a=>{let v=n.getAttribute(a);if(v){let x=trS(v);if(x!==v)n.setAttribute(a,x)}})}}
+ while(n=w.nextNode()){if(n.nodeType==3){let v=n.nodeValue;if(/[A-Za-zÀ-ÿ]/.test(v)&&TRD.get(n)!==v){let x=trS(v);if(x!==v){TRD.set(n,x);n.nodeValue=x}}}else if(!TRE.has(n))TR_ATTR.forEach(a=>{let v=n.getAttribute(a);if(v){let x=trS(v);if(x!==v)n.setAttribute(a,x)}})}}
 const TRO=new MutationObserver(ms=>{if(LANG=='it')return;ms.forEach(m=>{if(m.type=='characterData')trDom(m.target);else m.addedNodes.forEach(trDom)})});
 TRO.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 const tmL=()=>LANG=='it'?'Recupero':LANG=='en'?'Rest':TX[LANG]['Rest#'];/* pillola del timer: "recupero" tra le serie, non dei muscoli */
@@ -3435,10 +3440,10 @@ const logoLock=(mk=34,fs=26,gold=0)=>`<div class="lockup">${logoSVG(mk)}<div cla
 const TABS=[['oggi','Oggi','oggi'],['scheda','Scheda','scheda'],['prog','Progressi','progressi'],['prof','Profilo','profilo']];
 let SS='sch',PS='pan';
 /* ---- LIVELLI (tasto Indietro di Android): ogni schermata "sopra" aggiunge una voce alla cronologia ---- */
-let LAY=[];const topL=()=>LAY[LAY.length-1];
-function openL(n){if(topL()==n)return render();let ky=keepY(n);LAY.push(n);try{history.pushState({ir:LAY.length},'')}catch(e){}if(!ky)window.scrollTo(0,0);render()}
+let LAY=[],LYS=[];/* LYS: dov'era la pagina quando si e' aperto il livello */const topL=()=>LAY[LAY.length-1];
+function openL(n){if(topL()==n)return render();let ky=keepY(n);LYS[LAY.length]=window.scrollY;LAY.push(n);try{history.pushState({ir:LAY.length},'')}catch(e){}if(!ky)window.scrollTo(0,0);render()}
 function closeL(){if(!LAY.length)return;let k=LAY.length;try{history.back()}catch(e){}setTimeout(()=>{if(LAY.length==k)popL()},350)}
-function popL(){let n=LAY.pop();if(n=='tab')tab='oggi';if(n=='sum'){W={day:null,d:{},f:{}};if(RUQ.length)setTimeout(ruNext,420)}if(n=='set')PE=0;if(n=='swp')SWP=null;if(n=='bkr'){BI=null;BKS=null}if(n=='add')EE=null;if(n=='cal'&&CSd!==null)WKo=Math.min(0,Math.floor((CSd-mon0())/7));if(keepY(n)){anim=0;let y=window.scrollY;render();window.scrollTo(0,y);return}window.scrollTo(0,0);anim=1;render()}
+function popL(){let n=LAY.pop();if(n=='tab')tab='oggi';if(n=='sum'){W={day:null,d:{},f:{}};if(RUQ.length)setTimeout(ruNext,420)}if(n=='set')PE=0;if(n=='swp')SWP=null;if(n=='bkr'){BI=null;BKS=null}if(n=='add')EE=null;if(n=='cal'&&CSd!==null)WKo=Math.min(0,Math.floor((CSd-mon0())/7));if(keepY(n)){anim=0;let y=window.scrollY;render();window.scrollTo(0,y);return}if(n!='tab'&&n!='sum'){anim=0;BKF=1;render();window.scrollTo(0,LYS[LAY.length]||0);return}window.scrollTo(0,0);anim=1;render()}
 {let ly=0,tk=0;window.addEventListener('scroll',()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{tk=0;let y=window.scrollY,nv=$('#nav');if(!nv)return;if(y<40||y<ly-6)nv.classList.remove('min');else if(y>ly+6)nv.classList.add('min');ly=y})},{passive:true})}
 window.addEventListener('popstate',()=>{let r=$('#rv');if(r&&r.classList.contains('on')){RUQ=[];r.classList.remove('on');r.innerHTML='';try{history.pushState({ir:LAY.length},'')}catch(e){}return}if(LAY.length)popL()});
 function toast(m){let t=$('#toast');t.classList.toggle('bt',typeof LAY!='undefined'&&LAY[LAY.length-1]=='wk'&&!!W.day&&!W.sum);t.textContent=m;t.classList.add('on');t.onclick=()=>t.classList.remove('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),Math.min(6500,2200+m.length*45))}
@@ -3702,7 +3707,7 @@ function rk0(g,ts){let ky=g+'|'+(ts||'');if(RKC[ky])return RKC[ky];let dv=bwU()*
 const col=g=>gC(rk(g));
 let anim=0;
 let GDIR=0;
-function go(t){if(t==tab)return;GDIR=Math.sign(TABS.findIndex(x=>x[0]==t)-TABS.findIndex(x=>x[0]==tab));$('#app').classList.add('out');setTimeout(()=>{if(t=='oggi'){if(topL()=='tab'){$('#app').classList.remove('out');return closeL()}}else if(!LAY.length){LAY.push('tab');try{history.pushState({ir:1},'')}catch(e){}}tab=t;anim=1;window.scrollTo(0,0);render()},90)}
+function go(t){if(t==tab)return;GDIR=Math.sign(TABS.findIndex(x=>x[0]==t)-TABS.findIndex(x=>x[0]==tab));$('#app').classList.add('out');setTimeout(()=>{if(t=='oggi'){if(topL()=='tab'){$('#app').classList.remove('out');return closeL()}}else if(!LAY.length){LYS[0]=0;LAY.push('tab');try{history.pushState({ir:1},'')}catch(e){}}tab=t;anim=1;window.scrollTo(0,0);render()},90)}
 const segm=(v,opts,fn)=>`<div class="seg">${opts.map(o=>`<button class="${v==o[0]?'on':''}" onclick="${fn}='${o[0]}';anim=1;render()">${o[1]}</button>`).join('')}</div>`;
 const hdr=(t,r='')=>`<div class="hd"><h1>${t}</h1>${r}</div>`;
 function scr(){
@@ -3729,18 +3734,64 @@ function scr(){
  if(tab=='scheda')return{h:segm(SS,[['sch','Le mie schede'],['sp','Ghisa']],'SS')+(SS=='sp'?vSpot():vPlan())};
  if(tab=='prog')return{h:segm(PS,[['pan','Panoramica'],['per','Percorso'],['ami','Amici']],'PS')+(PS=='per'?vStats():PS=='ami'?vAmi():vRank())};
  return{h:vProf()}}
+/* ---- RIDISEGNO SENZA RICARICARE (2.0.5): se la schermata e' la stessa si aggiornano solo gli elementi cambiati.
+   Prima ogni render() riscriveva tutta la pagina: animazioni da capo, barre che lampeggiavano, Ghisa che ripartiva.
+   Si riscrive tutto solo quando cambia schermata (scrK) o quando serve l'animazione di ingresso (anim). */
+let BKF=0;
+/* la schermata sotto agli eventuali fogli */
+function scrK(){let t=topL();if(SSH.includes(t))return 'set';let l=LAY.filter(n=>!FGL.includes(n)&&!SSH.includes(n)),b=l[l.length-1]||'tab';
+ return b=='tab'?'tab|'+tab+'|'+(tab=='scheda'?SS:tab=='prog'?PS:''):b=='acc'?'acc|'+AUV.v:b}
+/* classi messe una volta sola per far partire un'animazione: l'elemento va sostituito, non aggiornato */
+const MO1=['an','sin','jo','nw','swin','swn','vin','rf','vfi','vgl','svi','sck'],
+/* elementi con un effetto in corso: si sostituiscono con quelli puliti */
+ MOX=['dw','tr','pk','warn'];
+const moSig=n=>n.nodeType!=1?n.nodeType+'':n.ownerSVGElement?n.nodeName+'#'+n.id:n.nodeName+'#'+n.id+'.'+((n.getAttribute('class')||'').split(' ').find(c=>c!='on'&&c!='op')||'');
+function moSame(o,n){if(moSig(o)!=moSig(n))return false;if(o.nodeType!=1)return true;
+ if(MO1.some(c=>n.classList.contains(c))||MOX.some(c=>o.classList.contains(c)&&!n.classList.contains(c)))return false;
+ return !(o.dataset.c&&!n.dataset.c||o.dataset.done)}
+function moNode(o,n){
+ if(o.nodeType!=1){if(o.nodeValue!==n.nodeValue){TRD.set(o,n.nodeValue);o.nodeValue=n.nodeValue}return}
+ for(const x of [...o.attributes])if(!n.hasAttribute(x.name)&&!(x.name=='open'&&o.nodeName=='DETAILS'))o.removeAttribute(x.name);
+ for(const x of n.attributes)if(o.getAttribute(x.name)!==x.value)o.setAttribute(x.name,x.value);
+ let t=o.nodeName;
+ if(t=='TEXTAREA'){if(o.defaultValue!==n.defaultValue)o.defaultValue=n.defaultValue;if(o.value!==n.defaultValue)o.value=n.defaultValue;return}
+ moKids(o,n);
+ if(t=='INPUT'&&o.type!='file'){if(o.checked!==n.checked)o.checked=n.checked;if(o.value!==n.value)o.value=n.value}
+ if(t=='SELECT'&&o.value!==n.value)o.value=n.value}
+function moKids(o,n){let A=[...o.childNodes],B=[...n.childNodes],i=0,j=B.length,k=A.length;
+ while(i<j&&i<k&&A[i].isEqualNode(B[i])&&moSame(A[i],B[i])){moVal(A[i],B[i]);i++}
+ while(j>i&&k>i&&A[k-1].isEqualNode(B[j-1])&&moSame(A[k-1],B[j-1])){k--;j--;moVal(A[k],B[j])}
+ let p=i,end=A[k]||null;
+ for(;i<j;i++){let b=B[i],q=p;while(q<k&&!moSame(A[q],b))q++;
+  /* si salta in avanti solo se gli elementi saltati non servono piu' subito dopo */
+  if(q<k&&q>p&&B.slice(i+1,j).some(x=>moSame(A[p],x)))q=k;
+  if(q<k){while(p<q)A[p++].remove();moNode(A[p++],b)}
+  else o.insertBefore(b,p<k?A[p]:end)}
+ while(p<k)A[p++].remove()}
+/* elementi uguali: nei campi conta anche quello che era stato scritto */
+function moVal(o,n){if(o.nodeType!=1)return;let f=/^(INPUT|TEXTAREA|SELECT)$/.test(o.nodeName)?[o]:o.querySelectorAll('input,textarea,select');if(!f.length)return;
+ let g=f[0]===o?[n]:n.querySelectorAll('input,textarea,select');f.forEach((e,i)=>{let v=g[i];if(!v||e.type=='file')return;if(e.type=='checkbox'||e.type=='radio'){e.checked=v.checked;return}if(e.value!==v.value)e.value=v.value})}
+function paint(a,h){let k=scrK(),t=topL(),same=paint.k===k&&!anim&&!GDIR&&a.firstChild;
+ if(!same)a.innerHTML=h;
+ else{let d=document.createElement('template');d.innerHTML='<div>'+h+'</div>';let n=d.content.firstChild;trDom(n);n.querySelectorAll('[aria-label],[placeholder],[title]').forEach(e=>TRE.add(e));
+  if(paint.t!==t)a.querySelectorAll(':scope>.sheet').forEach(e=>e.remove());
+  moKids(a,n)}
+ if(!same&&BKF&&LM()){a.classList.remove('bkin');void a.offsetWidth;a.classList.add('bkin')}
+ paint.k=k;paint.t=t;BKF=0;setScr();ghSync(a);return same}
+/* Ghisa segue un orologio unico: anche se viene ridisegnato non riparte da capo */
+function ghSync(a){a.querySelectorAll('svg[viewBox="0 0 200 236"]').forEach(e=>{if(e._gs)return;e._gs=1;try{if(e.setCurrentTime&&e.querySelector('animate,animateTransform'))e.setCurrentTime(performance.now()/1000)}catch(x){}})}
 function render(){
  lgApply();rkSig();document.body.classList.toggle('lm',LM());let nv=$('#nav');
- if(!S.u){nv.style.display='none';return onb()}
+ if(!S.u){nv.style.display='none';paint.k=null;return onb()}
  if(!nv.dataset.b){nv.dataset.b=1;nv.innerHTML=`<div class="ti"><i class="tind"></i>${TABS.map(t=>`<button data-t="${t[0]}" onclick="go('${t[0]}')" aria-label="${t[1]}">${icon(t[2],24)}<span>${t[1]}</span></button>`).join('')}</div>`}
  {let ti=nv.querySelector('.tind');if(ti)ti.style.transform='translateX('+Math.max(0,TABS.findIndex(t=>t[0]==tab))*100+'%)'}
  nv.querySelectorAll('button').forEach(b=>{let on=b.dataset.t==tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  let a=$('#app'),s=scr();nv.style.display=s.full?'none':'';
- a.innerHTML=s.h;document.body.classList.toggle('wkv',!!a.querySelector('.wt2'));W.jf=null;
- {let k=topL()+'|'+(EE||'');if(render.k==k){a.querySelectorAll('.sheet,.shb,.exed').forEach(e=>e.classList.add('na'))}render.k=k}
+ let mo=paint(a,s.h);document.body.classList.toggle('wkv',!!a.querySelector('.wt2'));W.jf=null;
+ {let k=topL()+'|'+(EE||'');if(!mo&&render.k==k){a.querySelectorAll('.sheet,.shb,.exed').forEach(e=>e.classList.add('na'))}render.k=k}
  if(W.jt){let b=a.querySelector(`[data-ck="${W.jt}"]`);if(b){if(W.jtr)trophy(b,W.jd);else ckFx(b)}W.jt=0;W.jtr=0;W.jd=0}
  a.classList.remove('out');sw();if(window.UPDW&&!(W.day&&!W.sum)&&topL()!='sum'){window.UPDW=0;setTimeout(()=>{if(typeof updShow=='function'&&UPD)updShow()},800)}if(W.sa){W.sa=0;cup();if((W.pr||[]).length)setTimeout(()=>confetti(),500)}if(CUPN){CUPN=0;cup()}if(GDIR){a.classList.remove('inr','inl');void a.offsetWidth;a.classList.add(GDIR>0?'inr':'inl');GDIR=0}
- if(anim){anim=0;[...a.children].forEach((c,i)=>{if(i)c.style.animation=`up .5s cubic-bezier(.2,.8,.2,1) ${Math.min(i,8)*40}ms both`});a.querySelectorAll('.bar i').forEach(b=>{let w=b.style.width;b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=w))})}
+ if(anim){anim=0;[...a.children].forEach((c,i)=>{if(i)c.style.animation=`up .5s cubic-bezier(.2,.8,.2,1) ${Math.min(i,8)*40}ms backwards`});a.querySelectorAll('.bar i').forEach(b=>{let w=b.style.width;b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=w))})}
 }
 
 
@@ -3800,7 +3851,7 @@ function dayIntro(){let c={};(W.pl||[]).forEach(x=>{if(GR.includes(x.g))c[x.g]=(
  if(!gs.length||!LM())return 0;
  c4Sprite();
  let tmp=document.createElement('div');tmp.style.cssText='position:absolute;left:-9999px;top:0';tmp.innerHTML=bodyC4('b','day',{gs,inline:1});document.body.appendChild(tmp);
- let bk={};tmp.querySelectorAll('svg.c4 > g[data-gs]').forEach(g=>{let p=g.firstElementChild;if(!p)return;let f=p.getAttribute('fill');if(!f||f==GRAY)return;let on=g.dataset.gs.split(' ').map(s=>s.replace(/_/g,' ')).find(x=>gs.includes(x));if(!on||!BACKG.includes(on))return;(bk[on]=bk[on]||{f,d:[]}).d.push(...[...p.querySelectorAll('path')].map(q=>q.getAttribute('d')))});tmp.remove();
+ let bk={};tmp.querySelectorAll('svg.c4 > g[data-gs]').forEach(g=>{let p=g.firstElementChild;if(!p)return;let f=p.getAttribute('fill');if(!f||f==MOFF)return;let on=g.dataset.gs.split(' ').map(s=>s.replace(/_/g,' ')).find(x=>gs.includes(x));if(!on||!BACKG.includes(on))return;(bk[on]=bk[on]||{f,d:[]}).d.push(...[...p.querySelectorAll('path')].map(q=>q.getAttribute('d')))});tmp.remove();
  let ov=Object.entries(bk).map(([g,o])=>`<g class="dbk" data-m="${esc(g)}"><g filter="url(#dbg)" opacity=".55">${o.d.map(d=>`<path d="${d}" fill="${o.f}"/>`).join('')}</g>${o.d.map(d=>`<path d="${d}" fill="${o.f}" fill-opacity=".14" stroke="${o.f}" stroke-width="3.5" stroke-dasharray="9 7" stroke-linejoin="round"/>`).join('')}</g>`).join('');
  let front=bodyC4('f','day',{gs:gs.filter(g=>!BACKG.includes(g)),fade:1,x:40,y:92,w:640});
  let d=document.createElement('div');d.id='di';d.className='di2';
@@ -4104,7 +4155,7 @@ const agoT=d=>d===null?'mai allenato':d==0?'oggi':d==1?'ieri':d+' giorni fa';
 function vRec(){let R=GR.map(g=>({g,...recOf(g)})),cnt=[0,0,0,0];R.forEach(r=>cnt[r.s]++);
  let ready=R.filter(r=>r.s==1||r.s==2).sort((a,b)=>b.h-a.h).slice(0,4).map(r=>r.g);
  return `<div class="mu" style="margin:0 4px 10px;text-align:center;font-size:13px">${ready.length?'Oggi puoi allenare: <b style="color:var(--tx)">'+ready.join(' · ')+'</b>':'Riposo consigliato: i muscoli stanno recuperando'}</div>`
- +`<div class="card" style="padding:8px 14px">${[0,1,2,3].filter(s=>cnt[s]).map(s=>`<div class="rs"><div class="rh" style="color:${RCS[s][1]}"><i class="lg" style="background:${RCS[s][1]};border-radius:50%;margin:0"></i>${RCS[s][0]}</div>${R.filter(r=>r.s==s).sort((a,b)=>(a.h||1e9)-(b.h||1e9)).map(r=>`<button class="rc" style="background:${RCS[s][1]}22;color:var(--tx)" onclick="openMus('${r.g}')">${r.g}${r.d!==null?` <span class="mu" style="font-size:11px">${r.d==0?'oggi':r.d+I('g','d')}</span>`:''}</button>`).join('')}</div>`).join('')}</div>`
+ +`<div class="card" style="padding:8px 14px">${[0,1,2,3].filter(s=>cnt[s]).map(s=>`<div class="rs"><div class="rh" style="color:${RCS[s][1]}"><i class="lg" style="background:${RCS[s][1]};border-radius:50%;margin:0"></i>${RCS[s][0]}</div>${R.filter(r=>r.s==s).sort((a,b)=>(a.h||1e9)-(b.h||1e9)).map(r=>`<button class="rcb" style="background:${RCS[s][1]}22;color:var(--tx)" onclick="openMus('${r.g}')">${r.g}${r.d!==null?` <span class="mu" style="font-size:11px">${r.d==0?'oggi':r.d+I('g','d')}</span>`:''}</button>`).join('')}</div>`).join('')}</div>`
  +`<div class="mu" style="margin:0 4px 12px;font-size:12px;line-height:1.5">Stima semplice: i muscoli grandi recuperano in circa 48 ore, i piccoli in 24. Da 5 giorni senza allenarli diventano "da allenare", da 10 "trascurati".</div>`}
 function recDet(g){let r=recOf(g),ls=r.last?S.log.filter(l=>(l.g==g||secSh(l,g)>=.6)&&ldn(l)==ldn(S.log.find(x=>x.d==r.last))):[];
  return `<div class="row sp"><h3 style="font-size:20px">${g}</h3><span class="st2" style="background:${RCS[r.s][1]}26;color:${RCS[r.s][1]}">${RCS[r.s][0]}</span></div>`
@@ -4242,7 +4293,7 @@ function vHeart(){
 /* ===== FASE 2 — GRADI E BADGE (design: Badge.dc.html) =====
    I calcoli restano quelli di rk()/ovr(): i = -1..6 interno. Qui si traduce solo in grado mostrato:
    i<0 con dati = Ferro · 0..4 = Bronzo..Diamante · 5 e 6 (ex Master/Leggendario) = Campione. */
-const GRD=['ferro','bronzo','argento','oro','platino','diamante','campione'],GRN=['Ferro','Bronzo','Argento','Oro','Platino','Diamante','Campione'],GRC=['#7C838D','#D07C3E','#C6CCD5','#F2C14E','#6FD0DC','#5B8CF0','#E2475F'],GRAY='#5E636B';
+const GRD=['ferro','bronzo','argento','oro','platino','diamante','campione'],GRN=['Ferro','Bronzo','Argento','Oro','Platino','Diamante','Campione'],GRC=['#7C838D','#D07C3E','#C6CCD5','#F2C14E','#6FD0DC','#5B8CF0','#E2475F'],GRAY='#5E636B',MOFF='#262A31';/* MOFF = muscolo spento sulla mappa: molto piu' scuro del Ferro */
 const dg=c=>c.i<0?(c.r>0?0:-1):Math.min(6,c.i+1);
 const dgI=i=>i<0?-1:Math.min(6,i+1);
 const dgp=c=>dg(c)>=6?100:c.p;
@@ -4337,18 +4388,18 @@ function c4Sprite(){if($('#c4s'))return;let h=c4Defs.replace('</defs>','')+`<pat
 /* colore e gruppo per uno slug. modo: rank | rec | vuoto | day (gs = gruppi del giorno) */
 function c4Col(sl,mode,gs){let G=C4G[sl];
  if(sl=='hair')return{f:'#1C1F24'};if(sl=='head')return{f:'#8A8F97'};
- if(!G||!G.length||mode=='vuoto')return{f:GRAY};
- if(mode=='day'){let on=G.filter(g=>gs.includes(g));if(!on.length)return{f:GRAY,gs:G};let c=rk(on[0]);return{f:dg(c)>=0?gC(c):'#FFFFFF',lit:1,g:on[0],gs:G}}
- if(mode=='tr'){let on=G.filter(g=>gs.includes(g));if(!on.length)return{f:GRAY,gs:G};return{f:RCS[recOf(on[0]).s][1],lit:1,g:on[0],gs:G}}
+ if(!G||!G.length||mode=='vuoto')return{f:MOFF};
+ if(mode=='day'){let on=G.filter(g=>gs.includes(g));if(!on.length)return{f:MOFF,gs:G};let c=rk(on[0]);return{f:dg(c)>=0?gC(c):'#FFFFFF',lit:1,g:on[0],gs:G}}
+ if(mode=='tr'){let on=G.filter(g=>gs.includes(g));if(!on.length)return{f:MOFF,gs:G};return{f:RCS[recOf(on[0]).s][1],lit:1,g:on[0],gs:G}}
  if(mode=='pk'){let sel=G.includes(gs[0]),has=G.find(g=>TRC[g]);return sel?{f:'#FFFFFF',lit:1,g:gs[0],gs:G}:{f:'#5E636B',g:has||G[0],gs:G,tap:1}}
  if(mode=='rec'){let b=G.map(g=>({g,s:recOf(g).s})).sort((a,c)=>a.s-c.s)[0];return{f:RCS[b.s][1],lit:1,g:b.g,gs:G}}
- let b=G.map(g=>({g,c:rk(g)})).sort((a,c)=>dg(c.c)-dg(a.c)||c.c.p-a.c.p)[0],d=dg(b.c);return d<0?{f:GRAY,g:b.g,gs:G,tap:1}:{f:GRC[d],lit:1,g:b.g,gs:G}}
+ let b=G.map(g=>({g,c:rk(g)})).sort((a,c)=>dg(c.c)-dg(a.c)||c.c.p-a.c.p)[0],d=dg(b.c);return d<0?{f:MOFF,g:b.g,gs:G,tap:1}:{f:GRC[d],lit:1,g:b.g,gs:G}}
 /* una vista del corpo: side 'f' (fronte) o 'b' (retro). o.inline = tracciati scritti per intero (per le immagini), o.tap = tocco apre il muscolo */
 function bodyC4(side,mode,o={}){const A=side=='f'?C4_FRONT:C4_BACK,gs=o.gs||[];let parts='';
  A.forEach(([sl,ds],k)=>{let c=c4Col(sl,mode,gs),lit=!!c.lit,st=lit?'rgba(255,255,255,0.55)':'rgba(0,0,0,0.35)',sw=lit?1.6:1,
   at=(c.gs?` data-gs="${c.gs.map(g=>g.replace(/ /g,'_')).join(' ')}"`:'')+(o.tap&&c.g&&(lit||c.tap)?` class="c4t" onclick="${o.pick?'trPick':'openMus'}('${c.g}')"`:'');
   if(o.inline){let p=ds.map(d=>`<path d="${d}"/>`).join('');parts+=`<g${at}><g fill="${c.f}">${p}</g><g fill="url(#c4shade)" stroke="${st}" stroke-width="${sw}">${p}</g></g>`}
-  else parts+=`<g${at}>${o.fade&&lit?`<use href="#c4-${side}${k}" fill="${GRAY}"/><use class="cl" href="#c4-${side}${k}" fill="${c.f}"/>`:`<use href="#c4-${side}${k}" fill="${c.f}"/>`}<use href="#c4-${side}${k}" fill="url(#c4shade)" stroke="${st}" stroke-width="${sw}"/></g>`});
+  else parts+=`<g${at}>${o.fade&&lit?`<use href="#c4-${side}${k}" fill="${MOFF}"/><use class="cl" href="#c4-${side}${k}" fill="${c.f}"/>`:`<use href="#c4-${side}${k}" fill="${c.f}"/>`}<use href="#c4-${side}${k}" fill="url(#c4shade)" stroke="${st}" stroke-width="${sw}"/></g>`});
  const out=o.inline?`<path d="${side=='f'?C4_OUT_F:C4_OUT_B}" fill="#0B0D10" stroke="#D9DCE1" stroke-width="3" stroke-linejoin="round"/>`:`<use href="#c4-o${side}" fill="#0B0D10" stroke="#D9DCE1" stroke-width="3" stroke-linejoin="round"/>`;
  return `<svg viewBox="${C4VB[side]}" ${o.w?`width="${o.w}" height="${(o.w*1268/640).toFixed(1)}"`:''} ${o.x!==undefined?`x="${o.x}" y="${o.y}"`:''} class="c4" role="img" aria-label="Mappa muscolare ${mode=='rec'?'recupero':mode=='vuoto'?'vuota':'rank'}, ${side=='f'?'fronte':'retro'}" style="display:block;overflow:visible">${o.inline?c4Defs:''}${out}${parts}</svg>`}
 /* mappa fronte + retro in una card */
@@ -4938,16 +4989,17 @@ function seSave(){let u=S.u,f=SE;
    Pagina: card profilo, gruppi Allenamento / Notifiche (APK) / App, card Backup, Cancella dati, piè di pagina.
    Fogli (livelli): spf profilo, sgo obiettivi del giorno, snt notifiche (APK), sdl cancella dati, slg lingua, sbk backup della webapp, snw novità, slx note legali.
    Chiavi nuove in u: tn tono di Ghisa ('g' | 'c', di base 'g'), vb vibrazione (0 = spenta, di base accesa), lg lingua, un unità (Fase 4). */
-const IR_VER='2.0.4';
+const IR_VER='2.0.5';
 const irVer=()=>{try{return IS_APP&&IRN.appVersion?String(IRN.appVersion()):IR_VER}catch(e){return IR_VER}};
 /* novità della versione installata (le stesse righe di NOVITA.md): "Cosa c'è di nuovo" funziona anche senza internet */
-const REL_NOTES=["Allenamento rifatto: schermata più pulita, nuova animazione di partenza e note su ogni esercizio.", "144 esercizi nuovi, ognuno col suo disegno: ora sono 462, anche con l'elastico.", "Nuove lingue: spagnolo, francese, tedesco e portoghese. Si scelgono in Impostazioni › Lingua.", "Correzioni a rank, allenamento e backup online, più affidabile con due telefoni."];
+const REL_NOTES=["App più fluida: le schermate non si ricaricano più quando apri, chiudi o cambi qualcosa.", "Mappa muscolare: i muscoli di grado Ferro ora si distinguono da quelli non allenati.", "Profilo: i pulsanti Impostazioni e Condividi rispondono su tutta la superficie."];
 const SSH=['sed','spf','sgo','snt','sdl','slg','sbk','snw','slx','sob'];
 const SI={obiettivi:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12h.01',problemi:'M8.5 3.5l12 12-5 5-12-12zM6 11l7-7M11 18l7-7M10.5 10.5h.01M13.5 13.5h.01',health:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM7.5 12h2.5l1.5-2.5 2 4 1.5-1.5h1.5',notifiche:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',lingua:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z',suoni:'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',vibrazione:'M8 3h8v18H8zM4 8v8M20 8v8M11 18h2',animazione:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z',cancella:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',ok:'M5 12.5l4.5 4.5L19 7',down:'M12 3v12M7 10l5 5 5-5M5 20h14',restore:'M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4',folder:'M4 7h6l2 2h8v10H4z',arrow:'M12 11v5M9.5 13.5L12 16l2.5-2.5'};
 const sic=(d,c='#FFFFFF',z=18,w=2)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true" style="flex:none"><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 let SETA=0,SETV=null,SDEL='log',HOLD=null,BKRUN=0,BKM='s',LEG='p',EGG={n:0,t:0};
 /* chi apre un foglio delle impostazioni non torna in cima alla pagina */
-const keepY=n=>n=='swp'||SSH.includes(n)||(['inj','bkr','hc'].includes(n)&&LAY.includes('set'));
+const FGL=['swp','mus','pick','inj','bkr','hc'];
+const keepY=n=>FGL.includes(n)||SSH.includes(n);
 function openSet(){let u=S.u;PG={sx:u.sx||'m',w:u.w||75/* peso vero: aprire e salvare senza toccare la rotella non lo cambia */,a:u.a||25,g:u.g,lv:u.lv||null,x:expIdx()};PG.x0=PG.x;PE=1;SETA=1;openL('set')}
 function sOpen(n){anim=0;openL(n)}
 /* interruttore a molla: la pallina scorre subito, poi la pagina si aggiorna */
@@ -5229,6 +5281,7 @@ function legOpen(k){LEG=k;sOpen('slx')}
 function vLeg(){let LL=LEGAL[LANG]||LEGAL.it,L=LL[LEG]||LL.p;
  return `<div data-nt><h3 class="ssh">${L.t}</h3><p class="ssd">${L.d}</p></div><div class="lgb" data-nt>${L.s.map(([h,p])=>(h?`<h4>${esc(h)}</h4>`:'')+esc(p).split('\n\n').map(x=>`<p>${x.replace(/\n/g,'<br>')}</p>`).join('')).join('')}</div><button class="btn-secondary" onclick="closeL()">Chiudi</button>`}
 
+Object.assign(TX.en,{"App più fluida: le schermate non si ricaricano più quando apri, chiudi o cambi qualcosa.": "Smoother app: screens no longer reload when you open, close or change something.", "Mappa muscolare: i muscoli di grado Ferro ora si distinguono da quelli non allenati.": "Muscle map: Iron-rank muscles now stand out from untrained ones.", "Profilo: i pulsanti Impostazioni e Condividi rispondono su tutta la superficie.": "Profile: the Settings and Share buttons respond across their whole surface."});
 Object.assign(TX.en,{"Allenamento rifatto: schermata più pulita, nuova animazione di partenza e note su ogni esercizio.": "Workout redesigned: cleaner screen, new start animation and notes on every exercise.", "144 esercizi nuovi, ognuno col suo disegno: ora sono 462, anche con l'elastico.": "144 new exercises, each with its own drawing: 462 in total, resistance bands included.", "Correzioni a rank, allenamento e backup online, più affidabile con due telefoni.": "Fixes to ranks, workouts and online backup, now more reliable with two phones."});
 Object.assign(TX.en,{'Nuove lingue: spagnolo, francese, tedesco e portoghese. Si scelgono in Impostazioni › Lingua.':'New languages: Spanish, French, German and Portuguese. Choose yours in Settings › Language.','Chili e libbre: lo stesso peso è uguale ovunque, anche cambiando unità o lingua.':'Kilos and pounds: the same weight is the same everywhere, even when you change unit or language.'});
 /* 2.0.4: testi che restavano in italiano anche in inglese */
