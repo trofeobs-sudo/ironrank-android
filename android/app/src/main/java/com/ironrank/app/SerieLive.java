@@ -117,6 +117,16 @@ public class SerieLive extends BroadcastReceiver {
     }
 
     /** Peso (in kg) nell'unità scelta: stesse regole di k2u() nella pagina, così app e notifica mostrano lo stesso numero. */
+    /** restano serie da fare (riscaldamento escluso) */
+    private static boolean left(JSONObject x) {
+        JSONArray s = x.optJSONArray("s");
+        for (int j = 0; s != null && j < s.length(); j++) {
+            JSONObject t = s.optJSONObject(j);
+            if (t.optInt("ok") == 0 && t.optInt("sk") == 0 && !"r".equals(t.optString("t"))) return true;
+        }
+        return false;
+    }
+
     private static String num(double k, double f, boolean lb) {
         double x = k * f, d = Math.round(x * 10) / 10.0, q = Math.round(x * 4) / 4.0, r;
         if (Math.abs(x - q) < 0.0006) r = q;
@@ -581,17 +591,21 @@ public class SerieLive extends BroadcastReceiver {
                             break;
                         }
                     }
+                    // superserie: dal primo si passa subito al secondo, dopo il secondo recupero e si torna al primo
+                    boolean warm = "r".equals(s.optString("t"));
+                    int pt = warm ? -1 : x.optInt("pt", -1);
+                    boolean toPt = pt >= 0 && pt < ex.length() && left(ex.getJSONObject(pt));
+                    if (toPt) o.put("ce", pt);
                     int[] nx = cur(o);
                     if (nx != null) o.put("ce", nx[0]);
                     long re = 0;
-                    if (nx != null) {
+                    if (nx != null && !(toPt && pt > p[0])) {
                         int rest = o.optInt("rest", 90);
                         if ("r".equals(s.optString("t"))) rest = Math.min(rest, 60);
                         re = now + rest * 1000L;
                     }
                     o.put("re", re);
                     // effetti: numero della serie, record (peso più alto di sempre), ultima serie dell'esercizio
-                    boolean warm = "r".equals(s.optString("t"));
                     int n = 0;
                     for (int j = 0; j <= p[1]; j++) if (!"r".equals(ss.getJSONObject(j).optString("t"))) n++;
                     celN = warm ? -1 : n;
@@ -600,7 +614,7 @@ public class SerieLive extends BroadcastReceiver {
                         celPr = true;
                         x.put("pk", kk);
                     }
-                    celLast = nx == null || nx[0] != p[0];
+                    celLast = nx == null || (toPt ? !left(x) : nx[0] != p[0]);
                     o.put("le", p[0]).put("lj", p[1]);
                     queue(c, new JSONObject().put("a", "ok").put("ei", ei).put("j", s.optInt("j", p[1]))
                             .put("k", s.opt("k")).put("r", s.opt("r")).put("nx", nx == null ? -1 : ex.getJSONObject(nx[0]).optInt("ei")).put("end", re));

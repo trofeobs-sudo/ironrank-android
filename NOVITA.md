@@ -1,4 +1,5 @@
 Rankora 2.0.5
+- Superserie: unisci due esercizi nella Scheda e in allenamento partono insieme.
 - Allenamento: ogni serie riparte da quanto hai fatto l'ultima volta, e con Usa prendi il peso suggerito.
 - Recupero: il timer è più comodo e, mentre scrivi, resta in alto senza coprire le serie.
 - Fine allenamento: dopo l'ultima serie scegli se terminare o aggiungere un esercizio.
@@ -8,6 +9,7 @@ Rankora 2.0.5
 - Testi: più brevi e chiari in tutta l'app.
 
 Note tecniche 2.0.5
+- Superserie nella Scheda: `x.ss=1` = unito all'esercizio subito dopo (solo coppie, mai a minuti); `ssFix` toglie i legami non più validi, `ssW` dice il compagno, `mv` sposta la coppia intera e dentro la coppia scambia i due, `rmEx` scioglie. Foglio `ssp` (`ssOpen`/`ssSet`). All'avvio `sd` riempie `W.ss`. Se uno dei due è saltato per oggi la coppia si scioglie (`ssUp`). Tolti la voce "Riscaldamento e superserie", il suo foglio e le serie R calcolate da sole: il riscaldamento si segna dal numero della serie. Schermata di blocco: `lsState` manda `pt` (posizione del compagno) e `SerieLive` alterna come l'app.
 - Pesi (`initSets`, `pvOf`, `pvS`): ogni serie parte da kg e ripetizioni della seduta precedente (secondi e minuti compresi; i drop set non si copiano, le serie in più ripetono l'ultima). La riga `sgRow` sostituisce "Ultima volta" e "Il peso sale": Usa (`sgUse`) cambia solo le serie più pesanti (le più leggere negli assistiti, tutte se sono pari) e ritoccando torna indietro. I valori di prima stanno sulla serie (`s.o`), quindi seguono spostamenti, cambi e riscaldamento; nel log non finiscono. "Ho un fastidio" abbassa solo le serie sopra il peso consigliato.
 - Timer: `#tm` è staccato dal fondo; `body.tmr` = recupero in corso (nasconde Annulla/Termina), `body.kb` = si sta scrivendo in un campo della card (`kbIn`, `kbRe`): la barra scende e i secondi compaiono in `.tmk`, al posto dei trattini. Su Android il tasto Indietro chiude la tastiera senza togliere il cursore: lo si capisce dall'altezza della finestra.
 - Fine allenamento: `tick` chiama `wEnd` quando tutti gli esercizi sono completi, saltati o spuntati per intero (`wLast`), anche dalla schermata di blocco (`lsPull`); `.fin2` = Termina allenamento / Aggiungi esercizio. L'elenco si apre con `AG.w` ("Solo per oggi"): gli esercizi vanno solo in `W.pl` con `xt:1`, la scheda non cambia e non entrano nel conto della streak (`recSes`, `endSheet`).
