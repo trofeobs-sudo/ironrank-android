@@ -1,5 +1,6 @@
 Rankora 2.0.5
 - Superserie: unisci due esercizi nella Scheda e in allenamento partono insieme.
+- Rank: tutti i 462 esercizi ricontrollati, con soglie più vicine ai carichi reali.
 - Allenamento: ogni serie riparte da quanto hai fatto l'ultima volta, e con Usa prendi il peso suggerito.
 - Recupero: il timer è più comodo e, mentre scrivi, resta in alto senza coprire le serie.
 - Fine allenamento: dopo l'ultima serie scegli se terminare o aggiungere un esercizio.
@@ -9,6 +10,9 @@ Rankora 2.0.5
 - Testi: più brevi e chiari in tutta l'app.
 
 Note tecniche 2.0.5
+- Esercizi e rank (23 dic 2026): ricontrollati tutti i 462. Riferimenti Strength Level aggiunti in `claude/test-rank/ref.js` (35 con carico, 28 a ripetizioni): fuori scala da 180 a 59 su 2.607 prove. `EXF`: circa 140 fattori rifatti (addominali, corpo libero, isometrie, deltoidi posteriori, cavi). Affondi, step-up, split squat e squat bulgaro generici contano il peso del corpo (`b` 0,8), prima senza kg non davano rank. Le versioni con bilanciere o manubri restano a carico.
+- Muscoli: abductor machine, abduttori ai cavi e pull through → Glutei; sumo squat manubrio → Quadricipiti; stacco sumo manubrio → Lombari; rematori per deltoidi posteriori → Spalle; i 5 esercizi con curl → Bicipiti (è il curl che limita il carico). Le serie già salvate si spostano da sole all'apertura (`mig`), tranne dove il muscolo è scelto a mano. Nuove righe in `SEC`.
+- Pesi leggeri: l'aiuto del 10% del peso corporeo in `sc` si ferma sotto Bronzo (2 kg di alzate ai cavi davano Bronzo). `bwf` usa per gli esercizi dell'elenco la stessa quota del rank. Attrezzi corretti in `EQX`.
 - Superserie nella Scheda: `x.ss=1` = unito all'esercizio subito dopo (solo coppie, mai a minuti); `ssFix` toglie i legami non più validi, `ssW` dice il compagno, `mv` sposta la coppia intera e dentro la coppia scambia i due, `rmEx` scioglie. Foglio `ssp` (`ssOpen`/`ssSet`). All'avvio `sd` riempie `W.ss`. Se uno dei due è saltato per oggi la coppia si scioglie (`ssUp`). Tolti la voce "Riscaldamento e superserie", il suo foglio e le serie R calcolate da sole: il riscaldamento si segna dal numero della serie. Schermata di blocco: `lsState` manda `pt` (posizione del compagno) e `SerieLive` alterna come l'app.
 - Pesi (`initSets`, `pvOf`, `pvS`): ogni serie parte da kg e ripetizioni della seduta precedente (secondi e minuti compresi; i drop set non si copiano, le serie in più ripetono l'ultima). La riga `sgRow` sostituisce "Ultima volta" e "Il peso sale": Usa (`sgUse`) cambia solo le serie più pesanti (le più leggere negli assistiti, tutte se sono pari) e ritoccando torna indietro. I valori di prima stanno sulla serie (`s.o`), quindi seguono spostamenti, cambi e riscaldamento; nel log non finiscono. "Ho un fastidio" abbassa solo le serie sopra il peso consigliato.
 - Timer: `#tm` è staccato dal fondo; `body.tmr` = recupero in corso (nasconde Annulla/Termina), `body.kb` = si sta scrivendo in un campo della card (`kbIn`, `kbRe`): la barra scende e i secondi compaiono in `.tmk`, al posto dei trattini. Su Android il tasto Indietro chiude la tastiera senza togliere il cursore: lo si capisce dall'altezza della finestra.

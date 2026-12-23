@@ -1,11 +1,14 @@
 const H=require('./h.js');const fs=require('fs');const REF=require('./ref.js');
 (async()=>{const {b,p,errs}=await H(process.argv[2]);
-const res=await p.evaluate((REF)=>{const GN=['Ferro','Bronzo','Argento','Oro','Platino','Diamante','Campione'],LV=['Principiante','Novizio','Intermedio','Avanzato','Elite'],EXP=[1,2,3,5,6];
+const res=await p.evaluate(({REF,REPS})=>{const GN=['Ferro','Bronzo','Argento','Oro','Platino','Diamante','Campione'],LV=['Principiante','Novizio','Intermedio','Avanzato','Elite'],EXP=[1,2,3,5,6];
  const out=[];const g0=n=>DB.find(d=>d.n==n).g;
  REF.forEach(([n,m,f])=>{[['Uomo 75 kg','m',75,m],['Donna 60 kg','f',60,f]].forEach(([pl,sx,w,arr])=>{if(!arr)return;
   S.u={n:'T',sx,w,a:25,g:'Salute',lv:'Intermedio',ts:Date.now()-36*2.63e9,wh:[]};let g=g0(n);
   arr.forEach((orm,li)=>[5,8,12].forEach(r=>{let kg=Math.round(orm/(1+r/30)*2)/2;S.log=[{e:n,g,d:Date.now()-1e6,s:[{k:kg,r}]}];RKC={};let x=rk(g),gi=dg(x);
-   out.push({n,g,pl,lv:LV[li],r,kg,app:GN[gi],exp:GN[EXP[li]],d:gi-EXP[li],ratio:+x.r.toFixed(2)})}))})});return out},REF);
+   out.push({n,g,pl,lv:LV[li],r,kg,app:GN[gi],exp:GN[EXP[li]],d:gi-EXP[li],ratio:+x.r.toFixed(2)})}))})});
+ REPS.forEach(([n,m,f])=>{let g=g0(n);[['Uomo 75 kg','m',75,m],['Donna 60 kg','f',60,f]].forEach(([pl,sx,w,arr])=>{S.u={n:'T',sx,w,a:25,g:'Salute',lv:'Intermedio',ts:Date.now()-36*2.63e9,wh:[]};
+  arr.forEach((r,li)=>{if(!r)return;S.log=[{e:n,g,d:Date.now()-1e6,s:[{k:0,r}]}];RKC={};let x=rk(g),gi=dg(x);out.push({n,g,pl,lv:LV[li+1],r,kg:0,app:GN[gi],exp:GN[EXP[li+1]],d:gi-EXP[li+1],ratio:+x.r.toFixed(2)})})})});
+ return out},{REF,REPS:REF.REPS});
 fs.writeFileSync(process.argv[3],JSON.stringify(res));
 let ok=res.filter(x=>Math.abs(x.d)<=1).length;console.log('test',res.length,'ok',ok,'facile',res.filter(x=>x.d>=2).length,'difficile',res.filter(x=>x.d<=-2).length,'errori',errs.length);
 await b.close()})();
