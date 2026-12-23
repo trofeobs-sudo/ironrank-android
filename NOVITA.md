@@ -9,6 +9,8 @@ Note tecniche 2.0.5
 - Recupero: i pulsanti usavano la classe `rc` del riepilogo finale e ne prendevano l'animazione; ora `rcb`.
 - Mappa: muscolo senza rank `MOFF` (#262A31), prima era quasi uguale al Ferro.
 - Profilo: dopo l'animazione di ingresso la card copriva i pulsanti in alto; ora `.pft` sta sopra e l'animazione non lascia livelli (`backwards`).
+- Traduzioni: aggiunti i testi che restavano in italiano o tradotti a metà nelle altre lingue (volume nella scheda del muscolo, menu e modifica degli esercizi in Scheda, importazione, ripristino, passi, "Prossimo" nel riepilogo). I segnaposto dentro una `textarea` non passano da `trDom`: vanno scritti con `I(it,en)`.
+- Scheda: i quattro pulsanti "Tipo" nella modifica di un esercizio sono su due righe (`.sty`), prima uscivano dal riquadro sui telefoni stretti.
 
 Rankora 2.0.4
 - Allenamento rifatto: schermata più pulita, nuova animazione di partenza e note su ogni esercizio.
