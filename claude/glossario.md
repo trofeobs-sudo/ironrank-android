@@ -89,7 +89,7 @@ Aggiornato: 10 dicembre 2026 · ultima pubblicata **1.9.7** (main).
 
 ## Dati salvati (chiavi)
 - `S.u` profilo: `n` nome, `sx` sesso, `w` peso, `a` età, `g` obiettivo, `lv` livello, `ts` inizio allenamenti, `wh` storico peso, `nt` notifiche, `rh` ora promemoria, `tn` tono (`g`/`c`), `vb` vibrazione (0 = spenta), `lg` lingua, `un` unità (Fase 4).
-- `S.plan` schede per giorno · `S.log` serie registrate · `S.ses` sedute · `S.inj` problemi fisici · `S.nts` note per esercizio (nome normalizzato → testo) · `S.steps`/`S.amin`/`S.kcal` attività.
+- `S.plan` schede per giorno · `S.log` serie registrate · `S.ses` allenamenti · `S.inj` problemi fisici · `S.nts` note per esercizio (nome normalizzato → testo) · `S.steps`/`S.amin`/`S.kcal` attività.
 - Nell'APK i dati stanno nella memoria nativa (`window.IRNative`); nella webapp in localStorage.
 
 ## Note legali
