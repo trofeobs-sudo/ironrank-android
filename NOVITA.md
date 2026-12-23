@@ -1,9 +1,15 @@
 Rankora 2.0.5
+- Allenamento: ogni serie riparte da quanto hai fatto l'ultima volta, e con Usa prendi il peso suggerito.
+- Recupero: il timer è più comodo e, mentre scrivi, resta in alto senza coprire le serie.
+- Fine allenamento: dopo l'ultima serie scegli se terminare o aggiungere un esercizio.
 - App più fluida: le schermate non si ricaricano più quando apri, chiudi o cambi qualcosa.
 - Mappa muscolare: i muscoli di grado Ferro ora si distinguono da quelli non allenati.
 - Profilo: i pulsanti Impostazioni e Condividi rispondono su tutta la superficie.
 
 Note tecniche 2.0.5
+- Pesi (`initSets`, `pvOf`, `pvS`): ogni serie parte da kg e ripetizioni della seduta precedente (secondi e minuti compresi; i drop set non si copiano, le serie in più ripetono l'ultima). La riga `sgRow` sostituisce "Ultima volta" e "Il peso sale": Usa (`sgUse`) cambia solo le serie più pesanti (le più leggere negli assistiti, tutte se sono pari) e ritoccando torna indietro. I valori di prima stanno sulla serie (`s.o`), quindi seguono spostamenti, cambi e riscaldamento; nel log non finiscono. "Ho un fastidio" abbassa solo le serie sopra il peso consigliato.
+- Timer: `#tm` è staccato dal fondo; `body.tmr` = recupero in corso (nasconde Annulla/Termina), `body.kb` = si sta scrivendo in un campo della card (`kbIn`, `kbRe`): la barra scende e i secondi compaiono in `.tmk`, al posto dei trattini. Su Android il tasto Indietro chiude la tastiera senza togliere il cursore: lo si capisce dall'altezza della finestra.
+- Fine allenamento: `tick` chiama `wEnd` quando tutti gli esercizi sono completi, saltati o spuntati per intero (`wLast`), anche dalla schermata di blocco (`lsPull`); `.fin2` = Termina allenamento / Aggiungi esercizio. L'elenco si apre con `AG.w` ("Solo per oggi"): gli esercizi vanno solo in `W.pl` con `xt:1`, la scheda non cambia e non entrano nel conto della streak (`recSes`, `endSheet`).
 - `render()` non riscrive più tutta la pagina: `paint()` confronta il nuovo HTML con quello a schermo e aggiorna solo ciò che cambia (`moKids`/`moNode`). Si riscrive tutto solo se cambia la schermata (`scrK`) o se serve l'animazione di ingresso (`anim`). Le classi in `MO1` (animazioni una volta sola) fanno sostituire l'elemento.
 - I fogli (`FGL`, `SSH`) non spostano la pagina; chiudendo una schermata si torna al punto di prima (`LYS`). Ghisa segue un orologio unico (`ghSync`).
 - Recupero: i pulsanti usavano la classe `rc` del riepilogo finale e ne prendevano l'animazione; ora `rcb`.
