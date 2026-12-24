@@ -2871,6 +2871,21 @@ Oggi {k} invece di {n}. Se fa male, fermati.|Hoy {k} en lugar de {n}. Si duele, 
 Oggi {k} di aiuto invece di {n}. Se fa male, fermati.|Hoy {k} de ayuda en lugar de {n}. Si duele, para.|Aujourd'hui {k} d'aide au lieu de {n}. Si ça fait mal, arrête.|Heute {k} Hilfe statt {n}. Wenn es weh tut, hör auf.|Hoje {k} de ajuda em vez de {n}. Se doer, pare.
 {k}? Il tuo massimo è {n}. Se è giusto, tocca ancora ✓|¿{k}? Tu máximo es {n}. Si es correcto, toca ✓ otra vez|{k} ? Ton maximum est {n}. Si c'est juste, touche encore ✓|{k}? Dein Maximum ist {n}. Wenn es stimmt, tippe noch mal auf ✓|{k}? Seu máximo é {n}. Se estiver certo, toque em ✓ de novo
 {k}? Se è giusto, tocca ancora ✓|¿{k}? Si es correcto, toca ✓ otra vez|{k} ? Si c'est juste, touche encore ✓|{k}? Wenn es stimmt, tippe noch mal auf ✓|{k}? Se estiver certo, toque em ✓ de novo
+{n} ripetizioni?|¿{n} repeticiones?|{n} répétitions ?|{n} Wiederholungen?|{n} repetições?
+{n} ripetizioni? Il tuo massimo è {n2}. Se è giusto, tocca ancora ✓|¿{n} repeticiones? Tu máximo es {n2}. Si es correcto, toca ✓ otra vez|{n} répétitions ? Ton maximum est {n2}. Si c'est juste, touche encore ✓|{n} Wiederholungen? Dein Maximum ist {n2}. Wenn es stimmt, tippe noch mal auf ✓|{n} repetições? Seu máximo é {n2}. Se estiver certo, toque em ✓ de novo
+{n} ripetizioni? Se è giusto, tocca ancora ✓|¿{n} repeticiones? Si es correcto, toca ✓ otra vez|{n} répétitions ? Si c'est juste, touche encore ✓|{n} Wiederholungen? Wenn es stimmt, tippe noch mal auf ✓|{n} repetições? Se estiver certo, toque em ✓ de novo
+{n} secondi?|¿{n} segundos?|{n} secondes ?|{n} Sekunden?|{n} segundos?
+{n} secondi? Il tuo massimo è {n2}. Se è giusto, tocca ancora ✓|¿{n} segundos? Tu máximo es {n2}. Si es correcto, toca ✓ otra vez|{n} secondes ? Ton maximum est {n2}. Si c'est juste, touche encore ✓|{n} Sekunden? Dein Maximum ist {n2}. Wenn es stimmt, tippe noch mal auf ✓|{n} segundos? Seu máximo é {n2}. Se estiver certo, toque em ✓ de novo
+{n} secondi? Se è giusto, tocca ancora ✓|¿{n} segundos? Si es correcto, toca ✓ otra vez|{n} secondes ? Si c'est juste, touche encore ✓|{n} Sekunden? Wenn es stimmt, tippe noch mal auf ✓|{n} segundos? Se estiver certo, toque em ✓ de novo
+{n} minuti?|¿{n} minutos?|{n} minutes ?|{n} Minuten?|{n} minutos?
+{n} minuti? Il tuo massimo è {n2}. Se è giusto, tocca ancora ✓|¿{n} minutos? Tu máximo es {n2}. Si es correcto, toca ✓ otra vez|{n} minutes ? Ton maximum est {n2}. Si c'est juste, touche encore ✓|{n} Minuten? Dein Maximum ist {n2}. Wenn es stimmt, tippe noch mal auf ✓|{n} minutos? Seu máximo é {n2}. Se estiver certo, toque em ✓ de novo
+{n} minuti? Se è giusto, tocca ancora ✓|¿{n} minutos? Si es correcto, toca ✓ otra vez|{n} minutes ? Si c'est juste, touche encore ✓|{n} Minuten? Wenn es stimmt, tippe noch mal auf ✓|{n} minutos? Se estiver certo, toque em ✓ de novo
+{k}?|¿{k}?|{k} ?|{k}?|{k}?
+Il tuo massimo è {n}.|Tu máximo es {n}.|Ton maximum est {n}.|Dein Maximum ist {n}.|Seu máximo é {n}.
+È giusto?|¿Es correcto?|C'est juste ?|Stimmt das?|Está certo?
+Correggi|Corregir|Corriger|Ändern|Corrigir
+Sì, è giusto|Sí, es correcto|Oui, c'est juste|Ja, stimmt|Sim, está certo
+Numero molto alto. Se è giusto, salva di nuovo|Número muy alto. Si es correcto, guarda otra vez|Chiffre très élevé. S'il est juste, enregistre à nouveau|Sehr hohe Zahl. Wenn sie stimmt, speichere noch mal|Número muito alto. Se estiver certo, salve de novo
 1 serie non spuntata.|1 serie sin marcar.|1 série pas cochée.|1 Satz nicht abgehakt.|1 série não marcada.
 {n} serie non spuntate.|{n} series sin marcar.|{n} séries pas cochées.|{n} Sätze nicht abgehakt.|{n} séries não marcadas.
 Saltato · non conta per la streak|Saltado · no cuenta para la racha|Passé · ne compte pas pour le streak|Ausgelassen · zählt nicht für den Streak|Pulado · não conta para a sequência
@@ -4441,19 +4456,41 @@ function cup(){let fin=(e,v)=>(e.dataset.f?fmt(v):e.dataset.d?v.toFixed(+e.datas
 const wFull=k=>(W.d[k]||[]).some(t=>t.ok&&t.t!='r')&&W.d[k].every(t=>t.ok||t.t=='r');
 const wLast=ei=>!W.f[ei]&&W.pl.every((y,k)=>W.f[k]||xSk(k)||wFull(k));
 /* gli altri già spuntati per intero ma senza Completa (es. il primo della superserie) si salvano insieme */
-function wEnd(ei){W.pl.forEach((y,k)=>{if(k!=ei&&!W.f[k]&&!xSk(k))logEx(k)});fin(ei)}
+function wEnd(ei){if(nbGate(W.pl.map((y,k)=>k),'wEnd',ei))return;W.pl.forEach((y,k)=>{if(k!=ei&&!W.f[k]&&!xSk(k))logEx(k)});fin(ei)}
 const wAll=()=>W.pl.some((y,k)=>W.f[k])&&W.pl.every((y,k)=>W.f[k]||xSk(k));
 function tick(ei,j){
  let a=W.d[ei],s=a[j],x=W.pl[ei];
  if(!s.ok&&((s.k===''&&!bwf(x.e))||!(nv(s.r)>=1)))return toast(bwf(x.e)?'Scrivi le ripetizioni':kind(x)=='s'?'Scrivi i secondi':'Scrivi peso e ripetizioni');
  if(!s.ok&&s.k!==''&&!(+s.k>=0))return toast('Il peso deve essere un numero, es. 62,5');
- if(!s.ok&&!s.w&&!kind(x)&&+s.k>0){let pk=0;S.log.forEach(l=>{if(norm(l.e)==norm(x.e))l.s.forEach(t=>pk=Math.max(pk,t.k))});
-  if(+s.k>(pk>0?pk*2.5:S.u.w*2.5)){s.w=1;return toast(KG(s.k)+'?'+(pk>0?' Il tuo massimo è '+fw(pk)+'.':'')+' Se è giusto, tocca ancora ✓')}}
+ if(!s.ok){let T=nbTop(x,W.d[ei]),f=nbBad(x,s,T,5,10);if(f){s.w|=f=='k'?1:2;return toast(nbTx(x,s,f,T,1))}s.w=(s.w&1?4:0)|(s.w&2?8:0)|(s.w&12)}
  s.ok=!s.ok;W.la=Date.now();vib();if(s.ok)W.jt=ei+'-'+j;
  if(s.ok&&!kind(x)&&s.t!='r'&&s.t!='d'){let v=exv(x,{k:+s.k||0,r:+s.r}),pk=0;S.log.forEach(l=>{if(norm(l.e)==norm(x.e))l.s.forEach(t=>pk=Math.max(pk,exv(l,t)))});a.forEach((t,k)=>{if(k!=j&&t.ok)pk=Math.max(pk,exv(x,{k:+t.k||0,r:+t.r,t:t.t}))});if(pk>0&&v>pk+.01){W.jtr=1;let pk2=0;S.log.forEach(l=>{if(norm(l.e)==norm(x.e))l.s.forEach(t=>pk2=Math.max(pk2,t.k||0))});a.forEach((t,k)=>{if(k!=j&&t.ok&&!t.t)pk2=Math.max(pk2,+t.k||0)});W.jd=assOf(x.e)?0:Math.max(0,(+s.k||0)-pk2)}}
  if(s.ok){let n=a.find((t,k)=>k>j&&!t.ok&&(t.t=='r')==(s.t=='r'));if(n){if(n.k===''||n.k===undefined)n.k=s.k;if(n.r==='')n.r=s.r}if(s.t!='r'&&wLast(ei))return wEnd(ei);afterTick(ei,j)}
  render()}
 
+/* ---- numeri fuori dal solito (72,5 scritto 725, 8 scritto 88): si chiede conferma prima di salvare ----
+   Fuori dal solito = più di 2,5 volte il massimo di quell'esercizio (senza storico: 2,5 volte il peso corporeo).
+   Ripetizioni: anche sopra 30 (secondi 180, minuti 120), così le serie lunghe normali non chiedono niente.
+   s.w sulla serie: 1/2 = chiesto con la ✓ (kg/ripetizioni), 4/8 = confermato; scrivere nel campo lo azzera. Nel log non finisce.
+   nbGate passa prima di ogni salvataggio (Completa, "Sì, salva tutte", fine, cambio esercizio) e apre nbBox nella card. */
+function nbTop(x,a,sk){let k=0,r=0,n=norm(x.e);S.log.forEach(l=>{if(l!==sk&&norm(l.e)==n)l.s.forEach(t=>{k=Math.max(k,t.k||0);r=Math.max(r,t.r||0)})});
+ (a||[]).forEach(t=>{if(t.w&4)k=Math.max(k,+t.k||0);if(t.w&8)r=Math.max(r,+t.r||0)});return{k,r}}
+function nbBad(x,s,T,mk,mr){let kd=kind(x),b=Math.max(T.r,+x.r||0)*2.5;
+ if(!kd&&!(s.w&mk)&&+s.k>(T.k>0?T.k:S.u.w)*2.5)return 'k';
+ return !(s.w&mr)&&nv(s.r)>Math.max(kd=='s'?180:kd=='min'?120:30,b)?'r':''}
+/* t=1: tutta la frase per il toast; altrimenti [titolo, spiegazione] */
+function nbTx(x,s,f,T,t){let kd=kind(x),n=nfG(nv(s.r)),u=kd=='s'?['secondi','seconds']:kd=='min'?['minuti','minutes']:['ripetizioni','reps'],q=f=='k'?[KG(s.k)+'?',KG(s.k)+'?']:u.map(w=>n+' '+w+'?'),m=f=='k'?(T.k>0?fw(T.k):''):T.r>0?nfG(T.r):'';
+ return t?I(q[0]+(m?' Il tuo massimo è '+m+'.':'')+' Se è giusto, tocca ancora ✓',q[1]+(m?' Your best is '+m+'.':'')+" If it's right, tap ✓ again"):[I(q[0],q[1]),m?I('Il tuo massimo è '+m+'.','Your best is '+m+'.'):I('È giusto?','Is that right?')]}
+const NBGO={fin:e=>fin(e),wEnd:e=>wEnd(e),endW:()=>endW(),swOpen:e=>swOpen(e)};
+function nbGate(L,go,e){for(const ei of L){let a=W.d[ei];if(!a||W.f[ei]||xSk(ei))continue;let x=W.pl[ei],T=nbTop(x,a);
+  for(let j=0;j<a.length;j++){let f=a[j].ok?nbBad(x,a[j],T,4,8):'';if(!f)continue;
+   W.nb={ei,j,f,v:String(a[j][f]),go,e};W.ci=ei;W.fa=W.tm=W.sx=W.xm=null;W.ea=0;sw();vib([30,40,30]);render();let b=$('.nbb');if(b)b.scrollIntoView({block:'center'});return 1}}
+ W.nb=null;return 0}
+function nbBox(ei){let b=W.nb,x=W.pl[ei],s=W.d[ei][b.j],T=nbTop(x,W.d[ei]),[q,m]=nbTx(x,s,b.f,T);
+ return `<div class="fab nbb" role="alert"><p><b>${q}</b>${m}</p><div class="exb"><button class="btn-secondary sm" style="flex:1" onclick="nbFix()">${tt('Correggi','Fix it')}</button><button class="btn sm" style="flex:1" onclick="nbYes()">${tt('Sì, è giusto',"Yes, it's right")}</button></div></div>`}
+const nbOn=ei=>{let b=W.nb,s=b&&b.ei===ei&&(W.d[ei]||[])[b.j];return !!(s&&s.ok&&String(s[b.f])===b.v)};
+function nbYes(){let b=W.nb;if(!b)return;if(nbOn(b.ei))W.d[b.ei][b.j].w|=b.f=='k'?4:8;W.nb=null;sw();NBGO[b.go](b.e)}
+function nbFix(){let b=W.nb;W.nb=null;render();let c=b&&$(`[data-ck="${b.ei}-${b.j}"]`),i=c&&c.closest('.sg4').querySelectorAll('input');if(i&&i.length){let el=i[b.f=='k'?0:i.length-1];el.focus();el.select()}}
 function logEx(ei,at){
  let x=W.pl[ei],okS=W.d[ei].filter(s=>s.ok&&(s.k!==''||bwf(x.e)||kind(x))&&nv(s.r)>0),mkS=s=>{let o={k:Math.min(KMAX,Math.max(0,nv(s.k)||0)),r:Math.min(RMAX,Math.max(0,Math.round(nv(s.r)||0)))};if(s.t)o.t=s.t;return o},sets=okS.filter(s=>s.t!='r').map(mkS),wu=okS.filter(s=>s.t=='r').map(mkS);
  if(!sets.length)return null;
@@ -4922,9 +4959,9 @@ function vBk(){
  return h+`</div>`}
 let HE=null;
 function he(i){HE={i,s:S.log[i].s.map(x=>({k:x.k,r:x.r,t:x.t}))};render()}
-function heSet(j,f,v){HE.s[j][f]=v}
+function heSet(j,f,v){HE.s[j][f]=v;HE.w=0}
 function heDel(j){HE.s.splice(j,1);render()}
-function heSave(){let l=S.log[HE.i],s=HE.s.map(x=>{let o={k:Math.min(KMAX,Math.max(0,num(x.k)||0)),r:Math.min(RMAX,Math.max(0,Math.round(+x.r||0)))};if(x.t=='d'||x.t=='c')o.t=x.t;return o}).filter(x=>x.r>0);if(!s.length)return toast('Serve almeno una serie valida');l.s=s;save();HE=null;toast('Modificato ✓');render()}
+function heSave(){let l=S.log[HE.i],s=HE.s.map(x=>{let o={k:Math.min(KMAX,Math.max(0,num(x.k)||0)),r:Math.min(RMAX,Math.max(0,Math.round(+x.r||0)))};if(x.t=='d'||x.t=='c')o.t=x.t;return o}).filter(x=>x.r>0);if(!s.length)return toast('Serve almeno una serie valida');let T=nbTop(l,null,l);if(!HE.w&&s.some(t=>!l.s.some(o=>o.k==t.k&&o.r==t.r)&&nbBad(l,t,T,0,0))){HE.w=1;return toast(I('Numero molto alto. Se è giusto, salva di nuovo','That number is very high. If it\'s right, save again'))}l.s=s;save();HE=null;toast('Modificato ✓');render()}
 function heRm(){let l=S.log[HE.i],n=ldn(l);S.log.splice(HE.i,1);S.rm=(S.rm||[]).concat(l.d+'|'+l.e).slice(-500);
  /* era l'ultimo esercizio di quell'allenamento: va via anche l'allenamento */
  if(!(W.day&&!W.sum&&W.t0==l.t0)&&!S.log.some(x=>l.t0?x.t0==l.t0:ldn(x)==n))S.ses=(S.ses||[]).filter(x=>l.t0?x.t0!=l.t0:dn(x.t0)!=n);
@@ -5300,7 +5337,7 @@ function swLast(e){let l=lastOf(e);if(!l||!l.s.length)return tt('Mai fatto','Nev
  let v=kd=='s'?t.r+' s':kd=='min'?t.r+' min':(kd=='nl'||(bwf(l.e)&&!t.k)?tt('corpo','bodyweight')+' × '+t.r:fw(t.k)+' '+UNL()+' × '+t.r);
  let a=d<=0?tt('oggi','today'):d==1?tt('ieri','yesterday'):d<7?tt(d+' giorni fa',d+' days ago'):d<14?tt('1 settimana fa','1 week ago'):d<60?tt(Math.floor(d/7)+' settimane fa',Math.floor(d/7)+' weeks ago'):tt(Math.floor(d/30)+' mesi fa',Math.floor(d/30)+' months ago');
  return tt('Ultima: ','Last: ')+v+' · '+a}
-function swOpen(ei){W.xm=null;let x=W.pl[ei],r=W.sw&&W.sw[ei];SWP={ei,q:'',all:0,g:(r?r.x.g:x.g),ng:(r?r.x.g:x.g),plan:0,an:1};openL('swp');SWP&&(SWP.an=0)}
+function swOpen(ei){W.xm=null;if(nbGate([ei],'swOpen',ei))return;let x=W.pl[ei],r=W.sw&&W.sw[ei];SWP={ei,q:'',all:0,g:(r?r.x.g:x.g),ng:(r?r.x.g:x.g),plan:0,an:1};openL('swp');SWP&&(SWP.an=0)}
 /* chiusura morbida del foglio (scende e sfuma), poi closeL */
 function swClose(){let s=$('.sws'),b=s&&s.previousElementSibling;if(!s||s.classList.contains('out'))return closeL();s.style.transform='';s.classList.add('out');if(b)b.classList.add('out');setTimeout(closeL,230)}
 /* filtro muscolo e interruttore aggiornati sul posto (prima render() rifaceva entrare tutto il foglio) */
@@ -5312,6 +5349,39 @@ function swDrag(ev){let s=ev.currentTarget.closest('.sws');if(!s||ev.target.clos
  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);s.style.transition='';
   if(dy>110||(dy>40&&dy/(Date.now()-t0)>.6))swClose();else s.style.transform=''};
  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+/* ---- simili in cima (macchina occupata) ----
+   SWF: famiglia di movimento per muscolo, la prima espressione che combacia vale; a destra le famiglie vicine. Un esercizio scritto a mano passa da exMatch.
+   swSim: stessa famiglia, stessa inclinazione, attrezzo diverso (quello di prima è occupato), già fatto, esercizi comuni.
+   Scendono: varianti della stessa postazione, versioni particolari (SWV), elastico, chi è già nell'allenamento di oggi. */
+const SWF={
+ Petto:[['croci',/croci|crossover|pectoral|iron cross/],['dip',/\bdip/,'press'],['pu',/push-?up/,'press dip'],['press',/./,'dip pu']],
+ Dorsali:[['pull',/pullover|braccia tese/],['vert',/./]],
+ 'Dorso medio':[['ap',/alzate|angeli|pull apart/],['row',/./]],
+ Trapezi:[['shrug',/shrug/],['collo',/collo/],['y',/./,'shrug']],
+ Lombari:[['terra',/superman|bird/,'hip'],['hip',/hyper|good morning/,'dl'],['dl',/./,'hip']],
+ Spalle:[['post',/posterior|croci inverse|face pull|reverse pec/],['rot',/rotazion|scapolari/],['front',/frontal/],['lat',/laterali|volare|iron cross/,'tir'],['tir',/tirate|petto alto|snatch/,'lat'],['press',/./]],
+ Quadricipiti:[['ext',/extension|sissy/],['uni',/affond|split|bulgaro|step-|pistol|skater|una gamba|squat monopod/,'sq'],['mac',/leg press|hack|pendulum|v-squat|belt/,'sq'],['sq',/./,'mac uni']],
+ Femorali:[['hip',/stacco/],['curl',/./]],
+ Glutei:[['abd',/abdu|clamshell|fire|monster|passi/],['kick',/kick|slancio/,'thr'],['hip',/pull through|swing|hyper/,'thr'],['thr',/./,'kick hip']],
+ Bicipiti:[['mix',/ e curl/,'curl'],['ham',/martello|hammer|zottman/,'curl'],['scott',/scott|spider|concentrato|prono/,'curl'],['curl',/./,'ham scott']],
+ Tricipiti:[['press',/^panca|dip|push-?up|jm press/],['push',/push down|kickback|cavo alto|alla macchina/,'fr'],['fr',/./,'push']],
+ Avambracci:[['rev',/^reverse curl|curl inverso/,'wr'],['wr',/wrist/,'rev'],['grip',/./]],
+ Addome:[['obl',/russian|wood|lateral|incrociat|obliqu|criss/,'crunch'],['gambe',/leg raise|knee|toes|inverso|flutter|ginocchia|v-up/,'crunch'],['crunch',/crunch|sit-?up/,'gambe obl'],['core',/./]],
+ Polpacci:[['tib',/tibial/],['sed',/seduto/,'pie'],['pie',/./,'sed']],
+ Cardio:[['mac',/corsa|camminata|cyclette|bike|ellittica|vogatore|skierg|stair|versa/],['lib',/./]]};
+const SWV=/assistit|negativ|asciugaman|fitball|bosu|muro|ginocchi|scapolar|a un braccio|monolateral|monopodal|una gamba|1 manubrio|a terra|esplosiv|jump|hindu|tocco|incrociat|declinat|21|commando|speed|cobra|jefferson|zercher|overhead|snatch|marciat|muscle-?up|handstand/;
+const swFam=(n,g)=>(SWF[g]||[]).find(f=>f[1].test(n)),swAng=n=>/inclinat|dal basso/.test(n)?'i':/declinat/.test(n)?'d':/sedut/.test(n)?'s':'';
+let SWNEW=null;
+function swSim(){let x=W.pl[SWP.ei],m=exMatch(x.e,1),can=m&&m.how!='contiene'?m.n:x.e,c=norm(can),g=SWP.g,f=swFam(c,g),eq=exEq(can,g),ang=swAng(c),odd=SWV.test(c),nr=f&&f[2]?f[2].split(' '):[],used=new Set(W.pl.map(y=>norm(y.e))),by=new Set(S.log.map(l=>norm(l.e))),tk=new Set(xTok(can).map(t=>t.k));
+ SWNEW=SWNEW||new Set([...NEWX2,...NEWX3].map(a=>norm(a[1])));
+ return o=>{let n=norm(o.n),h=swFam(n,o.g),e=exEq(o.n,o.g),v=o.g!=g||!f||!h?0:h[0]==f[0]?100:nr.includes(h[0])?45:0,t=xTok(o.n),sh=t.filter(q=>tk.has(q.k)).length;
+  if(f&&h&&h[0]==f[0]&&swAng(n)==ang)v+=25;
+  v+=sh*4-(t.length-sh)*3;
+  if(e&&e!=eq)v+=12;else if(v>100&&eq!='Corpo libero'&&eq!='Cardio')v-=e=='Manubri'?0:12;
+  if(e=='Elastico'&&eq!='Elastico')v-=45;if(e=='Corpo libero'&&eq!='Corpo libero')v-=6;
+  if(!odd&&SWV.test(n)&&!(ang=='d'&&/declinat/.test(n)))v-=30;
+  if(!SWNEW.has(n))v+=12;if(by.has(n))v+=15;if(used.has(n))v-=60;
+  return v}}
 /* candidati: esercizi della libreria + quelli scritti a mano nel registro */
 function swCands(){let x=W.pl[SWP.ei],cur=norm(x.e),seen=new Set([cur]),out=[];
  const add=(n,g)=>{let k=norm(n);if(seen.has(k))return;seen.add(k);out.push({n,g})};
@@ -5319,7 +5389,7 @@ function swCands(){let x=W.pl[SWP.ei],cur=norm(x.e),seen=new Set([cur]),out=[];
  let q=norm(SWP.q).trim();
  let F=q?xFind(SWP.q,out).L:null,m=F||out.filter(c=>SWP.all||c.g==SWP.g);
  let ld={};S.log.forEach(l=>{ld[norm(l.e)]=Math.max(ld[norm(l.e)]||0,l.d)});
- /* con la ricerca l'ordine è quello di xFind, a parità prima lo stesso muscolo */if(!q)m.sort((a,b)=>(b.g==SWP.g)-(a.g==SWP.g)||(ld[norm(b.n)]||0)-(ld[norm(a.n)]||0)||LT(a.n).localeCompare(LT(b.n)));
+ /* con la ricerca l'ordine è quello di xFind, a parità prima lo stesso muscolo */if(!q){let sim=swSim(),sv=new Map(m.map(c=>[c,sim(c)]));m.sort((a,b)=>(b.g==SWP.g)-(a.g==SWP.g)||sv.get(b)-sv.get(a)||(ld[norm(b.n)]||0)-(ld[norm(a.n)]||0)||LT(a.n).localeCompare(LT(b.n)))}
  let exact=q&&out.concat([{n:x.e}]).some(c=>norm(c.n)==q||norm(LT(c.n))==q);
  return{m:m.slice(0,q?12:30),exact}}
 function swRow(c,j){let lv=exLv(c.n,c.g),eq=eqOf(c.n),ix=JSON.stringify(c.n).replace(/"/g,'&quot;'),gx=JSON.stringify(c.g).replace(/"/g,'&quot;');
@@ -5360,7 +5430,7 @@ function swUndo(ei){let r=W.sw&&W.sw[ei];if(!r)return;
 /* "Fallo più tardi": l'esercizio passa in fondo (le superserie restano intere) */
 function swLater(ei){W.xm=null;if(ssPart(ei))return render();if(W.ss){delete W.ss[ei];delete W.ss[ei-1]}let n=W.pl.length,perm=[...Array(n).keys()].filter(k=>k!=ei).concat([ei]);
  const mv=o=>{if(!o)return o;let r={};perm.forEach((k,ni)=>{if(o[k]!==undefined)r[ni]=o[k]});return r};
- W.pl=perm.map(k=>W.pl[k]);W.d=mv(W.d);W.f=mv(W.f);W.li=mv(W.li);W.sw=mv(W.sw);W.sk=mv(W.sk);W.ss=mv(W.ss);W.dn=mv(W.dn);W.fa=W.sx=W.tm=W.jf=null;
+ W.pl=perm.map(k=>W.pl[k]);W.d=mv(W.d);W.f=mv(W.f);W.li=mv(W.li);W.sw=mv(W.sw);W.sk=mv(W.sk);W.ss=mv(W.ss);W.dn=mv(W.dn);W.fa=W.sx=W.tm=W.jf=W.nb=null;
  let f=W.pl.findIndex((x,k)=>k>=ei&&!W.f[k]&&!xSk(k));W.ci=f<0?ei:f;sw();toast(tt('Lo fai alla fine','You’ll do it at the end'));render()}
 function swSkip(ei){W.xm=null;(W.sk=W.sk||{})[ei]=1;let f=W.pl.findIndex((x,k)=>k>ei&&!W.f[k]&&!xSk(k));if(f<0)f=W.pl.findIndex((x,k)=>!W.f[k]&&!xSk(k));if(f>=0)W.ci=f;sw();render()}
 function wCard(ei,o){if(xSk(ei)&&!o.ss)return skCard(ei);let x=W.pl[ei],a=W.d[ei],kd=kind(x),pv=pvOf(x),lk=W.f[ei],c=!!o.ss,g=lk?null:sugEff(ei),nxj=lk||(c&&!o.cur)?-1:a.findIndex(s=>!s.ok);
@@ -5372,12 +5442,12 @@ function wCard(ei,o){if(xSk(ei)&&!o.ss)return skCard(ei);let x=W.pl[ei],a=W.d[ei
  let iw=0,ir=0;
  h+=a.map((s,j)=>{let wu=s.t=='r',p=pv&&(wu?(pv.w||[])[ir]:pvS(pv)[iw]),lab=wu?'R':s.t?s.t.toUpperCase():String(iw+1);if(wu)ir++;else iw++;
   return `<div class="sgw"><div class="sg4${wu?' wu':''}"><button class="sn2 st${s.t||'n'}" ${lk?'disabled':''} onclick="stOpen(${ei},${j})" aria-label="Serie ${lab}, ${STN[s.t||'']}: tocca per cambiare tipo">${lab}</button>`
-   +(kd?'<span class="mu" style="font-size:12px">'+(kd=='nl'?'senza carico':'')+'</span>':`<div class="kgw"><input type="text" inputmode="decimal" autocomplete="off" aria-label="${UNL()} serie ${lab}" ${lk?'disabled':''} placeholder="${bwf(x.e)?(p?(p.k?'+'+fw(p.k):'corpo'):'corpo'):p?fw(p.k):UNL()}" value="${kIn(s.k)}" oninput="W.d[${ei}][${j}].k=kOut(this.value);W.d[${ei}][${j}].w=0;sgIn(this,${ei},${j},'k');sw()">${sgD(s,'k')}</div>`)
-   +`<div class="kgw"><input type="number" inputmode="numeric" aria-label="Ripetizioni serie ${lab}" ${lk?'disabled':''} placeholder="${kd=='min'?'min':kd=='s'?'sec':p?p.r:x.r}" value="${s.r}" oninput="W.d[${ei}][${j}].r=this.value;sgIn(this,${ei},${j},'r');sw()">${sgD(s,'r')}</div>`
+   +(kd?'<span class="mu" style="font-size:12px">'+(kd=='nl'?'senza carico':'')+'</span>':`<div class="kgw"><input type="text" inputmode="decimal" autocomplete="off" aria-label="${UNL()} serie ${lab}" ${lk?'disabled':''} placeholder="${bwf(x.e)?(p?(p.k?'+'+fw(p.k):'corpo'):'corpo'):p?fw(p.k):UNL()}" value="${kIn(s.k)}" oninput="W.d[${ei}][${j}].k=kOut(this.value);W.d[${ei}][${j}].w&=10;sgIn(this,${ei},${j},'k');sw()">${sgD(s,'k')}</div>`)
+   +`<div class="kgw"><input type="number" inputmode="numeric" aria-label="Ripetizioni serie ${lab}" ${lk?'disabled':''} placeholder="${kd=='min'?'min':kd=='s'?'sec':p?p.r:x.r}" value="${s.r}" oninput="W.d[${ei}][${j}].r=this.value;W.d[${ei}][${j}].w&=5;sgIn(this,${ei},${j},'r');sw()">${sgD(s,'r')}</div>`
    +`<button class="ck${s.ok?' ok':''}${j==nxj?' nx':''}" data-ck="${ei}-${j}" ${lk?'disabled':''} onclick="tick(${ei},${j})" aria-label="${s.ok?'Serie fatta':'Segna serie '+lab}">${s.ok?CKW:''}</button></div>`
    +(W.tm==ei+'-'+j&&!lk?stMenu(ei,j,lab):'')+`</div>`}).join('');
  h+=lk?`<div class="exf"><span class="mu">${a.filter(s=>s.ok&&s.t!='r').length}/${a.filter(s=>s.t!='r').length} serie${exDone(x,a)?'':' · non vale per la streak'}</span><button class="btn-secondary sm" style="width:auto;padding:0 16px" onclick="unl(${ei})">Modifica</button></div>`
-  :W.fa===ei?faBox(ei):`<div class="exb"><button class="btn-secondary sm xsb" aria-label="Togli una serie" onclick="rmSet(${ei})">−</button><button class="btn-secondary sm xsb" aria-label="Aggiungi una serie" onclick="addSet(${ei})">+</button><button class="btn sm" style="flex:1" onclick="finAsk(${ei})">Completa</button></div>`;
+  :nbOn(ei)?nbBox(ei):W.fa===ei?faBox(ei):`<div class="exb"><button class="btn-secondary sm xsb" aria-label="Togli una serie" onclick="rmSet(${ei})">−</button><button class="btn-secondary sm xsb" aria-label="Aggiungi una serie" onclick="addSet(${ei})">+</button><button class="btn sm" style="flex:1" onclick="finAsk(${ei})">Completa</button></div>`;
  return h+`</div>`}
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 /* numero (1, 2, 3…) della prossima serie di lavoro da spuntare */
@@ -6425,6 +6495,7 @@ function ruNext(){let it=RUQ.shift(),r=$('#rv');if(!it){r.classList.remove('on')
  r.innerHTML=`<span class="ruh">RANK UP</span><div class="rus"><div class="rur"></div><div class="ruw"></div><div class="ruw b"></div><div class="rub">${badgeSVG(lv,230)}</div></div><span class="run" style="font-size:min(92px,calc((100vw - 48px) / ${(nm.length*.52+.2).toFixed(2)}))">${nm}</span><span class="rug">${esc(it.g)}</span><div class="ruc">${badgeSVG(pv,30)}<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="#A3A9B2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${badgeSVG(lv,30)}<span>${GRN[it.a]} → ${GRN[it.b]}</span></div><span class="rux">${it.nx}</span><button class="btn" onclick="ruNext()">${RUQ.length?`Continua (${RUQ.length==1?'ancora 1':'altri '+RUQ.length})`:'Continua'}</button>`;
  r.classList.add('on');r.scrollTop=0;setTimeout(()=>confetti(36),300);setTimeout(()=>{let b=r.querySelector('.btn');if(b)b.focus()},50)}
 function endW(){
+ if(nbGate(W.pl.map((x,ei)=>ei),'endW'))return;
  W.pl.forEach((x,ei)=>{if(!W.f[ei]&&W.d[ei]&&W.d[ei].some(s=>s.ok))logEx(ei)});
  if(!S.log.some(l=>l.t0==W.t0))return toast('Nessuna serie spuntata. Per uscire tocca Annulla.');
  stopT();clearInterval(EL);wl(0);recSes();
@@ -6434,11 +6505,13 @@ function endW(){
 function finAsk(ei){let a=W.d[ei];if(a.some(s=>!s.ok&&s.t!='r'&&nv(s.r)>=1)){W.fa=ei;return render()}fin(ei)}
 function faBox(ei){let a=W.d[ei],ok=a.filter(s=>s.ok&&s.t!='r').length,lo=a.filter(s=>!s.ok&&s.t!='r'&&nv(s.r)>0).length;
  return `<div class="fab"><p><b>${lo==1?tt('1 serie non spuntata.','1 set not ticked.'):tt(lo+' serie non spuntate.',lo+' sets not ticked.')}</b>${tt('Le hai fatte?','Did you do them?')}</p><div class="exb"><button class="btn-secondary sm" onclick="W.fa=null;${ok?`fin(${ei})`:'render()'}">${ok?tt('Salva solo '+ok,'Save only '+ok):tt('Annulla','Cancel')}</button><button class="btn sm" style="flex:1.4" onclick="W.fa=null;W.d[${ei}].forEach(s=>{if(s.t!='r'&&nv(s.r)>0)s.ok=1});fin(${ei})">${tt('Sì, salva tutte','Yes, save all')} ${ok+lo}</button></div></div>`}
-function endAsk(){let n=W.pl.filter((x,ei)=>!xSk(ei)).length,nd=W.pl.filter((x,ei)=>W.f[ei]).length;if(nd>=n)return endW();W.ea=1;render()}
-function endSheet(pl){let n=pl.filter((x,ei)=>!xSk(ei)).length,need=Math.ceil(pl.filter((x,ei)=>!xSk(ei)&&!x.xt).length*.8),dn=pl.filter((x,ei)=>!xSk(ei)&&!x.xt&&W.f[ei]&&exDone(x,W.d[ei])).length,m=Math.max(0,need-dn),k=pl.filter((x,ei)=>W.f[ei]).length;
+/* serie spuntate ma senza Completa: endW le salva, quindi contano già (stesso conto di recSes) */
+const wHas=ei=>!!W.f[ei]||(W.d[ei]||[]).some(t=>t.ok&&t.t!='r'),wOut=ei=>xSk(ei)&&!wHas(ei);
+function endAsk(){if(W.pl.every((x,ei)=>wOut(ei)||W.f[ei]||wFull(ei)))return endW();W.ea=1;render()}
+function endSheet(pl){let n=pl.filter((x,ei)=>!wOut(ei)).length,st=pl.map((x,ei)=>ei).filter(ei=>{let i=injOf(pl[ei].g);return !pl[ei].xt&&!wOut(ei)&&!(i&&i.act&&!wHas(ei))}),need=Math.ceil(st.length*.8),dn=st.filter(ei=>wHas(ei)&&exDone(pl[ei],W.d[ei])).length,m=Math.max(0,need-dn),k=pl.filter((x,ei)=>wHas(ei)).length;
  return `<div class="shb" style="z-index:40" onclick="W.ea=0;render()"></div><div class="sheet eas" style="z-index:41"><div class="grab"></div><b class="eat">${tt('Termini qui?','Finish here?')}</b><p class="eap">${tt('Hai fatto '+k+(k==1?' esercizio':' esercizi')+' su '+n+'.','You did '+k+' of '+n+(n==1?' exercise.':' exercises.'))}</p>${m?`<div class="eaw"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${FLP}" fill="#FF8A3D"/></svg><span>${tt('Per la streak te ne '+(m==1?'manca':'mancano'),'For the streak you need')} <b>${m}</b>${tt('',' more')}</span></div>`:`<div class="eaw ok"><span>${tt('Vale già per la streak','Already counts for the streak')}</span></div>`}<button class="btn" onclick="W.ea=0;render()">${tt('Continua','Keep going')}</button><button class="btn-secondary" style="margin-top:10px" onclick="W.ea=0;endW()">${tt('Termina allenamento','Finish workout')}</button></div>`}
 function fin(ei){
- if(W.f[ei])return;let r=logEx(ei);if(!r)return toast('Spunta ✓ almeno una serie');W.la=Date.now();vib(20);
+ if(W.f[ei]||nbGate([ei],'fin',ei))return;let r=logEx(ei);if(!r)return toast('Spunta ✓ almeno una serie');W.la=Date.now();vib(20);
  stopT();W.jf=ei;let x=r.x,pre=r.pr?I('Nuovo record!','New record!')+' ':'';
  if(r.rg){let c=rk(x.g);toast(c.i>r.b&&dgI(c.i)>dgI(r.b)?(r.pr?'Nuovo record!':'Esercizio salvato ✓'):pre+trS(x.g)+': '+(dg(c)<0?I('ancora senza rank','no rank yet'):gN(c)+' '+dgp(c)+'%'+(gNx(c)?' verso '+gNx(c):'')))}else toast(pre+I('Esercizio salvato ✓','Exercise saved ✓'));
  let n=W.pl.findIndex((y,k)=>k>ei&&!W.f[k]&&!xSk(k));if(n<0)n=W.pl.findIndex((y,k)=>!W.f[k]&&!xSk(k));if(n>=0)W.ci=n;sw();
