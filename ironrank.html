@@ -6333,7 +6333,7 @@ async function obPull(){let o=OBK(),s0=S;if(!(AM.acc&&AM.acc.em)&&!o.lost)return
  let b=bkClean(m.data);if(!b)return;mrg(b,{ph:o.ph});mig();if(!LAY.length&&!W.day)render()}
 async function obUp(force){if(OBRUN||!AMSB.url||!S.u||(!force&&!(S.log.length||Object.keys(S.plan||{}).length)))return;let o=OBK();if(o.mv||(!force&&!obOn()))return;
  let js=obData(),h=obHash(js);if(!force&&o.h==h&&!o.e)return;
- OBRUN=1;try{let s0=S;await obAcc();await obPull();if(S!==s0||!S.u){OBRUN=0;return}js=obData();h=obHash(js);let ph=obHash(JSON.stringify(S.plan)),d=JSON.parse(js),r=await amRpc('bk_put',{p_data:d,p_n:nSes()});if(S!==s0){OBRUN=0;return}
+ OBRUN=1;try{let s0=S;await obAcc();await obPull();if(S!==s0||(!S.u&&force!==2)){OBRUN=0;return}if(force!==2){js=obData();h=obHash(js)}let ph=obHash(JSON.stringify(S.plan)),d=JSON.parse(js),r=await amRpc('bk_put',{p_data:d,p_n:nSes()});if(S!==s0){OBRUN=0;return}
   if(r&&r.moved)obSet({mv:1,e:''});
   else{/* account nuovo (sessione persa): riprendo il backup di prima con il codice salvato qui */
    if(r&&r.code===false&&o.c){try{let c=await amRpc('bk_claim',{p_code:o.c});if(c){if(c.me){AM.me=c.me;amSave()}r=await amRpc('bk_put',{p_data:d,p_n:nSes()})}}catch(e){}}
@@ -6445,7 +6445,7 @@ function auSheet(){let c=OBK().c;return `<div class="nbs"><div class="bg" onclic
 <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px"><button class="btn" style="height:56px;border-radius:18px;width:100%;margin:0" onclick="AUV.sh=null;obJump(10,1)">Continua</button><button class="lnk" onclick="AUV.sh=null;render()">Crea un account</button></div></div></div>`}
 function obMkU(){let xm=OBX[OB.x||0][1],u={n:String(OB.n||'').slice(0,40),sx:OB.sx||'m',w:OB.w,g:OB.g||'Forza',lv:OB.lv,a:OB.a,ts:Date.now()-xm*2.63e9,nt:OB.nt?1:0,wh:[{d:Date.now(),w:OB.w}]};if(OB.un)u.un=OB.un;return u}
 async function auNak(){AUV.sh='nak';AUV.ce=0;render();if(OBK().c)return;
- try{S.u=obMkU();let p=obUp(1);S.u=undefined;await p;if(OBK().e)throw 0;let c=await amRpc('bk_code',{});obSet({c:String(c)})}catch(e){S.u=undefined;AUV.ce=1}if(AUV.sh)render()}
+ try{S.u=obMkU();let p=obUp(2);/* 2 = profilo ancora provvisorio: salva quello di adesso anche se S.u viene tolto subito */S.u=undefined;await p;if(OBK().e)throw 0;let c=await amRpc('bk_code',{});obSet({c:String(c)})}catch(e){S.u=undefined;AUV.ce=1}if(AUV.sh)render()}
 /* Google: pagina di accesso nel browser, poi ritorno in app */
 function auGoogle(){if(!(IS_APP&&IRN.openAuth))return toast('Disponibile nell\'app sul telefono');AUPs(Object.assign(AUP(),{m:S.u?'set':'ob'}));
  if(!IRN.openAuth(AMSB.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(AURD)))toast('Non riesco ad aprire Google')}
