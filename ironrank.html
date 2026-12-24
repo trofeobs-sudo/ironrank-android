@@ -6450,7 +6450,7 @@ async function auNak(){AUV.sh='nak';AUV.ce=0;render();if(OBK().c)return;
 function auGoogle(){if(!(IS_APP&&IRN.openAuth))return toast('Disponibile nell\'app sul telefono');AUPs(Object.assign(AUP(),{m:S.u?'set':'ob'}));
  if(!IRN.openAuth(AMSB.url+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(AURD)))toast('Non riesco ad aprire Google')}
 async function auSignup(){let st=auState();if(!st.ok||AUV.busy)return;let em=String(AUV.em).trim().toLowerCase();AUV.busy=1;render();
- try{let j=await auF('POST','/auth/v1/signup?redirect_to='+encodeURIComponent(AURD),{email:em,password:AUV.pw,data:{name:(S.u&&S.u.n)||OB.n||''}});AUV.busy=0;
+ try{let j=await auF('POST','/auth/v1/signup?redirect_to='+encodeURIComponent(AURD),{email:em,password:AUV.pw,data:{name:(S.u&&S.u.n)||OB.n||'',lang:lgRes()}});AUV.busy=0;
   if(j&&j.access_token)return auDone(j,'signup');
   let u=j&&(j.user||j);if(u&&Array.isArray(u.identities)&&!u.identities.length){AUV.v='in';toast('Questa email ha già un account: accedi');return render()}
   AUPs({m:S.u?'set':'ob',em});AUV.pw='';AUV.v='chk';AUV.rs=Date.now();render()}
@@ -6471,6 +6471,8 @@ async function auDone(j,type){let n={tok:j.access_token,ref:j.refresh_token,exp:
  try{if(!u)u=await auF('GET','/auth/v1/user',null,n.tok)}catch(e){return toast('Accesso non riuscito: riprova')}
  n.id=u.id;n.em=u.email||'';n.pv=(u.app_metadata&&u.app_metadata.provider)=='google'?'google':'email';
  if(type=='recovery'){AUV={v:'np',rec:n};if(S.u){if(topL()!='acc'){anim=0;openL('acc')}else render()}else{OB.s=11;render()}return}
+ /* lingua dell'account: la usano le email (conferma, password) */
+ auF('PUT','/auth/v1/user',{data:{lang:lgRes()}},n.tok).catch(()=>{});
  return auLink(n)}
 async function auLink(n){let prev=AM.acc,code=OBK().c;
  if(prev&&prev.id==n.id){AM.acc=n;amSave();AUPs({});AUV={};if(topL()=='acc')closeL();else render();return toast('Email confermata ✓')}
