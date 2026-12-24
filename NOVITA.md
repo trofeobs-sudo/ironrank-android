@@ -4,12 +4,15 @@ Rankora 2.0.5
 - Allenamento: ogni serie riparte da quanto hai fatto l'ultima volta, e con Usa prendi il peso suggerito.
 - Recupero: il timer è più comodo e, mentre scrivi, resta in alto senza coprire le serie.
 - Fine allenamento: dopo l'ultima serie scegli se terminare o aggiungere un esercizio.
+- Samsung Health: passi del giorno interi e aggiornati da soli mentre usi l'app.
 - App più fluida: le schermate non si ricaricano più quando apri, chiudi o cambi qualcosa.
 - Mappa muscolare: i muscoli di rank Ferro ora si distinguono da quelli non allenati.
 - Profilo: i pulsanti Impostazioni e Condividi rispondono su tutta la superficie.
 - Testi: più brevi e chiari in tutta l'app.
 
 Note tecniche 2.0.5
+- Samsung Health (24 dic 2026): Samsung scrive i passi del giorno in un record solo 00:00–23:59; la lettura "fino ad adesso" ne contava solo la quota di ore già passata. Ora passi, minuti e kcal attive si leggono fino a mezzanotte, e il record lungo (≥12 ore) si prende intero (`HealthDays.kt`, prove in `HealthDaysTest`). Totali e basali restano fino ad adesso, perché Health Connect riempie le ore vuote con le basali. Per i passi, se ci sono dati Samsung valgono solo quelli (Android conta anche i passi del telefono e le due fonti si potevano sommare).
+- Letture in parallelo, ognuna indipendente (`parziale` se una manca), limite di 10 s. Nel JS: `hcSync` legge solo oggi, i 7 giorni alla prima lettura, a giorno cambiato e ogni 30 minuti; parte subito all'apertura (prima dopo 1,5 s), ogni minuto con l'app aperta, e se fallisce riprova dopo 0,5, 2 e 5 s. "Collegato" resta in `ir_hc`. In Impostazioni "dati delle HH:MM" è l'ora in cui Samsung ha scritto gli ultimi passi (`fino`).
 - Esercizi e rank (23 dic 2026): ricontrollati tutti i 462. Riferimenti Strength Level aggiunti in `claude/test-rank/ref.js` (35 con carico, 28 a ripetizioni): fuori scala da 180 a 83 su 2.607 prove (quasi tutti novizi sui pesi leggeri, voluto). `EXF`: circa 140 fattori rifatti (addominali, corpo libero, isometrie, deltoidi posteriori, cavi). Affondi, step-up, split squat e squat bulgaro generici contano il peso del corpo (`b` 0,8), prima senza kg non davano rank. Le versioni con bilanciere o manubri restano a carico.
 - Muscoli: abductor machine, abduttori ai cavi e pull through → Glutei; sumo squat manubrio → Quadricipiti; stacco sumo manubrio → Lombari; rematori per deltoidi posteriori → Spalle; i 5 esercizi con curl → Bicipiti (è il curl che limita il carico). Le serie già salvate si spostano da sole all'apertura (`mig`), tranne dove il muscolo è scelto a mano. Nuove righe in `SEC`.
 - Spalle (24 dic 2026, richiesta di Trofeo): alzate laterali, frontali e posteriori un po' più severe del riferimento in basso e nel mezzo, uguali in alto (avanzato ed elite), allo stesso modo con manubri, cavi e macchina. Prima quelle ai cavi erano più facili del riferimento. Presse invariate.
