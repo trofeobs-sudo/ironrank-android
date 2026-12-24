@@ -31,7 +31,7 @@ import java.util.Locale;
  * Notifica fissa durante l'allenamento: esercizio, serie, peso × ripetizioni, recupero che scende da solo.
  * I tasti (al massimo 3) funzionano senza sbloccare: la notifica cambia subito qui, e le azioni
  * vanno in coda ("lsq"); la pagina le applica all'allenamento con IRNative.lsTake() (window.lsPull).
- * Stato "ls" (scritto dalla pagina con IRNative.lsShow): {day,t0,rest,re,u,f,ex:[{ei,n,kd,bw,s:[{k,r,ok,t}]}]}
+ * Stato "ls" (scritto dalla pagina con IRNative.lsShow): {day,t0,rest,re,rx,u,f,ex:[{ei,n,rs,kd,bw,s:[{k,r,ok,t}]}]}
  * Su Android 16 chiede la promozione a Live Update (Now Bar / chip in alto) con il modello di sistema.
  */
 public class SerieLive extends BroadcastReceiver {
@@ -565,6 +565,12 @@ public class SerieLive extends BroadcastReceiver {
             if (A_P15.equals(a)) {
                 long re = Math.max(o.optLong("re", 0), now) + 15000;
                 o.put("re", re);
+                // la pagina ricorda il recupero dell'esercizio: qui vale subito anche per la serie dopo
+                int rx = o.optInt("rx", -1);
+                if (rx >= 0 && rx < ex.length()) {
+                    JSONObject q = ex.getJSONObject(rx);
+                    q.put("rs", Math.min(600, q.optInt("rs", o.optInt("rest", 90)) + 15));
+                }
                 queue(c, new JSONObject().put("a", "rest").put("end", re).put("add", 1));
             } else if (A_SR.equals(a)) {
                 o.put("re", 0);
@@ -600,11 +606,11 @@ public class SerieLive extends BroadcastReceiver {
                     if (nx != null) o.put("ce", nx[0]);
                     long re = 0;
                     if (nx != null && !(toPt && pt > p[0])) {
-                        int rest = o.optInt("rest", 90);
+                        int rest = x.optInt("rs", o.optInt("rest", 90));
                         if ("r".equals(s.optString("t"))) rest = Math.min(rest, 60);
                         re = now + rest * 1000L;
                     }
-                    o.put("re", re);
+                    o.put("re", re).put("rx", warm ? -1 : p[0]);
                     // effetti: numero della serie, record (peso più alto di sempre), ultima serie dell'esercizio
                     int n = 0;
                     for (int j = 0; j <= p[1]; j++) if (!"r".equals(ss.getJSONObject(j).optString("t"))) n++;

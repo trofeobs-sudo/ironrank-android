@@ -1656,7 +1656,7 @@ textarea.mono.txa{height:calc(100dvh - 210px);min-height:240px;border-radius:22p
 </style></head><body>
 <div id="sp"></div>
 <div id="app"></div>
-<div id="wamb" aria-hidden="true"><i></i><i></i><i></i></div><div id="tm" role="timer" aria-live="off"><svg viewBox="0 0 240 240" width="44" height="44" aria-hidden="true"><circle cx="120" cy="120" r="96" fill="none" stroke="#050608" stroke-opacity="0.12" stroke-width="28"/><circle id="trg" cx="120" cy="120" r="96" fill="none" stroke="#050608" stroke-width="28" stroke-linecap="round" stroke-dasharray="603 603" transform="rotate(-90 120 120)"/></svg><div class="tmt"><small id="tml">Recupero</small><b id="tt">0:00</b></div><button class="tmb" onclick="rest(Math.max(15,T.t-15),0)">−15</button><button class="tmb" onclick="rest(T.t+15,0,1)">+15</button><button class="tmb" onclick="stopT()">Salta</button></div>
+<div id="wamb" aria-hidden="true"><i></i><i></i><i></i></div><div id="tm" role="timer" aria-live="off"><svg viewBox="0 0 240 240" width="44" height="44" aria-hidden="true"><circle cx="120" cy="120" r="96" fill="none" stroke="#050608" stroke-opacity="0.12" stroke-width="28"/><circle id="trg" cx="120" cy="120" r="96" fill="none" stroke="#050608" stroke-width="28" stroke-linecap="round" stroke-dasharray="603 603" transform="rotate(-90 120 120)"/></svg><div class="tmt"><small id="tml">Recupero</small><b id="tt">0:00</b></div><button class="tmb" onclick="tmAdj(-15)">−15</button><button class="tmb" onclick="tmAdj(15)">+15</button><button class="tmb" onclick="stopT()">Salta</button></div>
 <div id="toast"></div>
 <div id="rv" role="dialog" aria-modal="true" aria-label="Rank up"></div>
 <nav class="tabbar" id="nav" aria-label="Schede"></nav>
@@ -1696,7 +1696,7 @@ let S,SBAD=0;{let raw=Store.get('ir');try{S=JSON.parse(raw)}catch(e){S=null}
  fix('plan',ob,()=>({}));fix('log',Array.isArray,()=>[]);
  if(S.u&&(!ob(S.u)||S.u.n==null)){if(ob(S.u))S.u.n='';else{S.u=null;SBAD=2}SBAD=SBAD||1}if(!S.u)S.u=null;
  if(S.u&&!(+S.u.w>0)){S.u.w=75;SBAD=SBAD||1}if(S.u&&S.u.wh!==undefined&&!Array.isArray(S.u.wh)){delete S.u.wh;SBAD=SBAD||1}
- ['ses','inj'].forEach(k=>fix(k,Array.isArray,()=>[]));['chk','steps','amin','kcal','nts','cxa'].forEach(k=>fix(k,ob,()=>({})));
+ ['ses','inj'].forEach(k=>fix(k,Array.isArray,()=>[]));['chk','steps','amin','kcal','nts','cxa','rst'].forEach(k=>fix(k,ob,()=>({})));
  const cut=(a,f)=>{let r=a.filter(f);if(r.length!=a.length)SBAD=SBAD||1;return r};
  Object.keys(S.plan).forEach(d=>{if(!Array.isArray(S.plan[d])){delete S.plan[d];SBAD=SBAD||1}else S.plan[d]=cut(S.plan[d],x=>ob(x)&&x.e)});
  S.log=cut(S.log,l=>ob(l)&&l.e&&Array.isArray(l.s)&&+l.d>0);S.log.forEach(l=>{if(l.s.some(x=>!ob(x)))l.s=cut(l.s,ob);if(l.w!==undefined&&!Array.isArray(l.w))delete l.w});S.log=cut(S.log,l=>l.s.length);
@@ -2547,7 +2547,7 @@ Attenzione: {x} ha lavorato da poco. Se senti ancora i muscoli, vai un po' più 
 Attenzione: {x} hanno lavorato da poco. Se senti ancora i muscoli, vai un po' più leggero.|Atención: {x} han trabajado hace poco. Si aún notas los músculos, ve un poco más suave.|Attention : {x} ont travaillé récemment. Si tu sens encore tes muscles, vas-y un peu plus léger.|Achtung: {x} waren erst vor Kurzem dran. Wenn du die Muskeln noch spürst, mach etwas leichter.|Atenção: {x} trabalharam há pouco. Se ainda sentir os músculos, vá um pouco mais leve.
 Se salti oggi la streak di **{n}** è a rischio.|Si saltas hoy, la racha de **{n}** está en peligro.|Si tu sautes aujourd'hui, ton streak de **{n}** est en danger.|Wenn du heute aussetzt, ist dein Streak von **{n}** in Gefahr.|Se pular hoje, a sequência de **{n}** está em risco.
 Senza scheda non so cosa ti tocca. Creala e poi ne parliamo.|Sin rutina no sé qué te toca. Créala y luego hablamos.|Sans programme, je ne sais pas ce qui t'attend. Crée-le et on en reparle.|Ohne Plan weiß ich nicht, was dran ist. Erstelle ihn, dann reden wir.|Sem ficha não sei o que vem. Crie e depois conversamos.
-- **{x}**: {r}, sotto il minimo → scendi a **{r2}**|- **{x}**: {r}, por debajo del mínimo → baja a **{r2}**|- **{x}** : {r}, sous le minimum → descends à **{r2}**|- **{x}**: {r}, unter dem Minimum → geh runter auf **{r2}**|- **{x}**: {r}, abaixo do mínimo → desça para **{r2}**
+- **{x}**: {r}, lunga pausa → scendi a **{r2}**|- **{x}**: {r}, pausa larga → baja a **{r2}**|- **{x}** : {r}, longue pause → descends à **{r2}**|- **{x}**: {r}, lange Pause → geh runter auf **{r2}**|- **{x}**: {r}, pausa longa → desça para **{r2}**
 **Pronti per salire:**|**Listos para subir:**|**Prêts à monter :**|**Bereit für mehr:**|**Prontos para subir:**
 **Meglio scendere un po':**|**Mejor bajar un poco:**|**Mieux vaut descendre un peu :**|**Lieber etwas weniger:**|**Melhor baixar um pouco:**
 Resta col peso di ora e aggiungi una ripetizione finché non chiudi tutte le serie al massimo della scheda: {x}.|Sigue con el peso actual y añade una repetición hasta completar todas las series al máximo de la rutina: {x}.|Garde le poids actuel et ajoute une répétition jusqu'à réussir toutes les séries au maximum du programme : {x}.|Bleib beim jetzigen Gewicht und mach je eine Wiederholung mehr, bis du alle Sätze am Maximum des Plans schaffst: {x}.|Fique com o peso atual e adicione uma repetição até fechar todas as séries no máximo da ficha: {x}.
@@ -2864,6 +2864,10 @@ Problema alla caviglia: resta a {k}.|Problema en el tobillo: quédate en {k}.|Pr
 {r} con {k} di aiuto fatto: oggi {n}.|{r} con {k} de ayuda hecho: hoy {n}.|{r} avec {k} d'aide réussi : aujourd'hui {n}.|{r} mit {k} Hilfe geschafft: heute {n}.|{r} com {k} de ajuda feito: hoje {n}.
 Resta a {k}: chiudi {r}, poi saliamo.|Quédate en {k}: completa {r} y luego subimos.|Reste à {k} : fais {r}, puis on monte.|Bleib bei {k}: Schaff {r}, dann erhöhen wir.|Fique em {k}: feche {r} e depois subimos.
 Stesso peso: prova {r}.|Mismo peso: prueba {r}.|Même poids : essaie {r}.|Gleiches Gewicht: Probier {r}.|Mesmo peso: tente {r}.
+Lunga pausa: oggi {k} invece di {n}.|Pausa larga: hoy {k} en lugar de {n}.|Longue pause : aujourd'hui {k} au lieu de {n}.|Lange Pause: heute {k} statt {n}.|Pausa longa: hoje {k} em vez de {n}.
+Lunga pausa: oggi {k} di aiuto invece di {n}.|Pausa larga: hoy {k} de ayuda en lugar de {n}.|Longue pause : aujourd'hui {k} d'aide au lieu de {n}.|Lange Pause: heute {k} Hilfe statt {n}.|Pausa longa: hoje {k} de ajuda em vez de {n}.
+Lunga pausa: resta a {k}.|Pausa larga: quédate en {k}.|Longue pause : reste à {k}.|Lange Pause: Bleib bei {k}.|Pausa longa: fique em {k}.
+Lunga pausa: resta a {k} di aiuto.|Pausa larga: quédate en {k} de ayuda.|Longue pause : reste à {k} d'aide.|Lange Pause: Bleib bei {k} Hilfe.|Pausa longa: fique em {k} de ajuda.
 Oggi {k} invece di {n}. Se fa male, fermati.|Hoy {k} en lugar de {n}. Si duele, para.|Aujourd'hui {k} au lieu de {n}. Si ça fait mal, arrête.|Heute {k} statt {n}. Wenn es weh tut, hör auf.|Hoje {k} em vez de {n}. Se doer, pare.
 Oggi {k} di aiuto invece di {n}. Se fa male, fermati.|Hoy {k} de ayuda en lugar de {n}. Si duele, para.|Aujourd'hui {k} d'aide au lieu de {n}. Si ça fait mal, arrête.|Heute {k} Hilfe statt {n}. Wenn es weh tut, hör auf.|Hoje {k} de ajuda em vez de {n}. Se doer, pare.
 {k}? Il tuo massimo è {n}. Se è giusto, tocca ancora ✓|¿{k}? Tu máximo es {n}. Si es correcto, toca ✓ otra vez|{k} ? Ton maximum est {n}. Si c'est juste, touche encore ✓|{k}? Dein Maximum ist {n}. Wenn es stimmt, tippe noch mal auf ✓|{k}? Seu máximo é {n}. Se estiver certo, toque em ✓ de novo
@@ -3813,6 +3817,12 @@ const isoF=e=>{let f=exfOf(e);if(f&&f.i!==undefined)return f.i;let q=norm(e);ret
 const sxx=(e,g)=>{if(S.u.sx!='f')return 1;let f=exfOf(e);return f&&f.x?sxf(g)/f.x:1};
 const gf=r=>{let g=S.u.g;return g=='Forza'?(r<=6?1.05:r>12?.95:1):g=='Ipertrofia'?(r>=6&&r<=15?1.04:r<=3?.97:1):g=='Tonificazione'?(r>=10&&r<=20?1.05:r<=5?.97:1):g=='Dimagrimento'||g=='Resistenza'?(r>=12?1.05:r<=5?.97:1):1};
 const gRest=()=>T.d||({Forza:120,Ipertrofia:90,Tonificazione:60,Dimagrimento:60,Resistenza:45}[S.u.g]||90);
+/* recupero scelto con −15/+15, per esercizio: S.rst = {nome normalizzato: secondi}. Senza scelta vale quello dell'obiettivo.
+   W.rt = {e,s}: esercizio e durata intera del recupero in corso (null dopo il riscaldamento, che non insegna niente) */
+const restE=x=>{let v=x&&S.rst?+S.rst[norm(x.e)]:0;return v>=15&&v<=600?v:gRest()};
+function rtSet(ei,warm){let x=W.pl[ei];W.rt=x&&!warm?{e:norm(x.e),s:restE(x)}:null}
+function rtAdd(d){let q=W.rt;if(!q)return;q.s=Math.min(600,Math.max(15,q.s+d));S.rst=S.rst||{};if(q.s==gRest())delete S.rst[q.e];else S.rst[q.e]=q.s;sw();save()}
+function tmAdj(d){if(d>0||T.t>=30)rtAdd(d);if(d>0)rest(T.t+15,0,1);else rest(Math.max(15,T.t-15),0)}
 const ef=at=>{let t=+S.u.ts;if(!t||!isFinite(t))return 1;let m=((at||Date.now())-t)/2.63e9;return .8+.2*Math.min(Math.max(m,0),24)/24};
 const expM=()=>S.u.ts?Math.max(0,(Date.now()-S.u.ts)/2.63e9):null;
 const expTxt=()=>{let m=expM();if(m===null)return I('non indicata','not set');m=Math.floor(m);if(m<1)return I('meno di 1 mese','less than 1 month');if(m<24)return m==1?I('1 mese','1 month'):I(m+' mesi',m+' months');let y=(m/12).toFixed(1).replace('.0','').replace('.',DEC());return I(y+' anni',y+' years')};
@@ -4117,16 +4127,22 @@ const ssUp=k=>!!(W.ss&&W.ss[k]&&W.pl[k+1]&&!xSk(k)&&!xSk(k+1)&&kind(W.pl[k])!='m
 const ssFirst=ei=>ssUp(ei)?ei:ei>0&&ssUp(ei-1)?ei-1:null;
 const ssPart=ei=>{let f=ssFirst(ei);return f==null?null:{o:f==ei?ei+1:ei-1,first:f==ei}};
 /* dopo una ✓: riscaldamento = recupero breve; superserie = dal primo si passa al secondo senza recupero, dopo il secondo recupero e si torna al primo */
-function afterTick(ei,j){let s=W.d[ei][j];if(s.t=='r')return rest(Math.min(gRest(),60));
+function afterTick(ei,j){let s=W.d[ei][j];if(s.t=='r'){rtSet(ei,1);return rest(Math.min(restE(W.pl[ei]),60))}
  let p=ssPart(ei),left=k=>!W.f[k]&&(W.d[k]||[]).some(t=>!t.ok&&t.t!='r');
  if(p&&p.first&&left(p.o)){W.ci=p.o;W.tm=null;W.sx=null;return}
- rest();if(p&&!p.first&&left(p.o)){W.ci=p.o;W.tm=null;W.sx=null}}
+ rtSet(ei);rest(W.rt.s);if(p&&!p.first&&left(p.o)){W.ci=p.o;W.tm=null;W.sx=null}}
 /* ---- peso consigliato: doppia progressione (design PesoConsigliato) ---- */
 const repRng=x=>{let m=String(x.nt||'').match(/(\d+)\s*[–-]\s*(\d+)/),r=Math.round(+x.r)||0;if(m){let a=+m[1],b=+m[2];if(a>0&&b>a&&b<=60)return{lo:a,hi:b,rg:1}}return{lo:r,hi:r,rg:0}};
 const incOf=e=>/manubri|manubrio|dumbbell|kettlebell|alzate|croci|curl|laterali|lateral|kickback|cavo|cavi|pulley|push ?down|face pull|fly\b|pec deck|aperture|leg extension|leg curl|calf|polpacci/.test(norm(e))?1:2.5;
 /* sedute di un esercizio (stesso nome), dalla più vecchia: solo serie normali e cedimento (niente drop, il riscaldamento è già fuori) */
 function exSes(e,skip){let k=norm(e),by={};S.log.forEach(l=>{if(norm(l.e)!=k||(skip&&l.t0==skip))return;let id=l.t0||'d'+ldn(l),o=by[id]=by[id]||{d:0,s:[]};o.d=Math.max(o.d,l.d);o.s.push(...l.s.filter(s=>s.t!='d'))});return Object.values(by).filter(o=>o.s.length).sort((a,b)=>a.d-b.d)}
-/* a: up ↑ | eq = | down ↓ (solo su richiesta: "Ho un fastidio"). plus = obiettivo +1 ripetizione, two = 2 sedute di fila non riuscite */
+/* pausa lunga: giorni più lunghi di fila senza allenare il muscolo, dall'ultima volta di questo esercizio a oggi (skip = allenamento in corso).
+   Da 3 settimane −5%, da 4 in su −10%, arrotondato a un peso caricabile: sui pesi piccoli può restare uguale. Rank e record non c'entrano.
+   In sugW: pau = .05 o .1 quando il consiglio viene dalla pausa */
+const PAU=[[28,.1],[21,.05]];
+function pauOf(x,d0,skip){let k=norm(x.e),a=dn(d0),mx=0,ds=[];S.log.forEach(l=>{if((l.g==x.g||norm(l.e)==k)&&l.d>d0&&!(skip&&l.t0==skip))ds.push(ldn(l))});
+ ds.sort((p,q)=>p-q).concat(dn(Date.now())).forEach(d=>{mx=Math.max(mx,d-a);a=d});let p=PAU.find(q=>mx>=q[0]);return p?p[1]:0}
+/* a: up ↑ | eq = | down ↓ (dopo una pausa lunga o su richiesta: "Ho un fastidio"). plus = obiettivo +1 ripetizione, two = 2 sedute di fila non riuscite */
 /* "Problema alla spalla: resta a 80 kg." */
 const PRBZ={spalla:['alla spalla','Shoulder'],gomito:['al gomito','Elbow'],polso:['al polso','Wrist'],collo:['al collo','Neck'],schiena:['alla schiena','Back'],anca:['all\'anca','Hip'],ginocchio:['al ginocchio','Knee'],caviglia:['alla caviglia','Ankle']};
 const PRB=(z,k)=>I(`Problema ${PRBZ[z][0]}: resta a ${k}.`,`${PRBZ[z][1]} issue: stay at ${k}.`);
@@ -4135,6 +4151,10 @@ function sugW(x,skip){if(!x||kind(x))return null;let R=repRng(x);if(!(R.hi>0))re
  let n=Math.max(1,+x.s||1),ok=o=>o.s.length>=n&&o.s.every(s=>s.r>=R.hi),inc=incOf(x.e),ij=injOf(x.g),lbm=isLb(),
   top=L.s.filter(s=>as?(s.k||0)<=w:(s.k||0)>=w),mn=Math.min(...top.map(s=>s.r)),zn=ij?INJZ[ij.z][0].toLowerCase():'',last=L.s.map(s=>fw(s.k)+'×'+s.r).join(', '),dw=lbm?(inc==1?5:10)*LB:inc==1?2:5;if(lbm){let st=inc==1?2.5:5;inc=(Math.round(w/LB/st)*st+st)*LB-w}else if(Math.abs(w*4-Math.round(w*4))>1e-6)inc=(Math.floor(w/inc)+1)*inc-w;/* peso scritto in lb: si riparte da un peso caricabile in kg */
  const pb=ij&&PRB(ij.z,KG(w)),o=(k,r,a,lab,msg,mo,ex)=>Object.assign({k,r,a,w,as,lab,msg,mo,inj:!!ij,last,dw,plus:0,two:0},ex||{});
+ let pz=pauOf(x,L.d,skip);
+ if(pz){let st=(incOf(x.e)==1?(lbm?2.5:1):lbm?5:2.5)*(lbm?LB:1),k=Math.max(0,Math.round((as?w+pz*assL(x.e,w):w*(1-pz))/st)*st);
+  if(as?k>w+1e-6:k>0&&k<w-1e-6)return o(k,R.lo,'down',as?'Più aiuto':'Il peso scende',as?I(`Lunga pausa: oggi ${KG(k)} di aiuto invece di ${fw(w)}.`,`Long break: today ${KG(k)} of help instead of ${fw(w)}.`):I(`Lunga pausa: oggi ${KG(k)} invece di ${fw(w)}.`,`Long break: today ${KG(k)} instead of ${fw(w)}.`),'occhiolino',{pau:pz});
+  return o(w,R.lo,'eq','Il peso resta',as?I(`Lunga pausa: resta a ${KG(w)} di aiuto.`,`Long break: stay at ${KG(w)} of help.`):I(`Lunga pausa: resta a ${KG(w)}.`,`Long break: stay at ${KG(w)}.`),'occhiolino',{pau:pz})}
  if(ok(L)){if(ij)return o(w,R.hi,'eq','Il peso resta',pb,'serio',{two:1});
   if(as){/* assistiti: si migliora togliendo aiuto */let i0=incOf(x.e)==1,st=lbm?(i0?2.5:5):i0?1:2.5,k=Math.max(0,lbm?(Math.round(w/LB/st)*st-st)*LB:Math.abs(w*4-Math.round(w*4))>1e-6?Math.floor(w/st)*st:w-st);
     return o(k,R.lo,'up','Meno aiuto',I(`${L.s.length}×${R.hi} con ${KG(w)} di aiuto fatto: oggi ${fw(k)}.`,`${L.s.length}×${R.hi} with ${KG(w)} of help done: today ${fw(k)}.`),'fiero')}
@@ -4437,10 +4457,10 @@ function bkClean(o){
  let dm=(src,mx)=>{let r={};if(src&&typeof src=='object')Object.keys(src).slice(-1500).forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k)){let v=n(src[k]);if(v>=0&&v<=mx)r[k]=Math.round(v)}});return r},amin=dm(o.amin,1440),kcal=dm(o.kcal,10000);
  let ses=Array.isArray(o.ses)?o.ses.slice(-5000).map(x=>({t0:n(x&&x.t0),t1:n(x&&x.t1),day:st(x&&x.day,60),tot:n(x&&x.tot),done:n(x&&x.done),ok:!!(x&&x.ok),fb:['bene','discreto','male'].includes(x&&x.fb)?x.fb:undefined,fc:x&&Array.isArray(x.fc)&&x.fc.length?x.fc.slice(0,8).map(c=>st(c,30)):undefined})).filter(x=>x.t0>0):[];
  let inj=Array.isArray(o.inj)?o.inj.slice(-50).filter(i=>i&&INJZ[i.z]&&n(i.t0)>0).map(i=>({id:n(i.id)||n(i.t0),z:i.z,lv:i.lv==2?2:1,t0:n(i.t0),t1:n(i.t1)||undefined})):[];
- let mp=(src,ml)=>{let r={};if(src&&typeof src=='object'&&!Array.isArray(src))Object.keys(src).slice(0,1500).forEach(k=>{if(k&&!(k in {})&&typeof src[k]=='string'&&src[k].trim())r[st(k,80)]=src[k].slice(0,ml)});return r},nts=mp(o.nts,200),cxa=mp(o.cxa,30);
- return{u,plan,pn:st(o.pn,40),pd:t9(o.pd),pa:t9(o.pa),pc:t9(o.pc),old,nh,log,chk,ses,steps,amin,kcal,inj,nts,cxa,frzFrom:n(o.frzFrom)>0?n(o.frzFrom):undefined,sesFrom:n(o.sesFrom),bk:n(o.bk)}}
+ let mp=(src,ml)=>{let r={};if(src&&typeof src=='object'&&!Array.isArray(src))Object.keys(src).slice(0,1500).forEach(k=>{if(k&&!(k in {})&&typeof src[k]=='string'&&src[k].trim())r[st(k,80)]=src[k].slice(0,ml)});return r},nts=mp(o.nts,200),cxa=mp(o.cxa,30),rst={};if(o.rst&&typeof o.rst=='object'&&!Array.isArray(o.rst))Object.keys(o.rst).slice(0,1500).forEach(k=>{let v=Math.round(n(o.rst[k]));if(k&&!(k in {})&&v>=15&&v<=600)rst[st(k,80)]=v});
+ return{u,plan,pn:st(o.pn,40),pd:t9(o.pd),pa:t9(o.pa),pc:t9(o.pc),old,nh,log,chk,ses,steps,amin,kcal,inj,nts,cxa,rst,frzFrom:n(o.frzFrom)>0?n(o.frzFrom):undefined,sesFrom:n(o.sesFrom),bk:n(o.bk)}}
 /* dati di un backup → S (telefono nuovo, "Sostituisci", accesso con l'account) */
-const bkS=c=>({u:c.u,plan:c.plan,pn:c.pn,pd:c.pd,pa:c.pa,pc:c.pc,old:c.old,nh:c.nh,log:c.log,chk:c.chk,ses:c.ses,steps:c.steps,amin:c.amin,kcal:c.kcal,inj:c.inj,nts:c.nts,cxa:c.cxa,frzFrom:c.frzFrom,sesFrom:c.sesFrom,bk:c.bk});
+const bkS=c=>({u:c.u,plan:c.plan,pn:c.pn,pd:c.pd,pa:c.pa,pc:c.pc,old:c.old,nh:c.nh,log:c.log,chk:c.chk,ses:c.ses,steps:c.steps,amin:c.amin,kcal:c.kcal,inj:c.inj,nts:c.nts,cxa:c.cxa,rst:c.rst,frzFrom:c.frzFrom,sesFrom:c.sesFrom,bk:c.bk});
 /* unisce un backup ai dati di adesso: vincono quelli di adesso. ob = copia online scritta da un altro telefono (vedi obPull) */
 function mrg(b,ob){let hl=HE&&S.log[HE.i],key=l=>l.d+'|'+l.e,rm=new Set(ob?S.rm||[]:[]),lc=ob&&S.lc||0,ks=new Set(S.log.map(key));
  b.log.forEach(l=>{if(!ks.has(key(l))&&!rm.has(key(l))&&!(l.d<=lc))S.log.push(l)});S.log.sort((a,c)=>a.d-c.d);
@@ -4453,7 +4473,7 @@ function mrg(b,ob){let hl=HE&&S.log[HE.i],key=l=>l.d+'|'+l.e,rm=new Set(ob?S.rm|
  let st0=new Set((S.ses||[]).map(x=>x.t0)),lt=new Set(S.log.map(l=>l.t0));
  S.ses=(S.ses||[]).concat(b.ses.filter(x=>!st0.has(x.t0)&&!(x.t0<=lc)&&!(ob&&rm.size&&!lt.has(x.t0)))).sort((a,c)=>a.t0-c.t0);
  S.sesFrom=Math.max(S.sesFrom||0,b.sesFrom||0);let ff=[S.frzFrom,b.frzFrom].filter(x=>x>0);if(ff.length)S.frzFrom=Math.min(...ff);
- ['chk','steps','amin','kcal','nts','cxa'].forEach(k=>S[k]=Object.assign({},b[k],S[k]||{}));
+ ['chk','steps','amin','kcal','nts','cxa','rst'].forEach(k=>S[k]=Object.assign({},b[k],S[k]||{}));
  let ij=new Set((S.inj||[]).map(i=>i.id));S.inj=(S.inj||[]).concat(b.inj.filter(i=>!ij.has(i.id))).sort((a,c)=>a.t0-c.t0);
  if(S.u){let w0=S.u.wh||[],wd=new Set(w0.map(x=>x.d)),nw=(b.u.wh||[]).filter(x=>!wd.has(x.d)),l0=Math.max(0,...w0.map(x=>x.d));S.u.wh=w0.concat(nw).sort((a,c)=>a.d-c.d);let z=S.u.wh[S.u.wh.length-1];if(ob&&z&&z.d>l0)S.u.w=z.w}
  if(hl)HE.i=S.log.indexOf(hl)}
@@ -4797,7 +4817,7 @@ function vWork(){
  let p=ssPart(ci),skip=new Set([ci]);
  if(p){let A=p.first?ci:p.o,B=A+1;skip=new Set([A,B]);
   h+=`<div class="wss2"><i class="ssl" aria-hidden="true"></i><i class="ssd t" aria-hidden="true"></i><i class="ssd b" aria-hidden="true"></i><span class="ssp">SUPERSERIE</span>${wCard(A,{ss:'A',cur:ci==A})}${wCard(B,{ss:'B',cur:ci==B})}</div>`;
-  let n=nextWork(B);if(ci==B&&!W.f[B]&&n)h+=`<div class="rwt">${icon('recupero',28,'#8A9099')}<span><b>Recupero ${mmss(gRest())} in attesa</b><small>Parte quando spunti la serie ${n} di ${esc(pl[B].e)}</small></span></div>`;
+  let n=nextWork(B);if(ci==B&&!W.f[B]&&n)h+=`<div class="rwt">${icon('recupero',28,'#8A9099')}<span><b>Recupero ${mmss(restE(pl[B]))} in attesa</b><small>Parte quando spunti la serie ${n} di ${esc(pl[B].e)}</small></span></div>`;
   h+=W.sx===A||W.sx===B?sugBubble(W.sx):''}
  else h+=wCard(ci,{})+(W.sx===ci?sugBubble(ci):'');
  let nx=pl.findIndex((y,k)=>k>ci&&!W.f[k]&&!xSk(k)&&!skip.has(k));if(nx<0)nx=pl.findIndex((y,k)=>!skip.has(k)&&!W.f[k]&&!xSk(k));
@@ -5239,13 +5259,13 @@ const GA={
   let up=[],stay=[],down=[],frz=[],seen=new Set();
   ds.forEach(d=>S.plan[d].forEach(x=>{let k=norm(x.e);if(seen.has(k)||kind(x))return;seen.add(k);let g=sugW(x);if(!g)return;let t=`${KG(g.k)} × ${g.r}`,e=EXT_(x.e);
    if(g.a=='up')up.push(`- **${e}**: ${fw(g.w)} → **${t}**`);
-   else if(g.a=='down')down.push(I(`- **${x.e}**: ${g.last} ${UNL()}, sotto il minimo → scendi a **${t}**`,`- **${e}**: ${g.last} ${UNL()}, below the minimum → drop to **${t}**`));
+   else if(g.a=='down')down.push(I(`- **${x.e}**: ${g.last} ${UNL()}, lunga pausa → scendi a **${t}**`,`- **${e}**: ${g.last} ${UNL()}, long break → drop to **${t}**`));
    else if(g.inj)frz.push(`${e} (${t})`);else stay.push(`${e} (${t})`)}));
   let L=[];if(up.length)L.push(I('**Pronti per salire:**','**Ready to go up:**'),...up);if(down.length)L.push(I('**Meglio scendere un po\':**','**Better to drop a bit:**'),...down);
   if(stay.length)L.push(I(`Resta col peso di ora e aggiungi una ripetizione finché non chiudi tutte le serie al massimo della scheda: ${stay.slice(0,6).join(', ')}${stay.length>6?'…':''}.`,`Stay at your current weight and add a rep until you hit the top of the range on every set: ${stay.slice(0,6).join(', ')}${stay.length>6?'…':''}.`));
   if(frz.length)L.push(I(`Su ${frz.slice(0,5).join(', ')} il peso non sale: hai un problema segnato su quei muscoli.`,`On ${frz.slice(0,5).join(', ')} the weight stays put: you have an issue logged on those muscles.`));
   if(!L.length)L.push(I('Mi servono ancora dati: completa qualche allenamento della scheda con i carichi e ti dico dove salire.','I need more data: complete a few workouts from your plan with weights and I\'ll tell you where to go up.'));
-  else L.push(up.length?I('In allenamento tocca Usa per mettere il peso nuovo.','During the workout, tap Use to set the new weight.'):I('Chiudi tutte le serie, poi si sale.','Hit every set, then we go up.'));
+  else L.push(up.length||down.length?I('In allenamento tocca Usa per mettere il peso nuovo.','During the workout, tap Use to set the new weight.'):I('Chiudi tutte le serie, poi si sale.','Hit every set, then we go up.'));
   return{t:L.join('\n'),mo:up.length?'sollevamento':'serio'}},
  rec(){let a=injList();if(!a.length)return{t:I('Nessun problema segnato. Meglio così!','No issues logged. Good!'),mo:'felice'};let L=[];
   a.forEach(i=>{let Z=INJZ[i.z];L.push(`**${trS(Z[0])}** · ${I('dal','since')} ${new Date(i.t0).toLocaleDateString(LOC(),{day:'numeric',month:'short'})} · ${I('carichi','weights')} ×${fk(INJM[i.lv]||1.2)}`);
@@ -5720,7 +5740,7 @@ function musDet(g){let c=rk(g),d=dg(c),col=gC(c),h='';
  let seen=new Set(),top=sets.filter(x=>x.v>0).sort((a,b)=>b.v-a.v).filter(x=>{let k=norm(x.l.e);if(seen.has(k))return false;seen.add(k);return true}).slice(0,3);
  if(top.length)h+=secT('Migliori serie')+top.map(x=>`<div class="mbs"><span><b>${esc(x.l.e)}</b><small>${fdt(x.l.d)}</small></span><em>${setTxt(x.l,x.s)}</em></div>`).join('');
  let m0=mon0(),wk=Array(6).fill(0);S.log.forEach(l=>{if(l.g!=g)return;let k=Math.floor((m0+7-ldn(l)-1)/7);if(k>=0&&k<6)wk[5-k]+=l.s.reduce((a,s)=>a+(assOf(l.e)?assL(l.e,s.k):bwf(l.e)?bwf(l.e)*S.u.w+(s.k||0):s.k||0)*s.r,0)});
- if(wk.some(v=>v>0)){let mx=Math.max(...wk,1),pv=wk[4],ch=pv>0?Math.round((wk[5]-pv)/pv*100):null;
+ if(wk.some(v=>v>0)){let mx=Math.max(...wk,1),pv=wk[4],ch=pv>0&&wk[5]>0?Math.round((wk[5]-pv)/pv*100):null;/* settimana non ancora iniziata per questo muscolo: niente confronto */
   h+=secT('Volume, ultime 6 settimane',ch===null?'':`<span style="color:${ch>=0?'#3FCB6B':'#F0506A'}">${ch>=0?'+':''}${ch}%</span>`)
    +`<div class="mvb">${wk.map((v,i)=>{let dd=n2d(m0-(5-i)*7);return `<div><i style="height:${Math.max(4,Math.round(v/mx*78))}px;background:${i==5?'#F2C14E':'#2A2F36'}"></i><span>${dd.getDate()}/${dd.getMonth()+1}</span></div>`}).join('')}</div>`}
  let exs=[...new Set(S.log.filter(l=>l.g==g).map(l=>l.e).concat(Object.values(S.plan).flat().filter(x=>x.g==g).map(x=>x.e)))];
@@ -6550,11 +6570,12 @@ let LSPK={n:-1,m:{}};
 function lsPk(e){if(assOf(e))return 0;if(LSPK.n!=S.log.length){let m={};S.log.forEach(l=>{let k=norm(l.e);l.s.forEach(t=>{if(!t.t||t.t=='c')m[k]=Math.max(m[k]||0,t.k||0)})});LSPK={n:S.log.length,m}}return LSPK.m[norm(e)]||0}
 function lsState(){let ex=[],ce=0;
  W.pl.forEach((x,ei)=>{if(W.f[ei]||xSk(ei))return;let a=W.d[ei]||(W.d[ei]=initSets(x)),kd=kind(x);if(ei==W.ci)ce=ex.length;
-  let pk=lsPk(x.e);if(!assOf(x.e))a.forEach(t=>{if(t.ok&&t.t!='r'&&t.t!='d')pk=Math.max(pk,+t.k||0)});ex.push({ei,n:x.e,kd:kd=='s'||kd=='min'?kd:'',bw:kd=='nl'||bwf(x.e)?1:0,pk,s:a.map((t,j)=>({j,k:t.k===''||t.k==null||isNaN(+t.k)?null:+t.k,r:t.r===''||t.r==null?'':+t.r,ok:t.ok?1:0,t:t.t||''}))})});
+  let pk=lsPk(x.e);if(!assOf(x.e))a.forEach(t=>{if(t.ok&&t.t!='r'&&t.t!='d')pk=Math.max(pk,+t.k||0)});ex.push({ei,n:x.e,rs:restE(x),kd:kd=='s'||kd=='min'?kd:'',bw:kd=='nl'||bwf(x.e)?1:0,pk,s:a.map((t,j)=>({j,k:t.k===''||t.k==null||isNaN(+t.k)?null:+t.k,r:t.r===''||t.r==null?'':+t.r,ok:t.ok?1:0,t:t.t||''}))})});
  /* superserie: pt = posizione del compagno in ex (la schermata di blocco alterna come l'app) */
  ex.forEach(x=>{let q=ssPart(x.ei),k=q?ex.findIndex(y=>y.ei==q.o):-1;if(k>=0)x.pt=k});
- let tv=$('#tm')&&$('#tm').style.display=='flex';
- return{day:W.day,t0:W.t0,ce,ex,rest:gRest(),re:tv&&T.end>Date.now()?T.end:0,u:UNL(),f:isLb()?1/LB:1,st:isLb()?5*LB:2.5}}
+ /* rs = recupero dell'esercizio; rx = esercizio del recupero in corso (−1 dopo il riscaldamento): +15 dalla notifica vale per lui */
+ let tv=$('#tm')&&$('#tm').style.display=='flex',rx=W.rt?ex.findIndex(x=>norm(x.n)==W.rt.e):-1;
+ return{day:W.day,t0:W.t0,ce,ex,rx,rest:gRest(),re:tv&&T.end>Date.now()?T.end:0,u:UNL(),f:isLb()?1/LB:1,st:isLb()?5*LB:2.5}}
 function lsSync(force){if(!IRN||!IRN.lsShow)return;
  if(!lsOn()||!W.day||W.sum||!W.pl){if(LSJ!==''){IRN.lsHide();LSJ=''}return}
  lsPull(1);let j=JSON.stringify(lsState());if(!force&&j==LSJ)return;
@@ -6564,10 +6585,10 @@ function lsPull(noSync){if(!IRN||!IRN.lsTake)return;let q;try{q=JSON.parse(IRN.l
  q.forEach(a=>{let s=a.ei!=null&&W.d[a.ei]?W.d[a.ei][a.j]:null;
   if(a.a=='ok'&&s&&!s.ok){if(a.k!=null)s.k=a.k;if(a.r!=null&&a.r!=='')s.r=a.r;s.ok=1;lt=s.t=='r'?-1:a.ei;W.la=Date.now();W.jt=a.ei+'-'+a.j;
    let n=W.d[a.ei].find((t,k)=>k>a.j&&!t.ok&&(t.t=='r')==(s.t=='r'));if(n){if(n.k===''||n.k==null)n.k=s.k;if(n.r==='')n.r=s.r}
-   if(a.nx>=0)W.ci=a.nx;if(a.end>Date.now())rest(0,a.end);else stopT()}
+   if(a.nx>=0)W.ci=a.nx;rtSet(a.ei,s.t=='r');if(a.end>Date.now())rest(0,a.end);else stopT()}
   else if(a.a=='k'&&s&&!s.ok)s.k=a.k;
   else if(a.a=='cur'&&a.nx>=0)W.ci=a.nx;
-  else if(a.a=='rest'){if(a.end>Date.now())rest(0,a.end,a.add);else stopT()}
+  else if(a.a=='rest'){if(a.add)rtAdd(15);if(a.end>Date.now())rest(0,a.end,a.add);else stopT()}
   else if(a.a=='fin')fine=1});
  sw();if(fine)setTimeout(()=>{if(W.day&&!W.sum){if(topL()!='wk')openL('wk');endW()}},60);else if(lt>=0&&wLast(lt))wEnd(lt);else render();if(!noSync)lsSync(1)}
 function tgLs(){let on=Store.get('ir_ls')!=='0';Store.set('ir_ls',on?'0':'1');if(!on&&IRN.notifState&&IRN.notifState()!='ok')IRN.askNotif();lsSync(1)}
