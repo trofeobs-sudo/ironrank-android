@@ -12,6 +12,7 @@ Rankora 2.0.5
 - Testi: più brevi e chiari in tutta l'app.
 
 Note tecniche 2.0.5
+- Note legali (24 dic 2026): Privacy allineata al sito nelle 6 lingue (account con Google, email e password o senza account; backup e Amici su Supabase in Irlanda; diritti). Contatto: rankora.supportteam@gmail.com. Se cambia un testo qui, cambiarlo anche nel sito.
 - Scheda (24 dic 2026): una sola scheda in uso, con nome `S.pn` e inizio `S.pd` (`S.pa`/`S.pc` = primo inizio e allenamenti di prima, se ripresa). Quelle passate stanno in `S.old` [{n,a,b,c,p:[[giorno,esercizi]]}], in un elenco perché il server riordina le chiavi. `plNew` archivia quella in uso e mette la nuova; storico, record e rank non cambiano. `nextDay` guarda solo gli allenamenti da `S.pd`. `S.nh` ricorda quanti giorni aveva ogni scheda: `streaks` conta le pause e le settimane di prima con la scheda di allora.
 - Creazione: bozza `PB` (`ir_pb`, resta se si esce) nella schermata `pbd`, da testo (`pbNext`) o a mano (`pbHand`). I comandi della Scheda lavorano su `PL()`: la bozza se è aperta, altrimenti `S.plan`; salvano con `plSv`. Righe non capite in `PB.bad`, foglio Completa `pfx` (`FX`), esercizio scelto con `AG.one`. `skDone` chiude insieme tutte le schermate aperte.
 - `parsePlan`: una riga senza numeri che è un esercizio non diventa più un giorno e non sparisce; primo titolo = nome della scheda; muscoli come titoletti dentro Push/Pull/Giorno 1; nome e serie su due righe. Importare non aggiunge più giorni a quelli già presenti.
