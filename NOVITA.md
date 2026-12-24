@@ -5,6 +5,9 @@ Rankora 2.0.5
 - Samsung Health: passi del giorno completi e aggiornati più spesso.
 - Correzioni: backup online senza account, mappa muscolare, pulsanti del profilo e schermate più fluide.
 
+Note tecniche, prossima versione (dopo la 2.0.5)
+- Animazioni della Scheda (24 dic 2026): `paint()` chiama `skPre` prima del ridisegno (posizioni di giorni ed esercizi, chiave `data-sk`) e `skPost` dopo: ogni elemento va dalla posizione di prima alla nuova, chi arriva compare, chi va via resta un attimo come copia `.skg` e sfuma. I comandi della Scheda chiamano solo `render()`. Vale per la Scheda, Controlla/Crea a mano e Schede passate. Con `data-sk` `moKids` sposta l'elemento invece di riscriverlo. `skNew` accende gli esercizi appena aggiunti; `skFw` fa entrare di lato la schermata successiva. Niente animazioni se `LM()` è falso.
+
 Note tecniche 2.0.5
 - Note legali (24 dic 2026): Privacy allineata al sito nelle 6 lingue (account con Google, email e password o senza account; backup e Amici su Supabase in Irlanda; diritti). Contatto: rankora.supportteam@gmail.com. Se cambia un testo qui, cambiarlo anche nel sito.
 - Scheda (24 dic 2026): una sola scheda in uso, con nome `S.pn` e inizio `S.pd` (`S.pa`/`S.pc` = primo inizio e allenamenti di prima, se ripresa). Quelle passate stanno in `S.old` [{n,a,b,c,p:[[giorno,esercizi]]}], in un elenco perché il server riordina le chiavi. `plNew` archivia quella in uso e mette la nuova; storico, record e rank non cambiano. `nextDay` guarda solo gli allenamenti da `S.pd`. `S.nh` ricorda quanti giorni aveva ogni scheda: `streaks` conta le pause e le settimane di prima con la scheda di allora.
