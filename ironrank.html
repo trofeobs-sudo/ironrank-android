@@ -2478,6 +2478,8 @@ corpo|cuerpo|corps|Körper|corpo
 {n} settimane fa|hace {n} semanas|il y a {n} semaines|vor {n} Wochen|há {n} semanas
 1 mesi fa|hace 1 mes|il y a 1 mois|vor 1 Monat|há 1 mês
 {n} mesi fa|hace {n} meses|il y a {n} mois|vor {n} Monaten|há {n} meses
+Forse cercavi|Quizá buscabas|Tu cherchais peut-être|Meintest du|Talvez você quisesse
+Fuori dai filtri scelti|Fuera de los filtros elegidos|Hors des filtres choisis|Außerhalb der gewählten Filter|Fora dos filtros escolhidos
 Simili|Parecidos|Similaires|Ähnliche|Parecidos
 Usa “{r}”|Usar «{r}»|Utiliser « {r} »|„{r}“ verwenden|Usar “{r}”
 Che muscolo allena?|¿Qué músculo trabaja?|Quel muscle travaille-t-il ?|Welchen Muskel trainiert sie?|Que músculo ele treina?
@@ -3832,6 +3834,315 @@ function exM1(q,tol){if(!q)return null;let I=exIdx(),c=q.replace(/ /g,''),R=(o,h
  if(tol){let qt=q.split(' ');if(qt.length>=2){let pr=I.filter(o=>{let j=0;for(const w of qt){while(j<o.t.length&&!o.t[j].startsWith(w))j++;if(j>=o.t.length)return false;j++}return true}).sort((a,b)=>a.k.length-b.k.length);if(pr.length)return R(pr[0],'abbreviato')}
   if(c.length>=5){let mx=c.length<=8?1:2,best=null;I.forEach(o=>{if(/declin/.test(c)!=/declin/.test(o.c))return;let d=exDist(c,o.c,mx);if(d<=mx&&(!best||d<best.d))best={o,d}});if(best)return R(best.o,'corretto')}}
  return tm||null}
+/* ---- RICERCA INTELLIGENTE (dic 2026) ---- usata da Aggiungi esercizio, Cambia esercizio e Incolla il testo. Non cambia exMatch, da cui dipendono i rank.
+   Ogni nome (6 lingue, inglese e alias) diventa un elenco di radici comuni: "dumbbell", "mancuernas", "Kurzhantel" e "manubrio" sono la stessa parola.
+   XPH = espressioni di più parole, XSY = sinonimi (radice: varianti), XGR = parole che dicono il muscolo, XAL = nomi usati in palestra. */
+const XPH=[[/\bt[ -]?bar\b/g,'tbar'],[/\b(smith machine|multi power|multipresse|bilanciere guidato|barra guiada|barre guidee|smith)\b/g,'multipower'],
+ [/\b(swiss ball|stability ball|gym ball|exercise ball|palla (svizzera|fitness|medica)|gymnastikball|bola suica|pallone)\b/g,'fitball'],
+ [/\b(schragbank|schragbankdrucken|panchetta inclinata)\b/g,'panca inclinata'],[/\b(negativbank|negativbankdrucken)\b/g,'panca declinata'],[/\bflachbank(drucken)?\b/g,'panca piana'],
+ [/\b(bench press|press (de )?banca?|bankdrucken|supino)\b/g,'panca'],[/\bdeveloppe couche\b/g,'panca piana'],[/\bpanca( a)? (15|20|25|30|35|40|45|60)( gradi)?\b/g,'panca inclinata'],[/\bpanca inclinata( a)? \d\d( gradi)?\b/g,'panca inclinata'],[/\bpanca (90|dritta|verticale)( gradi)?\b/g,'seduto'],
+ [/\b(rowing machine|row ergometer|rower|concept ?2|remoergometro|remo ergometro|rudergerat|ruderergometer|rameur|vogatori?)\b/g,'vogatore'],
+ [/\b(push ?ups?|press ?ups?|piegament[oi]( sulle braccia| a terra)?|flession[ei](?! lateral| del| di| avam| bust)( (sulle )?bracci[ao]| a terra)?|lagartijas?|pompes?|liegestutz\w*|flexiones|flexoes|flexao(?! nord))\b/g,'pushup'],
+ [/\bchin ?ups?\b/g,'trazioni inversa'],[/\b(pull ?ups?|dominadas?|tractions?|klimmz\w*|barra fixa)\b/g,'trazioni'],
+ [/\blat ?(machine|maschine|macchina|pull ?downs?)\b|\bjalon(es)?( al pecho)?\b|\bpuxada( alta| frontal| frente)?\b|\blat(zug|ziehen)\b|\btirage vertical\b/g,'latmachine'],
+ [/\b(push|press) ?downs?\b|\btrizepsdrucken\b|\bspinte (in basso|verso il basso)\b/g,'pushdown'],[/\bpull ?downs?\b/g,'pulldown'],[/\bpull ?overs?\b|\buberzug\w*/g,'pullover'],
+ [/\bsit ?ups?\b/g,'situp'],[/\bstep ?ups?\b|\bsalit[ae] su(l|lo)? (box|step|panca|rialzo)\b/g,'stepup'],[/\bmuscle ?ups?\b/g,'muscleup'],[/\bv ?ups?\b/g,'vup'],
+ [/\blegpress\b|\bpress[ae]?( a)? 45( gradi)?\b|\bleg press 45( gradi)?\b|\bprensa( de piernas?)?\b|\bbeinpresse\b|\bpresse a cuisses\b|\bpressa( gambe| per le gambe)?\b(?! pett| spal| pect)/g,'leg press'],
+ [/\bpe[ck]{1,2} ?de[ck]{1,2}\b|\bbutterfly\b|\bpectoral (machine|fly)\b/g,'pecdeck'],[/\bbeinstreck\w*|\b(cadeira|mesa) extensora\b/g,'leg extension'],[/\bbeinbeuger (liegend|sitzend)\b|\b(cadeira|mesa) flexora\b/g,'leg curl'],
+ [/\bback squat\b/g,'squat'],[/\bkick back\b/g,'kickback'],[/\blegcurl\b/g,'leg curl'],[/\blegext\w*/g,'leg extension'],[/\bhipthrust\b|\b(spint[ae]|elevacion|elevacao|estension[ei]) (d |dell |delle |de |di )?(anca|anche|cadera|pelvica|bacino)\b/g,'hip thrust'],
+ [/\b(ponte?|puente|pont) (per |di |de |dei |a |ai )?(i )?(glute[io]|gluteos|fessier)\b|\bglutebridge\b/g,'glute bridge'],
+ [/\brear delts?\b|\bdeltoid[ei] posterior[ei]\b|\bspall[ae] posterior[ei]\b/g,'posteriori'],[/\b(front|deltoid[ei] frontal[ei]|deltoid[ei] anterior[ei]) delts?\b|\bdeltoid[ei] anterior[ei]\b/g,'frontali'],[/\bseitheb\w*/g,'alzate laterali'],[/\bfrontheb\w*/g,'alzate frontali'],[/\bdeltoid[ei] lateral[ei]\b/g,'laterali spalle'],
+ [/\b(sollevament[oi]|alzat[ae]) (di |delle )?gambe\b|\bbeinheben\b/g,'leg raise'],[/\bginocchia al petto (alla )?s?barra\b/g,'knee raise sbarra'],
+ [/\b(souleve de terre|peso muerto|peso morto|kreuzheben|levantamento terra)\b/g,'stacco'],[/\b(stiff ?leg(ged)?|gambe tese|piernas rigidas|jambes tendues)\b/g,'gambe tese'],
+ [/\bkniebeugen?\b/g,'squat'],[/\bwadenheb\w*/g,'calf'],[/\bscott ?curls?\b/g,'scott curl'],[/\bkabelcurls?\b/g,'cavi curl'],[/\bhammer ?curls?\b/g,'martello curl'],[/\bhandgelenkcurls?\b/g,'polso curl'],[/\bkurzhantelrudern\b/g,'manubri rematore'],[/\bschulterdrucken\b/g,'spalle press'],
+ [/\b(tapis roulant|tapis|tap+i[sz]? ?r[ou]+l\w*|treadmill|cinta (de )?correr|laufband|esteira|nastro)\b/g,'tappeto'],[/\b(cross ?trainer|elittica)\b/g,'ellittica'],
+ [/\b(salt[oi]|saltare)( con| alla| della)?( la)? corda\b|\bjump ?rope\b|\bskipping\b|\bseilspringen\b|\bcorde a sauter\b|\bpular corda\b/g,'corda salto'],
+ [/\b(stair ?(climber|master)|stepper|scal(e|ini|a) mobil[ei]|scalini|scale|escaladora|treppensteiger|escada ergometrica|simulateur d escalier)\b/g,'stair climber'],
+ [/\b(corpo libero|body ?weight|peso (corporeo|corporal|del corpo|do corpo)|poids du corps|korpergewicht|a carico naturale|senza pesi|sin peso|sem peso|calisthenics)\b/g,'corpolibero'],
+ [/\b(a |con |ad |su |at |de |com |em |mit )?(una?|uno|1|one|single|une|uma?|einem|einer) (sol[oa] )?(bracci[oa]|gamba|mano|arm|leg|dumbbell|hand|pierna|brazo|bras|jambe|main|haltere|braco|mao|perna|manubrio|bein)\b|\beinarmig\w*|\beinbeinig\w*|\bmonopodal\w*|\bunipodal\w*/g,' mono '],
+ [/\b(in piedi|standing|de pie|debout|stehend\w*|em pe)\b/g,'inpiedi'],[/\bpresa (larga )?supina\b/g,'presa $1inversa'],
+ [/\b(intern[oi]|adduttori) coscia\b|\binner thighs?\b/g,'adduttori'],[/\b(estern[oi] coscia|outer thighs?)\b/g,'abduttori'],[/\b(posteriori?|retro|dietro) (della )?coscia\b|\bbicipit[ei] femoral[ei]\b/g,'femorali'],
+ [/\b(lower back|bassa schiena|zona lombare)\b/g,'lombari'],[/\b(gran|grande) dorsale\b/g,'dorsali'],[/\b(six pack|tartaruga)\b/g,'addome'],[/\bcon (peso|zavorra)\b/g,'zavorrato'],[/\bcurl (dei |per i |di )?pols[oi]\b|\bflessioni (del |dei )?pols[oi]\b/g,'wrist curl'],[/\bab ?roller\b|\brot(a|ell[ae]|ina) (per )?addominal[ei]\b|\bruota (per )?addominal[ei]\b/g,'ab wheel'],[/\b(bilanciere )?(sagomat[oa]|angolat[oa]|ez bar|barra ez|barra w|sz stange|bilanciere ez)\b/g,'ez']];
+const XSY=`manubri:dumbbell dumbell dumbel dumbells db dbs mancuerna haltere kurzhantel kurzhanteln kh manubrio pesetti
+bilanciere:barbell barbel bb langhantel langhanteln lh barra barre bar
+cavi:cable polea poulie kabel kabelzug cabo polia cavetto
+macchina:machine maquina maschine macchinario mac
+kettlebell:kb kettle kettelbell ketlebell girya
+elastico:band banded banda elastique gummiband theraband loopband miniband goma resistance
+corda:rope cuerda corde seil
+disco:piastra plate disque scheibe anilha
+fitball:swissball gymball bola palla ball
+panca:bench banco banc bank panchetta panka
+inclinata:reclinata incline inclined inclinado incliné inklin schrag schrage schrager
+declinata:decline declinado decliné
+piana:flat plano plat plana flach reto
+mono:monolaterale unilaterale unilateral singolo singola single
+alternato:alternate alternating alterno alterne alternierend alternado
+seduto:seated sentado assis sitzend sitting
+inpiedi:piedi
+sdraiato:lying steso tumbado allonge liegend deitado disteso
+stretta:close narrow cerrado serree serre enge eng engem fechada
+larga:wide ancho ampio breit breite large aberta
+inversa:reverse reversa supina supine underhand untergriff inversé inversee invertido invertida
+neutra:neutral neutro neutre neutralgriff
+presa:grip agarre prise griff pegada
+croci:fly flye flies apertura ecarte fliegende crucifixo
+alzate:raise elevacion elevation elevacao releve
+laterali:lateral lateraux side seitlich seitliche
+frontali:front frontal vorne anteriore
+posteriori:rear posterior
+rematore:row remo rowing rudern remada rem vogata
+scrollate:shrug encogimientos encolhimento haussement scrollata
+stacco:deadlift
+rumeno:romanian rumano roumain rumanisches romeno
+affondi:lunge zancada fente ausfallschritt afundo
+camminati:walking
+indietro:reverselunge ruckwarts atras arriere backward
+squat:sentadilla agachamento accosciata squot
+bulgaro:bulgarian bulgara bulgare bulgarische
+curl:rosca
+martello:hammer martillo marteau martelo
+scott:preacher predicador pupitre larry
+crunch:crunches
+plank:plancha gainage prancha planck plunk
+dip:fondos paralelas parallele barrenstutz mergulho
+sbarra:hanging
+zavorrato:weighted lastrado leste zavorra
+assistito:assisted asistida assistee assistida
+anelli:ring anneaux anillas argolas
+rialzati:elevated sureleves elevados erhohten
+corsa:run running correr course laufen corrida jogging correre
+camminata:walk caminata marche caminhada camminare passeggiata
+cyclette:bike bici bicicletta bicicleta velo spinning ciclette cicletta heimtrainer cycling ciclismo
+ellittica:elliptical eliptica elliptique
+flesso:bent vorgebeugt vorgebeugtes penche inclinado90 flessa flessi
+salto:jump jumping salti salta saut
+ginocchia:knee rodilla genou knie joelho
+testa:head cabeza tete kopf cabeca
+estensioni:extension extensao strecken
+gambe:leg legs pierna jambe bein beine perna
+braccia:arm brazo bras braco braccio arms
+press:spinte spinta distensioni distensione press developpe desenvolvimento drucken
+petto:chest pec pecs pecho pectoral peito poitrine brust pettorali pettorale
+dorsali:lats
+schiena:back dorso espalda dos rucken costas
+spalle:shoulder shoulders delt delts deltoidi deltoide hombro epaule schulter ombro spalla
+bicipiti:bicep biceps bizeps bicipite
+tricipiti:tricep triceps trizeps tricipite
+avambracci:forearm forearms antebrazo unterarm antebraco avambraccio
+polso:wrist muneca poignet handgelenk punho polsi
+quadricipiti:quad quads quadriceps cuadriceps quadricipite
+femorali:hamstring hamstrings isquio isquios isquiotibial ischio beinbeuger femorale femoral
+glutei:glute glutes gluteo fessier gesass butt culo
+adduttori:adductor adductors aductor adducteurs adduktor adduktoren adutora adduction adduzioni
+abduttori:abductor abductors abducteurs abduktor abduktoren abdutora abduction abduzioni abduccion abducao
+calf:polpacci polpaccio calves gemelos gemelli pantorrilla mollets wade waden panturrilha
+trapezi:trap traps trapecio trapezio
+lombari:lumbar lombare
+addome:addominali addominale abs ab core abdominales abdominal abdos bauch addominal
+obliqui:oblique obliques oblicuos obliquo
+cardio:aerobico aerobica`;
+const XST=new Set('con col coi al alla alle ai agli allo a da dal dalla dai di del della dei degli su sul sulla sui in e ed il la lo le gli i un uno una per tra fra the with on at of and to en de el los las y para por sobre au aux avec les des du et sur sans pour une am an der die das den dem auf im zu zur zum und fur mit com no na nos nas do dos ao o os as em um uma l d fai fare poi gradi fino cedimento esercizio esercizi exercise'.split(' '));
+/* parole che non cambiano l'esercizio: se avanzano finiscono nella nota */
+const XLT=new Set(['pres','esecuzion','grip']);
+const XGR={Petto:'petto',Dorsali:'dorsali schiena',"Dorso medio":'schiena dorsali',Trapezi:'trapezi schiena',Lombari:'lombari schiena',Spalle:'spalle',Quadricipiti:'quadricipiti gambe coscia',Femorali:'femorali gambe coscia',Glutei:'glutei gambe',Adduttori:'adduttori gambe coscia',Polpacci:'calf gambe',Bicipiti:'bicipiti braccia',Tricipiti:'tricipiti braccia',Avambracci:'avambracci braccia',Addome:'addome',Cardio:'cardio'};
+const XEQ={Bilanciere:'bilanciere',Manubri:'manubri',Cavi:'cavi',Macchina:'macchina','Corpo libero':'corpolibero',Multipower:'multipower',Kettlebell:'kettlebell',Elastico:'elastico',Disco:'disco'};
+/* modi di dire: valgono come un altro nome dell'esercizio; con * è il primo da proporre per una parola generica */
+const XAL=`Corsa su tappeto:*tappeto,*corsa,tapis roulant corsa,corsa lenta
+Camminata inclinata:tappeto inclinato,camminata,camminata tappeto,tappeto in salita,passeggiata in salita
+Cyclette:*cyclette,*bici,spinning
+Bike seduto:recline,bici orizzontale,cyclette orizzontale,recumbent bike
+Air bike:assault bike,bici ad aria
+Vogatore:remoergometro,concept2,rower
+Stair climber:scala infinita,scale
+Corda:salto corda,saltare la corda
+Panca piana:*panca,pp,bp,distensioni su panca,distensioni bilanciere,panca orizzontale,spinte bilanciere panca
+Panca piana manubri:distensioni manubri,spinte manubri panca,spinte manubri piana,panca manubri
+Panca inclinata bilanciere:*panca inclinata,distensioni inclinate,spinte inclinate bilanciere
+Panca inclinata manubri:spinte inclinate manubri,distensioni inclinate manubri,spinte panca inclinata,spinte inclinate
+Panca declinata:distensioni declinate
+Panca presa stretta:cgbp,panca stretta
+Croci manubri panca piana:*croci,croci panca,croci piana,aperture manubri,croci con manubri panca
+Croci panca inclinata manubri:croci inclinate,croci inclinate manubri,aperture inclinate
+Croci ai cavi:crossover,cross over,cable crossover,croci cavi,croci in piedi ai cavi,croci cavi alti,croci ai cavi incrociati,cavi incrociati
+Croci ai cavi dal basso:croci cavi bassi,crossover dal basso,croci basse
+Pectoral machine:*pectoral,croci alla macchina,croci macchina,chest fly machine,peck fly,farfalla
+Chest press:pressa petto,macchina petto,spinte macchina petto,panca alla macchina
+Dip alle parallele:*dip,parallele
+Dip su panca:dip panca,dip tra due panche
+Push-up:*pushup,flessioni
+Push-up presa stretta:pushup diamante,flessioni diamante,flessioni strette
+Trazioni:*trazioni,trazioni alla sbarra,sbarra,trazioni presa larga,trazioni prone,trazioni larghe
+Trazioni presa inversa:trazioni supine,trazioni inverse,trazioni sbarra presa inversa,trazioni strette supine
+Trazioni assistite:trazioni con elastico,trazioni assistite con elastico,trazioni assistite elastico,easy power,gravitron,trazioni macchina,trazioni facilitate
+Lat machine:*lat,*latmachine,lat pulldown,lat pull,lat avanti,lat presa larga,lat larga
+Lat machine avanti:lat avanti
+Lat machine presa inversa:lat inversa,lat supina
+Lat machine presa stretta:lat stretta,lat triangolo,latmachine triangolo
+Pulldown braccia tese:pulldown,pullover in piedi cavo,braccia tese ai cavi,lat braccia tese
+Pullover manubrio:*pullover
+Pulley basso:*pulley,seated row,rematore seduto cavi,remata bassa,low row,rowing basso
+Pulley basso triangolo:pulley triangolo,pulley presa stretta
+Rematore bilanciere:*rematore,row bilanciere,bent over row
+Rematore manubrio:*rematore manubri mono,rematore mono,rematore manubrio panca
+Rematore agli anelli:trx row,rematore trx,rematore al trx,row trx
+Rematore alla macchina:rowing machine schiena,rematore macchina seduto
+T-bar row:*tbar,rematore tbar
+Shrug manubri:*scrollate,scrollate spalle,alzate di spalle
+Stacco da terra:*stacco,stacco classico,stacco bilanciere,stacchi,stacco convenzionale,dl,deadlift convenzionale
+Stacco rumeno:*rdl,rumeno,stacco rumeno bilanciere
+Stacco rumeno manubri:rumeno manubri
+Stacco a gambe tese:sldl,stacco gambe tese,stiff
+Stacco trap bar:esagonale,hex bar
+Hyperextension:*iperestensioni,iper,hyper,estensioni schiena,estensioni busto,panca romana,lombari panca,estensioni lombari
+Military press:*military,ohp,mp,press spalle bilanciere,spinte in alto,lento avanti bilanciere,lento avanti,spinte sopra la testa,shoulder press bilanciere
+Lento avanti manubri:lento manubri,spinte manubri,spinte manubri spalle,shoulder press manubri,press manubri spalle,distensioni manubri spalle,military press manubri,spinte manubri seduto
+Lento in piedi manubri:spinte manubri in piedi
+Shoulder press:*shoulder press,macchina spalle,pressa spalle
+Alzate laterali:*alzate,*laterali,alzate manubri,laterali manubri,aperture laterali,aperture spalle
+Alzate laterali ai cavi:laterali cavi,alzate cavi
+Alzate posteriori:*posteriori,alzate posteriori manubri,alzate a 90,alzate 90,laterali 90,alzate laterali busto flesso,deltoidi posteriori,alzate posteriori busto flesso
+Alzate frontali manubri:*frontali,alzate frontali
+Reverse pec deck:pectoral inversa,pecdeck inversa,croci inverse macchina,reverse fly macchina,reverse machine,macchina deltoidi posteriori,posteriori macchina
+Croci inverse manubri:croci inverse,reverse fly
+Face pull:facepull,tirate al viso,tirate al volto
+Arnold press:arnold,spinte arnold
+Tirate al mento:tirate mento,trazioni al mento,rematore verticale
+Handstand push-up:verticale,hspu
+Extrarotazioni stile L in piedi bastone:extrarotazioni,cuffia dei rotatori
+Intrarotazioni ai cavi:intrarotazioni
+Squat:*squat,back squat,squat bilanciere,squat libero,squat dietro
+Front squat:squat frontale,squat frontali
+Goblet squat:squat con manubrio,goblet,squat kettlebell,squat manubrio
+Leg press:*leg press,leg,press gambe
+Leg extension:*leg extension,estensioni gambe,quadricipiti macchina
+Leg curl:*leg curl,curl gambe,femorali macchina
+Affondi:*affondi,affondi sul posto,affondi avanti
+Affondi con manubri:affondi manubri
+Squat bulgaro:*bulgaro,affondi bulgari,bulgari,bss
+Step-up:*stepup,step
+Hip thrust:*hip thrust,spinta glutei,hip
+Kickback alla macchina:glute machine,slanci macchina,slanci glutei macchina
+Glute kickback ai cavi:slanci ai cavi,kickback cavi,slanci indietro cavi,kickback glutei
+Abductor machine:*abduttori,abduttori macchina,macchina abduttori
+Adductor machine:*adduttori,adduttori macchina,macchina adduttori
+Calf in piedi:*calf,polpacci,calf macchina,polpacci in piedi,standing calf
+Calf alla leg press:calf press,polpacci pressa,calf pressa
+Curl bilanciere:*curl,bicipiti bilanciere,curl dritto bilanciere,bicipiti
+Curl manubri:bicipiti manubri
+Curl a martello:*martello,hammer,curl neutro,curl presa neutra,martello manubri,curl a martello manubri
+Curl panca scott:*scott,panca scott,curl scott,larry scott
+Curl concentrato:concentrato,concentrati
+Curl ai cavi:bicipiti cavi,curl cavo basso
+Curl EZ:*ez,curl ez bilanciere
+Push down ai cavi:*pushdown,tricipiti cavi,tricipiti ai cavi,spinte cavi tricipiti,pushdown barra,tricipiti barra,estensioni tricipiti cavi,tricipiti cavo alto
+Push down corda:tricipiti corda,pushdown con corda,corda tricipiti,estensioni corda tricipiti
+French press:*french,french press bilanciere,french press ez
+Skull crusher manubri:french press manubri
+Kickback manubrio:*kickback,kickback tricipiti,kick back,slanci tricipiti
+Estensioni sopra la testa:tricipiti sopra la testa,tricipiti dietro la testa,estensioni tricipiti,french press manubrio in piedi
+Farmer walk:farmer,farmers walk,passeggiata del contadino,farmer carry
+Wrist curl:*polso,avambracci bilanciere
+Dead hang:appeso,tenuta alla sbarra
+Crunch:*crunch,crunch a terra,addominali,addominali a terra
+Crunch inverso:crunch inversi,addominali bassi
+Plank:*plank,plank frontale,ponte addominali
+Plank laterale:side plank,plank di lato,obliqui
+Leg raise:gambe tese addominali,sollevamento gambe
+Leg raise alla sbarra:t2b sbarra,gambe alla sbarra,sollevamento gambe sbarra
+Toes to bar:t2b,piedi alla sbarra
+Ab wheel:*ab wheel,ruota,rollout,ab rollout
+Russian twist:twist,torsioni busto,obliqui
+Flessioni laterali manubrio:side bend,piegamenti laterali busto
+Wood chop ai cavi:woodchop,obliqui cavi,torsioni ai cavi
+Crunch ai cavi:crunch cavo,addominali cavi,crunch corda
+Crunch alla macchina:addominali macchina
+Swing kettlebell:swing
+Battle rope:corde,funi
+Mountain climber:scalatore,scalata
+Jumping jack:saltelli`;
+/* i più usati, a parità di voto vengono prima */
+const XTOP=new Set('Panca piana|Panca piana manubri|Panca inclinata manubri|Panca inclinata bilanciere|Chest press|Croci ai cavi|Pectoral machine|Push-up|Dip alle parallele|Trazioni|Lat machine|Pulley basso|Rematore bilanciere|Rematore manubrio|Shrug manubri|Stacco da terra|Hyperextension|Military press|Lento avanti manubri|Shoulder press|Alzate laterali|Alzate posteriori|Face pull|Squat|Leg press|Leg extension|Affondi|Squat bulgaro|Stacco rumeno|Leg curl|Hip thrust|Abductor machine|Adductor machine|Curl bilanciere|Curl manubri|Curl a martello|Curl panca scott|French press|Push down ai cavi|Push down corda|Crunch|Plank|Leg raise|Calf in piedi|Calf seduto|Corsa su tappeto|Cyclette|Ellittica'.split('|'));
+const xStem=w=>{if(w.length<4||/\d/.test(w))return w;if(w.endsWith('s'))w=w.slice(0,-1);while(w.length>3&&/[aeiou]$/.test(w))w=w.slice(0,-1);return /[cg]h$/.test(w)&&w.length>4?w.slice(0,-1):w};
+let XX=null,XCC=null,XSM=null,XNM=null;const XTC=new Map(),XEC=new Map();
+function xSyn(){if(XSM)return XSM;let sy=new Map();XSY.split('\n').forEach(l=>{let [c,v]=l.split(':'),k=xStem(c);sy.set(k,[k]);v.split(' ').forEach(w=>{let z=xStem(norm(w)),o=sy.get(z);if(o){if(!o.includes(k))o.push(k)}else sy.set(z,[k])})});return XSM=sy}
+/* tutti i nomi di ogni esercizio: [testo, 0 nome · 1 altra lingua o alias · 2 parola generica] */
+function xNames(){if(XNM)return XNM;let nm=new Map(DB.map(d=>[d.n,[[d.n,0]]])),put=(n,t,k)=>{let a=nm.get(n);if(a&&t)a.push([t,k])};
+ Object.keys(EXEN).forEach(n=>put(n,EXEN[n],1));LXE.split('\n').forEach(r=>{let a=r.split('|');a.slice(1).forEach(t=>put(a[0],t,1))});Object.keys(EXALIAS).forEach(a=>put(EXALIAS[a],a,1));
+ XAL.split('\n').forEach(l=>{let i=l.indexOf(':');l.slice(i+1).split(',').forEach(t=>t[0]=='*'?put(l.slice(0,i),t.slice(1),2):put(l.slice(0,i),t,1))});return XNM=nm}
+/* prepara l'indice a pezzetti, senza bloccare lo schermo */
+function xWarm(){if(XX||xWarm.on)return;xWarm.on=1;let L=null,i=0,go=()=>{if(XX)return;let t=performance.now();L=L||[...xNames().values()].flat();while(i<L.length&&performance.now()-t<7)xTok(L[i++][0]);if(i<L.length)setTimeout(go,12);else setTimeout(xIdx,12)};setTimeout(go,60)}
+/* testo -> [{w: parola scritta, c: radici}] */
+function xTok(s){s=String(s||'');let v=XTC.get(s);if(v)return v;let q=' '+exNz(s).replace(/°/g,' ')+' ';XPH.forEach(([r,t])=>{q=q.replace(r,t)});
+ v=[];q.split(/\s+/).forEach(w=>{if(!w||XST.has(w))return;let k=xStem(w),c=xSyn().get(k);if(!v.some(o=>o.k==(c?c[0]:k)))v.push({k:c?c[0]:k,c:c||[k],r:w})});if(XTC.size>9000)XTC.clear();XTC.set(s,v);return v}
+const xRaw=s=>exNz(s).split(' ').filter(Boolean).map(xStem);
+function xDoc(n,g,names,eq){let vs=[],raw=new Set(),seen=new Set();names.forEach(([t,k])=>{let a=xTok(t).map(o=>o.k),id=a.slice().sort().join(' ');xRaw(t).forEach(r=>raw.add(r));if(!a.length)return;if(seen.has(id)){if(k==2){let v=vs.find(z=>z.id==id);v.st=1}return}seen.add(id);vs.push({a,id,st:k==2?1:0,al:k})});
+ let me=new Set();(XGR[g]||'').split(' ').forEach(w=>w&&me.add(xStem(w)));if(XEQ[eq])me.add(xStem(XEQ[eq]));
+ let all=new Set();vs.forEach(v=>v.a.forEach(t=>all.add(t)));return{n,g,vs,raw,me,all,eq:XEQ[eq]?xStem(XEQ[eq]):'',nm:norm(n)}}
+function xIdx(){if(XX)return XX;let sy=xSyn(),nm=xNames();XX={sy,D:[],by:new Map(),df:new Map(),vo:new Map(),hm:new Set(),sf:new Map()};
+ DB.forEach((d,i)=>{let D=xDoc(d.n,d.g,nm.get(d.n),exEq(d.n,d.g));D.p=XTOP.has(d.n)?.09:i<84?.04:0;D.i=i;XX.D.push(D);XX.by.set(D.nm,D);new Set([...D.all,...D.me]).forEach(t=>XX.df.set(t,(XX.df.get(t)||0)+1));D.raw.forEach(t=>{if(!XX.vo.has(t))XX.vo.set(t,sy.get(t)||[t])});D.all.forEach(t=>{if(!XX.vo.has(t))XX.vo.set(t,[t])});D.me.forEach(t=>{if(!XX.vo.has(t))XX.vo.set(t,[t])})});
+ sy.forEach((c,w)=>{if(!XX.vo.has(w))XX.vo.set(w,c)});
+ /* parole intere, per gli errori di battitura */
+ [...nm.values()].flat().map(a=>a[0]).concat(XSY.replace(/[:\n]/g,' '),Object.values(XGR)).forEach(t=>exNz(t).split(' ').forEach(w=>{if(w.length>2&&!/\d/.test(w)&&!XST.has(w))XX.sf.set(w,xStem(w))}));XX.lg='';return XX}
+/* parole che chi usa l'app si aspetta: italiano, inglese e la lingua scelta */
+function xHm(){let X=xIdx();if(X.lg!=LANG){X.lg=LANG;X.hm=new Set();DB.forEach(d=>[d.n,EXEN[d.n]||'',trS(d.n),...(LANG=='it'?[]:[trS(d.g)])].forEach(t=>xRaw(t).forEach(w=>X.hm.add(w))));if(LANG=='it')Object.values(XGR).join(' ').split(' ').forEach(w=>X.hm.add(xStem(w)));X.sy.forEach((c,w)=>{if(c[0]==w)X.hm.add(w)})}return X.hm}
+const xW=t=>XLT.has(t)?.3:Math.min(3,.6+Math.log(470/(xIdx().df.get(t)||1))*.4);
+/* parola scritta -> radici possibili con un voto: uguale, inizio di parola, errore di battitura, parole attaccate. pre=1 mentre si scrive */
+function xExp(o,pre){let k=LANG+(pre?1:0)+o.r+'|'+o.k,m=XEC.get(k);if(!m){m=xExp0(o,pre);if(XEC.size>600)XEC.clear();XEC.set(k,m)}return m}
+function xExp0(o,pre){let X=xIdx(),m=new Map(),up=(t,v)=>{if(v>(m.get(t)||0))m.set(t,v)},k=o.k,rk=xStem(o.r),known=X.sy.has(rk)||X.vo.has(k)&&(k.length>3||X.df.has(k));
+ o.c.forEach((t,i)=>up(t,i?.9:1));if(X.vo.has(rk))up('='+rk,.95);
+ if(/^\d+$/.test(k))return m;
+ if((pre||!known||o.r.length<4)&&o.r.length>=(pre?1:2)){let s=[o.r,k],H=xHm(),hit=[];X.vo.forEach((c,w)=>{if(w!=k&&s.some(z=>w.startsWith(z)))hit.push([w,c,H.has(w)])});let ho=hit.some(h=>h[2]);hit.forEach(([w,c,h])=>{if(!h&&ho&&o.r.length<4)return;let v=Math.max(.7,(known?.86:.94)-(w.length-k.length)*.02-(h?0:.06));c.forEach(t=>up(t,v));up('='+w,v)})}
+ if(!known){let L=o.r.length;if(L>=4||(L==3&&pre&&m.size<=o.c.length)){let hit=[];X.sf.forEach((st,w)=>{let mx=L>=7&&w.length>=7?2:1,d=exDist(o.r,w,mx);
+    /* mentre si scrive l'errore può stare in una parola non finita */if(d>mx&&pre&&w.length>L&&L>4)d=exDist(o.r,w.slice(0,L),1)+.5;
+    if(d<=mx&&(w[0]==o.r[0]||(L>3&&d<=1&&w.length>3)))hit.push([d+(w[0]==o.r[0]?0:.4),st])});let b=Math.min(...hit.map(h=>h[0]));hit.forEach(([d,st])=>{if(d<=b+.5){let v=.86-d*.12;(X.vo.get(st)||[st]).forEach(t=>up(t,v));up('='+st,v)}})}
+  if(m.size<=1&&L>=5)X.vo.forEach((c,w)=>{if(w.length>=5&&w.includes(k)){c.forEach(t=>up(t,.62));up('='+w,.62)}})}
+ return m}
+/* parole attaccate: "pancapiana" -> "panca piana" */
+function xCut(s){let X=xIdx();return String(s||'').split(/(\s+)/).map(w=>{let z=exNz(w);if(z.length<7||z.includes(' ')||/\d/.test(z)||X.vo.has(xStem(z))||xTok(z).some(o=>X.vo.has(o.k)))return w;
+ for(const v of X.sf.keys())if(v.startsWith(z)||exDist(z,v,1)<=1)return w;
+ let b=null;for(let i=3;i<=z.length-3;i++){let a=z.slice(0,i),c=z.slice(i),ok=t=>{let T=xTok(t);return X.vo.has(xStem(t))||T.length>0&&T.every(o=>X.vo.has(o.k))};if(ok(a)&&ok(c)){let v=Math.min(a.length,c.length);if(!b||v>b.v)b={v,t:a+' '+c}}}return b?b.t:w}).join('')}
+const xCu=x=>{XCC=XCC||new Map();let k=x.n+'|'+x.g,d=XCC.get(k);if(!d){let a=[[x.n,0]],m=exMatch(x.n,0);if(m){let e=xIdx().by.get(norm(m.n));if(e&&m.how!='contiene')a.push([m.n,1],[EXEN[m.n],1])}d=xDoc(x.n,x.g,a.filter(z=>z[0]),exEq(x.n,x.g));d.p=.05;d.i=-1;XCC.set(k,d)}return d};
+/* voto di un esercizio: null se manca una parola. rel=1 accetta che ne manchi qualcuna (risultati simili) */
+function xScore(D,Q,rel){let best=null,tw=0;Q.forEach(q=>tw+=q.w);
+ let oth=Q.map(q=>{let v=0;q.m.forEach((s,t)=>{if(t[0]=='='){if(D.raw.has(t.slice(1)))v=Math.max(v,s*.92)}else if(D.me.has(t))v=Math.max(v,s*.9);else if(D.all.has(t))v=Math.max(v,s*.8)});return v});
+ /* solo muscolo e attrezzo ("petto manubri"): tutti gli esercizi di quel muscolo, i più comuni per primi */
+ let mm=Q.map(q=>{let v=0;q.m.forEach((s,t)=>{if(t[0]!='='&&D.me.has(t))v=Math.max(v,s)});return v});if(Q.some((q,i)=>mm[i]>.8&&XMS().has(q.o))&&mm.every(v=>v))best=mm.reduce((a,v,i)=>a+v*Q[i].w,0)/tw+.02+D.p*2;
+ for(const V of D.vs){let u=new Set(),sum=0,mis=0,own=0;Q.forEach((q,i)=>{let v=0,h=null;V.a.forEach(t=>{let s=q.m.get(t)||0;if(s>v){v=s;h=t}});if(v>=oth[i]&&h){u.add(h);own++}else v=oth[i];if(!v)mis+=q.w;sum+=v*q.w});
+  if(mis&&!rel||!sum)continue;let ex=0;V.a.forEach(t=>{if(!u.has(t)&&!D.me.has(t))ex+=xW(t)*(V.a.length>1?1:1)});V.a.forEach(t=>{if(!u.has(t)&&D.me.has(t))ex+=.25});
+  let s=sum/tw-Math.min(.45,.09*ex)-(own?0:.3)+(own==Q.length&&u.size==V.a.length?.12+(V.al==0?.1:0)+(V.st?.35:0):0);if(rel)s-=mis/tw*.4;if(!best||s>best)best=s}
+ return best}
+/* elenco ordinato. L = [{n,g,cu}], used = {nome pulito: ultima volta} */
+function xFind(txt,L,used){let q0=norm(txt).trim();if(!q0)return{L,sim:0};let X=xIdx(),T=xTok(xCut(txt));if(!T.length)T=exNz(txt).split(' ').filter(Boolean).map(w=>({k:w,c:[w],r:w}));if(!T.length)return{L:[],sim:0};
+ let end=/\s$/.test(txt)?-1:T.length-1,Q=T.map((o,i)=>({o:o.k,m:xExp(o,i==end||o.r.length<=4),w:xW(o.k)})).map(q=>{if([...q.m.keys()].every(t=>!X.vo.has(t.replace('=',''))))q.w=.7;return q}),qz=exNz(txt),run=rel=>{let R=[];L.forEach(x=>{let D=X.by.get(norm(x.n))||xCu(x),s=xScore(D,Q,rel);if(s==null)return;
+   let a=exNz(exD(x.n)),b=exNz(x.n);if(a==qz||b==qz)s+=1;else if(a.startsWith(qz)||b.startsWith(qz))s+=.12;else if((' '+a+' '+b).includes(' '+qz))s+=.06;s+=D.p+(used&&used[norm(x.n)]?.06:0);R.push({x,s,i:D.i})});return R.sort((a,b)=>b.s-a.s||a.i-b.i)};
+ let R=run(0);if(R.length)return{L:R.map(o=>o.x),sim:0,Q};
+ R=run(1);let mx=R.length?R[0].s:0;R=mx>.3?R.filter(o=>o.s>=mx-.22).slice(0,8):[];return{L:R.map(o=>o.x),sim:1,Q}}
+/* nome mostrato con in grassetto ciò che ha fatto trovare l'esercizio */
+function xHl(d,txt,Q){let w=exNz(txt).split(' ').filter(z=>z&&(z.length>1||!XST.has(z)));if(!w.length)return esc(d);
+ return d.split(/([^\p{L}\p{N}]+)/u).map(p=>{let z=norm(p);if(!z||!/[a-z0-9]/.test(z))return esc(p);let h=w.filter(t=>z.startsWith(t)&&!(XST.has(t)&&z!=t)).sort((a,b)=>b.length-a.length)[0];if(h&&z.length==p.length)return '<b>'+esc(p.slice(0,h.length))+'</b>'+esc(p.slice(h.length));
+  let k=xStem(z),c=(xIdx().sy.get(k)||[k])[0];return !XST.has(z)&&Q&&Q.some(q=>q.m.get(c)>=.6)?'<b>'+esc(p)+'</b>':esc(p)}).join('')}
+/* ---- riconoscere un nome scritto a mano in una scheda ---- {n,g,nt,sure}: nt = parole in più, da tenere come nota */
+const XBC=new Map(),XSF=new Set('seduto inpiedi alternato stretta larga neutra presa avanti sdraiato piana pausa fermo isometrico controllato profondo pesante leggero tecnica lenta esplosivo'.split(' ').map(xStem));
+const XKEY=['inclinat','declinat','multipower','elastic','kettlebell','ez','zavorrat','assistit','invers','mono','tappet','flesso'].map(xStem),XEQS=new Set(Object.values(XEQ).map(xStem).concat('ez'));
+function xBest(s){s=String(s||'').trim();if(XBC.has(s))return XBC.get(s);let r=null;try{r=xBest0(s)}catch(e){}if(XBC.size>1500)XBC.clear();XBC.set(s,r);return r}
+function xBest0(s){let z=exNz(s);if(!z||!/[a-z]{2}/.test(z))return null;let X=xIdx(),e=X.by.get(norm(s).trim())||X.D.find(d=>exNz(d.n)==z);if(e)return{n:e.n,g:e.g,nt:'',sure:2};{let m=lxIdx().m.get(z)||exMatch(s,0);if(m&&(m.k||m.how=='esatto'))return{n:m.n,g:m.g,nt:'',sure:2}}
+ let T=xTok(xCut(s));if(!T.length)return null;
+ let Q=T.map(o=>({o,m:xExp(o,0),w:xW(o.k)})),tw=0,B=[];Q.forEach(q=>{q.kn=!/^\d+$/.test(q.o.k)&&(X.vo.has(q.o.k)||X.sf.has(q.o.r)||(q.o.r.length>=7&&[...q.m.keys()].some(t=>t[0]!='='&&t!=q.o.k)));if(XSF.has(q.o.k)&&!['strett','larg','neutr','sedut'].includes(q.o.k)||/^\d+$/.test(q.o.k)||(!q.kn&&q.m.size<3))q.lw=Math.min(q.w,.6);q.eq=XEQS.has(q.o.k);tw+=q.w});
+ /* una parola sola che è anche un muscolo: in una riga con le serie vuol dire l'esercizio */if(T.length==1){let n={pectoral:'Pectoral machine',addominali:'Crunch',addome:'Crunch',abs:'Crunch',abduttori:'Abductor machine',adduttori:'Adductor machine',abductor:'Abductor machine',adductor:'Adductor machine'}[z],d=n&&X.by.get(norm(n));if(d)return{n:d.n,g:d.g,nt:'',sure:1,sc:1}}
+ let mu=XMS();if(T.every(o=>mu.has(o.k)&&o.k!='calf'))return null;
+ X.D.forEach(D=>{let got=Q.map(q=>{let v=0;q.m.forEach((sc,t)=>{if(t[0]!='='&&D.me.has(t))v=Math.max(v,sc*.9)});return v});
+  for(const V of D.vs){let u=new Set(),left=[],sum=0,lk=0,own=0,bad=0;Q.forEach((q,i)=>{let v=0,h=null;V.a.forEach(t=>{let sc=q.m.get(t)||0;if(sc>v){v=sc;h=t}});if(h&&v>=got[i]){u.add(h);own+=q.w}else v=got[i];
+     if(v)sum+=v*q.w;else{left.push(q);lk+=q.w-(q.lw||q.w);if(q.eq&&!(q.o.k=='ez'&&D.eq==xStem('bilanciere'))&&!(q.o.k==xStem('macchina')&&D.eq==xStem('multipower')))bad=1;if(XKEY.includes(q.o.k)&&!(q.o.k=='ez'&&D.eq==xStem('bilanciere')))bad=1}});
+   if(bad||!own)continue;let miss=0,all=0;V.a.forEach(t=>{let w=D.me.has(t)&&XEQS.has(t)?.35:xW(t);all+=w;if(!u.has(t)){miss+=w*(XKEY.includes(t)?1.6:1)}});
+   let cq=sum/(tw-lk),cd=Math.max(0,1-miss/all),sc=cq*.62+cd*.38+D.p*.6-left.length*.03+(V.al==0&&!miss&&!left.length?.03:0)+(V.st&&!miss?.04:0);B.push({D,sc,cq,cd,left})}});
+ if(!B.length)return null;let b=B[0];B.forEach(o=>{if(o.sc>b.sc+1e-9)b=o});
+ /* parole note rimaste fuori: è una variante che non c'è nell'elenco, il nome resta com'è scritto */
+ let kn=b.left.filter(q=>q.kn&&!XLT.has(q.o.k)&&!XSF.has(q.o.k)&&q.o.k!='ez'),/* una parola sconosciuta può cambiare l'esercizio ("sled push"): meglio non indovinare */un=b.left.some(q=>!XSF.has(q.o.k)&&q.o.k!='ez'&&!/^\d+$/.test(q.o.k)),ok=!kn.length&&!un&&b.cq>=.58&&b.cd>=.5;
+ return{n:b.D.n,g:b.D.g,nt:b.left.map(q=>({inpiedi:'in piedi',mono:'monolaterale',corpolibero:'corpo libero'})[q.o.r]||q.o.r).join(' '),sure:ok?1:0,sc:+b.sc.toFixed(2)}}
+const XMS=()=>xMus.s||(xMus.s=new Set((Object.values(XGR).join(' ')+' obliqui').split(' ').map(xStem)));
+/* solo muscoli ("Petto e tricipiti", "Chest & back"): è un giorno, non un esercizio */
+const xMus=s=>{let T=xTok(s),mu=XMS();return T.length>0&&T.every(o=>mu.has(o.k))};
 /* 2.0.3 ricalibrazioni: trazioni donna uguali in tutte le prese (Strength Level: 5 = Oro; 2.0.5: x era .74 e bastavano 2 ripetizioni);
    monolaterali con manubrio solo un po' più facili del bilaterale per manubrio; farmer walk meno duro (Oro ~ peso corporeo totale) */
 ['trazioni','trazioni zavorrate','trazioni presa inversa','trazioni presa neutra','trazioni inverse zavorrate','trazioni presa larga supina'].forEach(n=>{if(EXF[n])EXF[n]=Object.assign({},EXF[n],{x:.82})});
@@ -4280,7 +4591,7 @@ function exGrp(di,i,g){let x=PL()[dK(di)][i],q=norm(x.e);x.g=g;x.gm=1;if(isPB())
 function wAdd(){addOpen(-1)}
 function wPut(L){let f=W.pl.length;L.forEach(x=>{x.xt=1;W.pl.push(x);W.d[W.pl.length-1]=initSets(x)});W.ci=f;W.jf=W.sx=W.tm=null;W.la=Date.now();AG.sel=[];AG.nw=null;AG.q='';sw();vib(15);closeL()}
 /* di: numero del giorno, 'new' = giorno nuovo, -1 = allenamento in corso; one: se ne sceglie uno solo (foglio Completa) */
-function addOpen(di,one){AG.one=one?1:0;AG.w=di==-1?{s:3,r:10}:null;if(AG.w)di=undefined;let P=PL(),ds=Object.keys(P);if(di=='new'){AG.d='__new';AG.nd=''}else{if(di!==undefined)AG.d=ds[di];if(!AG.d||!P[AG.d])AG.d=ds[0]||'__new'}AG.q='';AG.f=AG.f0||'Tutti';AG.f0=null;AG.a='';AG.sel=[];AG.nw=null;anim=0;openL('add');setTimeout(()=>{agChipV();if(di=='new'){let e=$('#agn');if(e)e.focus()}},30)}
+function addOpen(di,one){xWarm();AG.one=one?1:0;AG.w=di==-1?{s:3,r:10}:null;if(AG.w)di=undefined;let P=PL(),ds=Object.keys(P);if(di=='new'){AG.d='__new';AG.nd=''}else{if(di!==undefined)AG.d=ds[di];if(!AG.d||!P[AG.d])AG.d=ds[0]||'__new'}AG.q='';AG.f=AG.f0||'Tutti';AG.f0=null;AG.a='';AG.sel=[];AG.nw=null;anim=0;openL('add');setTimeout(()=>{agChipV();if(di=='new'){let e=$('#agn');if(e)e.focus()}},30)}
 const tmEx=n=>EXKD[norm(n)]!==undefined?EXKD[norm(n)]=='s':/plank|isometric|hold|copenhagen|dead hang|appeso/i.test(n);
 const AGG=['Petto','Dorsali','Dorso medio','Spalle','Bicipiti','Tricipiti','Quadricipiti','Femorali','Glutei','Polpacci','Addome','Lombari','Trapezi','Adduttori','Avambracci','Cardio'];
 const EQL=['Bilanciere','Manubri','Cavi','Macchina','Corpo libero','Multipower','Kettlebell','Elastico'];
@@ -4324,10 +4635,11 @@ function agAll(){let o=DB.map(d=>({n:d.n,g:d.g})),seen=new Set(o.map(x=>norm(x.n
 const agTo=()=>LANG=='it'?'a':LANG=='en'?'to':TX[LANG]['a#'];
 const agDay=()=>AG.d=='__new'?((AG.nd||'').trim()||I('Nuovo giorno','New day')):AG.d;
 const agIn=n=>AG.one?false:AG.w?W.pl.some(x=>norm(x.e)==norm(n)):AG.d!='__new'&&(PL()[AG.d]||[]).some(x=>norm(x.e)==norm(n));
-function agFind(L){let q=norm(AG.q||'').trim();if(!q)return L;let w=q.split(/\s+/),qt=exTok(q),mm=q.length>=3?exMatch(q,1):null;
- /* 2.0.3: cerca anche a parole ("panca con manubri", "tricipiti corda"), con plurali ed errori di battitura */
- return L.map(x=>{let a=norm(x.n),b=norm(EXEN[x.n]||(LANG=='en'?trS(x.n):'')),c=LANG=='it'||LANG=='en'?'':norm(trS(x.n)),s=9;if(mm&&mm.n==x.n&&mm.how!='contiene')s=.5;[a,b,c].forEach(t=>{if(!t)return;if(t.startsWith(q))s=Math.min(s,0);else if((' '+t).includes(' '+q))s=Math.min(s,1);else if(t.includes(q))s=Math.min(s,2);else if(w.length>1&&w.every(p=>t.includes(p)))s=Math.min(s,3);else if(qt.length&&s>4){let tt=exTok(t);if(qt.every(p=>tt.some(z=>exTm(p,z)>0||(p.length>=2&&z.startsWith(p)))))s=Math.min(s,4)}});return {x,s}}).filter(o=>o.s<9).sort((p,r)=>p.s-r.s).map(o=>o.x)}
-function agHl(n){let d=exD(n),q=norm(AG.q||'').trim();if(!q)return esc(d);let i=norm(d).indexOf(q);return i<0?esc(d):esc(d.slice(0,i))+'<b>'+esc(d.slice(i,i+q.length))+'</b>'+esc(d.slice(i+q.length))}
+/* ricerca con xFind: sinonimi, 6 lingue, abbreviazioni, errori. AGR = come è andata l'ultima (sim = solo simili, out = fuori dai filtri scelti) */
+let AGR={};
+function agFind(L,all){let q=(AG.q||'').trim();AGR={};if(!q)return L;let u={};Object.keys(AGLM).forEach(k=>u[k]=AGLM[k].d);let r=xFind(AG.q,L,u);
+ if((r.sim||!r.L.length)&&all&&all.length>L.length){let r2=xFind(AG.q,all,u);if(!r2.sim&&r2.L.length){r=r2;r.out=1}}AGR=r;return r.L}
+const agHl=n=>(AG.q||'').trim()?xHl(exD(n),AG.q,AGR.Q):esc(exD(n));
 let AGL=[],AGLM={};
 function agRow(x){let i=AGL.push(x.n)-1,inD=agIn(x.n),sel=AG.sel.includes(x.n),a=exEq(x.n,x.g),lt=agLastTxt(AGLM[norm(x.n)]);
  let sub=inD?(AG.w?I('Già nell\'allenamento','Already in this workout'):I('Già in ','Already in ')+esc(trS(agDay()))):lt?`<span class="aglt">${I('Ultima: ','Last: ')}${esc(lt)}</span>`:esc(G1(x.g))+(x.g=='Cardio'?'':' · '+esc(eqN(a)));
@@ -4335,13 +4647,13 @@ function agRow(x){let i=AGL.push(x.n)-1,inD=agIn(x.n),sel=AG.sel.includes(x.n),a
 function agChips(){let f=AG.f||'Tutti';return `<div class="agc">${['Tutti',...AGG.filter(g=>DBG.includes(g))].map(g=>`<button class="agch${g==f?' on':''}" onclick="agF('${g}')">${g=='Tutti'?I('Tutti','All'):esc(G1(g))}</button>`).join('')}</div>`
  +(f=='Cardio'?'':`<div class="agc age">${EQL.map(a=>`<button class="agce${a==AG.a?' on':''}" onclick="agA('${a}')">${esc(eqN(a))}${a==AG.a?agSv(AGI_.x,12,'#000',3):''}</button>`).join('')}</div>`)}
 function agBody(){AGL=[];AGLM=agLast();let all=agAll(),q=(AG.q||'').trim(),f=AG.f||'Tutti',h=agChips();
- let L=all.filter(x=>(f=='Tutti'||x.g==f)&&(!AG.a||f=='Cardio'||exEq(x.n,x.g)==AG.a));L=agFind(L);
+ let L=all.filter(x=>(f=='Tutti'||x.g==f)&&(!AG.a||f=='Cardio'||exEq(x.n,x.g)==AG.a));L=agFind(L,all);
  if(!q&&f=='Tutti'&&!AG.a){let rc=Object.values(AGLM).sort((a,b)=>b.d-a.d).map(l=>all.find(x=>norm(x.n)==norm(l.e))).filter(Boolean).slice(0,8);
   if(rc.length)h+=`<div class="agl"><span>${agSv(AGI_.clock,14,'#8e9097',2.2)} ${I('Usati di recente','Recently used')}</span></div><div class="agrc">${rc.map(x=>{let i=AGL.push(x.n)-1,sel=AG.sel.includes(x.n),inD=agIn(x.n);return `<button class="agrb${sel?' on':''}${inD?' ind':''}" data-i="${i}" onclick="agTg(${i})">${exIc(x.n,x.g,58)}<span>${esc(exD(x.n))}</span>${sel||inD?`<i class="agok">${agSv(AGI_.check,12,'#000',3.2)}</i>`:''}</button>`}).join('')}</div>`;
   h+=`<div class="agl"><span>${I('Tutti gli esercizi','All exercises')}</span><em>${all.length}</em></div>`;
   AGG.forEach(g=>{let G=L.filter(x=>x.g==g);if(G.length)h+=`<div class="agg"><span>${esc(G1(g)).toUpperCase()}</span><em>${G.length}</em></div>`+G.map(agRow).join('')});
   let ot=L.filter(x=>!AGG.includes(x.g));if(ot.length)h+=`<div class="agg"><span>${I('ALTRI','OTHER')}</span><em>${ot.length}</em></div>`+ot.map(agRow).join('')}
- else{let lb=q?`${L.length} ${I(L.length==1?'risultato':'risultati',L.length==1?'result':'results')}`:[f=='Tutti'?'':G1(f),AG.a?eqN(AG.a):''].filter(Boolean).map(esc).join(' · ');
+ else{let lb=q&&AGR.sim&&L.length?I('Forse cercavi','Maybe you meant'):q&&AGR.out?I('Fuori dai filtri scelti','Outside the selected filters'):q?`${L.length} ${I(L.length==1?'risultato':'risultati',L.length==1?'result':'results')}`:[f=='Tutti'?'':G1(f),AG.a?eqN(AG.a):''].filter(Boolean).map(esc).join(' · ');
   h+=`<div class="agl"><span>${lb}</span>${q?'':`<em>${L.length}</em>`}</div>`+L.map(agRow).join('');
   if(q&&!all.some(x=>norm(x.n)==norm(q)||norm(exD(x.n))==norm(q))){
    if(!L.length)h+=`<div class="agem">${ghisaSVG('pensa',92,false)}<b>${I('Non c\'è nell\'elenco','It\'s not in the list')}</b></div>`;
@@ -4396,40 +4708,112 @@ function addEx(){let d=AG.w?1:AG.d=='__new'?(AG.nd||'').trim()&&dayK(AG.nd):AG.d
  agPick(s,r).forEach(x=>{if(L.some(y=>norm(y.e)==norm(x.e)))return;L.push(x);skNew(d,x.e);n++});
  AG.s=s;AG.r=r;AG.d=d;AG.nd='';AG.sel=[];plSv();if(!isPB())PLO[d]=1;vib(15);
  toast(n==1?I('Aggiunto a '+d+' ✓','Added to '+d+' ✓'):I(n+' esercizi aggiunti a '+d+' ✓',n+' exercises added to '+d+' ✓'));closeL()}
-/* import da testo. out: esercizi {day,…}; bad: righe da completare a mano; badI: le stesse con giorno d e posizione i; name: titolo in cima al testo */
-const DYG=/^(?:(?:giorno|day|scheda|d[ií]a|jour|tag|treino|allenamento|workout|sess(?:ione|ion|ão)|sesi[oó]n|s[eé]ance|training)\s*(?:\d+|[a-g])|luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica|monday|tuesday|wednesday|thursday|friday|saturday|sunday|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|segunda(?:-feira)?|ter[cç]a(?:-feira)?|quarta(?:-feira)?|quinta(?:-feira)?|sexta(?:-feira)?)$/i,
+/* import da testo. out: esercizi {day,…}; bad: righe da completare a mano; badI: le stesse con giorno d e posizione i; name: titolo in cima al testo.
+   Una riga passa da plSpec (serie, ripetizioni, pause, carichi in tutte le scritture comuni) e il nome da xBest. */
+const DYG=/^(?:(?:giorno|day|scheda|d[ií]a|jour|tag|treino|allenamento|workout|sess(?:ione|ion|ão)|sesi[oó]n|s[eé]ance|training|einheit|seduta)\s*(?:n[.°º]?\s*)?(?:\d+|[a-g])|(?:\d\s*[°ºª^]|prim[oa]|second[oa]|terz[oa]|quart[oa]|quint[oa]|sest[oa])\s*(?:giorno|allenamento|seduta)|luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica|monday|tuesday|wednesday|thursday|friday|saturday|sunday|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|segunda(?:-feira)?|ter[cç]a(?:-feira)?|quarta(?:-feira)?|quinta(?:-feira)?|sexta(?:-feira)?|(?:lun|mar|mer|gio|ven|sab|dom|mon|tue|wed|thu|fri|sat|sun|mi[eé]|jue|vie|jeu|sam|dim|seg|ter|qua|qui|sex)\.?)$/i,
  DYS=/^(?:push|pull|legs?|upper(?: body)?|lower(?: body)?|full(?: body)?|torso|parte alta|parte bassa|spinta|tirata)(?:\s*(?:day|\d|[a-d]))?$/i;
+const PLR={T:String.raw`\d+(?:[.,:]\d+)?\s*(?:(?:minut[ioe]?s?|min|m|')\s*\d*\s*(?:seco?n?d?[io]?s?|sec|s|''|")?|seco?n?d?[io]?s?|sec|seg(?:undos?)?|sek(?:unden)?|s|''|")(?![a-zà-ÿ])\.?`,
+ R:String.raw`(?:rec(?:upero)?|recuperare|riposo|pausa|pausen?|pause|rest|repos|descanso|desc|r)(?![a-zà-ÿ])`,
+ S:String.raw`(?:seri[ea]s?|séries?|s[aä]tze?n?|satz|sets?|volte|giri|round|rounds|veces|fois|mal|vezes|tours?|vueltas|rondas|runden)(?![a-zà-ÿ])`,
+ P:String.raw`(?:rip(?:etizion[ie]|et|s)?|reps?|repetitions?|rep(?:eticion(?:es)?)?|r[ée]p[ée]titions?|repeti[cç](?:[oõ]es|[aã]o)|wdh|wiederholungen|colpi)(?![a-zà-ÿ])\.?`,
+ M:String.raw`(?:max(?:imo)?|massim[oe]|amrap|cedimento|esaurimento|failure|fail|fallo|[ée]chec|falha|versagen|mav|quante ne riesci)(?![a-zà-ÿ])`};
+const PLX={/* "rec 90''", "90 sec di recupero" */rest:[new RegExp(PLR.R+String.raw`\.?\s*(?:di|da|de|of|:|=|-)?\s*(?:\d+(?:[.,]\d+)?\s*(?:-|\/|a|to)\s*)?`+PLR.T,'gi'),new RegExp(String.raw`(?:\d+\s*-\s*)?`+PLR.T+String.raw`\s*(?:di |de |of |d')?\s*`+PLR.R,'gi'),new RegExp(String.raw`(?:^|[\s,(|])(?:rec(?:upero)?|riposo|pausa|rest|descanso|repos|pause)\.?\s*[:=]?\s*(?:\d:\d\d|\d{2,3})(?!\s*x|\d)`,'gi')],
+ tra:/\b(?:tra|fra|between|entre|entre les|zwischen)\s+(?:le |una serie e l'altra|las |les |den |as )?(?:serie|series|sets?|séries|sätzen)?\b/gi,
+ load:/(?:@|\ba |\bcon |\bwith |\bmit |\bavec |\bcom )?\s*\d+(?:[.,]\d+)?\s*(?:kg|kgs|kili|chili|lbs?)(?![a-zà-ÿ])\.?(?:\s*(?:per|x|a|each|je)\s*(?:lato|mano|manubrio|side|hand|parte))?/gi,
+ int:/@?\s*\d+(?:[.,]\d+)?(?:\s*-\s*\d+)?\s*%(?:\s*(?:1?\s*rm|del massimale|max|del max))?|@\s*(?:rpe\s*)?\d+(?:[.,]\d+)?|\b(?:rpe|rir|buffer|buf|tut|tempo)\s*:?\s*\d+(?:[.,]\d+)?(?:\s*[-\/]\s*\d+)*|\b\d+\s*(?:rir|rpe|buffer)\b/gi,
+ side:/\b(?:per|a|each|every|por|par|pro|je|por cada|cada)\s+(?:gamb[ae]|bracci[oa]|lat[oi]|parte|side|leg|arm|pierna|brazo|lado|jambe|bras|côté|bein|arm|seite|perna|braço)\b|\beach\b|\bcad(?:auno|\.)?(?![a-z])/gi};
+const PLS=[/* 4x8-10, 4x12/10/8, 3xmax, 3x30" */[new RegExp(String.raw`(\d{1,2})\s*(?:`+PLR.S+String.raw`)?\s*[x*]\s*(\d{1,3}(?:\s*[-\/+]\s*\d{1,3}(?!\d*\s*x))*|`+PLR.M+`)`,'i'),1,2],
+ /* 4 serie da 8, 4 sets, 8-10 reps */[new RegExp(String.raw`(?:\d{1,2}\s*-\s*)?(\d{1,2})\s*`+PLR.S+String.raw`\s*[,;:\/-]?\s*(?:da|di|de|à|a|zu|mit|of|x|per|por|par|with|con|com|al|to|bis|jusqu'à)?\s*(\d{1,3}(?:\s*[-\/]\s*\d{1,3})*|`+PLR.M+`)`,'i'),1,2],
+ /* 8 ripetizioni x 4 serie */[new RegExp(String.raw`(\d{1,3}(?:\s*[-\/]\s*\d{1,3})*)\s*`+PLR.P+String.raw`\s*[,;:\/-]?\s*(?:x|per|in|for|pour|por|em|da)?\s*(\d{1,2})\s*`+PLR.S,'i'),2,1],
+ /* serie: 4, ripetizioni: 8-10 */[new RegExp(PLR.S+String.raw`\s*[:=]?\s*(\d{1,2})\s*[,;|\/-]?\s*(?:e|and|y|et|und)?\s*`+PLR.P+String.raw`\s*[:=]?\s*(\d{1,3}(?:\s*[-\/]\s*\d{1,3})*|`+PLR.M+`)`,'i'),1,2],
+ /* 12-10-8-6 */[/(?:^|[\s:(|])((?:\d{1,3}\s*[-\/]\s*){2,}\d{1,3})(?![\d%])/,0,1]];
+const plNz=l=>String(l).replace(/[\u200b-\u200f\ufeff\ufe0f]/g,'').replace(/(?:[\ud83c-\ud83e][\udc00-\udfff]|[\u2600-\u27bf\u2b00-\u2bff])/g,' ').replace(/[*_`#]{1,}(?=\D|$)|(^|\D)[*_`#]+/g,(m,a)=>/\d\s*\*\s*$/.test(m)?m:(a||'')).replace(/[×✕✖хХ]/g,'x').replace(/[’‘´`′]/g,"'").replace(/[”“″]|''/g,'"').replace(/[–—−‐]/g,'-').replace(/\u00a0/g,' ').replace(/(\d)\s*[xX]\s*(?=\d|max|amrap|ced|fail|fallo)/gi,'$1x').replace(/(^|\s)(\d{2,3}(?:[.,]\d)?)(?:kg)?x(\d{1,2})x(\d{1,2})(?!\d)/gi,(m,a,k,r,s)=>+k>=25&&+s<=10?a+s+'x'+r+'x'+k:m)/* 100x5x3 = kg, ripetizioni, serie */;
+/* serie e ripetizioni di un pezzo di riga: {s,r,u,nt,a,b} con a..b la parte di testo usata */
+function plFind(t){let b=null;for(const [re,si,ri] of PLS){let m=t.match(re);if(m&&(!b||m.index<b.a))b={m,si,ri,a:m.index,b:m.index+m[0].length}}if(!b)return null;
+ let R=String(b.m[b.ri]).trim(),ns=(R.match(/\d+/g)||[]).map(Number),o={a:b.a,b:b.b,u:'',nt:''};o.s=b.si?+b.m[b.si]:ns.length;
+ if(!ns.length){o.r=10;o.nt='max'}else{o.r=Math.max(...ns);if(ns.length==2)o.nt=ns[0]==ns[1]?'':ns.join('–')+' rip';else if(ns.length>2)o.nt=ns.join('-')}
+ let q=t.slice(o.b),k=q.match(/^\s*(?:("|sec(?:ond[io]|onds?|ondes?)?|s|seg(?:undos?)?|sek(?:unden)?)(?![a-zà-ÿ])\.?|('|min(?:ut[ioe]s?|uten)?)(?![a-zà-ÿ])\.?)/i);
+ if(k&&ns.length){o.b+=k[0].length;o.u=k[1]?'s':'min';if(ns.length==2)o.nt=o.nt.replace('rip',k[1]?'s':'min')}else{let p=q.match(new RegExp('^\\s*'+PLR.P,'i'));if(p)o.b+=p[0].length}
+ /* "4x8x80": il terzo numero è il carico */let w=t.slice(o.b).match(/^\s*[x*]\s*(\d+(?:[.,]\d+)?)(?!\d)/);if(w&&ns.length){o.b+=w[0].length;o.nt=[o.nt,w[1]+' kg'].filter(Boolean).join(' · ')}
+ return o}
+const plT=(re,t)=>{let L=[];return[t.replace(re,m=>{L.push(m.trim().replace(/^(?:@\s*(?=rpe|\d+(?:[.,]\d+)?\s*(?:kg|lb|%|chil|kil))|a |con |with |mit |avec |com )\s*/i,''));return ' '}),L]};
+/* "90''", "1'30", "2-3 min", "rec 90" -> secondi (il valore più alto), 0 se non si capisce */
+function plRc(t){let m=t.match(/(\d+):(\d\d)/),v=0;if(m)v=m[1]*60+ +m[2];else if(m=t.match(/(\d+(?:[.,]\d+)?)\s*(?:min\w*|m|')(?!')\s*(\d*)/i))v=parseFloat(m[1].replace(',','.'))*60+(+m[2]||0);else if(m=t.match(/(\d+)(?!.*\d)/))v=+m[1];return v>=15&&v<=600?Math.round(v):0}
+/* pause via (rc = secondi di recupero), carichi e intensità da parte per la nota */
+function plStrip(t){let nt=[],x,rc=0;PLX.rest.forEach(r=>{t=t.replace(r,m=>{rc=rc||plRc(m);return ' ¦ '})});if(/¦/.test(t))t=t.replace(PLX.tra,' ');[t,x]=plT(PLX.int,t);nt.push(...x);[t,x]=plT(PLX.load,t);nt.push(...x);[t,x]=plT(PLX.side,t);nt.push(...x);return{t:t.replace(/¦/g,','),nt,rc}}
+const plTr=s=>s.replace(/\(\s*[,;.\-\s]*\)|\[\s*\]/g,' ').replace(/\s+/g,' ').replace(/^[\s,.;:|()\-–+=•·>\/]+|[\s,;:|(\-–+=•·>\/]+$/g,'').replace(/^([^(]*)\)$/,'$1').replace(/\s+x$/i,'').trim();
+/* un pezzo di riga -> {nm,s,r,u,nt} ; r=0 se mancano le ripetizioni */
+function plSpec(t){let z=plStrip(t),o=plFind(z.t),nm='',ex='';if(o){nm=plTr(z.t.slice(0,o.a));ex=plTr(z.t.slice(o.b));/* un tempo da solo dopo le serie è il recupero */if(new RegExp('^'+PLR.T+'$','i').test(ex)){z.rc=z.rc||plRc(ex);ex=''}if(!/[a-zà-ÿ]{2}/i.test(nm)&&/[a-zà-ÿ]{3}/i.test(ex)){nm=ex.replace(/^(?:di|de|of|da|d')\s+/i,'');ex=''}
+  /* "Panca piana 4x8 presa larga": quello che segue può far parte del nome */else if(ex&&/[a-zà-ÿ]{3}/i.test(ex)&&!/\d/.test(ex)){let a=xBest(nm),b=xBest(nm+' '+ex);if(b&&b.sure&&!b.nt&&(!a||!a.sure||(b.n!=a.n&&(b.sc||1)>=.8))){nm=nm+' '+ex;ex=''}}}
+ else{/* "Panca piana 4 8-10 90" */let c=plTr(z.t).match(/^(.*[a-zà-ÿ)"'][^\d]*?)[\s,|:\-]+(\d{1,2})[\s,|\/]+(\d{1,3})(?:\s*-\s*(\d{1,3}))?(?:\s*"|\s+\d{2,3}\s*(?:["']|sec|s)?)?$/i);if(c&&!(+c[2]>0&&+c[2]<=10&&xBest(plTr(c[1]))))c=null;/* a tempo */let m=!c&&z.t.match(/(\d{1,3})\s*(?:(min(?:ut[ioe]s?|uten)?|')|(h|or[ae]|hours?)|("|sec(?:ond[io]|onds?|ondes?)?|s|seg(?:undos?)?|sek(?:unden)?))(?![a-zà-ÿ])\.?/i);
+  if(m){o={s:1,r:+m[1]*(m[3]?60:1),u:m[4]?'s':'min',nt:''};let x3=z.t.slice(m.index+m[0].length).match(/^\s*(?:x|per)\s*(\d{1,2})(?!\d)(?:\s*(?:volte|serie|sets?))?/i),l=x3?x3[0].length:0;if(x3)o.s=+x3[1];nm=plTr(z.t.slice(0,m.index));ex=plTr(z.t.slice(m.index+m[0].length+l));if(!/[a-zà-ÿ]{2}/i.test(nm)){nm=ex.replace(/^(?:di|de|of|d')\s*/i,'');ex=''}}
+  else{if(c)o={s:+c[2],r:+(c[4]||c[3]),u:'',nt:c[4]?c[3]+'–'+c[4]+' rip':''},nm=plTr(c[1]);
+   else{let S1=z.t.match(new RegExp('(\\d{1,2})\\s*'+PLR.S,'i')),R1=z.t.match(new RegExp('(?:\\d{1,3}\\s*-\\s*)?(\\d{1,3})\\s*'+PLR.P,'i'));return{nm:plTr((S1||R1?z.t.replace((S1||R1)[0],' '):z.t).replace(/\d+/g,' ')),s:S1?+S1[1]:0,r:R1?+R1[1]:0,u:'',nt:'',no:1}}}}
+ nm=nm.replace(/^(?:e|ed|poi|and|then|y|et|und|fai|fare)\s+/i,'');return{nm,s:o.s,r:o.r,u:o.u,rc:z.rc,nt:[o.nt,...z.nt,ex].filter(Boolean).join(' · ')}}
+/* resta il numero di serie da solo sulla riga: "4x8", "3 x 12 rip", "Recupero 90 sec" */
+const plOnly=t=>{if(!/\d/.test(t))return new RegExp('^\\W*(?:'+PLR.S+'|'+PLR.P+'|'+PLR.R+')\\W*$','i').test(t);let q=plStrip(t).t,o=plFind(q);if(o)q=q.slice(0,o.a)+' '+q.slice(o.b);return !/[a-zà-ÿ]{3}/i.test(q.replace(new RegExp(PLR.S+'|'+PLR.P+'|'+PLR.R,'gi'),' ').replace(/\b(?:sec\w*|min\w*|kg|peso|carico|weight|load)\b/gi,' '))};
+const PLH=/^(?:eserciz\w*|exercis\w*|ejercicio\w*|[üu]bung\w*|exerc[ií]cio\w*|nome|name)$/i;
+/* tabelle: righe con tab, | o ; -> "nome serie x ripetizioni …", seguendo l'intestazione se c'è */
+function plTab(L){let H=null;return L.map(l=>{let sep=/\t/.test(l)?/\t+/:/\|/.test(l)?/\|/:/;.*;/.test(l)?/;/:/\S {3,}\S.* {3,}\S/.test(l)?/ {3,}/:/^[^,\d]+,\s*\d+\s*,\s*\d/.test(l)?/,/:H&&H.sep.test(l)?H.sep:null;if(!sep)return l;
+  if(/^[\s|:\-+=]+$/.test(l))return '';let c=l.replace(/^\s*\|/,'').replace(/\|\s*$/,'').split(sep).map(x=>x.trim());if(c.length<2)return l;
+  let hi=c.findIndex(x=>PLH.test(x));if(hi>=0&&!/\d/.test(l)){let f=r=>c.findIndex(x=>r.test(x));H={sep:sep==/\t+/?/\t/:sep,n:hi,s:f(new RegExp('^'+PLR.S,'i')),r:f(new RegExp('^'+PLR.P,'i')),p:f(new RegExp('^'+PLR.R,'i')),w:f(/^(?:kg|peso|carico|weight|load|poids|gewicht|carga)/i),t:f(/^(?:note?s?|commenti|notas|notizen)/i)};return ''}
+  let sr=(s,r)=>s+'x'+r.replace(/\s*(?:rip|reps?)\.?$/i,'');if(H&&/[a-zà-ÿ]{2}/i.test(c[H.n]||'')){let g=i=>i>=0&&c[i]&&!/^[-–]+$/.test(c[i])?c[i]:'',s=g(H.s),r=g(H.r);if(/^\d{1,2}$/.test(s)&&r)return c[H.n]+' '+sr(s,r)+(g(H.w)?' '+g(H.w)+(/\d$/.test(g(H.w))?' kg':''):'')+(g(H.t)?' '+g(H.t):'')+(plRc(g(H.p))?' rec '+plRc(g(H.p))+' sec':'')}
+  let k=c.findIndex((x,i)=>i&&/^\d{1,2}$/.test(x)&&new RegExp('^\\d{1,3}(?:\\s*[-\\/]\\s*\\d{1,3})*\\s*(?:"|\'|sec|s|'+PLR.P+')?$|^'+PLR.M,'i').test(c[i+1]||''));
+  if(k>0&&/[a-zà-ÿ]{2}/i.test(c[k-1]))return c[k-1]+' '+sr(c[k],c[k+1])+(new RegExp('^(?:'+PLR.R+'\\.?\\s*)?'+PLR.T+'$','i').test(c[k+2]||'')&&plRc(c[k+2])?' rec '+plRc(c[k+2])+' sec':'');return c.filter(Boolean).join(sep.source=='\\|'||sep.source=='\\t+'?' ':', ')})}
 function parsePlan(txt,def){
- let out=[],bad=[],badI=[],day=null,name='',cnt=0,dir=0,prev=null,subs={};const SET=/(\d+)\s*(?:(?:series?|séries?|s[aä]tze?|satz|sets?)(?![a-zà-ÿ])\s*(?:da|di|de|à|a|zu|mit|of|x|×|per|por|par)?|[x×])\s*(\d+)(?:\s*[-–\/]\s*(\d+))?/i,MIN=/(\d+)\s*(?:minut(?:i|os|es|en)|min\b|['’])/i,REST=/^(rec(upero)?|riposo|pausa|pause|rest|repos|descanso)\b/i,KGX=/\s*(?:@|\ba\b|\bcon\b)?\s*\d+(?:[.,]\d+)?\s*(?:kg|lbs?)\b\.?/i,cl=s=>s.replace(/[*_#]/g,'').replace(/[:\-–]+$/,'').trim().slice(0,40),
-  cln=l=>exNoNum(l.replace(/[*_#`]/g,'')).replace(/^[\s•\-–·]+/,'').trim().replace(/[\s.,]+$/,''),gen=d=>DYG.test(String(d||'').trim()),str=d=>gen(d)||DYS.test(String(d||'').trim()),mus=d=>{let t=exTok(d);return t.length>0&&t.every(w=>EXMU[w])},
-  /* resta il numero di serie da solo sulla riga: "4x8", "3 x 12 rip" */onlyS=l=>SET.test(l)&&!/[a-zà-ÿ]{3}/i.test(l.replace(SET,'').replace(/\b(rip(etizioni)?|reps?|sec(ondi)?|kg)\b/gi,'')),
-  /* riga senza numeri che è un esercizio e non il nome di un giorno: 2 = nome esatto, 1 = probabile */isEx=l=>{if(str(l)||mus(l))return 0;let q=norm(l);if(DB.some(x=>norm(x.n)==q))return 2;if(DB.some(x=>q.startsWith(norm(x.n)+' ')))return 1;let m=exMatch(l,1);return m&&(m.how=='esatto'||m.how=='contiene')?1:0},
-  badP=(l,d)=>{let k=d||day||def;bad.push(l);badI.push({l,d:k,i:out.filter(o=>o.day==k).length});cnt++},
+ let out=[],bad=[],badI=[],day=null,name='',cnt=0,dir=0,prev=null,subs={},pend=0,lab=null;const REST=new RegExp('^'+PLR.R,'i'),SSH=/^(?:super\s?serie|super\s?sets?|bi\s?serie|biset|jump sets?|super\s?s[aä]tze?|supers[ée]ries?|ss)(?:\s+\d+|\s+[a-d])?(?![a-zà-ÿ])\s*(?:[:\-(]|con|with)?\s*/i,
+  IGN=/^(?:riscaldamento|warm[ -]?up|attivazione|defaticamento|cool[ -]?down|finisher|parte principale|main part|main|esercizi|exercises|ejercicios|exercices|[üu]bungen|exerc[ií]cios|calentamiento|[ée]chauffement|aufw[äa]rmen|aquecimento|circuito|circuit)$/i,WEEK=/^(?:settiman[ae]|weeks?|semanas?|semaines?|wochen?)\s*(?:n[.°]?\s*)?\d+(?:\s*[-\/]\s*\d+)?\s*:?$/i,
+  cl=s=>s.replace(/[*_#]/g,'').trim().replace(/^\(([^()]*)\)\s*:?$/,'$1').replace(/^[\s([\-]+(?![^(]*\))/,'').replace(/[:\-–\s]+$/,'').trim().slice(0,40),
+  cln=l=>exNoNum(plNz(l)).replace(/^[\s•\-–·>◦▪●○■□→*+]+/,'').trim().replace(/[\s.,]+$/,''),gen=d=>DYG.test(String(d||'').trim()),str=d=>gen(d)||DYS.test(String(d||'').trim()),mus=d=>xMus(d),
+  /* riga senza numeri che è un esercizio e non il nome di un giorno: 2 = nome esatto, 1 = probabile */isEx=l=>{if(str(l)||mus(l))return 0;let q=norm(l);if(DB.some(x=>norm(x.n)==q))return 2;if(DB.some(x=>q.startsWith(norm(x.n)+' ')))return 1;let m=xBest(l);return m&&(m.sure||m.sc>=.74)?1:0},
+  badP=(l,d)=>{let k=d||day||def;bad.push(l);badI.push({l,d:k,i:out.filter(o=>o.day==k).length});cnt++;lab=null},
   /* giorno rimasto vuoto: il primo è il titolo della scheda, gli altri non devono sparire */flush=()=>{if(day===null||cnt||gen(day))return;if(!out.length&&!bad.length&&!name)name=day;else if(!str(day))badP(day,prev||def)};
- const L=String(txt).replace(/\r/g,'').replace(/\b((?:giorno|day|d[ií]a|jour|tag|treino)\s*(?:\d+|[a-e])\b\s*:?)/gi,'\n$1\n').split(/\n|;/),strong=L.filter(l=>str(cl(cln(l)))).length>1,
-  setDay=n=>{/* "PUSH, poi Petto, poi Tricipiti": i muscoli sono titoletti dentro il giorno */if(strong&&day!==null&&str(day)&&!dir&&mus(n)){(subs[day]=subs[day]||[]).push(n);return}flush();if(day!==null&&cnt)prev=day;day=n;cnt=0;dir=0};
- let skip=-1;L.forEach((line,li)=>{if(li==skip)return;
-  line=cln(line);if(!line)return;let ni=li+1;while(ni<L.length&&!cln(L[ni]))ni++;let nx=ni<L.length?cln(L[ni]):'';
-  if(/^(giorno|day|scheda|d[ií]a|jour|tag|treino)\s*(\d+|[a-e])\s*:?$/i.test(line)){setDay(cl(line));return}
-  if(!/\d/.test(line)&&!REST.test(line)&&nx&&onlyS(nx)&&!str(cl(line))){line=line.replace(/[:\s]+$/,'')+' '+nx;skip=ni}/* nome e serie su due righe */
-  let hm=line.match(/^([^:\d][^:]{0,40}):\s*(.*)$/);if(hm){if(!hm[2].trim()){setDay(cl(hm[1]));return}if(SET.test(hm[2])||MIN.test(hm[2])){let a=hm[2].search(SET),b=a==0?hm[2].replace(SET,''):hm[2].search(MIN)==0?hm[2].replace(MIN,''):null;/* "Leg press: 4x10" è un esercizio, "Push: Panca 4x8" un giorno */if(b!==null&&!exMatch(b.split(/,|\s\+\s/)[0].replace(KGX,'').trim(),1))line=hm[1]+' '+hm[2];else{setDay(cl(hm[1]));line=hm[2]}}}
-  if(!SET.test(line)&&!MIN.test(line)){if(REST.test(line))return;
-   if(!/\d/.test(line)&&line.length<=40){let e=isEx(line);if(!e||(e==1&&(li==0||!cln(L[li-1]))&&(SET.test(nx)||MIN.test(nx)))){setDay(cl(line));return}}
-   else if(!out.length&&!bad.length&&day===null&&line.length<=40&&!isEx(line.replace(/\d+/g,' ').trim())){setDay(cl(line));return}/* titolo con un numero: "Scheda 2026" */
+ let L=plTab(String(txt).replace(/\r/g,'').replace(/\b((?:giorno|day|d[ií]a|jour|tag|treino|allenamento|workout|seduta)\s*(?:\d+|[a-e])\b\s*:?)(?!\s*(?:x|serie|sets?|min)\b)/gi,'\n$1\n').split('\n')).flatMap(l=>l.split(/;/));const strong=L.filter(l=>str(cl(cln(l)))).length>1,
+  setDay=n=>{lab=null;pend=0;/* "PUSH, poi Petto, poi Tricipiti": i muscoli sono titoletti dentro il giorno */if(strong&&day!==null&&str(day)&&!dir&&mus(n)){(subs[day]=subs[day]||[]).push(n);return}flush();if(day!==null&&cnt)prev=day;day=n;cnt=0;dir=0},
+  /* due esercizi di fila in superserie: "A1/A2", "Superserie:", "X + Y" */link=()=>{let n=out.length,a=out[n-2],b=out[n-1];if(a&&b&&a.day==b.day&&a.u!='min'&&b.u!='min'&&!(out[n-3]&&out[n-3].ss))a.ss=1},
+  add=o=>{let nm=plTr(o.nm).replace(/\s*[:\-–]+$/,''),z=null,g;if(!nm||!(o.r>0)||!(o.s>0))return false;let own=XOWN().has(norm(nm)),m=own?null:xBest(nm);/* "Panca piana (molto lenta)": tra parentesi c'è una nota */if(!own&&!(m&&m.sure)&&/\(/.test(nm)){let p=nm.match(/\(([^)]*)\)?/)[1],n2=plTr(nm.replace(/\([^)]*\)?/,' ')),m2=xBest(n2);if(m2&&m2.sure){m=Object.assign({},m2,{nt:[m2.nt,p].filter(Boolean).join(' · ')})}}
+   if(m&&m.sure){z=m.nt;nm=m.n;g=m.g}else{if(m&&!m.sure&&m.g&&reg(nm)=='Altro')g=m.sc>=.8?m.g:'Altro';else g=reg(nm);/* nome sconosciuto: si completa a mano */if(g=='Altro'&&!own)return false}
+   let nt=[z,o.nt].filter(Boolean).join(' · '),u=o.u||(g=='Cardio'?'min':tmEx(nm)?'s':'');/* "Plank 3x1 min" = 60 secondi */let r=o.r;if(u=='min'&&g!='Cardio'&&tmEx(nm)){u='s';r*=60}
+   /* cardio a giri o ripetizioni: i minuti non c'entrano */if(g=='Cardio'&&!o.u&&o.s>1){nt=[o.s+'×'+o.r,nt].filter(Boolean).join(' · ');return out.push({day:day||def,e:nm.slice(0,80),g,s:1,r:10,u,nt:nt.slice(0,40)}),cnt++,1}
+   cnt++;if(!subs[day])dir=1;out.push({day:day||def,e:nm.slice(0,80),g,s:Math.max(1,Math.min(o.s,20)),r:Math.min(r,600),u,nt:nt.slice(0,40)});if(o.rc&&u!='min')out[out.length-1].rc=o.rc;return true},
+  /* una riga, uno o più esercizi */row=line=>{let base=line,z=line,pre='';let segs=[],t=z,cm=[],H1=m=>'\u0001'.repeat(m.length),mk=[/\([^()]*\)/g,...PLX.rest,PLX.int,PLX.load].reduce((a,r)=>a.replace(r,H1),t);
+   /* posizioni di tutte le "4x8" della riga */let sp=[],off=0,rest=mk;for(let n=0;n<30;n++){let o=plFind(rest)||null;if(!o||o.b<=o.a)break;sp.push([off+o.a,off+o.b]);off+=o.b;rest=rest.slice(o.b)}
+   let ch=[],j=0;for(let i=0;i<mk.length;i++){if(mk[i]==','||(mk[i]=='+'&&/\s/.test(mk[i-1]||' ')&&!/\d\s*$/.test(mk.slice(0,i))||(mk[i]=='+'&&/[a-zà-ÿ]{3}/i.test(mk.slice(i+1,i+6))))){if(mk[i]==','&&/\d/.test(mk[i-1]||'')&&/\d/.test(mk[i+1]||''))continue;ch.push([t.slice(j,i),mk[i]]);j=i+1}}ch.push([t.slice(j),'']);
+   if(sp.length<=1&&ch.length>1){/* "Curl + push down 3x12": stesse serie per tutti */let P=ch.map(c=>[plSpec(c[0]),c[1],c[0]]),ex=P.map(p=>{let b=p[0].nm&&xBest(p[0].nm);return b&&b.sure});
+    if(P.every((p,i)=>ex[i]&&p[0].nm)&&sp.length){let w=P.find(p=>!p[0].no);P.forEach((p,i)=>{add(Object.assign({},w[0],p[0].no?{nm:p[0].nm,nt:''}:{}));if(i&&P[i-1][1]=='+')link()});return true}
+    if(sp.length||!P.some(p=>!p[0].no))return one(line);P.forEach((p,i)=>{if(p[0].no&&out.length&&i&&!ex[i]){let o=out[out.length-1];o.nt=[o.nt,plTr(p[2])].filter(Boolean).join(' · ').slice(0,40)}else if(!one(p[2]))badP(plTr(p[2]))});return true}
+   if(sp.length<=1)return one(line);
+   /* più serie sulla riga: ogni pezzo prende il testo prima della sua "4x8", o quello dopo se la riga comincia con le serie */
+   let first=/[a-zà-ÿ]{3}/i.test(t.slice(0,sp[0][0])),cut=[0];for(let i=0;i<sp.length-1;i++){let a=sp[i][1],b=sp[i+1][0],mid=mk.slice(a,b);if(!first){cut.push(b);continue}let k=Math.max(mid.lastIndexOf(','),mid.search(/\+(?=[^+]*$)/),mid.lastIndexOf('/'),mid.lastIndexOf(' - ')+1||-1);if(!/[a-zà-ÿ]{3}/i.test(mid)){cut.push(null);continue}cut.push(k>=0&&/[a-zà-ÿ]{3}/i.test(mid.slice(k))?a+k:a)}
+   let c2=cut.map((c,i)=>[c,i]).filter(c=>c[0]!==null);c2.forEach(([c,i],n)=>{let e=n+1<c2.length?c2[n+1][0]:t.length,p=t.slice(c,e),plus=/^\s*\+/.test(p)||(!first&&n&&/\+\s*$/.test(t.slice(0,c)));if(!one(p.replace(/^[\s,+\/]+|[\s,+\/]+$/g,'')))badP(plTr(p));else if(plus&&n)link()});return true},
+  one=p=>{p=exNoNum(p.trim()).trim();if(!plTr(p))return true;let q=plSpec(p);if(q.no)return false;return add(q)};
+ let skip=-1;L.forEach((line,li)=>{if(li<=skip)return;
+  line=cln(line);if(!line||/^[\W_]+$/.test(line))return;if(WEEK.test(line)||/^(?:buon[ai]?|good|buen[ao]?|bon(?:ne)?|viel|bom|boa)\s+(?!morning)[^\d]*$/i.test(line))return;let ln=l=>cln(l),nxi=k=>{while(k<L.length&&!cln(L[k]))k++;return k},ni=nxi(li+1),nx=ni<L.length?cln(L[ni]):'';
+  let s0=line.match(SSH);if(s0&&(s0[0].trim().length>2||/^ss\s*:/i.test(line))){let r=line.slice(s0[0].length).trim().replace(/\)$/,'');if(!/[a-zà-ÿ]{3}/i.test(r)){pend=2;return}line=r;if(!/\+|,/.test(r))pend=2}
+  /* "A1) Panca", "1b. Rematore" */let lb=line.match(/^([a-h])\s?([1-4])\s*[).:\-]*\s+(?=[a-zà-ÿ])|^(\d)\s?([a-d])\s*[).:\-]+\s*(?=[a-zà-ÿ])/i),lk=null;if(lb&&xBest(line.slice(lb[0].length).replace(/\d.*$/,''))){lk=(lb[1]||lb[3]).toLowerCase();line=line.slice(lb[0].length)}
+  line=line.replace(/^[a-h]\)\s+/i,'').replace(/^(?:riscaldamento|warm[ -]?up|attivazione|defaticamento|cool[ -]?down|finisher|calentamiento|[ée]chauffement|aufw[äa]rmen|aquecimento)\s*[:\-(]?\s+(?=\S)/i,'');{let m=line.match(/^[a-h]\s+(?=\S)/i);if(m&&(xBest(line.slice(m[0].length).replace(/\d.*$/,''))||{}).sure)line=line.slice(m[0].length)}
+  {let m=line.match(/^(\S+)\s*[:\-]?\s+(.+)$/);if(m&&gen(m[1])&&new RegExp('^'+PLR.R+'$','i').test(m[2].trim()))return}let n0=out.length,fin=()=>{let k=out.length-n0;if(lk){if(lab==lk&&k)link();lab=k?lk:null}else if(k)lab=null;if(pend&&k){if(k>1)pend=0;else if(pend==2)pend=1;else{link();pend=0}}};
+  {let h=line.replace(/\s*[:\-–]\s*$/,'');let dm=h.match(/^(.{1,24}?)\s*(?:[:\-–(]|\s)\s*(.*?)\)?$/);if(gen(h)){setDay(cl(h));return}
+   if(IGN.test(h))return;/* "Lunedì - Petto", "1° giorno: Push" */if(!/\d/.test(h)||/^\d?\s*[°ºª]/.test(h)){let g=h.match(/^(\S+(?:\s+\S+)?)\s*[:\-–(]\s*(.+?)\)?$/);if(g&&gen(g[1])&&(str(g[2])||mus(g[2])||!isEx(g[2]))){setDay(cl(g[1]));if(strong||mus(g[2])||str(g[2])){if(str(g[2]))day=cl(g[2]);else (subs[day]=subs[day]||[]).push(cl(g[2]))}return}
+     let g2=h.match(/^(\S+)\s+(.+)$/);if(g2&&gen(g2[1])&&(str(g2[2])||mus(g2[2]))){setDay(cl(g2[1]));(subs[day]=subs[day]||[]).push(cl(g2[2]));return}}}
+  /* nome e serie su righe diverse, anche una cella per riga */
+  if(!/\d/.test(line)&&!REST.test(line)&&nx&&!str(cl(line))&&plOnly(nx)&&/\d/.test(nx)){let k=ni,add2=[],n=0;while(k<L.length&&n<5&&cln(L[k])&&plOnly(cln(L[k]))){add2.push(cln(L[k]));n++;let k2=nxi(k+1);if(k2>k+1)break;k=k2}
+   let a=add2.slice();/* celle: "4", "8-10", "90" */if(/^\d{1,2}$/.test(a[0])&&a[1]&&/^\d/.test(a[1]))a=[a[0]+'x'+a[1].replace(new RegExp(PLR.P,'i'),''),...a.slice(2).map(x=>/^\d+\s*["']?$/.test(x)||new RegExp('^'+PLR.T+'$','i').test(x)?plRc(x)?'rec '+plRc(x)+' sec':'':x)];let l2=line.replace(/[:\s]+$/,'')+' '+a.join(' ');if(!plSpec(l2).no||a.length>1){line=l2;let e=ni,c=0;while(c<add2.length){if(cln(L[e]))c++;e++}skip=e-1}else{line=l2;skip=ni}}
+  let hm=line.match(/^([^:\d][^:]{0,40}):\s*(.*)$/);if(hm){if(!hm[2].trim()){setDay(cl(hm[1]));return}let q=plSpec(hm[2]);if(/^not[ae]s?$/i.test(hm[1].trim())){if(out.length){let o=out[out.length-1];o.nt=[o.nt,hm[2]].filter(Boolean).join(' · ').slice(0,40)}return}
+   if(!q.no||plFind(hm[2])){/* "Leg press: 4x10" è un esercizio, "Push: Panca 4x8" un giorno */let nm=q.nm&&plSpec(hm[2].split(/,|\s\+\s/)[0]).nm;if(IGN.test(hm[1].trim()))line=hm[2];else if(nm&&xBest(nm)&&!(isEx(hm[1])&&!xBest(nm).sure)){setDay(cl(hm[1]));line=hm[2]}else line=hm[1]+' '+hm[2]}}
+  let q=plSpec(line),has=!q.no||plFind(plStrip(line).t);
+  if(!has){if(REST.test(line)||plOnly(line)&&out.length&&!/[a-zà-ÿ]{3}/i.test(q.nm)&&!/\d/.test(line))return;if(REST.test(line)||(!/[a-zà-ÿ]{3}/i.test(plTr(plStrip(line).t))&&out.length)){let o=out[out.length-1],st=plStrip(line),x=o&&st.nt.join(' · ');if(o&&st.rc&&!o.rc&&o.u!='min')o.rc=st.rc;if(x)o.nt=[o.nt,x].filter(Boolean).join(' · ').slice(0,40);return}
+   /* tutta la riga è un elenco di esercizi senza serie: resta da completare */
+   if(!/\d/.test(line)&&line.length<=40){let e=isEx(line),sn=nx&&!plSpec(nx).no;/* "Panca e accessori" sopra a un elenco è un giorno */if(!e||(e==1&&(li==0||!cln(L[li-1]))&&sn&&(xBest(line)||{}).nt)){setDay(cl(line));return}}
+   else if(!out.length&&!bad.length&&day===null&&line.length<=40&&!isEx(line.replace(/\d+/g,' ').trim())&&!q.s&&!q.r){setDay(cl(line));return}/* titolo con un numero: "Scheda 2026" */
    badP(line);return}
-  line.split(/,(?![^()]*\))|\s\+\s/).forEach(part=>{part=exNoNum(part.trim()).trim();if(!part||REST.test(part))return;
-   let m=part.match(SET),u='',s,r,nt='',nm;
-   if(m){nm=part.slice(0,m.index);s=+m[1];r=+(m[3]||m[2]);if(m[3])nt=m[2]+'–'+m[3]+' rip';let rest=part.slice(m.index+m[0].length).trim();
-    if(/^(["″']|s\b|sec|seg|sek)/i.test(rest)){u='s';rest=rest.replace(/^(["″']+|s\b|sec(ondi|ondes?)?|seg(undos?)?|sek(unden)?)\s*/i,'')}else rest=rest.replace(/^(rip(etizioni)?|reps?|repeticiones|r[ée]p[ée]titions?|repeti[cç][oõ]es|wdh|wiederholungen)(?![a-zà-ÿ])\.?\s*/i,'');
-    rest=rest.replace(/\b(rec(upero)?|riposo|pausa|pause|repos|descanso)\b.*$/i,'').replace(/\(\s*\)/g,'').replace(/^[\s,.\-–:()]+|[\s,.\-–:()]+$/g,'');if(!nm.replace(/[\s,.\-–:()]+/g,'')&&/[a-zà-ÿ]{3}/i.test(rest)){nm=rest.replace(/^(?:di|de|of|da)\s+/i,'');rest=''}/* "4x8 Panca piana": prima le serie, poi il nome */if(rest)nt=nt?nt+' · '+rest:rest}
-   else{let c=part.match(MIN);if(!c){if(out.length&&!/\d/.test(part)){let o=out[out.length-1];o.nt=[o.nt,part].filter(Boolean).join(' · ').slice(0,40)}else badP(part);return}nm=part.slice(0,c.index).trim()||part.slice(c.index+c[0].length).replace(/^\s*(?:di|de|of)\s+/i,'');s=1;r=+c[1];u='min'}
-    {let kg=nm.match(KGX);if(kg&&nm.replace(KGX,'').trim()){nm=nm.replace(KGX,' ').replace(/\s+/g,' ');kg=kg[0].replace(/^\s*(?:@|a\b|con\b)?\s*/i,'');nt=nt?nt+' · '+kg:kg}}
-   nm=nm.replace(/[:\s\-–]+$/,'').trim();if(!nm||!(r>0)){badP(part);return}
-   let mm=exMatch(nm,1);if(mm&&mm.how!='contiene')nm=mm.n;let g=mm?mm.g:reg(nm);cnt++;if(!subs[day])dir=1;out.push({day:day||def,e:nm.slice(0,80),g,s:Math.max(1,Math.min(s,20)),r:Math.min(r,600),u:u||(g=='Cardio'?'min':tmEx(nm)?'s':''),nt:nt.slice(0,40)})})});
+  if(!row(line))badP(line);fin()});
  flush();
  /* "Lunedì" seguito da un solo "Petto e tricipiti": il giorno prende quel nome */
  Object.keys(subs).forEach(d=>{let n=subs[d][0];if(subs[d].length==1&&gen(d)&&!out.some(o=>o.day==n)){out.forEach(o=>{if(o.day==d)o.day=n});badI.forEach(b=>{if(b.d==d)b.d=n})}});
  return{out,bad,badI,name}}
+/* nomi già usati da chi usa l'app (scritti a mano): si tengono com'erano */
+const XOWN=()=>{let s=new Set();[S.plan||{},...(S.old||[]).map(o=>o.p.map(d=>d[1]))].forEach(p=>Object.values(p).forEach(a=>(a||[]).forEach(x=>x&&x.e&&s.add(norm(x.e)))));(S.log||[]).forEach(l=>l&&l.e&&s.add(norm(l.e)));return s};
 /* ---- GHISA: conversazione salvata (domande stabilite, nessuna AI) ---- */
 let SPC;try{SPC=(JSON.parse(Store.get('ir_chat'))||[]).filter(m=>m&&m.t)}catch(e){SPC=[]}
 const spStore=()=>{SPC=SPC.slice(-40);Store.set('ir_chat',JSON.stringify(SPC))};
@@ -4932,12 +5316,12 @@ function swDrag(ev){let s=ev.currentTarget.closest('.sws');if(!s||ev.target.clos
 function swCands(){let x=W.pl[SWP.ei],cur=norm(x.e),seen=new Set([cur]),out=[];
  const add=(n,g)=>{let k=norm(n);if(seen.has(k))return;seen.add(k);out.push({n,g})};
  DB.forEach(d=>add(d.n,d.g));S.log.forEach(l=>add(l.e,l.g));
- let q=norm(SWP.q).trim(),tk=q.split(/\s+/).filter(Boolean);
- let m=out.filter(c=>(SWP.all||q||c.g==SWP.g)&&tk.every(t=>norm(c.n).includes(t)||norm(LT(c.n)).includes(t)));
+ let q=norm(SWP.q).trim();
+ let F=q?xFind(SWP.q,out).L:null,m=F||out.filter(c=>SWP.all||c.g==SWP.g);
  let ld={};S.log.forEach(l=>{ld[norm(l.e)]=Math.max(ld[norm(l.e)]||0,l.d)});
- m.sort((a,b)=>(b.g==SWP.g)-(a.g==SWP.g)||(ld[norm(b.n)]||0)-(ld[norm(a.n)]||0)||LT(a.n).localeCompare(LT(b.n)));
+ /* con la ricerca l'ordine è quello di xFind, a parità prima lo stesso muscolo */if(!q)m.sort((a,b)=>(b.g==SWP.g)-(a.g==SWP.g)||(ld[norm(b.n)]||0)-(ld[norm(a.n)]||0)||LT(a.n).localeCompare(LT(b.n)));
  let exact=q&&out.concat([{n:x.e}]).some(c=>norm(c.n)==q||norm(LT(c.n))==q);
- return{m:m.slice(0,q?6:30),exact}}
+ return{m:m.slice(0,q?12:30),exact}}
 function swRow(c,j){let lv=exLv(c.n,c.g),eq=eqOf(c.n),ix=JSON.stringify(c.n).replace(/"/g,'&quot;'),gx=JSON.stringify(c.g).replace(/"/g,'&quot;');
  return `<button class="xwr swo" style="--j:${Math.min(j||0,8)}" onclick="this.classList.add('pk');swApply(${ix},${gx},0)"><i>${lv?badgeSVG(GRD[dg(lv)],32):'<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" fill="none" stroke="#3A3F47" stroke-width="1.8" stroke-dasharray="3 2.5"/></svg>'}</i><span><b>${esc(LT(c.n))}</b><small>${esc(swLast(c.n))}${SWP.all||SWP.q?' · '+esc(LT(c.g)):''}</small></span>${eq?`<em>${eq}</em>`:''}</button>`}
 function swListH(){let {m,exact}=swCands(),q=SWP.q.trim(),h='';
@@ -4949,7 +5333,7 @@ function swListH(){let {m,exact}=swCands(),q=SWP.q.trim(),h='';
  return h}
 function swList(){let l=$('#swl'),f=$('#swfb');if(l)l.innerHTML=swListH();if(f)f.innerHTML=swUseBtn()}
 const swUseBtn=()=>{let q=SWP.q.trim();return q&&!swCands().exact?`<button class="btn" style="height:54px;font-size:16px" onclick="swApply(${JSON.stringify(q).replace(/"/g,'&quot;')},SWP.ng,1)">${tt('Usa per oggi','Use for today')}</button>`:''};
-function swSheet(){let x=W.pl[SWP.ei],r=W.sw&&W.sw[SWP.ei],ox=r?r.x:x;
+function swSheet(){xWarm();let x=W.pl[SWP.ei],r=W.sw&&W.sw[SWP.ei],ox=r?r.x:x;
  let a=SWP.an?' an':' na';
  return `<div class="shb${a}" onclick="swClose()"></div><div class="sheet sws${a}" role="dialog" aria-label="${tt('Cambia esercizio','Swap exercise')}"><div class="grab" onpointerdown="swDrag(event)"></div>`
   +`<div class="swh" onpointerdown="swDrag(event)"><span><b>${tt('Cambia esercizio','Swap exercise')}</b><small>${tt('Al posto di '+esc(LT(ox.e))+' · solo oggi','Instead of '+esc(LT(ox.e))+' · today only')}</small></span><button class="swx" aria-label="${tt('Chiudi','Close')}" onclick="swClose()"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#A3A9B2" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>`
@@ -5141,15 +5525,15 @@ function vPlan(){let ds=Object.keys(S.plan),t=topL();
   +(t=='ssp'&&SSP?ssSheet():t=='pcg'?sheet(`<h3 class="sht">Cambia scheda</h3>${mk2()}${oldB()}`):'')}
 
 /* ---- INCOLLA IL TESTO ---- */
-function impTextOpen(){skFw();openL('imt')}
+function impTextOpen(){xWarm();skFw();openL('imt')}
 const impEs=()=>`Push:&#10;${esc(exD('Panca piana'))} 4x8-10&#10;${esc(exD('Croci ai cavi'))} 3x12&#10;Pull:&#10;${esc(exD('Trazioni'))} 4x6 ${I('recupero','rest').toLowerCase()} 2 min`;
 function vImpT(){return scrHd('Incolla il testo')
  +`<textarea id="ta" class="mono txa" aria-label="Testo della scheda" oninput="PIt=this.value" placeholder="${impEs()}">${esc(PIt)}</textarea><div class="ffix"><button class="btn" onclick="pbNext()">Avanti</button></div>`}
 /* "PUSH" → "Push" */
-const capN=s=>s.length>3&&s==s.toUpperCase()&&s!=s.toLowerCase()?s[0]+s.slice(1).toLowerCase():s;
+const capN=s=>s.length>3&&s==s.toUpperCase()&&s!=s.toLowerCase()?s[0]+s.slice(1).toLowerCase().replace(/ ([a-h])$/,m=>m.toUpperCase()):s;
 function pbNext(){let t=(($('#ta')||{}).value||PIt||'').replace(/\?(?=\s|$)/g,'');if(!t.trim())return toast('Incolla prima il testo della scheda');
- if(!(PB&&PB.by=='t'&&PB.tx===t)){let r=parsePlan(t,'Giorno A'),p={},K=d=>dayK(capN(d));if(!r.out.length)return toast('Non ho trovato esercizi: controlla il testo');
-  r.out.forEach(o=>{let d=K(o.day),a=p[d]=p[d]||[];delete o.day;if(!a.some(x=>norm(x.e)==norm(o.e)))a.push(o)});
+ if(!(PB&&PB.by=='t'&&PB.tx===t)){let r=parsePlan(t,'Giorno A'),p={},K=d=>dayK(capN(d));if(!r.out.length&&!r.bad.some(b=>/\d/.test(b)||(xBest(b)||{}).sure))return toast('Non ho trovato esercizi: controlla il testo');
+  r.out.forEach(o=>{let d=K(o.day),a=p[d]=p[d]||[];delete o.day;if(!a.some(x=>norm(x.e)==norm(o.e)))a.push(o)});r.bad.length&&r.badI.forEach(b=>{let d=K(b.d);p[d]=p[d]||[]});Object.values(p).forEach(ssFix);
   PB={by:'t',tx:t,n:capN(r.name),p,bad:r.badI.slice(0,60).map(b=>({l:b.l.slice(0,120),d:K(b.d),i:b.i}))};pbS()}
  skRst();document.activeElement&&document.activeElement.blur();skFw();openL('pbd')}
 /* ---- CREA A MANO ---- la bozza resta se si esce prima di usarla */
@@ -5163,20 +5547,23 @@ function vPbd(){if(!PB)return '';let t=PB.by=='t';
 /* "Completa" qui vuol dire aggiungere quello che manca, non finire l'allenamento */
 const cmpT=()=>LANG=='it'?'Completa':LANG=='en'?'Complete':TX[LANG]['Completa#'];
 function pbUse(el){if(!plHas(PB.p))return toast('Aggiungi almeno un esercizio');
- let go_=()=>{let p={};Object.keys(PB.p).forEach(d=>{if(PB.p[d].length)p[d]=PB.p[d]});let o=plNew(p,PB.n.trim());PB=null;PIt='';clearTimeout(pbS.h);Store.del('ir_pb');vib([15,40,25]);toast(o?'La scheda di prima è in Schede passate':'Scheda pronta ✓');skDone()},n=PB.bad.length;
+ let go_=()=>{let p={};Object.keys(PB.p).forEach(d=>{if(PB.p[d].length)p[d]=PB.p[d]});/* recupero scritto nel testo: diventa quello dell'esercizio, come con −15/+15 */Object.values(p).flat().forEach(x=>{let v=+x.rc;delete x.rc;if(v>=15&&v<=600&&v!=gRest())(S.rst=S.rst||{})[norm(x.e)]=v;else if(v&&S.rst)delete S.rst[norm(x.e)]});let o=plNew(p,PB.n.trim());PB=null;PIt='';clearTimeout(pbS.h);Store.del('ir_pb');vib([15,40,25]);toast(o?'La scheda di prima è in Schede passate':'Scheda pronta ✓');skDone()},n=PB.bad.length;
  if(n)cfm(el,go_,n==1?'1 riga resta fuori: tocca ancora':n+' righe restano fuori: tocca ancora');else go_()}
 /* ---- COMPLETA una riga che l'app non ha capito ---- */
-function fxOpen(i){let l=PB.bad[i].l,m=exMatch(l,1);FX={i,l,e:'',s:3,r:10};if(m)fxEx(m.n,m.g);anim=0;openL('pfx')}
+/* propone l'esercizio più vicino e tiene le serie già scritte nella riga */
+function fxOpen(i){let l=PB.bad[i].l,q=plSpec(exNoNum(plNz(l))),m=q.nm&&xBest(q.nm),s=Math.min(q.s,20),r=Math.min(q.r,600);FX={i,l,q:q.nm,e:'',s:3,r:10};if(m&&(m.sure||m.sc>.6))fxEx(m.n,m.g);if(s)FX.s=s;if(r&&(q.u||'')==(FX.u||''))FX.r=r;anim=0;openL('pfx')}
 function fxEx(n,g,x){let cd=g=='Cardio',tm=!cd&&tmEx(n),u=cd?'min':tm?'s':'';if(!FX.e||FX.u!=u){FX.s=cd?1:3;FX.r=cd?20:tm?30:10}Object.assign(FX,{e:n,g,u,gm:x&&x.gm})}
 function fxSet(n,x){let it=x||agAll().find(y=>y.n==n);fxEx(n,it?it.g:reg(n),x);AG.nw=null;AG.q='';AG.sel=[];closeL()}
 function fxSheet(){if(!FX)return '';let F=FX,lb=F.u=='s'?'Secondi':F.u=='min'?'Minuti':'Ripetizioni';
- return sheet(`<h3 class="sht" data-nt>${cmpT()}</h3><div class="fxq" data-nt>${esc(F.l)}</div><button class="rowb fxe" onclick="addOpen(undefined,1)">${F.e?exIc(F.e,F.g,52):`<i class="agic" style="width:52px;height:52px">${agSv(AGI_.plus,22)}</i>`}<span>${F.e?esc(F.e):'Scegli esercizio'}</span>${CHEV}</button>`
+ return sheet(`<h3 class="sht" data-nt>${cmpT()}</h3><div class="fxq" data-nt>${esc(F.l)}</div><button class="rowb fxe" onclick="fxPick()">${F.e?exIc(F.e,F.g,52):`<i class="agic" style="width:52px;height:52px">${agSv(AGI_.plus,22)}</i>`}<span>${F.e?esc(F.e):'Scegli esercizio'}</span>${CHEV}</button>`
   +`<div class="fxn"><label><div class="lbl">Serie</div><input type="number" inputmode="numeric" id="fxs" value="${F.s}" ${F.u=='min'?'disabled':''} oninput="FX.s=this.value"></label><label><div class="lbl">${lb}</div><input type="number" inputmode="numeric" id="fxr" value="${F.r}" oninput="FX.r=this.value"></label></div>`
   +`<div class="fxb"><button class="btn-secondary" onclick="fxDel()">Togli</button><button class="btn" onclick="fxOk()">Salva</button></div>`)}
+/* apre l'elenco con il nome già cercato, così escono i simili o "Crea" */
+function fxPick(){addOpen(undefined,1);if(!FX.e&&FX.q){AG.q=FX.q;render()}}
 function fxDel(){PB.bad.splice(FX.i,1);pbS();closeL()}
 function fxOk(){let F=FX,b=PB.bad[F.i],s=Math.round(+F.s),r=Math.round(+F.r);if(!F.e)return toast('Scegli un esercizio');if(!(s>=1&&s<=20))return toast('Serie da 1 a 20');if(!(r>=1&&r<=600))return toast('Valore non valido');
  let a=PB.p[b.d]=PB.p[b.d]||[];if(a.some(x=>norm(x.e)==norm(F.e)))return toast(I(exD(F.e)+' è già in '+b.d,exD(F.e)+' is already in '+b.d));
- let x={e:F.e,g:F.g,s,r,u:F.u,nt:''};if(F.gm)x.gm=1;let k=Math.min(b.i,a.length);if(k&&a[k-1].ss)k++;a.splice(k,0,x);skNew(b.d,x.e);PB.bad.splice(F.i,1);PB.bad.forEach(o=>{if(o.d==b.d&&o.i>=b.i)o.i++});PLO[b.d]=1;pbS();vib(12);closeL()}
+ let x={e:F.e,g:F.g,s,r,u:F.u,nt:''};if(F.gm)x.gm=1;{let v=plSpec(plNz(F.l)).rc;if(v&&F.u!='min')x.rc=v}let k=Math.min(b.i,a.length);if(k&&a[k-1].ss)k++;a.splice(k,0,x);skNew(b.d,x.e);PB.bad.splice(F.i,1);PB.bad.forEach(o=>{if(o.d==b.d&&o.i>=b.i)o.i++});PLO[b.d]=1;pbS();vib(12);closeL()}
 /* ---- SCHEDE PASSATE ---- */
 const oldN=o=>o.n||o.p.map(d=>trS(d[0])).slice(0,3).join(', ');
 function oldD(a,b){let x=new Date(a),y=new Date(b),m=d=>d.toLocaleDateString(LOC(),{month:'short'}).replace('.',''),s=x.getFullYear()==y.getFullYear();return s&&x.getMonth()==y.getMonth()?m(y)+' '+y.getFullYear():m(x)+(s?'':' '+x.getFullYear())+' – '+m(y)+' '+y.getFullYear()}
