@@ -1,15 +1,9 @@
 Rankora 2.0.5
-- Scheda: la crei incollando il testo o a mano, la cambi quando vuoi e ritrovi quelle passate.
-- Superserie: unisci due esercizi nella Scheda e in allenamento partono insieme.
+- Scheda: la crei incollando il testo o a mano, la cambi quando vuoi e ritrovi quelle passate. Ora ci sono anche le superserie.
+- Allenamento: ogni serie riparte dai pesi dell'ultima volta, con un timer più comodo e un nuovo finale.
 - Rank: tutti i 462 esercizi ricontrollati, con soglie più vicine ai carichi reali.
-- Allenamento: ogni serie riparte da quanto hai fatto l'ultima volta, e con Usa prendi il peso suggerito.
-- Recupero: il timer è più comodo e, mentre scrivi, resta in alto senza coprire le serie.
-- Fine allenamento: dopo l'ultima serie scegli se terminare o aggiungere un esercizio.
-- Samsung Health: passi del giorno interi e aggiornati da soli mentre usi l'app.
-- App più fluida: le schermate non si ricaricano più quando apri, chiudi o cambi qualcosa.
-- Mappa muscolare: i muscoli di rank Ferro ora si distinguono da quelli non allenati.
-- Profilo: i pulsanti Impostazioni e Condividi rispondono su tutta la superficie.
-- Testi: più brevi e chiari in tutta l'app.
+- Samsung Health: passi del giorno completi e aggiornati più spesso.
+- Correzioni: backup online senza account, mappa muscolare, pulsanti del profilo e schermate più fluide.
 
 Note tecniche 2.0.5
 - Note legali (24 dic 2026): Privacy allineata al sito nelle 6 lingue (account con Google, email e password o senza account; backup e Amici su Supabase in Irlanda; diritti). Contatto: rankora.supportteam@gmail.com. Se cambia un testo qui, cambiarlo anche nel sito.
