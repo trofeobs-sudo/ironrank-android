@@ -392,22 +392,14 @@ input:focus,select:focus,textarea:focus{border-color:#FFFFFF}
 #tm svg{flex:none}.tmt{display:flex;flex-direction:column}.tmt small{font-size:12px;font-weight:700;color:#3B4048}#tm b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;color:#050608}
 .tmb{height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #050608;background:transparent;color:#050608;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.tmb:first-of-type{margin-left:auto;border-color:#C9CED6}
 /* Scheda */
-.imp2{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:14px}
-.imp2 .btn-secondary{min-height:48px;border-radius:14px;font-size:14px;font-weight:700;gap:8px}
 label.btn-secondary{cursor:pointer}
-.dc{border-radius:20px;background:var(--c1);border:1px solid var(--bd);padding:14px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.dc.t{border-color:#3A3F47}
-.dch{display:flex;align-items:center;gap:8px}.dct{display:flex;flex-direction:column;flex:1;min-width:0}.dct small{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:1px}.dct small.t{color:#FFFFFF}.dct b{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dch em{font-style:normal;font-size:13px;font-weight:600;color:var(--mu);white-space:nowrap;margin-right:2px}
 .exr2{min-height:44px;padding:0 12px;border-radius:12px;background:var(--c2);border:0;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#FFFFFF;font:inherit;text-align:left;cursor:pointer;width:100%}
 .exr2 span{font-size:14px;font-weight:600;min-width:0}.exr2 small{color:var(--mu);font-weight:500;font-size:12px}.exr2 b{font-size:13px;font-weight:700;color:var(--tx2);white-space:nowrap}.exr2.o{box-shadow:inset 0 0 0 1.5px #3A3F47}
 .exed{background:var(--c0);border:1px solid var(--bd);margin:0}
-.imr{border-color:#F2C23A55}.imr.ok{border-color:#3FCB6B55}
+
 /* Import */
 .lbl2{display:block;font-size:13px;font-weight:700;color:var(--mu);margin:0 0 6px}
 textarea.mono{height:168px;min-height:168px;resize:none;border-radius:16px;border:1px solid var(--b2);background:var(--c1);color:#C9CED6;padding:12px 14px;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.55;margin-bottom:14px}
-.imtp{display:flex;flex-direction:column}
-.rcd{border-radius:16px;background:var(--c1);border:1px solid var(--bd);padding:10px 12px;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.rcd>b{font-size:14px;font-weight:800}
-.rce{display:flex;align-items:center;gap:8px;font-size:14px}.rce span{flex:1;font-weight:600;min-width:0}.rce small{color:var(--mu);font-weight:500}.rce em{font-style:normal;font-weight:700;color:var(--tx2);white-space:nowrap}
 /* Ghisa */
 .ghd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .gav{width:60px;height:60px;flex:none;border-radius:20px;background:#FFF1C9;overflow:hidden;display:flex;justify-content:center;padding-top:4px}
@@ -1515,6 +1507,32 @@ body.lm .nb .in{animation:nbi .4s cubic-bezier(.2,.9,.3,1) both}@keyframes nbi{f
 .unf{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--c1);color:#fff;font:inherit;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;text-align:left;cursor:pointer}
 .uno{display:flex;flex-direction:column;gap:8px}.uno button{min-height:60px;border:0;border-radius:18px;background:#16191E;color:#fff;font:inherit;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;cursor:pointer}
 .uno span{display:flex;flex-direction:column;gap:2px;min-width:0}.uno b{font-size:16px;font-weight:700}.uno small{font-size:13px;color:#A3A9B2}.uno .on{box-shadow:inset 0 0 0 1.5px #fff}.uno button:disabled{opacity:.45;cursor:default}
+/* 2.0.5 Scheda: giorni con i disegni, creazione, cambio e schede passate */
+.dc{border-radius:22px;background:var(--c1);border:1px solid var(--bd);margin-bottom:10px}.dc.t{background:#15181D;border-color:#3A3F47}
+.dyh{display:flex;align-items:center;gap:4px;padding:12px 8px 12px 12px;min-height:68px}.dyh input{flex:1;min-width:0;margin-right:6px}
+.dyo{flex:1;min-width:0;display:flex;align-items:center;gap:13px;border:0;background:none;color:#fff;font:inherit;text-align:left;padding:0;min-height:44px;cursor:pointer}
+.dyx{flex:1;min-width:0}.dyx b{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:-.2px}.dyx b>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dyx small{display:block;margin-top:3px;font-size:13px;font-weight:600;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.og{flex:none;font-style:normal;font-size:11px;font-weight:800;background:#fff;color:#050608;border-radius:20px;padding:3px 9px}
+.dcv{flex:none;width:40px;height:44px;display:grid;place-items:center;border:0;background:none;color:#8A9099;cursor:pointer}.dcv svg{transition:transform .25s}.dcv.op svg{transform:rotate(180deg)}
+.dc .swc{border-radius:0;border-top:1px solid #ffffff0b}.dc .exr2{min-height:58px;border-radius:0;background:var(--c1);padding:7px 14px 7px 12px;gap:12px}.dc.t .exr2{background:#15181D}.dc .exr2.o{box-shadow:none}
+.dc .exr2 span{flex:1;font-size:15px;font-weight:650;overflow-wrap:anywhere}.dc .exr2 b{font-size:15px}
+.dc .exed{margin:2px 10px 12px}.dc .uni{padding-left:12px;gap:0;border-top:1px solid #ffffff0b}.dc .uni::before{top:10px;bottom:10px;left:6px}.dc .uni>small{padding:10px 0 2px 12px}.dc .uni .swc:first-of-type{border-top:0}
+.dcm{padding:0 14px 10px;font-size:12px;color:var(--mu)}
+.era{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:7px 14px 7px 12px;border:0;border-top:1px solid #ffffff0b;background:none;color:#fff;font:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer}
+.era i,.dyo .nwd{width:42px;height:42px;border-radius:14px;border:1.5px dashed #3A3F47;display:grid;place-items:center;flex:none}.dyo .nwd{width:56px;height:56px;border-radius:16px}
+.hd3{display:flex;align-items:center;gap:12px;margin:6px 9px 16px 4px;position:relative;z-index:4}.hd3>div:first-child{flex:1;min-width:0}.hd3 h2{margin:0;font-size:28px;line-height:1.12;font-weight:800;letter-spacing:-.6px;overflow-wrap:anywhere}.hd3 p{margin:5px 0 0;font-size:14px;font-weight:600;color:var(--tx2)}.hd3 input{flex:1;min-width:0;font-size:20px;font-weight:800}.hd3 .lpm{right:0;top:52px}
+.bt2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}.bt2.one{grid-template-columns:1fr}.bt2 button{min-height:52px;border-radius:18px;border:1px solid #2A2F36;background:#121418;color:#fff;font:inherit;font-size:15px;font-weight:700;line-height:1.2;display:flex;align-items:center;justify-content:center;gap:9px;padding:6px 10px;cursor:pointer}
+.nph{text-align:center;padding:30px 0 26px}.nph>div{display:grid;place-items:center}.nph h2{margin:14px 0 0;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.6px}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.bigc{border:1px solid #262B32;border-radius:24px;background:linear-gradient(180deg,#1B1F25,#101317);color:#fff;font:inherit;padding:14px 14px 18px;display:flex;flex-direction:column;gap:16px;text-align:left;box-shadow:inset 0 1px 0 #ffffff12;cursor:pointer;transition:transform .15s}.bigc:active{transform:scale(.97)}.bigc>b{font-size:17px;line-height:1.2;font-weight:800;padding-left:2px}
+.ill{height:112px;border-radius:16px;background:#0A0C0F;overflow:hidden;position:relative;display:block}.ill.tx{padding:15px 0 0 14px;font:500 11.5px/1.75 'JetBrains Mono',monospace;color:#7C838D;white-space:pre}.ill.tx i{font-style:normal;color:#fff}
+.ill.ex{display:flex;justify-content:center}.ill.ex .agic{box-shadow:0 0 0 3px #0A0C0F,inset 0 0 0 1px #ffffff1a;margin:12px -13px 0}.ill.ex .agic:nth-child(2){margin-top:42px;z-index:1}.ill.ex .agic:nth-child(3){margin-top:16px;z-index:2}
+.rowb{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin-top:12px;border:1px solid #262B32;border-radius:20px;background:#14171C;color:#fff;font:inherit;font-size:16px;font-weight:700;padding:0 16px;text-align:left;cursor:pointer}.rowb>span{flex:1;min-width:0}.rowb.fxe{min-height:72px;padding:0 14px 0 10px}
+.nmf{display:flex;align-items:center;gap:10px;margin:2px 4px 18px;border-bottom:1.5px solid #2A2F36}.nmf:focus-within{border-color:#fff}.nmf input{flex:1;min-width:0;border:0!important;background:none!important;box-shadow:none!important;outline:0;padding:0 0 10px;min-height:46px;border-radius:0;color:#fff;font-size:26px;font-weight:800;letter-spacing:-.5px}.nmf svg{margin-bottom:8px;color:#8A9099}
+.fixl{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:20px;background:#F2C23A;color:#171203;font:inherit;text-align:left;padding:13px 14px;margin-bottom:10px;cursor:pointer}.fixl span{flex:1;min-width:0;font-size:15px;font-weight:700;overflow-wrap:anywhere}.fixl b{flex:none;font-size:14px;font-weight:800;background:#171203;color:#F2C23A;border-radius:12px;padding:10px 13px}
+.fxq{border-radius:14px;background:#16191E;color:var(--tx2);padding:13px 14px;font:500 13px/1.45 'JetBrains Mono',monospace;overflow-wrap:anywhere}.fxn{display:flex;gap:10px}.fxn>label{flex:1;min-width:0}.fxn input{height:56px;font-size:20px;font-weight:800;text-align:center}.fxb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.fxb button{min-height:56px;border-radius:18px;margin:0}
+.oldc{border-radius:24px;background:var(--c1);border:1px solid var(--bd);padding:14px;margin-bottom:12px}.oldc .stk{display:flex;align-items:center;gap:8px;margin-bottom:14px}.oldc .stk .ibk{margin-left:auto}.psr{display:flex;align-items:center;gap:12px}.psr div{flex:1;min-width:0}.psr b{display:block;font-size:18px;font-weight:800;letter-spacing:-.2px;overflow-wrap:anywhere}.psr small{display:block;font-size:13px;font-weight:600;color:var(--tx2);margin-top:4px}.psr>button{flex:none;min-height:44px;padding:0 16px;border-radius:15px;border:0;background:#fff;color:#050608;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+textarea.mono.txa{height:calc(100dvh - 210px);min-height:240px;border-radius:22px;background:#0E1014;color:#E4E7EB;padding:18px;font-size:14px;line-height:1.75;margin:0}
 /* 2.0.4 allenamento */
 .wrn{align-self:flex-start;display:flex!important;flex-direction:row;align-items:center;gap:7px;height:32px;padding:0 10px 0 6px;margin:-2px 0 -2px -6px;border:0;border-radius:10px;background:transparent;color:#C9CED6;font:inherit;font-size:13px;font-weight:600;width:auto}
 .wrn i{font-style:normal;flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:900;background:#1F2329;color:#8A9099}.wrn.up i{background:#1E8A4A33;color:#3FCB6B}.wrn.down i{background:#C2410C33;color:#FF8A5B}
@@ -1653,6 +1671,10 @@ let S,SBAD=0;{let raw=Store.get('ir');try{S=JSON.parse(raw)}catch(e){S=null}
  Object.keys(S.plan).forEach(d=>{if(!Array.isArray(S.plan[d])){delete S.plan[d];SBAD=SBAD||1}else S.plan[d]=cut(S.plan[d],x=>ob(x)&&x.e)});
  S.log=cut(S.log,l=>ob(l)&&l.e&&Array.isArray(l.s)&&+l.d>0);S.log.forEach(l=>{if(l.s.some(x=>!ob(x)))l.s=cut(l.s,ob);if(l.w!==undefined&&!Array.isArray(l.w))delete l.w});S.log=cut(S.log,l=>l.s.length);
  if(S.ses)S.ses=cut(S.ses,x=>ob(x)&&+x.t0>0);if(S.inj)S.inj=cut(S.inj,x=>ob(x)&&+x.t0>0);if(S.u&&S.u.wh)S.u.wh=cut(S.u.wh,x=>ob(x)&&+x.w>0);
+ /* 2.0.5: nome e inizio della scheda, schede passate */
+ fix('old',Array.isArray,()=>[]);fix('nh',Array.isArray,()=>[]);
+ if(S.old)S.old=cut(S.old,o=>ob(o)&&Array.isArray(o.p)&&(o.p=o.p.filter(d=>Array.isArray(d)&&d[0]&&Array.isArray(d[1])).map(d=>[String(d[0]),d[1].filter(x=>ob(x)&&x.e)])).length);
+ if(S.nh)S.nh=cut(S.nh,x=>Array.isArray(x)&&x[0]>0&&x[1]>0);if(S.pn!=null&&typeof S.pn!='string')S.pn='';['pd','pa','pc'].forEach(k=>{if(S[k]!==undefined&&!(S[k]>=0))delete S[k]});
  if(SBAD&&raw)Store.set('ir_bad',raw)}
 /* numeri dell'elenco incollato ("4. Pectoral machine") tolti dai nomi degli esercizi: anche dalle schede già importate */
 const exNoNum=e=>String(e).replace(/^\s*\d{1,2}\s*[.)]\s*(?=[^\d\s])/,'');
@@ -1775,7 +1797,7 @@ Crea scheda|Crear rutina|Créer un programme|Plan erstellen|Criar ficha
 Vai a Oggi|Ir a Hoy|Aller à Aujourd'hui|Zu Heute|Ir para Hoje
 Vai alla home|Ir al inicio|Aller à l'accueil|Zur Startseite|Ir para o início
 Torna a Oggi|Volver a Hoy|Revenir à Aujourd'hui|Zurück zu Heute|Voltar para Hoje
-Le mie schede|Mis rutinas|Mes programmes|Meine Pläne|Minhas fichas
+La mia scheda|Mi rutina|Mon programme|Mein Plan|Minha ficha
 Ghisa|Ghisa|Ghisa|Ghisa|Ghisa
 + Nuovo giorno…|+ Nuevo día…|+ Nouveau jour…|+ Neuer Tag…|+ Novo dia…
 Suggerito|Sugerido|Suggéré|Tipp|Sugerido
@@ -2460,7 +2482,7 @@ Se il dolore è forte o non passa, senti un medico o un fisioterapista. Quando s
 - se torna il dolore, fermati e segnalalo di nuovo|- si vuelve el dolor, para y márcalo de nuevo|- si la douleur revient, arrête et signale-la à nouveau|- kommt der Schmerz zurück, hör auf und melde ihn wieder|- se a dor voltar, pare e avise de novo
 Il ferro ti ha aspettato. Ora non correre.|El hierro te ha esperado. Ahora no corras.|Le fer t'a attendu. Maintenant, ne te précipite pas.|Das Eisen hat auf dich gewartet. Jetzt nichts überstürzen.|O ferro te esperou. Agora não tenha pressa.
 Qualcosa non torna nei conti. Riprova tra poco.|Algo no cuadra en las cuentas. Inténtalo en un rato.|Quelque chose cloche dans les calculs. Réessaie bientôt.|Da stimmt etwas in der Rechnung nicht. Versuch es gleich noch mal.|Algo não bate nas contas. Tente daqui a pouco.
-Non hai ancora una scheda. Creala in **Le mie schede** e poi la smonto pezzo per pezzo.|Aún no tienes rutina. Créala en **Mis rutinas** y luego la desmonto pieza a pieza.|Tu n'as pas encore de programme. Crée-le dans **Mes programmes** et je le décortique morceau par morceau.|Du hast noch keinen Plan. Erstelle ihn in **Meine Pläne**, dann nehme ich ihn Stück für Stück auseinander.|Você ainda não tem ficha. Crie em **Minhas fichas** e depois eu desmonto peça por peça.
+Non hai ancora una scheda. Creala in **La mia scheda** e poi la smonto pezzo per pezzo.|Aún no tienes rutina. Créala en **Mi rutina** y luego la desmonto pieza a pieza.|Tu n'as pas encore de programme. Crée-le dans **Mon programme** et je le décortique morceau par morceau.|Du hast noch keinen Plan. Erstelle ihn in **Mein Plan**, dann nehme ich ihn Stück für Stück auseinander.|Você ainda não tem ficha. Crie em **Minha ficha** e depois eu desmonto peça por peça.
 Serie a settimana:|Series por semana:|Séries par semaine :|Sätze pro Woche:|Séries por semana:
 - **Scoperti:** {x}. Zero serie: lì non cresci, punto.|- **Sin cubrir:** {x}. Cero series: ahí no creces, punto.|- **Oubliés :** {x}. Zéro série : là, tu ne progresses pas, point.|- **Ausgelassen:** {x}. Null Sätze: Da wächst nichts, Punkt.|- **Descobertos:** {x}. Zero séries: aí você não cresce, ponto.
 - **Troppe:** {x}. Oltre 20 serie spesso recuperi male: meglio meno ma pesanti.|- **Demasiadas:** {x}. Con más de 20 series sueles recuperar mal: mejor menos pero pesadas.|- **Trop :** {x}. Au-delà de 20 séries, on récupère souvent mal : mieux vaut moins mais lourd.|- **Zu viel:** {x}. Über 20 Sätze erholst du dich oft schlecht: lieber weniger, aber schwer.|- **Demais:** {x}. Acima de 20 séries a recuperação costuma ser ruim: melhor menos, mas pesadas.
@@ -2491,7 +2513,7 @@ Meglio del mese scorso. Così si fa.|Mejor que el mes pasado. Así se hace.|Mieu
 Uguale al mese scorso: puoi fare di più.|Igual que el mes pasado: puedes hacer más.|Pareil que le mois dernier : tu peux faire plus.|Genau wie letzten Monat: Da geht mehr.|Igual ao mês passado: dá para fazer mais.
 Sotto il mese scorso. Il bilanciere non si alza da solo.|Por debajo del mes pasado. La barra no se levanta sola.|En dessous du mois dernier. La barre ne se soulève pas toute seule.|Schwächer als letzten Monat. Die Hantel hebt sich nicht von allein.|Abaixo do mês passado. A barra não levanta sozinha.
 Oggi ti sei già allenato. Ora mangia bene e dormi: i muscoli crescono quando riposi.|Hoy ya has entrenado. Ahora come bien y duerme: los músculos crecen cuando descansas.|Tu t'es déjà entraîné aujourd'hui. Maintenant, mange bien et dors : les muscles grandissent au repos.|Du hast heute schon trainiert. Jetzt iss gut und schlaf: Muskeln wachsen in der Ruhe.|Você já treinou hoje. Agora coma bem e durma: os músculos crescem no descanso.
-Non hai una scheda. Creala in **Le mie schede** e ti dico ogni giorno cosa fare.|No tienes rutina. Créala en **Mis rutinas** y te digo cada día qué hacer.|Tu n'as pas de programme. Crée-le dans **Mes programmes** et je te dis chaque jour quoi faire.|Du hast keinen Plan. Erstelle ihn in **Meine Pläne**, dann sage ich dir jeden Tag, was dran ist.|Você não tem ficha. Crie em **Minhas fichas** e todo dia digo o que fazer.
+Non hai una scheda. Creala in **La mia scheda** e ti dico ogni giorno cosa fare.|No tienes rutina. Créala en **Mi rutina** y te digo cada día qué hacer.|Tu n'as pas de programme. Crée-le dans **Mon programme** et je te dis chaque jour quoi faire.|Du hast keinen Plan. Erstelle ihn in **Mein Plan**, dann sage ich dir jeden Tag, was dran ist.|Você não tem ficha. Crie em **Minha ficha** e todo dia digo o que fazer.
 **Oggi tocca: {x}** · 1 esercizio|**Hoy toca: {x}** · 1 ejercicio|**Au programme : {x}** · 1 exercice|**Heute dran: {x}** · 1 Übung|**Hoje é dia de: {x}** · 1 exercício
 **Oggi tocca: {x}** · {n} esercizi|**Hoy toca: {x}** · {n} ejercicios|**Au programme : {x}** · {n} exercices|**Heute dran: {x}** · {n} Übungen|**Hoje é dia de: {x}** · {n} exercícios
 (ultima volta {k})|(última vez {k})|(dernière fois {k})|(letztes Mal {k})|(última vez {k})
@@ -2746,6 +2768,7 @@ Recupero: il timer è più comodo e, mentre scrivi, resta in alto senza coprire 
 Fine allenamento: dopo l'ultima serie scegli se terminare o aggiungere un esercizio.|Fin del entrenamiento: tras la última serie eliges si terminar o añadir un ejercicio.|Fin de séance : après la dernière série, tu choisis de terminer ou d'ajouter un exercice.|Trainingsende: Nach dem letzten Satz wählst du, ob du beendest oder eine Übung hinzufügst.|Fim do treino: depois da última série, escolha terminar ou adicionar um exercício.
 Samsung Health: passi del giorno interi e aggiornati da soli mentre usi l'app.|Samsung Health: los pasos del día completos y actualizados solos mientras usas la app.|Samsung Health : les pas du jour au complet, mis à jour tout seuls pendant que tu utilises l'app.|Samsung Health: vollständige Tagesschritte, die sich beim Nutzen der App von selbst aktualisieren.|Samsung Health: os passos do dia completos e atualizados sozinhos enquanto você usa o app.
 App più fluida: le schermate non si ricaricano più quando apri, chiudi o cambi qualcosa.|App más fluida: las pantallas ya no se recargan al abrir, cerrar o cambiar algo.|App plus fluide : les écrans ne se rechargent plus quand tu ouvres, fermes ou changes quelque chose.|Flüssigere App: Bildschirme laden nicht mehr neu, wenn du etwas öffnest, schließt oder änderst.|App mais fluido: as telas não recarregam mais quando você abre, fecha ou muda algo.
+Scheda: la crei incollando il testo o a mano, la cambi quando vuoi e ritrovi quelle passate.|Rutina: créala pegando el texto o a mano, cámbiala cuando quieras y recupera las anteriores.|Programme : crée-le en collant le texte ou à la main, change-le quand tu veux et retrouve les anciens.|Plan: Text einfügen oder selbst erstellen, jederzeit wechseln und frühere Pläne wiederfinden.|Ficha: crie colando o texto ou do zero, troque quando quiser e recupere as anteriores.
 Superserie: unisci due esercizi nella Scheda e in allenamento partono insieme.|Superseries: une dos ejercicios en tu plan y empiezan juntos en el entrenamiento.|Supersets : associe deux exercices dans ton programme et ils démarrent ensemble à la séance.|Supersätze: Verbinde zwei Übungen im Plan, im Training starten sie zusammen.|Supersérie: una dois exercícios na ficha e eles começam juntos no treino.
 Rank: tutti i 462 esercizi ricontrollati, con soglie più vicine ai carichi reali.|Rangos: los 462 ejercicios revisados, con umbrales más cercanos a las cargas reales.|Rangs : les 462 exercices revus, avec des seuils plus proches des charges réelles.|Ränge: alle 462 Übungen überprüft, mit Schwellen näher an realen Gewichten.|Ranks: todos os 462 exercícios revistos, com limites mais próximos das cargas reais.
 Testi: più brevi e chiari in tutta l'app.|Textos: más breves y claros en toda la app.|Textes : plus courts et plus clairs dans toute l'app.|Texte: kürzer und klarer in der ganzen App.|Textos: mais curtos e claros em todo o app.
@@ -2942,7 +2965,27 @@ Meno di un anno|Menos de un año|Moins d'un an|Weniger als ein Jahr|Menos de um 
 Parti da Ferro. Ogni serie ti avvicina a Bronzo.|Empiezas en Hierro. Cada serie te acerca a Bronce.|Tu pars de Fer. Chaque série te rapproche de Bronze.|Du startest bei Eisen. Jeder Satz bringt dich näher an Bronze.|Você começa no Ferro. Cada série te aproxima do Bronze.
 Salva questo codice: senza, i dati non si recuperano.|Guarda este código: sin él, los datos no se recuperan.|Garde ce code : sans lui, tes données sont perdues.|Speichere diesen Code: Ohne ihn sind die Daten nicht wiederherstellbar.|Salve este código: sem ele, não dá para recuperar os dados.
 Sei offline: lo troverai in Impostazioni › Backup.|Estás sin conexión: lo encontrarás en Ajustes › Copia de seguridad.|Tu es hors ligne : tu le trouveras dans Réglages › Sauvegarde.|Du bist offline: Du findest ihn unter Einstellungen › Backup.|Você está offline: ele vai estar em Configurações › Backup.
-Sei offline. Riprova tra poco.|Estás sin conexión. Vuelve a intentarlo en un rato.|Tu es hors ligne. Réessaie dans un moment.|Du bist offline. Versuch es gleich noch mal.|Você está offline. Tente de novo daqui a pouco.`;
+Sei offline. Riprova tra poco.|Estás sin conexión. Vuelve a intentarlo en un rato.|Tu es hors ligne. Réessaie dans un moment.|Du bist offline. Versuch es gleich noch mal.|Você está offline. Tente de novo daqui a pouco.
+Incolla il testo|Pega el texto|Colle le texte|Text einfügen|Cole o texto
+Testo della scheda|Texto de la rutina|Texte du programme|Plantext|Texto da ficha
+Crea a mano|Crear a mano|Créer à la main|Selbst erstellen|Criar do zero
+Controlla|Revisa|Vérifie|Prüfen|Confira
+Usa questa scheda|Usar esta rutina|Utiliser ce programme|Diesen Plan nutzen|Usar esta ficha
+Cambia scheda|Cambiar rutina|Changer de programme|Plan wechseln|Trocar ficha
+Schede passate|Rutinas anteriores|Anciens programmes|Frühere Pläne|Fichas anteriores
+Riprendi|Retomar|Reprendre|Fortsetzen|Retomar
+Elimina scheda|Eliminar rutina|Supprimer le programme|Plan löschen|Excluir ficha
+Nome della scheda|Nombre de la rutina|Nom du programme|Name des Plans|Nome da ficha
+Opzioni della scheda|Opciones de la rutina|Options du programme|Planoptionen|Opções da ficha
+Scegli esercizi|Elige ejercicios|Choisis des exercices|Übungen wählen|Escolha exercícios
+Scegli esercizio|Elige ejercicio|Choisis un exercice|Übung wählen|Escolha um exercício
+Scheda eliminata|Rutina eliminada|Programme supprimé|Plan gelöscht|Ficha excluída
+Scheda pronta ✓|Rutina lista ✓|Programme prêt ✓|Plan ist bereit ✓|Ficha pronta ✓
+La scheda di prima è in Schede passate|Tu rutina de antes está en Rutinas anteriores|Ton programme d'avant est dans Anciens programmes|Dein bisheriger Plan ist unter Frühere Pläne|Sua ficha de antes está em Fichas anteriores
+Aggiungi almeno un esercizio|Añade al menos un ejercicio|Ajoute au moins un exercice|Füge mindestens eine Übung hinzu|Adicione pelo menos um exercício
+1 riga resta fuori: tocca ancora|1 línea queda fuera: toca otra vez|1 ligne laissée de côté : touche encore|1 Zeile bleibt weg: nochmal tippen|1 linha fica de fora: toque de novo
+{n} righe restano fuori: tocca ancora|{n} líneas quedan fuera: toca otra vez|{n} lignes laissées de côté : touche encore|{n} Zeilen bleiben weg: nochmal tippen|{n} linhas ficam de fora: toque de novo
+Completa#|Completar|Compléter|Ergänzen|Completar`;
 /* nomi degli esercizi: italiano|es|fr|de|pt */
 const LXE=`Panca piana|Press de banca|Développé couché|Bankdrücken|Supino reto
 Panca inclinata manubri|Press inclinado con mancuernas|Développé incliné haltères|Schrägbankdrücken mit Kurzhanteln|Supino inclinado com halteres
@@ -3476,7 +3519,7 @@ function mig(){if(!S.sesFrom)S.sesFrom=Date.now();if(!S.frzFrom)S.frzFrom=dn(Dat
  /* muscolo scelto a mano nella scheda: vale anche per le serie già registrate con quel nome (prima si perdeva) */
  let gmx={};Object.values(S.plan).flat().forEach(x=>{if(x.gm)gmx[norm(x.e)]=x.g});S.log.forEach(l=>{let g=!l.gm&&gmx[norm(l.e)];if(g){l.g=g;l.gm=1}});planFix();[...Object.values(S.plan).flat(),...S.log].forEach(x=>{if(x.gm)return;let g=reg(x.e);if(g!='Altro')x.g=g;else if(x.g=='Dorso')x.g='Dorso medio'});save()}
 const tgt=x=>esc(x.g)+' · '+(kind(x)=='min'?x.r+' min':x.s+'×'+x.r+(kind(x)=='s'?' s':''))+(x.nt?' · '+esc(x.nt):'');
-function rs(k,msg){if(k=='log'){S.log=[];S.ses=[];S.chk={};S.rm=[];S.lc=S.sesFrom=Date.now()}if(k=='plan'){S.plan={};W={day:null,d:{},f:{}};Store.del('ir_w')}if(k=='all'){S={u:null,plan:{},log:[]};W={day:null,d:{},f:{}};tab='oggi';LAY=[];Store.del('ir');Store.del('ir_w');Store.del('ir_chat');SPC=[];hcOff();hcSync.full=0;obOff()}else save();toast(msg||'Dati eliminati');render()}
+function rs(k,msg){if(k=='log'){S.log=[];S.ses=[];S.chk={};S.rm=[];S.lc=S.sesFrom=Date.now()}if(k=='plan'){S.plan={};S.old=[];plMeta();PB=null;Store.del('ir_pb');W={day:null,d:{},f:{}};Store.del('ir_w')}if(k=='all'){S={u:null,plan:{},log:[]};W={day:null,d:{},f:{}};tab='oggi';LAY=[];Store.del('ir');Store.del('ir_w');Store.del('ir_pb');PB=null;Store.del('ir_chat');SPC=[];hcOff();hcSync.full=0;obOff()}else save();toast(msg||'Dati eliminati');render()}
 const ic=p=>`<svg class="i" viewBox="0 0 24 24"><path d="${p}"/></svg>`;
 
 /* ---- ICONE (design: Icone.dc.html) — linea, viewBox 24, tratto 1.8–2 ---- */
@@ -3498,7 +3541,7 @@ let SS='sch',PS='pan';
 let LAY=[],LYS=[];/* LYS: dov'era la pagina quando si e' aperto il livello */const topL=()=>LAY[LAY.length-1];
 function openL(n){if(topL()==n)return render();let ky=keepY(n);LYS[LAY.length]=window.scrollY;LAY.push(n);try{history.pushState({ir:LAY.length},'')}catch(e){}if(!ky)window.scrollTo(0,0);render()}
 function closeL(){if(!LAY.length)return;let k=LAY.length;try{history.back()}catch(e){}setTimeout(()=>{if(LAY.length==k)popL()},350)}
-function popL(){let n=LAY.pop();if(n=='tab')tab='oggi';if(n=='sum'){W={day:null,d:{},f:{}};if(RUQ.length)setTimeout(ruNext,420)}if(n=='set')PE=0;if(n=='swp')SWP=null;if(n=='bkr'){BI=null;BKS=null}if(n=='add')EE=null;if(n=='cal'&&CSd!==null)WKo=Math.min(0,Math.floor((CSd-mon0())/7));if(keepY(n)){anim=0;let y=window.scrollY;render();window.scrollTo(0,y);return}if(n!='tab'&&n!='sum'){anim=0;BKF=1;render();window.scrollTo(0,LYS[LAY.length]||0);return}window.scrollTo(0,0);anim=1;render()}
+function popL(){let n=LAY.pop();if(n=='tab')tab='oggi';if(n=='sum'){W={day:null,d:{},f:{}};if(RUQ.length)setTimeout(ruNext,420)}if(n=='set')PE=0;if(n=='swp')SWP=null;if(n=='bkr'){BI=null;BKS=null}if(n=='add')EE=null;if(n=='pbd')skRst();if(n=='pfx')FX=null;if(n=='cal'&&CSd!==null)WKo=Math.min(0,Math.floor((CSd-mon0())/7));if(keepY(n)){anim=0;let y=window.scrollY;render();window.scrollTo(0,y);return}if(n!='tab'&&n!='sum'){anim=0;BKF=1;render();window.scrollTo(0,LYS[LAY.length]||0);return}window.scrollTo(0,0);anim=1;render()}
 {let ly=0,tk=0;window.addEventListener('scroll',()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{tk=0;let y=window.scrollY,nv=$('#nav');if(!nv)return;if(y<40||y<ly-6)nv.classList.remove('min');else if(y>ly+6)nv.classList.add('min');ly=y})},{passive:true})}
 window.addEventListener('popstate',()=>{let r=$('#rv');if(r&&r.classList.contains('on')){RUQ=[];r.classList.remove('on');r.innerHTML='';try{history.pushState({ir:LAY.length},'')}catch(e){}return}if(LAY.length)popL()});
 function toast(m){let t=$('#toast');t.classList.toggle('bt',typeof LAY!='undefined'&&LAY[LAY.length-1]=='wk'&&!!W.day&&!W.sum);t.textContent=m;t.classList.add('on');t.onclick=()=>t.classList.remove('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),Math.min(6500,2200+m.length*45))}
@@ -3528,7 +3571,7 @@ Object.assign(TX.en,{
 /* Oggi */
 'Apri il calendario':'Open calendar','Attività del giorno: passi, minuti attivi e calorie':'Today\'s activity: steps, active minutes and calories','Collega Samsung Health':'Connect Samsung Health','Inizia allenamento':'Start workout','Torna a oggi':'Back to today','Scegli il giorno':'Choose the day','Oggi tocca':'Today\'s workout','Mese precedente':'Previous month','Mese successivo':'Next month','Crea scheda':'Create plan','Vai a Oggi':'Go to Today','Vai alla home':'Go home','Torna a Oggi':'Back to Today',
 /* Scheda */
-'Le mie schede':'My plans','Ghisa':'Ghisa','Da testo':'From text','+ Nuovo giorno…':'+ New day…','…oppure scrivi un altro nome':'…or type another name','Aggiungi esercizio':'Add exercise','Importa da testo':'Import from text','Incolla la tua scheda':'Paste your plan','Aggiungi alla scheda':'Add to plan','Riconosciuto':'Recognized',
+'La mia scheda':'My plan','Ghisa':'Ghisa','Da testo':'From text','+ Nuovo giorno…':'+ New day…','…oppure scrivi un altro nome':'…or type another name','Aggiungi esercizio':'Add exercise','Importa da testo':'Import from text','Incolla la tua scheda':'Paste your plan','Aggiungi alla scheda':'Add to plan','Riconosciuto':'Recognized',
 
 /* Ghisa coach */
 'Ciao, sono Ghisa':'Hi, I\'m Ghisa','Analizza la mia scheda':'Analyze my plan','Cosa posso migliorare?':'What can I improve?','Quanto mi manca per il prossimo rank?':'How far am I from the next rank?','Come sta andando questo mese?':'How is this month going?','Cosa alleno oggi?':'What should I train today?','Devo aumentare il peso?':'Should I increase the weight?','Come va il recupero?':'How is my recovery?','Ho un problema fisico':'I have an injury',
@@ -3779,6 +3822,9 @@ function scr(){
  if((t=='wk'||t=='swp')&&W.day)return{full:1,h:vWork()};
  if(t=='set'||SSH.includes(t))return{full:1,h:vSet()};
  if(t=='imt')return{full:1,h:vImpT()};
+ if(t=='pbd')return{full:1,h:vPbd()};
+ if(t=='pol')return{full:1,h:vOld()};
+ if(t=='pfx'||(t=='ssp'&&LAY.includes('pbd'))){LAY.pop();let r=scr();LAY.push(t);r.h+=t=='pfx'?fxSheet():ssSheet();return r}
  if(t=='cal')return{full:1,h:vCal()};
  if(t=='amf')return{full:1,h:vAmF()};
  if(t=='acc')return{full:1,h:`<div class="nb nbl">${vAu()}</div>`};
@@ -3792,9 +3838,8 @@ function scr(){
  if(t=='hc'){LAY.pop();let r=scr();LAY.push('hc');r.h+=sheet(vHc());return r}
  if(t=='inj'){LAY.pop();let r=scr();LAY.push('inj');r.h+=sheet(vInj());return r}
  if(t=='bkr'){LAY.pop();let r=scr();LAY.push('bkr');r.h+=sheet(vBkr());return r}
- if(t=='add')return{h:segm(SS,[['sch','Le mie schede'],['sp','Ghisa']],'SS')+vPlan()};
  if(tab=='oggi'||t=='pick')return{h:vHome()};
- if(tab=='scheda')return{h:segm(SS,[['sch','Le mie schede'],['sp','Ghisa']],'SS')+(SS=='sp'?vSpot():vPlan())};
+ if(tab=='scheda')return{h:segm(SS,[['sch','La mia scheda'],['sp','Ghisa']],'SS')+(SS=='sp'?vSpot():vPlan())};
  if(tab=='prog')return{h:segm(PS,[['pan','Panoramica'],['per','Percorso'],['ami','Amici']],'PS')+(PS=='per'?vStats():PS=='ami'?vAmi():vRank())};
  return{h:vProf()}}
 /* ---- RIDISEGNO SENZA RICARICARE (2.0.5): se la schermata e' la stessa si aggiornano solo gli elementi cambiati.
@@ -3877,17 +3922,19 @@ const lastOf=e=>[...S.log].reverse().find(l=>norm(l.e)==norm(e));
 const stkN=()=>{let n=S&&S.plan?Object.keys(S.plan).length:0;return n>0?Math.min(7,n):3};
 const stkGap=()=>Math.max(3,Math.ceil(7/stkN())+1);
 const FRZ_OGNI=4,FRZ_MAX=2;
+/* 2.0.5: cambiando scheda cambia il numero di giorni: le settimane di prima si contano con la scheda di allora (S.nh = [fino a quando, giorni]) */
+const stkAt=d=>{let h=(S.nh||[]).find(x=>dn(x[0])>=d);return h?Math.min(7,h[1]):stkN()},gapOf=n=>Math.max(3,Math.ceil(7/n)+1);
 function streaks(){
- let G=stkGap(),WN=Math.min(stkN(),7),cut=S.sesFrom||0,sd_=new Set((S.ses||[]).map(x=>dn(x.t0))),dset=new Set();S.log.forEach(l=>{if(l.d<cut&&!sd_.has(ldn(l)))dset.add(ldn(l))});(S.ses||[]).forEach(x=>{if(x.ok)dset.add(dn(x.t0))});let ds=[...dset].sort((a,b)=>a-b),today=dn(Date.now()),best=0,run=0,prev=null;
+ let H=(S.nh||[]).length,GP=(a,b)=>H?Math.max(gapOf(stkAt(a)),gapOf(stkAt(b))):stkGap(),WK=w=>{if(!H)return WN;let m=7;for(let i=-3;i<4;i++)m=Math.min(m,stkAt(w*7+i));return m},WN=Math.min(stkN(),7),cut=S.sesFrom||0,sd_=new Set((S.ses||[]).map(x=>dn(x.t0))),dset=new Set();S.log.forEach(l=>{if(l.d<cut&&!sd_.has(ldn(l)))dset.add(ldn(l))});(S.ses||[]).forEach(x=>{if(x.ok)dset.add(dn(x.t0))});let ds=[...dset].sort((a,b)=>a-b),today=dn(Date.now()),best=0,run=0,prev=null;
  /* 2.0.2 congelamento: 1 ogni 4 allenamenti di fila (massimo 2 da parte). Se la pausa supera G, ogni giorno in più ne usa uno
     (in automatico, se bastano); i giorni saltati coperti (da prev+G in poi) sono "di ghiaccio". Vale solo per pause che si spezzano da S.frzFrom in poi. */
- let fz=0,fd=new Set(),F0=S.frzFrom||today,ice=(p,n)=>{for(let i=0;i<n;i++)fd.add(p+G+i)};
- ds.forEach(d=>{if(prev===null)run=1;else if(d-prev<=G)run++;else{let nd=d-prev-G;if(nd<=fz&&prev+G+1>=F0){fz-=nd;ice(prev,nd);run++}else run=1}
+ let fz=0,fd=new Set(),F0=S.frzFrom||today,ice=(p,n,G)=>{for(let i=0;i<n;i++)fd.add(p+G+i)};
+ ds.forEach(d=>{let G=prev===null?0:GP(prev,d);if(prev===null)run=1;else if(d-prev<=G)run++;else{let nd=d-prev-G;if(nd<=fz&&prev+G+1>=F0){fz-=nd;ice(prev,nd,G);run++}else run=1}
   if(run%FRZ_OGNI==0)fz=Math.min(FRZ_MAX,fz+1);best=Math.max(best,run);prev=d});
- let last=ds.length?ds[ds.length-1]:null,diff=last===null?99:today-last,fzb=last!==null&&last+G+1>=F0?fz:0,frz=last!==null&&diff>G&&diff-G<=fzb,cur=last!==null&&(diff<=G||frz)?run:0;
- if(frz)ice(last,diff-G);
+ let last=ds.length?ds[ds.length-1]:null,G=last===null?stkGap():Math.max(stkGap(),GP(last,today)),diff=last===null?99:today-last,fzb=last!==null&&last+G+1>=F0?fz:0,frz=last!==null&&diff>G&&diff-G<=fzb,cur=last!==null&&(diff<=G||frz)?run:0;
+ if(frz)ice(last,diff-G,G);
  let wc={};ds.forEach(d=>{let w=Math.floor((d+3)/7);wc[w]=(wc[w]||0)+1});
- let cw=Math.floor((today+3)/7),k=wc[cw]>=WN?cw:cw-1,wk=0;while(wc[k]>=WN){wk++;k--}
+ let cw=Math.floor((today+3)/7),k=wc[cw]>=WK(cw)?cw:cw-1,wk=0;while(wc[k]>=WK(k)){wk++;k--}
  return{cur,best,wk,gap:G,left:G-diff,today:last===today,days:ds.length,frz,fzb,fd,lf:G+fzb-diff}}
 const n2d=n=>{let d=new Date(n*864e5);return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())};
 /* giorno di un esercizio registrato: quello della sessione a cui appartiene (allenamenti a cavallo della mezzanotte) */
@@ -3954,7 +4001,7 @@ function actSave(n){if(n===undefined||n>dn(Date.now()))n=dn(Date.now());let k=dk
 let WKo=0,PSE=0;
 const mon0=()=>dn(Date.now())-((new Date().getDay()+6)%7);
 function wkGo(k){WKo=Math.min(0,WKo+k);render()}
-function nextDay(){let ds=Object.keys(S.plan);if(!ds.length)return null;let ls=[...(S.ses||[])].reverse().find(x=>ds.includes(x.day));return ls?ds[(ds.indexOf(ls.day)+1)%ds.length]:ds[0]}
+function nextDay(){let ds=Object.keys(S.plan);if(!ds.length)return null;let ls=[...(S.ses||[])].reverse().find(x=>ds.includes(x.day)&&x.t0>=(S.pd||0));return ls?ds[(ds.indexOf(ls.day)+1)%ds.length]:ds[0]}
 function banner(){return ''}
 function dayDet(n){
  let g=GOAL(),v=(S.steps||{})[dk(n2d(n).getTime())],ss=(S.ses||[]).filter(x=>dn(x.t0)==n),ix=[];S.log.forEach((l,i)=>{if(ldn(l)==n)ix.push(i)});
@@ -4060,39 +4107,45 @@ function stopT(){document.body.classList.remove('tmr');clearInterval(T.iv);clear
 function beep(){let c=ac();if(!c)return;try{c.resume();let t=c.currentTime;[660,880,1100].forEach((f,i)=>{let o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.25,t+i*.18);g.gain.exponentialRampToValueAtTime(.001,t+i*.18+.16);o.start(t+i*.18);o.stop(t+i*.18+.17)})}catch(e){}}
 /* ---- REVEAL ---- */
 /* ---- SCHEDE ---- */
-let PI=0,PIt='',EE=null,AG={d:null,g:'Petto',e:'',c:'',nd:''},IMR=null,RD=null;
-const dK=i=>Object.keys(S.plan)[i];
+let PI=0,PIt='',EE=null,AG={d:null,g:'Petto',e:'',c:'',nd:''},RD=null,HM=0,RN=0;
+/* 2.0.5: gli stessi comandi valgono per la scheda in corso e per quella che si sta creando (bozza PB, schermata 'pbd') */
+let PB=null,FX=null;
+const PL=()=>PB&&LAY.includes('pbd')?PB.p:S.plan,isPB=()=>!!PB&&LAY.includes('pbd');
+const pbS=()=>Store.set('ir_pb',JSON.stringify(PB)),plSv=()=>isPB()?pbS():save(),plSet=p=>{if(isPB())PB.p=p;else S.plan=p};
+const skRst=()=>{EE=RD=LPD=null;PLO={};HM=RN=0};
+const dK=i=>Object.keys(PL())[i];
 const icP='M4 20h4L19 9l-4-4L4 16zM14 6l4 4',icT='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',icU='M12 19V5M5 12l7-7 7 7',icD='M12 5v14M5 12l7 7 7-7';
-function renDay(di){let o=dK(di),n=$('#rdn').value.trim()?dayK($('#rdn').value):'';RD=null;if(!n||n==o)return render();if(S.plan[n])return toast('Esiste già un giorno con questo nome');
- let np={};Object.keys(S.plan).forEach(k=>np[k==o?n:k]=S.plan[k]);S.plan=np;(S.ses||[]).forEach(x=>{if(x.day==o)x.day=n});if(W.day==o){W.day=n;sw()}if(AG.d==o)AG.d=n;save();render()}
-function delDay(i){let d=dK(i);delete S.plan[d];if(AG.d==d)AG.d=null;EE=null;save();toast('Giorno "'+d+'" eliminato');render()}
+function renDay(di){let o=dK(di),n=$('#rdn').value.trim()?dayK($('#rdn').value):'';RD=null;if(!n||n==o)return render();let P=PL();if(P[n])return toast('Esiste già un giorno con questo nome');
+ let np={};Object.keys(P).forEach(k=>np[k==o?n:k]=P[k]);plSet(np);if(o in PLO){PLO[n]=PLO[o];delete PLO[o]}if(AG.d==o)AG.d=n;
+ if(isPB())PB.bad.forEach(x=>{if(x.d==o)x.d=n});else{(S.ses||[]).forEach(x=>{if(x.day==o&&x.t0>=(S.pd||0))x.day=n});if(W.day==o){W.day=n;sw()}}plSv();render()}
+function delDay(i){let d=dK(i);delete PL()[d];if(isPB())PB.bad=PB.bad.filter(x=>x.d!=d);if(AG.d==d)AG.d=null;EE=null;plSv();toast('Giorno "'+d+'" eliminato');render()}
 /* ---- SUPERSERIE NELLA SCHEDA ---- x.ss=1: unito all'esercizio subito dopo (coppie). ssFix toglie i legami non più validi */
 function ssFix(a){a.forEach((x,k)=>{if(x.ss&&(!a[k+1]||kind(x)=='min'||kind(a[k+1])=='min'||(k&&a[k-1].ss)))delete x.ss});return a}
 /* con chi è unito l'esercizio i (-1 = nessuno) */
 const ssW=(a,i)=>a[i].ss&&a[i+1]?i+1:i&&a[i-1].ss?i-1:-1;
 let SSP=null;
 function ssOpen(di,i){SSP=[di,i];anim=0;openL('ssp')}
-function ssSheet(){let a=S.plan[dK(SSP[0])],i=SSP[1];if(!a||!a[i])return '';let w=ssW(a,i);
+function ssSheet(){let a=PL()[dK(SSP[0])],i=SSP[1];if(!a||!a[i])return '';let w=ssW(a,i);
  return `<div class="shb" onclick="closeL()"></div><div class="sheet"><div class="grab"></div><h3 class="sht">Superserie con</h3><div class="uno">`
   +`<button class="${w<0?'on':''}" aria-pressed="${w<0}" onclick="ssSet(-1)"><b>Nessuno</b>${w<0?CHKG:''}</button>`
   +a.map((y,k)=>{if(k==i||kind(y)=='min')return '';let b=k!=w&&ssW(a,k)>=0;return `<button class="${k==w?'on':''}" aria-pressed="${k==w}"${b?' disabled':''} onclick="ssSet(${k})"><span><b>${esc(y.e)}</b><small>${b?'Già in superserie':esc(y.g)}</small></span>${k==w?CHKG:''}</button>`}).join('')+`</div></div>`}
 /* unisce i e k: k va subito sotto i */
-function ssSet(k){if(!SSP)return;let [di,i]=SSP,a=S.plan[dK(di)],w=ssW(a,i);if(k==w)return closeL();let x=a[i],y=a[k];if(w>=0)delete a[Math.min(i,w)].ss;
- if(y){a.splice(k,1);a.splice(a.indexOf(x)+1,0,y);x.ss=1}ssFix(a);EE=null;save();vib(8);closeL()}
-function rmEx(di,i){let a=S.plan[dK(di)];if(i&&a[i-1].ss)delete a[i-1].ss;a.splice(i,1);ssFix(a);EE=null;save();render()}
+function ssSet(k){if(!SSP)return;let [di,i]=SSP,a=PL()[dK(di)],w=ssW(a,i);if(k==w)return closeL();let x=a[i],y=a[k];if(w>=0)delete a[Math.min(i,w)].ss;
+ if(y){a.splice(k,1);a.splice(a.indexOf(x)+1,0,y);x.ss=1}ssFix(a);EE=null;plSv();vib(8);closeL()}
+function rmEx(di,i){let a=PL()[dK(di)];if(i&&a[i-1].ss)delete a[i-1].ss;a.splice(i,1);ssFix(a);EE=null;plSv();render()}
 /* sposta: una superserie si muove intera; dentro la coppia le frecce scambiano i due */
-function mv(di,i,k){let a=S.plan[dK(di)],x=a&&a[i];if(!x)return;let b=[];a.forEach((y,n)=>{if(n&&a[n-1].ss)b[b.length-1].push(y);else b.push([y])});
+function mv(di,i,k){let a=PL()[dK(di)],x=a&&a[i];if(!x)return;let b=[];a.forEach((y,n)=>{if(n&&a[n-1].ss)b[b.length-1].push(y);else b.push([y])});
  let n=b.findIndex(u=>u.includes(x)),u=b[n],p=u.indexOf(x);if(u[p+k]){delete u[0].ss;u.reverse();u[0].ss=1}else{if(!b[n+k])return;[b[n],b[n+k]]=[b[n+k],b[n]]}
- a.splice(0,a.length,...b.flat());EE=[di,a.indexOf(x)];save();render()}
-function exUpd(di,i,f,v){let x=S.plan[dK(di)][i];if(f=='nt')x.nt=String(v).slice(0,40);else{let n=Math.round(+v);if(!(n>=1&&n<=(f=='s'?20:600)))return toast(f=='s'?'Serie da 1 a 20':'Valore non valido'),render();x[f]=n}save();render()}
+ a.splice(0,a.length,...b.flat());EE=[di,a.indexOf(x)];plSv();render()}
+function exUpd(di,i,f,v){let x=PL()[dK(di)][i];if(f=='nt')x.nt=String(v).slice(0,40);else{let n=Math.round(+v);if(!(n>=1&&n<=(f=='s'?20:600)))return toast(f=='s'?'Serie da 1 a 20':'Valore non valido'),render();x[f]=n}plSv();render()}
 /* 2.0.5: come si segna un esercizio lo decide l'app. La scelta sta in "Altre opzioni"; resta aperta per i nomi che l'app non riconosce e se è diversa da quella automatica */
 let EKO='';
 const exKA=x=>{let q=norm(x.e).trim();return DB.some(d=>norm(d.n)==q)||exMatch(x.e,1)?kind({e:x.e}):null};
 function exKH(di,i,x,kd){let a=x.g=='Cardio'?'min':exKA(x),ky=di+'|'+i+'|'+x.e,op=a!==kd||EKO==ky;
  return op?`<div class="lbl">Come si segna</div><div class="seg sm sty">${[['','Peso e ripetizioni'],['nl','Solo ripetizioni'],['s','Secondi'],['min','Minuti']].map(o=>`<button class="${kd==o[0]?'on':''}" aria-pressed="${kd==o[0]}" onclick="exKind(${di},${i},'${o[0]}')">${o[1]}</button>`).join('')}</div>`
   :`<button class="ekm" aria-expanded="false" onclick="EKO=${esc(JSON.stringify(ky))};vib(6);render()">Altre opzioni ${CHEV}</button>`}
-function exKind(di,i,k){let x=S.plan[dK(di)][i];x.u=k||'k';x.nl=k=='nl'?1:0;if(k=='min'){x.s=1;if(x.r<5)x.r=20}if(k=='s'&&x.r<10)x.r=30;ssFix(S.plan[dK(di)]);save();render()}
-function exGrp(di,i,g){let x=S.plan[dK(di)][i],q=norm(x.e);x.g=g;x.gm=1;Object.values(S.plan).flat().forEach(y=>{if(norm(y.e)==q){y.g=g;y.gm=1}});S.log.forEach(l=>{if(norm(l.e)==q){l.g=g;l.gm=1}});save();toast(x.e+' → '+g+' (anche nello storico)');render()}
+function exKind(di,i,k){let x=PL()[dK(di)][i];x.u=k||'k';x.nl=k=='nl'?1:0;if(k=='min'){x.s=1;if(x.r<5)x.r=20}if(k=='s'&&x.r<10)x.r=30;ssFix(PL()[dK(di)]);plSv();render()}
+function exGrp(di,i,g){let x=PL()[dK(di)][i],q=norm(x.e);x.g=g;x.gm=1;if(isPB()){Object.values(PB.p).flat().forEach(y=>{if(norm(y.e)==q){y.g=g;y.gm=1}});pbS();return render()}Object.values(S.plan).flat().forEach(y=>{if(norm(y.e)==q){y.g=g;y.gm=1}});S.log.forEach(l=>{if(norm(l.e)==q){l.g=g;l.gm=1}});save();toast(x.e+' → '+g+' (anche nello storico)');render()}
 /* aggiunta guidata: ricorda giorno e gruppo */
 /* ===== 2.0.0: AGGIUNGI ESERCIZIO a tutto schermo =====
    Ricerca (italiano e inglese), filtri per muscolo e attrezzo, usati di recente con l'ultima serie, scelta di più esercizi
@@ -4102,7 +4155,8 @@ function exGrp(di,i,g){let x=S.plan[dK(di)][i],q=norm(x.e);x.g=g;x.gm=1;Object.v
 /* 2.0.5: AG.w = scelta per l'allenamento in corso, solo per oggi (x.xt): scheda e conto della streak non cambiano */
 function wAdd(){addOpen(-1)}
 function wPut(L){let f=W.pl.length;L.forEach(x=>{x.xt=1;W.pl.push(x);W.d[W.pl.length-1]=initSets(x)});W.ci=f;W.jf=W.sx=W.tm=null;W.la=Date.now();AG.sel=[];AG.nw=null;AG.q='';sw();vib(15);closeL()}
-function addOpen(di){AG.w=di==-1?{s:3,r:10}:null;if(AG.w)di=undefined;let ds=Object.keys(S.plan);if(di!==undefined)AG.d=ds[di];if(!AG.d||!S.plan[AG.d])AG.d=ds[0]||'__new';AG.q='';AG.f=AG.f0||'Tutti';AG.f0=null;AG.a='';AG.sel=[];AG.nw=null;anim=0;openL('add');setTimeout(agChipV,30)}
+/* di: numero del giorno, 'new' = giorno nuovo, -1 = allenamento in corso; one: se ne sceglie uno solo (foglio Completa) */
+function addOpen(di,one){AG.one=one?1:0;AG.w=di==-1?{s:3,r:10}:null;if(AG.w)di=undefined;let P=PL(),ds=Object.keys(P);if(di=='new'){AG.d='__new';AG.nd=''}else{if(di!==undefined)AG.d=ds[di];if(!AG.d||!P[AG.d])AG.d=ds[0]||'__new'}AG.q='';AG.f=AG.f0||'Tutti';AG.f0=null;AG.a='';AG.sel=[];AG.nw=null;anim=0;openL('add');setTimeout(()=>{agChipV();if(di=='new'){let e=$('#agn');if(e)e.focus()}},30)}
 const tmEx=n=>EXKD[norm(n)]!==undefined?EXKD[norm(n)]=='s':/plank|isometric|hold|copenhagen|dead hang|appeso/i.test(n);
 const AGG=['Petto','Dorsali','Dorso medio','Spalle','Bicipiti','Tricipiti','Quadricipiti','Femorali','Glutei','Polpacci','Addome','Lombari','Trapezi','Adduttori','Avambracci','Cardio'];
 const EQL=['Bilanciere','Manubri','Cavi','Macchina','Corpo libero','Multipower','Kettlebell','Elastico'];
@@ -4142,10 +4196,10 @@ function agLastTxt(l){if(!l||!Array.isArray(l.s))return '';let ss=l.s.filter(s=>
  if(kd=='nl'||!(k>0))return nv(b.r)+rp;return (bwr(l.e)>0&&!assOf(l.e)?'+':'')+KG(k)+' × '+nv(b.r)}
 function agAll(){let o=DB.map(d=>({n:d.n,g:d.g})),seen=new Set(o.map(x=>norm(x.n)));
  const add=(e,g)=>{let k=norm(e);if(!e||!g||seen.has(k))return;seen.add(k);o.push({n:e,g,cu:1})};
- Object.values(S.plan||{}).forEach(a=>(a||[]).forEach(x=>x&&add(x.e,x.g)));(S.log||[]).forEach(l=>l&&add(l.e,l.g));return o}
+ [S.plan||{},PB?PB.p:{},...(S.old||[]).map(o=>o.p.map(d=>d[1]))].forEach(p=>Object.values(p).forEach(a=>(a||[]).forEach(x=>x&&add(x.e,x.g))));(S.log||[]).forEach(l=>l&&add(l.e,l.g));return o}
 const agTo=()=>LANG=='it'?'a':LANG=='en'?'to':TX[LANG]['a#'];
 const agDay=()=>AG.d=='__new'?((AG.nd||'').trim()||I('Nuovo giorno','New day')):AG.d;
-const agIn=n=>AG.w?W.pl.some(x=>norm(x.e)==norm(n)):AG.d!='__new'&&(S.plan[AG.d]||[]).some(x=>norm(x.e)==norm(n));
+const agIn=n=>AG.one?false:AG.w?W.pl.some(x=>norm(x.e)==norm(n)):AG.d!='__new'&&(PL()[AG.d]||[]).some(x=>norm(x.e)==norm(n));
 function agFind(L){let q=norm(AG.q||'').trim();if(!q)return L;let w=q.split(/\s+/),qt=exTok(q),mm=q.length>=3?exMatch(q,1):null;
  /* 2.0.3: cerca anche a parole ("panca con manubri", "tricipiti corda"), con plurali ed errori di battitura */
  return L.map(x=>{let a=norm(x.n),b=norm(EXEN[x.n]||(LANG=='en'?trS(x.n):'')),c=LANG=='it'||LANG=='en'?'':norm(trS(x.n)),s=9;if(mm&&mm.n==x.n&&mm.how!='contiene')s=.5;[a,b,c].forEach(t=>{if(!t)return;if(t.startsWith(q))s=Math.min(s,0);else if((' '+t).includes(' '+q))s=Math.min(s,1);else if(t.includes(q))s=Math.min(s,2);else if(w.length>1&&w.every(p=>t.includes(p)))s=Math.min(s,3);else if(qt.length&&s>4){let tt=exTok(t);if(qt.every(p=>tt.some(z=>exTm(p,z)>0||(p.length>=2&&z.startsWith(p)))))s=Math.min(s,4)}});return {x,s}}).filter(o=>o.s<9).sort((p,r)=>p.s-r.s).map(o=>o.x)}
@@ -4177,7 +4231,7 @@ function agSheet(){let w=AG.nw;if(!w)return '';let gs=AGG.filter(g=>DBG.includes
  <div class="aglb">${I('Muscolo principale','Main muscle')}</div><div class="agc agwr">${gs.map(g=>`<button class="agch${g==w.g?' on':''}" onclick="AG.nw.g='${g}';agShU()">${esc(G1(g))}</button>`).join('')}</div>
  ${cd?'':`<div class="aglb">${I('Attrezzo','Equipment')}</div><div class="agc agwr">${EQL.map(a=>`<button class="agce${a==w.a?' on':''}" onclick="AG.nw.a='${a}';agShU()">${esc(eqN(a))}</button>`).join('')}</div>`}
  <div class="agprv" id="agprv">${agPrvH()}</div>
- <button class="aggo2" onclick="agNwGo()">${I('Crea e aggiungi','Create and add')}</button></div>`}
+ <button class="aggo2" onclick="agNwGo()">${AG.one?I('Crea','Create'):I('Crea e aggiungi','Create and add')}</button></div>`}
 function agPrvH(){let w=AG.nw;if(!w)return '';return `${w.g?exMapIc(w.g,52,w.g=='Cardio'?'':w.a):`<i class="agic agnwi" style="width:52px;height:52px"></i>`}<div><div class="agnm">${esc(w.n.trim()||I('Nome','Name'))}</div><div class="agsb">${w.g?[w.g!='Cardio'&&w.a?esc(eqN(w.a)):'',w.g!='Cardio'&&F[w.g]?I('Conta per il rank ','Counts for the rank of ')+esc(G1(w.g)):esc(G1(w.g))].filter(Boolean).join(' · '):I('Scegli il muscolo','Choose the muscle')}</div></div>`}
 function agPrv(){let e=$('#agprv');if(e)e.innerHTML=agPrvH()}
 /* aggiornamenti parziali: la casella di ricerca non perde il fuoco */
@@ -4188,22 +4242,23 @@ function agQ(v){AG.q=v;agUpd();window.scrollTo(0,0)}
 function agQc(){let c=$('#agq');if(c){c.value='';c.focus()}agQ('')}
 function agF(g){AG.f=g;if(g=='Cardio')AG.a='';agUpd();window.scrollTo(0,0)}
 function agA(a){AG.a=AG.a==a?'':a;agUpd();window.scrollTo(0,0)}
-function agTg(i){let n=AGL[i];if(n==null)return;if(agIn(n))return toast(AG.w?I('Già nell\'allenamento','Already in this workout'):I(exD(n)+' è già in '+agDay(),exD(n)+' is already in '+agDay()));vib(10);let k=AG.sel.indexOf(n);if(k<0)AG.sel.push(n);else AG.sel.splice(k,1);
+function agTg(i){let n=AGL[i];if(n==null)return;if(agIn(n))return toast(AG.w?I('Già nell\'allenamento','Already in this workout'):I(exD(n)+' è già in '+agDay(),exD(n)+' is already in '+agDay()));vib(10);if(AG.one)return fxSet(n);let k=AG.sel.indexOf(n);if(k<0)AG.sel.push(n);else AG.sel.splice(k,1);
  let y=window.scrollY,rc=$('.agrc'),rx=rc&&rc.scrollLeft;agUpd();window.scrollTo(0,y);let rc2=$('.agrc');if(rc2&&rx)rc2.scrollLeft=rx}
 function agDayC(v){AG.d=v;anim=0;render()}
 function agNew(){let q=(AG.q||'').trim(),f=AG.f!='Tutti'?AG.f:null,g=f||(q?reg(q):null);AG.nw={n:q.charAt(0).toUpperCase()+q.slice(1),g:g&&DBG.includes(g)?g:null,a:AG.a||exEq(q,g)};let s=$('#agsh');if(s)s.innerHTML=agSheet()}
 function agNwX(){AG.nw=null;let s=$('#agsh');if(s)s.innerHTML=''}
 function agNwGo(){let w=AG.nw,n=(w.n||'').trim().slice(0,60);if(!n)return toast(I('Scrivi il nome','Write the name'));if(!w.g)return toast(I('Scegli il muscolo','Choose the muscle'));
- let d=AG.w?1:AG.d=='__new'?(AG.nd||'').trim()&&dayK(AG.nd):AG.d;if(!d)return toast(I('Scrivi il nome del giorno','Write the day name'));
- let dbx=DB.find(x=>norm(x.n)==norm(n));if(dbx)n=dbx.n;if(AG.w){if(agIn(n))return toast(I('Già nell\'allenamento','Already in this workout'))}else if((S.plan[d]||[]).some(x=>norm(x.e)==norm(n)))return toast(I(exD(n)+' è già in '+d,exD(n)+' is already in '+d));
+ let P=PL(),d=AG.w||AG.one?1:AG.d=='__new'?(AG.nd||'').trim()&&dayK(AG.nd):AG.d;if(!d)return toast(I('Scrivi il nome del giorno','Write the day name'));
+ let dbx=DB.find(x=>norm(x.n)==norm(n));if(dbx)n=dbx.n;if(AG.w){if(agIn(n))return toast(I('Già nell\'allenamento','Already in this workout'))}else if(!AG.one&&(P[d]||[]).some(x=>norm(x.e)==norm(n)))return toast(I(exD(n)+' è già in '+d,exD(n)+' is already in '+d));
  let cd=w.g=='Cardio',tm=!cd&&tmEx(n),s=AG.w?agNum(AG.w.s,3,1,20):agNum(AG.s,4,1,20),r=AG.w?agNum(AG.w.r,10,1,99):agNum(AG.r,8,1,99),x={e:n,g:w.g,s:cd?1:tm?3:s,r:cd?20:tm?30:r,u:cd?'min':tm?'s':'',nt:''};
  if(!dbx){if(reg(n)!=w.g)x.gm=1;if(!cd&&w.a){S.cxa=S.cxa||{};S.cxa[norm(n)]=w.a}}
  if(AG.w){save();return wPut(agPick(s,r).concat([x]))}
- (S.plan[d]=S.plan[d]||[]).push(x);if(AG.d=='__new'){AG.d=d;AG.nd=''}AG.nw=null;AG.q='';save();toast(I('Aggiunto a ','Added to ')+d+' ✓');anim=0;render();window.scrollTo(0,0)}
+ if(AG.one){save();return fxSet(n,x)}
+ (P[d]=P[d]||[]).push(x);if(AG.d=='__new'){AG.d=d;AG.nd=''}AG.nw=null;AG.q='';save();if(isPB())pbS();else PLO[d]=1;toast(I('Aggiunto a ','Added to ')+d+' ✓');anim=0;render();window.scrollTo(0,0)}
 const agNum=(v,df,lo,hi)=>{let n=Math.round(+v);return n>=lo&&n<=hi?n:df};
-function vAdd(){let ds=Object.keys(S.plan),d=AG.d;
- return `<div class="agw" data-nt><div class="agtop"><div class="agh"><button class="agbk" onclick="closeL()" aria-label="${I('Indietro','Back')}">${agSv(AGI_.back,22)}</button><div class="agt"><div class="agt1">${I('Aggiungi esercizio','Add exercise')}</div>
- ${AG.w?`<div class="agdc">${I('Solo per oggi','Just for today')}</div>`:`<label class="agdc">${agTo()} <b>${esc(trS(agDay()))}</b>${agSv(AGI_.chev,14,'#8e9097',2.4)}<select onchange="agDayC(this.value)" aria-label="${I('Giorno','Day')}">${ds.map(x=>`<option value="${esc(x)}" ${x==d?'selected':''}>${esc(trS(x))}</option>`).join('')}<option value="__new" ${d=='__new'?'selected':''}>${I('+ Nuovo giorno…','+ New day…')}</option></select></label>`}</div></div>
+function vAdd(){let ds=Object.keys(PL()),d=AG.one?'':AG.d;
+ return `<div class="agw" data-nt><div class="agtop"><div class="agh"><button class="agbk" onclick="closeL()" aria-label="${I('Indietro','Back')}">${agSv(AGI_.back,22)}</button><div class="agt"><div class="agt1">${AG.one?I('Scegli esercizio','Choose exercise'):I('Aggiungi esercizio','Add exercise')}</div>
+ ${AG.one?'':AG.w?`<div class="agdc">${I('Solo per oggi','Just for today')}</div>`:`<label class="agdc">${agTo()} <b>${esc(trS(agDay()))}</b>${agSv(AGI_.chev,14,'#8e9097',2.4)}<select onchange="agDayC(this.value)" aria-label="${I('Giorno','Day')}">${ds.map(x=>`<option value="${esc(x)}" ${x==d?'selected':''}>${esc(trS(x))}</option>`).join('')}<option value="__new" ${d=='__new'?'selected':''}>${I('+ Nuovo giorno…','+ New day…')}</option></select></label>`}</div></div>
  ${d=='__new'&&!AG.w?`<input id="agn" class="agnd" maxlength="40" placeholder="${I('Nome del giorno (es. Push, Giorno A)','Day name (e.g. Push, Day A)')}" value="${esc(AG.nd||'')}" oninput="AG.nd=this.value;let b=document.querySelector('.aggo span');if(b)b.textContent=this.value.trim()||'${I('Nuovo giorno','New day')}'">`:''}
  <div class="ags${(AG.q||'').trim()?' on':''}">${agSv(AGI_.search,19,'#8e9097',2.2)}<input id="agq" type="search" enterkeyhint="search" autocomplete="off" placeholder="${I('Cerca tra '+agAll().length+' esercizi','Search '+agAll().length+' exercises')}" value="${esc(AG.q||'')}" oninput="agQ(this.value)" onkeydown="if(event.key=='Enter')this.blur()"><button class="agclr" onclick="agQc()" aria-label="${I('Cancella','Clear')}">${agSv(AGI_.x,14,'#000',3)}</button></div></div>
  <div id="agb">${agBody()}</div></div><div id="agbar" data-nt>${agBar()}</div><div id="agsh" data-nt>${agSheet()}</div>`}
@@ -4213,31 +4268,44 @@ function addEx(){let d=AG.w?1:AG.d=='__new'?(AG.nd||'').trim()&&dayK(AG.nd):AG.d
  if(!AG.sel.length)return toast(I('Scegli un esercizio','Choose an exercise'));
  let s=agNum(($('#ags')||{}).value,0,1,20),r=agNum(($('#agr')||{}).value,0,1,99);if(!s)return toast(I('Serie da 1 a 20','Sets from 1 to 20'));if(!r)return toast(I('Ripetizioni da 1 a 99','Reps from 1 to 99'));
  if(AG.w)return wPut(agPick(s,r));
- let L=S.plan[d]=S.plan[d]||[],n=0;
+ let P=PL(),L=P[d]=P[d]||[],n=0;
  agPick(s,r).forEach(x=>{if(L.some(y=>norm(y.e)==norm(x.e)))return;L.push(x);n++});
- AG.s=s;AG.r=r;AG.d=d;AG.nd='';AG.sel=[];save();vib(15);
+ AG.s=s;AG.r=r;AG.d=d;AG.nd='';AG.sel=[];plSv();if(!isPB())PLO[d]=1;vib(15);
  toast(n==1?I('Aggiunto a '+d+' ✓','Added to '+d+' ✓'):I(n+' esercizi aggiunti a '+d+' ✓',n+' exercises added to '+d+' ✓'));closeL()}
-/* import da testo */
+/* import da testo. out: esercizi {day,…}; bad: righe da completare a mano; badI: le stesse con giorno d e posizione i; name: titolo in cima al testo */
+const DYG=/^(?:(?:giorno|day|scheda|d[ií]a|jour|tag|treino|allenamento|workout|sess(?:ione|ion|ão)|sesi[oó]n|s[eé]ance|training)\s*(?:\d+|[a-g])|luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica|monday|tuesday|wednesday|thursday|friday|saturday|sunday|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|segunda(?:-feira)?|ter[cç]a(?:-feira)?|quarta(?:-feira)?|quinta(?:-feira)?|sexta(?:-feira)?)$/i,
+ DYS=/^(?:push|pull|legs?|upper(?: body)?|lower(?: body)?|full(?: body)?|torso|parte alta|parte bassa|spinta|tirata)(?:\s*(?:day|\d|[a-d]))?$/i;
 function parsePlan(txt,def){
- let out=[],bad=[],day=null;const SET=/(\d+)\s*(?:(?:series?|séries?|s[aä]tze?|satz|sets?)(?![a-zà-ÿ])\s*(?:da|di|de|à|a|zu|mit|of|x|×|per|por|par)?|[x×])\s*(\d+)(?:\s*[-–\/]\s*(\d+))?/i,MIN=/(\d+)\s*(?:minut(?:i|os|es|en)|min\b|['’])/i,REST=/^(rec(upero)?|riposo|pausa|pause|rest|repos|descanso)\b/i,KGX=/\s*(?:@|\ba\b|\bcon\b)?\s*\d+(?:[.,]\d+)?\s*(?:kg|lbs?)\b\.?/i,cl=s=>s.replace(/[*_#]/g,'').replace(/[:\-–]+$/,'').trim().slice(0,40);
- String(txt).replace(/\r/g,'').replace(/\b((?:giorno|day|d[ií]a|jour|tag|treino)\s*(?:\d+|[a-e])\b\s*:?)/gi,'\n$1\n').split(/\n|;/).forEach(line=>{
-  line=exNoNum(line.replace(/[*_#`]/g,'')).replace(/^[\s•\-–·]+/,'').trim().replace(/[\s.,]+$/,'');if(!line)return;
-  if(/^(giorno|day|scheda|d[ií]a|jour|tag|treino)\s*(\d+|[a-e])\s*:?$/i.test(line)){day=cl(line);return}
-  let hm=line.match(/^([^:\d][^:]{0,40}):\s*(.*)$/);if(hm){if(!hm[2].trim()){day=cl(hm[1]);return}if(SET.test(hm[2])||MIN.test(hm[2])){let a=hm[2].search(SET),b=a==0?hm[2].replace(SET,''):hm[2].search(MIN)==0?hm[2].replace(MIN,''):null;/* "Leg press: 4x10" è un esercizio, "Push: Panca 4x8" un giorno */if(b!==null&&!exMatch(b.split(/,|\s\+\s/)[0].replace(KGX,'').trim(),1))line=hm[1]+' '+hm[2];else{day=cl(hm[1]);line=hm[2]}}}
-  if(!SET.test(line)&&!MIN.test(line)){if(REST.test(line))return;if(!/\d/.test(line)&&line.length<=40&&!DB.some(x=>norm(x.n)==norm(line))){day=cl(line);return}bad.push(line);return}
+ let out=[],bad=[],badI=[],day=null,name='',cnt=0,dir=0,prev=null,subs={};const SET=/(\d+)\s*(?:(?:series?|séries?|s[aä]tze?|satz|sets?)(?![a-zà-ÿ])\s*(?:da|di|de|à|a|zu|mit|of|x|×|per|por|par)?|[x×])\s*(\d+)(?:\s*[-–\/]\s*(\d+))?/i,MIN=/(\d+)\s*(?:minut(?:i|os|es|en)|min\b|['’])/i,REST=/^(rec(upero)?|riposo|pausa|pause|rest|repos|descanso)\b/i,KGX=/\s*(?:@|\ba\b|\bcon\b)?\s*\d+(?:[.,]\d+)?\s*(?:kg|lbs?)\b\.?/i,cl=s=>s.replace(/[*_#]/g,'').replace(/[:\-–]+$/,'').trim().slice(0,40),
+  cln=l=>exNoNum(l.replace(/[*_#`]/g,'')).replace(/^[\s•\-–·]+/,'').trim().replace(/[\s.,]+$/,''),gen=d=>DYG.test(String(d||'').trim()),str=d=>gen(d)||DYS.test(String(d||'').trim()),mus=d=>{let t=exTok(d);return t.length>0&&t.every(w=>EXMU[w])},
+  /* resta il numero di serie da solo sulla riga: "4x8", "3 x 12 rip" */onlyS=l=>SET.test(l)&&!/[a-zà-ÿ]{3}/i.test(l.replace(SET,'').replace(/\b(rip(etizioni)?|reps?|sec(ondi)?|kg)\b/gi,'')),
+  /* riga senza numeri che è un esercizio e non il nome di un giorno: 2 = nome esatto, 1 = probabile */isEx=l=>{if(str(l)||mus(l))return 0;let q=norm(l);if(DB.some(x=>norm(x.n)==q))return 2;if(DB.some(x=>q.startsWith(norm(x.n)+' ')))return 1;let m=exMatch(l,1);return m&&(m.how=='esatto'||m.how=='contiene')?1:0},
+  badP=(l,d)=>{let k=d||day||def;bad.push(l);badI.push({l,d:k,i:out.filter(o=>o.day==k).length});cnt++},
+  /* giorno rimasto vuoto: il primo è il titolo della scheda, gli altri non devono sparire */flush=()=>{if(day===null||cnt||gen(day))return;if(!out.length&&!bad.length&&!name)name=day;else if(!str(day))badP(day,prev||def)};
+ const L=String(txt).replace(/\r/g,'').replace(/\b((?:giorno|day|d[ií]a|jour|tag|treino)\s*(?:\d+|[a-e])\b\s*:?)/gi,'\n$1\n').split(/\n|;/),strong=L.filter(l=>str(cl(cln(l)))).length>1,
+  setDay=n=>{/* "PUSH, poi Petto, poi Tricipiti": i muscoli sono titoletti dentro il giorno */if(strong&&day!==null&&str(day)&&!dir&&mus(n)){(subs[day]=subs[day]||[]).push(n);return}flush();if(day!==null&&cnt)prev=day;day=n;cnt=0;dir=0};
+ let skip=-1;L.forEach((line,li)=>{if(li==skip)return;
+  line=cln(line);if(!line)return;let ni=li+1;while(ni<L.length&&!cln(L[ni]))ni++;let nx=ni<L.length?cln(L[ni]):'';
+  if(/^(giorno|day|scheda|d[ií]a|jour|tag|treino)\s*(\d+|[a-e])\s*:?$/i.test(line)){setDay(cl(line));return}
+  if(!/\d/.test(line)&&!REST.test(line)&&nx&&onlyS(nx)&&!str(cl(line))){line=line.replace(/[:\s]+$/,'')+' '+nx;skip=ni}/* nome e serie su due righe */
+  let hm=line.match(/^([^:\d][^:]{0,40}):\s*(.*)$/);if(hm){if(!hm[2].trim()){setDay(cl(hm[1]));return}if(SET.test(hm[2])||MIN.test(hm[2])){let a=hm[2].search(SET),b=a==0?hm[2].replace(SET,''):hm[2].search(MIN)==0?hm[2].replace(MIN,''):null;/* "Leg press: 4x10" è un esercizio, "Push: Panca 4x8" un giorno */if(b!==null&&!exMatch(b.split(/,|\s\+\s/)[0].replace(KGX,'').trim(),1))line=hm[1]+' '+hm[2];else{setDay(cl(hm[1]));line=hm[2]}}}
+  if(!SET.test(line)&&!MIN.test(line)){if(REST.test(line))return;
+   if(!/\d/.test(line)&&line.length<=40){let e=isEx(line);if(!e||(e==1&&(li==0||!cln(L[li-1]))&&(SET.test(nx)||MIN.test(nx)))){setDay(cl(line));return}}
+   else if(!out.length&&!bad.length&&day===null&&line.length<=40&&!isEx(line.replace(/\d+/g,' ').trim())){setDay(cl(line));return}/* titolo con un numero: "Scheda 2026" */
+   badP(line);return}
   line.split(/,(?![^()]*\))|\s\+\s/).forEach(part=>{part=exNoNum(part.trim()).trim();if(!part||REST.test(part))return;
    let m=part.match(SET),u='',s,r,nt='',nm;
    if(m){nm=part.slice(0,m.index);s=+m[1];r=+(m[3]||m[2]);if(m[3])nt=m[2]+'–'+m[3]+' rip';let rest=part.slice(m.index+m[0].length).trim();
     if(/^(["″']|s\b|sec|seg|sek)/i.test(rest)){u='s';rest=rest.replace(/^(["″']+|s\b|sec(ondi|ondes?)?|seg(undos?)?|sek(unden)?)\s*/i,'')}else rest=rest.replace(/^(rip(etizioni)?|reps?|repeticiones|r[ée]p[ée]titions?|repeti[cç][oõ]es|wdh|wiederholungen)(?![a-zà-ÿ])\.?\s*/i,'');
     rest=rest.replace(/\b(rec(upero)?|riposo|pausa|pause|repos|descanso)\b.*$/i,'').replace(/\(\s*\)/g,'').replace(/^[\s,.\-–:()]+|[\s,.\-–:()]+$/g,'');if(!nm.replace(/[\s,.\-–:()]+/g,'')&&/[a-zà-ÿ]{3}/i.test(rest)){nm=rest.replace(/^(?:di|de|of|da)\s+/i,'');rest=''}/* "4x8 Panca piana": prima le serie, poi il nome */if(rest)nt=nt?nt+' · '+rest:rest}
-   else{let c=part.match(MIN);if(!c){if(out.length&&!/\d/.test(part)){let o=out[out.length-1];o.nt=[o.nt,part].filter(Boolean).join(' · ').slice(0,40)}else bad.push(part);return}nm=part.slice(0,c.index).trim()||part.slice(c.index+c[0].length).replace(/^\s*(?:di|de|of)\s+/i,'');s=1;r=+c[1];u='min'}
+   else{let c=part.match(MIN);if(!c){if(out.length&&!/\d/.test(part)){let o=out[out.length-1];o.nt=[o.nt,part].filter(Boolean).join(' · ').slice(0,40)}else badP(part);return}nm=part.slice(0,c.index).trim()||part.slice(c.index+c[0].length).replace(/^\s*(?:di|de|of)\s+/i,'');s=1;r=+c[1];u='min'}
     {let kg=nm.match(KGX);if(kg&&nm.replace(KGX,'').trim()){nm=nm.replace(KGX,' ').replace(/\s+/g,' ');kg=kg[0].replace(/^\s*(?:@|a\b|con\b)?\s*/i,'');nt=nt?nt+' · '+kg:kg}}
-   nm=nm.replace(/[:\s\-–]+$/,'').trim();if(!nm||!(r>0)){bad.push(part);return}
-   let mm=exMatch(nm,1);if(mm&&mm.how!='contiene')nm=mm.n;let g=mm?mm.g:reg(nm);out.push({day:day||def,e:nm.slice(0,80),g,s:Math.max(1,Math.min(s,20)),r:Math.min(r,600),u:u||(g=='Cardio'?'min':tmEx(nm)?'s':''),nt:nt.slice(0,40)})})});
- return{out,bad}}
-function impText(txt){let{out,bad}=parsePlan(txt,Object.keys(S.plan).length?'Giorno nuovo':'Giorno A'),n=0,dup=0,days={};
- out.forEach(o=>{let d=dayK(o.day);delete o.day;let a=S.plan[d]=S.plan[d]||[];if(a.some(x=>norm(x.e)==norm(o.e))){dup++;return}a.push(o);n++;days[d]=(days[d]||0)+1});
- save();IMR={n,dup,days,bad};return n}
+   nm=nm.replace(/[:\s\-–]+$/,'').trim();if(!nm||!(r>0)){badP(part);return}
+   let mm=exMatch(nm,1);if(mm&&mm.how!='contiene')nm=mm.n;let g=mm?mm.g:reg(nm);cnt++;if(!subs[day])dir=1;out.push({day:day||def,e:nm.slice(0,80),g,s:Math.max(1,Math.min(s,20)),r:Math.min(r,600),u:u||(g=='Cardio'?'min':tmEx(nm)?'s':''),nt:nt.slice(0,40)})})});
+ flush();
+ /* "Lunedì" seguito da un solo "Petto e tricipiti": il giorno prende quel nome */
+ Object.keys(subs).forEach(d=>{let n=subs[d][0];if(subs[d].length==1&&gen(d)&&!out.some(o=>o.day==n)){out.forEach(o=>{if(o.day==d)o.day=n});badI.forEach(b=>{if(b.d==d)b.d=n})}});
+ return{out,bad,badI,name}}
 /* ---- GHISA: conversazione salvata (domande stabilite, nessuna AI) ---- */
 let SPC;try{SPC=(JSON.parse(Store.get('ir_chat'))||[]).filter(m=>m&&m.t)}catch(e){SPC=[]}
 const spStore=()=>{SPC=SPC.slice(-40);Store.set('ir_chat',JSON.stringify(SPC))};
@@ -4292,7 +4360,11 @@ function bkClean(o){
  if(!o||typeof o!='object'||!o.u||typeof o.u.n!='string'||!(+o.u.w>20)||!o.plan||typeof o.plan!='object'||!Array.isArray(o.log))return null;
  let n=x=>Number.isFinite(+x)?+x:0,st=(x,m)=>String(x==null?'':x).slice(0,m),ag=n(o.u.a);
  let u={n:st(o.u.n,40),w:n(o.u.w),g:st(o.u.g||'Forza',20),a:ag>=12&&ag<=90?ag:undefined,ts:n(o.u.ts)>0?n(o.u.ts):undefined,sx:o.u.sx=='f'?'f':'m',lv:st(o.u.lv,20)||undefined,nt:o.u.nt?1:0,rh:n(o.u.rh)>=6&&n(o.u.rh)<=22?n(o.u.rh):undefined,gm:n(o.u.gm)>=10&&n(o.u.gm)<=180?n(o.u.gm):undefined,gk:n(o.u.gk)>=100&&n(o.u.gk)<=1500?n(o.u.gk):undefined,tn:o.u.tn=='c'||o.u.tn=='g'?o.u.tn:undefined,vb:o.u.vb===0||o.u.vb===1?o.u.vb:undefined,lg:['auto','it','en','es','fr','de','pt'].includes(o.u.lg)?o.u.lg:undefined,un:o.u.un=='lb'||o.u.un=='kg'?o.u.un:undefined,wh:Array.isArray(o.u.wh)?o.u.wh.slice(-200).map(x=>({d:n(x&&x.d),w:n(x&&x.w)})).filter(x=>x.w>0):[]};
- let plan={},pk=Object.keys(o.plan);if(po)pk=po.filter(d=>pk.includes(d)).concat(pk.filter(d=>!po.includes(d)));/* il server riordina i giorni: po = ordine vero */pk.slice(0,60).forEach(d=>{if(d=='__proto__'||!Array.isArray(o.plan[d]))return;let dn_=dayK(d);if(dn_==String(d).trim().slice(0,40))dn_=st(d,60);else{let b=dn_,i=2;while(plan[dn_]||o.plan[dn_])dn_=b+' ('+i+++')'}plan[dn_]=o.plan[d].slice(0,80).filter(x=>x&&x.e).map(x=>({e:st(x.e,80),g:st(x.g||'Altro',20),s:Math.max(1,n(x.s)||1),r:n(x.r),u:['min','s','nl','k'].includes(x.u)?x.u:'',nt:st(x.nt,40),nl:x.nl===undefined?undefined:(x.nl?1:0),gm:x.gm?1:undefined}))});
+ let exC=a=>a.slice(0,80).filter(x=>x&&x.e).map(x=>({e:st(x.e,80),g:st(x.g||'Altro',20),s:Math.max(1,n(x.s)||1),r:n(x.r),u:['min','s','nl','k'].includes(x.u)?x.u:'',nt:st(x.nt,40),nl:x.nl===undefined?undefined:(x.nl?1:0),ss:x.ss?1:undefined,gm:x.gm?1:undefined}));
+ let plan={},pk=Object.keys(o.plan);if(po)pk=po.filter(d=>pk.includes(d)).concat(pk.filter(d=>!po.includes(d)));/* il server riordina i giorni: po = ordine vero */pk.slice(0,60).forEach(d=>{if(d=='__proto__'||!Array.isArray(o.plan[d]))return;let dn_=dayK(d);if(dn_==String(d).trim().slice(0,40))dn_=st(d,60);else{let b=dn_,i=2;while(plan[dn_]||o.plan[dn_])dn_=b+' ('+i+++')'}plan[dn_]=exC(o.plan[d])});
+ /* 2.0.5: nome, inizio e schede passate (giorni in un elenco: l'ordine resta anche dopo il server) */
+ let t9=x=>n(x)>0?n(x):undefined,old=Array.isArray(o.old)?o.old.slice(0,50).filter(x=>x&&Array.isArray(x.p)).map(x=>({n:st(x.n,40),a:n(x.a),b:n(x.b),c:n(x.c),p:x.p.slice(0,60).filter(d=>Array.isArray(d)&&d[0]&&Array.isArray(d[1])).map(d=>[dayK(d[0]),exC(d[1])])})).filter(x=>x.p.length):[],
+  nh=Array.isArray(o.nh)?o.nh.slice(-200).filter(x=>Array.isArray(x)&&n(x[0])>0&&n(x[1])>0).map(x=>[n(x[0]),n(x[1])]):[];
  /* 1.5.0: tipo della serie (t: d drop, c cedimento), riscaldamento a parte in w (t: r), superserie ss, gruppo scelto a mano gm */
  let log=o.log.slice(-50000).filter(l=>l&&l.e&&Array.isArray(l.s)&&n(l.d)>0).map(l=>{let r={d:n(l.d),t0:n(l.t0)||undefined,e:st(l.e,80),g:st(l.g||'Altro',20),u:['min','s','nl','k'].includes(l.u)?l.u:'',s:l.s.slice(0,30).map(s=>{let q={k:n(s&&s.k),r:n(s&&s.r)};if(s&&(s.t=='d'||s.t=='c'))q.t=s.t;return q}).filter(s=>s.r>0)};
   let w=Array.isArray(l.w)?l.w.slice(0,10).map(s=>({k:n(s&&s.k),r:n(s&&s.r),t:'r'})).filter(s=>s.r>0):[];if(w.length)r.w=w;if(n(l.ss)>0&&n(l.ss)<100)r.ss=Math.round(n(l.ss));if(l.gm)r.gm=1;return r}).filter(l=>l.s.length);
@@ -4302,14 +4374,18 @@ function bkClean(o){
  let ses=Array.isArray(o.ses)?o.ses.slice(-5000).map(x=>({t0:n(x&&x.t0),t1:n(x&&x.t1),day:st(x&&x.day,60),tot:n(x&&x.tot),done:n(x&&x.done),ok:!!(x&&x.ok),fb:['bene','discreto','male'].includes(x&&x.fb)?x.fb:undefined,fc:x&&Array.isArray(x.fc)&&x.fc.length?x.fc.slice(0,8).map(c=>st(c,30)):undefined})).filter(x=>x.t0>0):[];
  let inj=Array.isArray(o.inj)?o.inj.slice(-50).filter(i=>i&&INJZ[i.z]&&n(i.t0)>0).map(i=>({id:n(i.id)||n(i.t0),z:i.z,lv:i.lv==2?2:1,t0:n(i.t0),t1:n(i.t1)||undefined})):[];
  let mp=(src,ml)=>{let r={};if(src&&typeof src=='object'&&!Array.isArray(src))Object.keys(src).slice(0,1500).forEach(k=>{if(k&&!(k in {})&&typeof src[k]=='string'&&src[k].trim())r[st(k,80)]=src[k].slice(0,ml)});return r},nts=mp(o.nts,200),cxa=mp(o.cxa,30);
- return{u,plan,log,chk,ses,steps,amin,kcal,inj,nts,cxa,frzFrom:n(o.frzFrom)>0?n(o.frzFrom):undefined,sesFrom:n(o.sesFrom),bk:n(o.bk)}}
+ return{u,plan,pn:st(o.pn,40),pd:t9(o.pd),pa:t9(o.pa),pc:t9(o.pc),old,nh,log,chk,ses,steps,amin,kcal,inj,nts,cxa,frzFrom:n(o.frzFrom)>0?n(o.frzFrom):undefined,sesFrom:n(o.sesFrom),bk:n(o.bk)}}
 /* dati di un backup → S (telefono nuovo, "Sostituisci", accesso con l'account) */
-const bkS=c=>({u:c.u,plan:c.plan,log:c.log,chk:c.chk,ses:c.ses,steps:c.steps,amin:c.amin,kcal:c.kcal,inj:c.inj,nts:c.nts,cxa:c.cxa,frzFrom:c.frzFrom,sesFrom:c.sesFrom,bk:c.bk});
+const bkS=c=>({u:c.u,plan:c.plan,pn:c.pn,pd:c.pd,pa:c.pa,pc:c.pc,old:c.old,nh:c.nh,log:c.log,chk:c.chk,ses:c.ses,steps:c.steps,amin:c.amin,kcal:c.kcal,inj:c.inj,nts:c.nts,cxa:c.cxa,frzFrom:c.frzFrom,sesFrom:c.sesFrom,bk:c.bk});
 /* unisce un backup ai dati di adesso: vincono quelli di adesso. ob = copia online scritta da un altro telefono (vedi obPull) */
 function mrg(b,ob){let hl=HE&&S.log[HE.i],key=l=>l.d+'|'+l.e,rm=new Set(ob?S.rm||[]:[]),lc=ob&&S.lc||0,ks=new Set(S.log.map(key));
  b.log.forEach(l=>{if(!ks.has(key(l))&&!rm.has(key(l))&&!(l.d<=lc))S.log.push(l)});S.log.sort((a,c)=>a.d-c.d);
- if(ob&&Object.keys(b.plan).length&&(!Object.keys(S.plan).length||obHash(JSON.stringify(S.plan))==ob.ph))S.plan=b.plan;
- else Object.keys(b.plan).forEach(d=>{if(!S.plan[d])S.plan[d]=b.plan[d]});
+ if(ob&&Object.keys(b.plan).length&&(!Object.keys(S.plan).length||obHash(JSON.stringify(S.plan))==ob.ph)||!Object.keys(S.plan).length){S.plan=b.plan;plMeta(b)}
+ else if((S.pd||0)==(b.pd||0))Object.keys(b.plan).forEach(d=>{if(!S.plan[d])S.plan[d]=b.plan[d]});
+ /* due schede diverse: resta quella di adesso, l'altra va tra le passate */
+ else if(Object.values(b.plan).some(a=>a.length))b.old=[{n:b.pn||'',a:b.pa||b.pd||0,b:Date.now(),c:(b.pc||0)+b.ses.filter(x=>x.t0>=(b.pd||0)&&b.plan[x.day]).length,p:Object.entries(b.plan)}].concat(b.old);
+ {let ky=o=>JSON.stringify(o.p),ks=new Set((S.old||[]).map(ky).concat(ky({p:Object.entries(S.plan)})));S.old=(S.old||[]).concat((b.old||[]).filter(o=>!ks.has(ky(o))&&ks.add(ky(o)))).sort((x,y)=>y.b-x.b);
+  let nk=new Set((S.nh||[]).map(x=>x[0]));S.nh=(S.nh||[]).concat((b.nh||[]).filter(x=>!nk.has(x[0]))).sort((x,y)=>x[0]-y[0])}
  let st0=new Set((S.ses||[]).map(x=>x.t0)),lt=new Set(S.log.map(l=>l.t0));
  S.ses=(S.ses||[]).concat(b.ses.filter(x=>!st0.has(x.t0)&&!(x.t0<=lc)&&!(ob&&rm.size&&!lt.has(x.t0)))).sort((a,c)=>a.t0-c.t0);
  S.sesFrom=Math.max(S.sesFrom||0,b.sesFrom||0);let ff=[S.frzFrom,b.frzFrom].filter(x=>x>0);if(ff.length)S.frzFrom=Math.min(...ff);
@@ -4603,7 +4679,7 @@ const warnBox=t=>`<div class="wrn"><svg viewBox="0 0 24 24" width="16" height="1
 const lsum=l=>{let kd=kind(l);if(kd=='s')return l.s.length+' × '+Math.max(...l.s.map(s=>s.r))+' s';if(kd=='min')return l.s.map(s=>s.r).join('+')+' min';let mk=Math.max(...l.s.map(s=>s.k||0));return l.s.length+' × '+(mk>0?(bwf(l.e)?'+':'')+KG(mk):Math.max(...l.s.map(s=>s.r))+' rip')};
 
 /* stato vuoto: nessuna scheda */
-function emptyPlan(inPlan){return `<div class="empty"><span>${icon('scheda',64,'#5E636B',1.5)}</span><b>Ancora nessuna scheda</b><div class="emb"><button class="btn" onclick="${inPlan?'addOpen()':"SS='sch';go('scheda');setTimeout(()=>addOpen(),260)"}">Crea scheda</button>${inPlan?'':`<button class="btn-secondary" onclick="impTextOpen()">Importa da testo</button>`}</div></div>`}
+function emptyPlan(){return `<div class="empty"><span>${icon('scheda',64,'#5E636B',1.5)}</span><b>Ancora nessuna scheda</b><div class="emb"><button class="btn" onclick="SS='sch';go('scheda')">Crea la tua scheda</button></div></div>`}
 
 /* ---- OGGI ---- */
 function rings3(v,z){let G=GOAL(),R=[[v.s,G,'#3DDC84',100],[v.m,AGOAL.m,'#36C8F0',72],[v.c,AGOAL.c,'#FF5A7A',44]];
@@ -4813,23 +4889,38 @@ function ntSave(e,v){v=String(v||'').replace(/\s+$/,'').slice(0,200);S.nts=S.nts
 
 /* ---- SCHEDA ---- */
 let PLO={};
-function vPlan(){
- let ds=Object.keys(S.plan),nx=nextDay(),h='';
- if(IMR)h+=`<div class="card imr${IMR.n?' ok':''}"><h3>${IMR.n?(IMR.n==1?'Importato 1 esercizio':'Importati '+IMR.n+' esercizi'):'Nessun esercizio importato'}</h3>`
-  +Object.entries(IMR.days).map(([d,n])=>`<div class="row sp mu" style="margin-top:6px"><span>${esc(d)}</span><span>${n} eserciz${n==1?'io':'i'}</span></div>`).join('')
-  +(IMR.dup?`<div class="mu" style="margin-top:8px">${IMR.dup==1?"1 c'era già":IMR.dup+" c'erano già"}</div>`:'')
-  +(IMR.bad.length?`<div class="mu" style="margin-top:8px;color:#F2C23A">Da aggiungere a mano:</div>`+IMR.bad.slice(0,8).map(l=>`<div class="mu" style="font-size:12px">· ${esc(l)}</div>`).join(''):'')
-  +`<button class="btn-secondary sm" style="margin-top:12px;width:auto;padding:0 18px" onclick="IMR=null;render()">Ok</button></div>`;
- const impB=`<div class="imp2"><button class="btn-secondary" onclick="impTextOpen()">${icon('testo',18)}Importa da testo</button></div>`;
- if(!ds.length)h+=impB+emptyPlan(1);
- ds.forEach((d,di)=>{let ex=S.plan[d],isT=d==nx,po=ds.length<2||(PLO[d]!=null?PLO[d]:isT);
-  h+=`<div class="dc${isT?' t':''}${LPD===di?' lift':''}" onpointerdown="lpDown(event,${di})" oncontextmenu="return false"><div class="dch">`+(RD===di?`<input id="rdn" value="${esc(d)}" maxlength="40" aria-label="Nome del giorno" style="flex:1"><button class="btn sm" style="width:auto;padding:0 18px" onclick="renDay(${di})">Ok</button>`
-   :`<span class="dct">${isT||norm(d)!='giorno '+(di+1)?`<small${isT?' class="t"':''}>${isT?'Oggi':'Giorno '+(di+1)}</small>`:''}<b>${esc(d)}</b></span><em>${ex.length} eserciz${ex.length==1?'io':'i'}</em>${ds.length<2?'':`<button class="ibk sm dcv${po?' op':''}" onclick="PLO[${esc(JSON.stringify(d))}]=${po?0:1};vib(6);render()" aria-expanded="${po}" aria-label="${po?'Chiudi':'Apri'} ${esc(d)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#C9CED6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}<button class="ibk sm" onclick="LPD=${LPD===di?'null':di};render()" aria-label="Opzioni per ${esc(d)}" aria-haspopup="menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>`)+`</div>`+(LPD===di?lpMenu(di):'')
-   +(W.day==d?`<div class="mu" style="font-size:12px">Le modifiche valgono dal prossimo allenamento</div>`:'');
+/* 2.0.5 — la scheda in corso ha un nome (S.pn), un inizio (S.pd) e, se ripresa, primo inizio e allenamenti di prima (S.pa, S.pc).
+   Quando se ne mette un'altra va in S.old [{n nome, a inizio, b fine, c allenamenti, p [[giorno, esercizi]]}]. Storico, record e rank non cambiano. */
+const DOTS=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg>`,
+ CVD=`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ SWPI='<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/>';
+const plHas=p=>Object.values(p).some(a=>a.length),nEx=n=>n+' eserciz'+(n==1?'io':'i'),nDy=n=>n+' giorn'+(n==1?'o':'i');
+function plMeta(b){['pn','pd','pa','pc'].forEach(k=>{if(b&&b[k])S[k]=b[k];else delete S[k]})}
+const plSes=()=>(S.ses||[]).filter(x=>S.pd?x.t0>=S.pd:S.plan[x.day]);
+/* la streak conta i giorni della scheda di allora */
+function plNh(){let n=Object.keys(S.plan).length;if(n)S.nh=(S.nh||[]).concat([[Date.now(),n]]).slice(-200)}
+function plArc(){if(!plHas(S.plan))return 0;let ss=plSes(),now=Date.now();plNh();S.old=[{n:S.pn||'',a:S.pa||S.pd||(ss.length?Math.min(...ss.map(x=>x.t0)):now),b:now,c:(S.pc||0)+ss.length,p:Object.entries(S.plan)}].concat(S.old||[]).slice(0,50);return 1}
+function plNew(p,n,m){let o=plArc();S.plan=p;plMeta(Object.assign({pn:n,pd:Date.now()},m));/* muscoli scelti a mano: valgono anche per lo storico */
+ let gm={};Object.values(p).flat().forEach(x=>{if(x.gm)gm[norm(x.e)]=x.g});S.log.forEach(l=>{let g=gm[norm(l.e)];if(g){l.g=g;l.gm=1}});AG.d=null;skRst();save();return o}
+function plDel(){plNh();S.plan={};plMeta();AG.d=null;skRst();save();toast('Scheda eliminata');render();window.scrollTo(0,0)}
+function pnSv(){let e=$('#pnn');if(e)S.pn=e.value.trim().slice(0,40);RN=0;save();render()}
+/* chiude insieme tutte le schermate della creazione e torna alla Scheda */
+function skDone(){SS='sch';let i=LAY.findIndex(n=>['pcg','imt','pbd','pol'].includes(n));if(i<0)return render();let k=LAY.length-i;LAY.splice(i,k,'fin');LYS.length=i;LYS[i]=0;let n=LAY.length;try{history.go(-k)}catch(e){}setTimeout(()=>{if(LAY.length==n&&topL()=='fin')popL()},350)}
+
+/* giorni della scheda in corso o della bozza (dr) */
+const musT=(ex,d)=>{let t=[...new Set(ex.map(x=>G1(x.g)))].slice(0,3).join(' · ');return !ex.length?'Scegli esercizi':norm(t)==norm(trS(d))||norm(t)==norm(d)?nEx(ex.length):esc(t)};
+function dyTg(d,o){if(LPC){LPC=0;return}PLO[d]=o;vib(6);render()}
+function dayCards(dr){let P=PL(),ds=Object.keys(P),nx=dr?null:nextDay(),h='';
+ ds.forEach((d,di)=>{let ex=P[d],isT=d==nx,one=!dr&&ds.length<2,em=!ex.length,po=!em&&(one||(PLO[d]!=null?PLO[d]:dr?PB.by=='t':isT)),J=esc(JSON.stringify(d)),tg=em?`LPC?LPC=0:addOpen(${di})`:one?'':`dyTg(${J},${po?0:1})`;
+  h+=`<div class="dc${isT?' t':''}${LPD===di?' lift':''}" onpointerdown="lpDown(event,${di})" oncontextmenu="return false"><div class="dyh">`+(RD===di?`<input id="rdn" value="${esc(d)}" maxlength="40" aria-label="Nome del giorno" onkeydown="if(event.key=='Enter')renDay(${di})"><button class="btn sm" style="width:auto;padding:0 18px" onclick="renDay(${di})">Ok</button>`
+   :`<button class="dyo" onclick="${tg}"${em||one?'':` aria-expanded="${po}"`}>${em?`<i class="nwd">${agSv(AGI_.plus,22)}</i>`:po?'':exIc(ex[0].e,ex[0].g,56)}<span class="dyx"><b><span>${esc(d)}</span>${isT?'<i class="og">Oggi</i>':''}</b><small>${musT(ex,d)}</small></span></button>`
+    +(po||em?`<button class="ibk sm" onclick="LPD=${LPD===di?'null':di};render()" aria-label="Opzioni per ${esc(d)}" aria-haspopup="menu">${DOTS}</button>`:'')
+    +(one||em?'':`<button class="dcv${po?' op':''}" onclick="${tg}" aria-label="${po?'Chiudi':'Apri'} ${esc(d)}">${CVD}</button>`))+`</div>`+(LPD===di?lpMenu(di):'')
+   +(!dr&&W.day==d&&po?`<div class="dcm">Le modifiche valgono dal prossimo allenamento</div>`:'');
   if(!po){h+=`</div>`;return}
   ex.forEach((x,i)=>{let op=EE&&EE[0]==di&&EE[1]==i,kd=kind(x),sw=ssW(ex,i);
    if(sw>i)h+=`<div class="uni"><small>Superserie</small>`;
-   h+=`<div class="swc"><button class="swd" onclick="cfm(this,()=>rmEx(${di},${i}),'Tocca ancora')" aria-label="Elimina ${esc(x.e)}">${ic(icT)}</button><button class="exr2 swr${op?' o':''}" onpointerdown="swDown(event,this)" onclick="swTap(this,${di},${i})" aria-expanded="${op}"><span>${esc(x.e)}${kd=='nl'?' <small>senza carico</small>':''}</span><b>${xs(x)}</b></button></div>`;
+   h+=`<div class="swc"><button class="swd" onclick="cfm(this,()=>rmEx(${di},${i}),'Tocca ancora')" aria-label="Elimina ${esc(x.e)}">${ic(icT)}</button><button class="exr2 swr${op?' o':''}" onpointerdown="swDown(event,this)" onclick="swTap(this,${di},${i})" aria-expanded="${op}">${exIc(x.e,x.g,42)}<span>${esc(x.e)}${kd=='nl'?' <small>senza carico</small>':''}</span><b>${xs(x)}</b></button></div>`;
    if(op)h+=`<div class="exed"><div class="row" style="gap:8px"><div style="flex:1"><div class="lbl" style="margin-top:0">Serie</div><input type="number" inputmode="numeric" value="${x.s}" ${kd=='min'?'disabled':''} onchange="exUpd(${di},${i},'s',this.value)"></div><div style="flex:1"><div class="lbl" style="margin-top:0">${kd=='s'?'Secondi':kd=='min'?'Minuti':'Ripetizioni'}</div><input type="number" inputmode="numeric" value="${x.r}" onchange="exUpd(${di},${i},'r',this.value)"></div></div>`
     +`<div class="lbl">Muscolo</div><select onchange="exGrp(${di},${i},this.value)">${DBG.concat(DBG.includes(x.g)?[]:[x.g]).map(g=>`<option ${g==x.g?'selected':''}>${esc(g)}</option>`).join('')}</select>`
     +(kd=='min'||ex.length<2?'':`<div class="lbl">Superserie con</div><button class="unf" aria-haspopup="dialog" onclick="ssOpen(${di},${i})"><span>${sw<0?'Nessuno':esc(ex[sw].e)}</span>${CHEV}</button>`)
@@ -4837,31 +4928,65 @@ function vPlan(){
     +exKH(di,i,x,kd)
     +`<div class="row sp" style="margin-top:12px"><div class="row" style="gap:6px"><button class="ibk sm" onclick="mv(${di},${i},-1)" aria-label="Sposta su">${ic(icU)}</button><button class="ibk sm" onclick="mv(${di},${i},1)" aria-label="Sposta giù">${ic(icD)}</button></div><button class="ibk sm" onclick="cfm(this,()=>rmEx(${di},${i}),'Togli')" aria-label="Togli esercizio">${ic(icT)}</button></div></div>`;
    if(sw>=0&&sw<i)h+=`</div>`});
-  h+=`<button class="btn-secondary sm" onclick="addOpen(${di})">+ Aggiungi esercizio</button></div>`});
- if(ds.length)h+=impB;
- if(topL()=='ssp'&&SSP)h+=ssSheet();
+  h+=`<button class="era" onclick="addOpen(${di})"><i>${agSv(AGI_.plus,18)}</i>Aggiungi esercizio</button></div>`});
  return h}
+const addDy=()=>`<button onclick="addOpen('new')">${agSv(AGI_.plus,18)}<span>Giorno</span></button>`;
+/* i due modi di creare una scheda */
+const mk2=()=>`<div class="two2"><button class="bigc" onclick="impTextOpen()"><span class="ill tx" data-nt aria-hidden="true"><i>PUSH</i>\n${esc(exD('Panca piana'))} 4x8\n${esc(exD('Croci ai cavi'))} 3x12\n<i>PULL</i></span><b>Incolla il testo</b></button><button class="bigc" onclick="pbHand()"><span class="ill ex" aria-hidden="true">${[['Panca piana','Petto'],['Squat','Quadricipiti'],['Trazioni','Dorsali']].map(a=>exIc(a[0],a[1],58)).join('')}</span><b>Crea a mano</b></button></div>`;
+const oldB=()=>(S.old||[]).length?`<button class="rowb" onclick="anim=0;openL('pol')">${agSv(AGI_.clock,22)}<span>Schede passate</span>${CHEV}</button>`:'';
+function vPlan(){let ds=Object.keys(S.plan),t=topL();
+ if(!ds.length)return `<div class="nph"><div>${ghisaSVG('felice',132,LM())}</div><h2>Crea la tua scheda</h2></div>`+mk2()+oldB();
+ let n=Object.values(S.plan).flat().length;
+ return `<div class="hd3">`+(RN?`<input id="pnn" value="${esc(S.pn||'')}" maxlength="40" placeholder="Nome della scheda" aria-label="Nome della scheda" onkeydown="if(event.key=='Enter')pnSv()"><button class="btn sm" style="width:auto;padding:0 18px" onclick="pnSv()">Ok</button>`
+  :`<div><h2${S.pn?' data-nt':''}>${S.pn?esc(S.pn):'La mia scheda'}</h2><p>${nDy(ds.length)} · ${nEx(n)}</p></div><button class="ibk sm" onclick="HM=${HM?0:1};render()" aria-label="Opzioni della scheda" aria-haspopup="menu">${DOTS}</button>`)
+  +(HM?`<div class="lpb" onclick="HM=0;render()"></div><div class="lpm" role="menu"><button role="menuitem" onclick="HM=0;RN=1;render();let e=$('#pnn');e.focus();e.select()">Modifica nome</button><button role="menuitem" class="red" onclick="cfm(this,plDel,'Tocca ancora: elimina')">Elimina scheda</button></div>`:'')+`</div>`
+  +dayCards()+`<div class="bt2">${addDy()}<button onclick="anim=0;openL('pcg')">${agSv(SWPI,19)}<span>Cambia scheda</span></button></div>`
+  +(t=='ssp'&&SSP?ssSheet():t=='pcg'?sheet(`<h3 class="sht">Cambia scheda</h3>${mk2()}${oldB()}`):'')}
 
-/* ---- IMPORT DA TESTO ---- */
-let PIT=0;
+/* ---- INCOLLA IL TESTO ---- */
 function impTextOpen(){anim=0;openL('imt')}
-function impPrev(){let e=$('#imtp');if(e)e.innerHTML=impPrevH()}
 const impEs=()=>`Push:&#10;${esc(exD('Panca piana'))} 4x8-10&#10;${esc(exD('Croci ai cavi'))} 3x12&#10;Pull:&#10;${esc(exD('Trazioni'))} 4x6 ${I('recupero','rest').toLowerCase()} 2 min`;
-function impPrevH(){let t=PIt||'';if(!t.trim())return `<p class="mu" style="font-size:13px;line-height:1.55;margin:0">Scrivi il giorno, poi un esercizio per riga.</p>`;
- let{out,bad}=parsePlan(t,Object.keys(S.plan).length?'Giorno nuovo':'Giorno A'),by={};out.forEach(o=>(by[o.day]=by[o.day]||[]).push(o));
- let rec=[];t.split('\n').forEach(l=>{let m=l.match(/\b(?:rec(?:upero)?|pausa|riposo)\b[^,;)]*|\b\d+\s*['’](?!\w)/i);if(m)rec.push(m[0].trim())});
- let nd=Object.keys(by).length;
- return secT('Riconosciuto',`<span style="color:${out.length?'#3FCB6B':'#F2C23A'}">${nd} giorn${nd==1?'o':'i'} · ${out.length} esercizi</span>`)
-  +Object.entries(by).map(([d,a])=>`<div class="rcd"><b>${esc(d)}</b>${a.map(o=>`<div class="rce">${CHKG}<span>${esc(o.e)}${o.nt?` <small>${esc(o.nt)}</small>`:''}</span><em>${xs(o)}</em></div>`).join('')}</div>`).join('')
-  +(rec.length?warnBox('Recuperi ignorati: '+rec.slice(0,4).map(x=>'"'+esc(x)+'"').join(', ')):'')
-  +(bad.length?warnBox('Da aggiungere a mano: '+bad.slice(0,6).map(x=>'"'+esc(x)+'"').join(', ')):'')}
-function vImpT(){return scrHd('Importa da testo')
- +`<label class="lbl2" for="ta">Incolla la tua scheda</label><textarea id="ta" class="mono" oninput="PIt=this.value;clearTimeout(PIT);PIT=setTimeout(impPrev,250)" placeholder="${impEs()}">${esc(PIt)}</textarea>`
- +`<div id="imtp" class="imtp">${impPrevH()}</div><div class="ffix"><button class="btn" onclick="imp()">Aggiungi alla scheda</button></div>`}
-function imp(){let t=(($('#ta')||{}).value||PIt||'').replace(/\?(?=\s|$)/g,'');if(!t.trim())return toast('Incolla prima il testo della scheda');let n=impText(t);
- if(!n){IMR=null;return toast('Non ho trovato esercizi: controlla il testo')}
- PIt='';PI=0;
- if(topL()=='imt'){closeL();setTimeout(()=>{SS='sch';if(tab!='scheda')go('scheda');else render()},420)}else{window.scrollTo(0,0);render()}}
+function vImpT(){return scrHd('Incolla il testo')
+ +`<textarea id="ta" class="mono txa" aria-label="Testo della scheda" oninput="PIt=this.value" placeholder="${impEs()}">${esc(PIt)}</textarea><div class="ffix"><button class="btn" onclick="pbNext()">Avanti</button></div>`}
+/* "PUSH" → "Push" */
+const capN=s=>s.length>3&&s==s.toUpperCase()&&s!=s.toLowerCase()?s[0]+s.slice(1).toLowerCase():s;
+function pbNext(){let t=(($('#ta')||{}).value||PIt||'').replace(/\?(?=\s|$)/g,'');if(!t.trim())return toast('Incolla prima il testo della scheda');
+ if(!(PB&&PB.by=='t'&&PB.tx===t)){let r=parsePlan(t,'Giorno A'),p={},K=d=>dayK(capN(d));if(!r.out.length)return toast('Non ho trovato esercizi: controlla il testo');
+  r.out.forEach(o=>{let d=K(o.day),a=p[d]=p[d]||[];delete o.day;if(!a.some(x=>norm(x.e)==norm(o.e)))a.push(o)});
+  PB={by:'t',tx:t,n:capN(r.name),p,bad:r.badI.slice(0,60).map(b=>({l:b.l.slice(0,120),d:K(b.d),i:b.i}))};pbS()}
+ skRst();document.activeElement&&document.activeElement.blur();anim=0;openL('pbd')}
+/* ---- CREA A MANO ---- la bozza resta se si esce prima di usarla */
+function pbHand(){let ob=x=>x&&typeof x=='object'&&!Array.isArray(x);if(!PB)try{PB=JSON.parse(Store.get('ir_pb'))}catch(e){}
+ if(!(ob(PB)&&PB.by=='m'&&ob(PB.p)&&Object.values(PB.p).every(a=>Array.isArray(a)&&a.every(x=>ob(x)&&x.e))))PB={by:'m',n:'',p:{'Giorno A':[]},bad:[]};PB.bad=[];PB.n=String(PB.n||'');
+ skRst();anim=0;openL('pbd')}
+function vPbd(){if(!PB)return '';let t=PB.by=='t';
+ return scrHd(t?'Controlla':'Crea a mano')+`<label class="nmf"><input id="pbn" value="${esc(PB.n)}" maxlength="40" placeholder="Nome della scheda" aria-label="Nome della scheda" autocomplete="off" enterkeyhint="done" oninput="PB.n=this.value;clearTimeout(pbS.h);pbS.h=setTimeout(()=>PB&&pbS(),400)" onkeydown="if(event.key=='Enter')this.blur()">${agSv(AGI_.pen,20)}</label>`
+  +PB.bad.map((b,i)=>`<button class="fixl" onclick="fxOpen(${i})"><span data-nt>${esc(b.l)}</span><b data-nt>${cmpT()}</b></button>`).join('')
+  +dayCards(1)+`<div class="bt2 one">${addDy()}</div><div class="ffix"><button class="btn" onclick="pbUse(this)">Usa questa scheda</button></div>`}
+/* "Completa" qui vuol dire aggiungere quello che manca, non finire l'allenamento */
+const cmpT=()=>LANG=='it'?'Completa':LANG=='en'?'Complete':TX[LANG]['Completa#'];
+function pbUse(el){if(!plHas(PB.p))return toast('Aggiungi almeno un esercizio');
+ let go_=()=>{let p={};Object.keys(PB.p).forEach(d=>{if(PB.p[d].length)p[d]=PB.p[d]});let o=plNew(p,PB.n.trim());PB=null;PIt='';clearTimeout(pbS.h);Store.del('ir_pb');vib([15,40,25]);toast(o?'La scheda di prima è in Schede passate':'Scheda pronta ✓');skDone()},n=PB.bad.length;
+ if(n)cfm(el,go_,n==1?'1 riga resta fuori: tocca ancora':n+' righe restano fuori: tocca ancora');else go_()}
+/* ---- COMPLETA una riga che l'app non ha capito ---- */
+function fxOpen(i){let l=PB.bad[i].l,m=exMatch(l,1);FX={i,l,e:'',s:3,r:10};if(m)fxEx(m.n,m.g);anim=0;openL('pfx')}
+function fxEx(n,g,x){let cd=g=='Cardio',tm=!cd&&tmEx(n),u=cd?'min':tm?'s':'';if(!FX.e||FX.u!=u){FX.s=cd?1:3;FX.r=cd?20:tm?30:10}Object.assign(FX,{e:n,g,u,gm:x&&x.gm})}
+function fxSet(n,x){let it=x||agAll().find(y=>y.n==n);fxEx(n,it?it.g:reg(n),x);AG.nw=null;AG.q='';AG.sel=[];closeL()}
+function fxSheet(){if(!FX)return '';let F=FX,lb=F.u=='s'?'Secondi':F.u=='min'?'Minuti':'Ripetizioni';
+ return sheet(`<h3 class="sht" data-nt>${cmpT()}</h3><div class="fxq" data-nt>${esc(F.l)}</div><button class="rowb fxe" onclick="addOpen(undefined,1)">${F.e?exIc(F.e,F.g,52):`<i class="agic" style="width:52px;height:52px">${agSv(AGI_.plus,22)}</i>`}<span>${F.e?esc(F.e):'Scegli esercizio'}</span>${CHEV}</button>`
+  +`<div class="fxn"><label><div class="lbl">Serie</div><input type="number" inputmode="numeric" id="fxs" value="${F.s}" ${F.u=='min'?'disabled':''} oninput="FX.s=this.value"></label><label><div class="lbl">${lb}</div><input type="number" inputmode="numeric" id="fxr" value="${F.r}" oninput="FX.r=this.value"></label></div>`
+  +`<div class="fxb"><button class="btn-secondary" onclick="fxDel()">Togli</button><button class="btn" onclick="fxOk()">Salva</button></div>`)}
+function fxDel(){PB.bad.splice(FX.i,1);pbS();closeL()}
+function fxOk(){let F=FX,b=PB.bad[F.i],s=Math.round(+F.s),r=Math.round(+F.r);if(!F.e)return toast('Scegli un esercizio');if(!(s>=1&&s<=20))return toast('Serie da 1 a 20');if(!(r>=1&&r<=600))return toast('Valore non valido');
+ let a=PB.p[b.d]=PB.p[b.d]||[];if(a.some(x=>norm(x.e)==norm(F.e)))return toast(I(exD(F.e)+' è già in '+b.d,exD(F.e)+' is already in '+b.d));
+ let x={e:F.e,g:F.g,s,r,u:F.u,nt:''};if(F.gm)x.gm=1;let k=Math.min(b.i,a.length);if(k&&a[k-1].ss)k++;a.splice(k,0,x);PB.bad.splice(F.i,1);PB.bad.forEach(o=>{if(o.d==b.d&&o.i>=b.i)o.i++});PLO[b.d]=1;pbS();vib(12);closeL()}
+/* ---- SCHEDE PASSATE ---- */
+const oldN=o=>o.n||o.p.map(d=>trS(d[0])).slice(0,3).join(', ');
+function oldD(a,b){let x=new Date(a),y=new Date(b),m=d=>d.toLocaleDateString(LOC(),{month:'short'}).replace('.',''),s=x.getFullYear()==y.getFullYear();return s&&x.getMonth()==y.getMonth()?m(y)+' '+y.getFullYear():m(x)+(s?'':' '+x.getFullYear())+' – '+m(y)+' '+y.getFullYear()}
+function vOld(){return scrHd('Schede passate')+(S.old||[]).map((o,i)=>{let ex=o.p.map(d=>d[1][0]).filter(Boolean),all=o.p.flatMap(d=>d[1]);all.forEach(x=>{if(ex.length<4&&!ex.includes(x))ex.push(x)});
+ return `<div class="oldc"><div class="stk">${ex.slice(0,4).map(x=>exIc(x.e,x.g,52)).join('')}<button class="ibk sm" onclick="cfm(this,()=>oldDel(${i}),'Elimina')" aria-label="Elimina ${esc(oldN(o))}">${ic(icT)}</button></div><div class="psr"><div><b data-nt>${esc(oldN(o))}</b><small data-nt>${oldD(o.a||o.b,o.b)} · ${trS(o.c+' allenament'+(o.c==1?'o':'i'))}</small></div><button onclick="oldUse(${i})">Riprendi</button></div></div>`}).join('')}
+function oldDel(i){S.old.splice(i,1);save();if(S.old.length)render();else closeL()}
+function oldUse(i){let o=S.old[i];S.old.splice(i,1);let p={};o.p.forEach(d=>p[dayK(d[0])]=d[1]);let ar=plNew(p,o.n,{pa:o.a,pc:o.c});vib([15,40,25]);toast(ar?'La scheda di prima è in Schede passate':'Scheda pronta ✓');skDone()}
 
 /* ===== 1.3.0 — "HO UN PROBLEMA" (infortuni): carichi che valgono di più, progressi da quando sei ripartito =====
    S.inj = [{id, z (zona), lv (1 leggero, 2 mi blocca), t0, t1 (guarito)}]. I muscoli della zona tengono il rank di prima
@@ -4917,7 +5042,7 @@ const rMax=r=>{let m=String(r||'').match(/\d+/g);return m?Math.max(...m.map(Numb
 /* 1.7.0: risposte di Ghisa in italiano e inglese. I(it,en) sceglie in base a LANG; GL traduce i nomi dei gruppi. */
 const GL=a=>a.map(trS).join(', '),G1=g=>trS(g),EXT_=e=>trS(e);
 const GA={
- scheda(){let ds=Object.keys(S.plan);if(!ds.length)return{t:I('Non hai ancora una scheda. Creala in **Le mie schede** e poi la smonto pezzo per pezzo.','You don\'t have a plan yet. Create one in **My plans** and I\'ll take it apart piece by piece.'),mo:'triste'};
+ scheda(){let ds=Object.keys(S.plan);if(!ds.length)return{t:I('Non hai ancora una scheda. Creala in **La mia scheda** e poi la smonto pezzo per pezzo.','You don\'t have a plan yet. Create one in **My plan** and I\'ll take it apart piece by piece.'),mo:'triste'};
   let v={},ne=0,ns=0;ds.forEach(d=>S.plan[d].forEach(x=>{ne++;if(kind(x)=='min')return;ns+=+x.s||0;if(GR.includes(x.g))v[x.g]=(v[x.g]||0)+(+x.s||0)}));
   let L=[I(`**${ds.length} ${ds.length==1?'giorno':'giorni'}, ${ne} esercizi, ${ns} serie a settimana**`,`**${ds.length} ${ds.length==1?'day':'days'}, ${ne} exercises, ${ns} sets per week**`)],iss=0;
   let ord=Object.keys(v).sort((a,b)=>v[b]-v[a]);if(ord.length)L.push(I('Serie a settimana: ','Sets per week: ')+ord.map(g=>G1(g)+' '+v[g]).join(', ')+'.');
@@ -4965,7 +5090,7 @@ const GA={
   L.push(c1>c0?I('Meglio del mese scorso. Così si fa.','Better than last month. That\'s how it\'s done.'):c1==c0?I('Uguale al mese scorso: puoi fare di più.','Same as last month: you can do more.'):I('Sotto il mese scorso. Il bilanciere non si alza da solo.','Below last month. The bar won\'t lift itself.'));
   return{t:L.join('\n'),mo:c1>c0?'felice':c1==c0?'serio':'triste'}},
  oggi(){let sk=streaks();if(sk.today)return{t:I('Oggi ti sei già allenato. Ora mangia bene e dormi: i muscoli crescono quando riposi.','You already trained today. Now eat well and sleep: muscles grow when you rest.'),mo:'occhiali'};
-  let d=nextDay();if(!d)return{t:I('Non hai una scheda. Creala in **Le mie schede** e ti dico ogni giorno cosa fare.','You don\'t have a plan. Create one in **My plans** and I\'ll tell you what to do every day.'),mo:'triste'};
+  let d=nextDay();if(!d)return{t:I('Non hai una scheda. Creala in **La mia scheda** e ti dico ogni giorno cosa fare.','You don\'t have a plan. Create one in **My plan** and I\'ll tell you what to do every day.'),mo:'triste'};
   let a=S.plan[d]||[],L=[I(`**Oggi tocca: ${d}** · ${a.length} ${a.length==1?'esercizio':'esercizi'}`,`**Today: ${trS(d)}** · ${a.length} ${a.length==1?'exercise':'exercises'}`)];
   a.forEach(x=>{let ls=lastSes(x.e),k=ls&&!kind(x)?Math.max(...ls.s.map(s=>s.k||0)):0,ij=injOf(x.g);L.push(`- ${EXT_(x.e)} ${xs(x)}`+(k>0?I(` (ultima volta ${KG(k)})`,` (last time ${KG(k)})`):'')+(ij&&ij.act?I(' · vai leggero o saltalo',' · go light or skip it'):''))});
   let gs=[...new Set(a.map(x=>x.g))].filter(g=>GR.includes(g)),tired=gs.filter(g=>recOf(g).s==0);
@@ -5094,13 +5219,13 @@ function seSave(){let u=S.u,f=SE;
 const IR_VER='2.0.5';
 const irVer=()=>{try{return IS_APP&&IRN.appVersion?String(IRN.appVersion()):IR_VER}catch(e){return IR_VER}};
 /* novità della versione installata (le stesse righe di NOVITA.md): "Cosa c'è di nuovo" funziona anche senza internet */
-const REL_NOTES=["Superserie: unisci due esercizi nella Scheda e in allenamento partono insieme.", "Rank: tutti i 462 esercizi ricontrollati, con soglie più vicine ai carichi reali.", "Allenamento: ogni serie riparte da quanto hai fatto l'ultima volta, e con Usa prendi il peso suggerito.", "Recupero: il timer è più comodo e, mentre scrivi, resta in alto senza coprire le serie.", "Fine allenamento: dopo l'ultima serie scegli se terminare o aggiungere un esercizio.", "Samsung Health: passi del giorno interi e aggiornati da soli mentre usi l'app.", "App più fluida: le schermate non si ricaricano più quando apri, chiudi o cambi qualcosa.", "Mappa muscolare: i muscoli di rank Ferro ora si distinguono da quelli non allenati.", "Profilo: i pulsanti Impostazioni e Condividi rispondono su tutta la superficie.", "Testi: più brevi e chiari in tutta l'app."];
+const REL_NOTES=["Scheda: la crei incollando il testo o a mano, la cambi quando vuoi e ritrovi quelle passate.", "Superserie: unisci due esercizi nella Scheda e in allenamento partono insieme.", "Rank: tutti i 462 esercizi ricontrollati, con soglie più vicine ai carichi reali.", "Allenamento: ogni serie riparte da quanto hai fatto l'ultima volta, e con Usa prendi il peso suggerito.", "Recupero: il timer è più comodo e, mentre scrivi, resta in alto senza coprire le serie.", "Fine allenamento: dopo l'ultima serie scegli se terminare o aggiungere un esercizio.", "Samsung Health: passi del giorno interi e aggiornati da soli mentre usi l'app.", "App più fluida: le schermate non si ricaricano più quando apri, chiudi o cambi qualcosa.", "Mappa muscolare: i muscoli di rank Ferro ora si distinguono da quelli non allenati.", "Profilo: i pulsanti Impostazioni e Condividi rispondono su tutta la superficie.", "Testi: più brevi e chiari in tutta l'app."];
 const SSH=['sed','spf','sgo','snt','sdl','slg','sbk','snw','slx','sob'];
 const SI={obiettivi:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12h.01',problemi:'M8.5 3.5l12 12-5 5-12-12zM6 11l7-7M11 18l7-7M10.5 10.5h.01M13.5 13.5h.01',health:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM7.5 12h2.5l1.5-2.5 2 4 1.5-1.5h1.5',notifiche:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',lingua:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z',suoni:'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',vibrazione:'M8 3h8v18H8zM4 8v8M20 8v8M11 18h2',animazione:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z',cancella:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',ok:'M5 12.5l4.5 4.5L19 7',down:'M12 3v12M7 10l5 5 5-5M5 20h14',restore:'M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4',folder:'M4 7h6l2 2h8v10H4z',arrow:'M12 11v5M9.5 13.5L12 16l2.5-2.5'};
 const sic=(d,c='#FFFFFF',z=18,w=2)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true" style="flex:none"><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 let SETA=0,SETV=null,SDEL='log',HOLD=null,BKRUN=0,BKM='s',LEG='p',EGG={n:0,t:0};
 /* chi apre un foglio delle impostazioni non torna in cima alla pagina */
-const FGL=['ssp','swp','mus','pick','inj','bkr','hc'];
+const FGL=['pcg','pfx','ssp','swp','mus','pick','inj','bkr','hc'];
 const keepY=n=>FGL.includes(n)||SSH.includes(n);
 function openSet(){let u=S.u;PG={sx:u.sx||'m',w:u.w||75/* peso vero: aprire e salvare senza toccare la rotella non lo cambia */,a:u.a||25,g:u.g,lv:u.lv||null,x:expIdx()};PG.x0=PG.x;PE=1;SETA=1;openL('set')}
 function sOpen(n){anim=0;openL(n)}
@@ -5383,6 +5508,7 @@ function legOpen(k){LEG=k;sOpen('slx')}
 function vLeg(){let LL=LEGAL[LANG]||LEGAL.it,L=LL[LEG]||LL.p;
  return `<div data-nt><h3 class="ssh">${L.t}</h3><p class="ssd">${L.d}</p></div><div class="lgb" data-nt>${L.s.map(([h,p])=>(h?`<h4>${esc(h)}</h4>`:'')+esc(p).split('\n\n').map(x=>`<p>${x.replace(/\n/g,'<br>')}</p>`).join('')).join('')}</div><button class="btn-secondary" onclick="closeL()">Chiudi</button>`}
 
+/* 2.0.5: nuova Scheda */Object.assign(TX.en,{"Scheda: la crei incollando il testo o a mano, la cambi quando vuoi e ritrovi quelle passate.":"Plan: paste text or build it yourself, change it anytime and find your past ones.","Crea la tua scheda": "Create your plan", "Incolla il testo": "Paste text", "Testo della scheda": "Plan text", "Crea a mano": "Build it yourself", "Controlla": "Check", "Usa questa scheda": "Use this plan", "Cambia scheda": "Change plan", "Schede passate": "Past plans", "Riprendi": "Use again", "Elimina scheda": "Delete plan", "Nome della scheda": "Plan name", "Opzioni della scheda": "Plan options", "Scegli esercizi": "Choose exercises", "Scegli esercizio": "Choose exercise", "Scegli un esercizio": "Choose an exercise", "Secondi": "Seconds", "1 giorno": "1 day", "Scheda eliminata": "Plan deleted", "Scheda pronta ✓": "Plan ready ✓", "La scheda di prima è in Schede passate": "Your previous plan is in Past plans", "Aggiungi almeno un esercizio": "Add at least one exercise", "1 riga resta fuori: tocca ancora": "1 line left out: tap again"});TXP.en.unshift([/^(\d+) righe restano fuori: tocca ancora$/,'$1 lines left out: tap again']);
 Object.assign(TX.en,{"Volume, ultime 6 settimane": "Volume, last 6 weeks", "Lento avanti": "Military press", "Attività: tutti gli anni": "Activity: all years", "Modifica nome": "Rename", "Duplica": "Duplicate", "Tipo": "Type", "Nota": "Note", "Secondi": "Seconds", "Es. presa stretta, 8-10 rip": "E.g. close grip, 8-10 reps", "Sposta su": "Move up", "Sposta giù": "Move down", "Importato 1 esercizio": "1 exercise imported", "Bastano pochi tocchi": "It only takes a few taps", "Backup valido": "Valid backup", "Incolla qui il codice di backup": "Paste the backup code here", "Caricamento": "Loading", "Codice": "Code", "nome@email.com": "name@email.com", "Attiva prima i suoni": "Turn on sounds first", "Arriva tra 5 secondi: puoi anche chiudere l'app": "It arrives in 5 seconds: you can even close the app", "Almeno 8 caratteri": "At least 8 characters", "Il collegamento arriva con il prossimo aggiornamento dell'app, quindi per ora puoi inserirli a mano: tocca la riga dell'attività in Oggi.": "The connection is coming with the next app update, so for now you can enter them by hand: tap the activity row in Today."});
 TXP.en.unshift([/^Importati ([\d.,]+) esercizi$/,'$1 exercises imported'],[/^([\d.,\s]+) esercizi registrati(\.?)$/,'$1 exercises logged$2'],[/^([\d.,\s]+) passi salvati$/,'$1 steps saved'],[/^([\d.,\s]+) passi salvati · il cuore migliora!$/,'$1 steps saved · your heart is improving!'],[/^Esercizio (\d+): (.+), fatto$/,(m,n,x)=>'Exercise '+n+': '+trS(x)+', done'],
  [/^Salvato · ([\d.,\s]+)\/([\d.,\s]+) serie$/,'Saved · $1/$2 sets'],[/^Prossimo: (.+?) · ti mancano (.+?) su (.+)$/,(m,g,k,x)=>'Next: '+trS(g)+' · '+k+' to go on '+enLow(x)],[/^Prossimo: (.+?) · (.+? × \d+) su (.+)$/,(m,g,k,x)=>'Next: '+trS(g)+' · '+k+' on '+enLow(x)],[/^Prossimo: (.+?) · (\d+)% fatto$/,(m,g,n)=>'Next: '+trS(g)+' · '+n+'% done']);
@@ -5720,7 +5846,7 @@ function vTrack(){TRC=trCounts();let gs=Object.keys(TRC).sort((a,b)=>TRC[b]-TRC[
  h+=`<div class="trt">${esc(TRG)} · ${TRL.length} eserciz${TRL.length==1?'io':'i'}</div>`;
  return h+TRL.map((D,i)=>{let n=D.ses.length,P=trPct(D),c=pctCol(P);
   return `<button class="trr" onclick="exOpen(${i})"><span class="trn"><b>${esc(D.name)}</b><small>${n} allenament${n==1?'o':'i'}${D.best?` · <em>${setTxt(D.best.l,D.best.s)}</em>`:''}</small></span><span class="trv">${trSpark(D.ses,c)}<em style="color:${c}">${pctTxt(P)}</em></span>${CHV}</button>`}).join('')}
-function trAdd(){let g=TRG;SS='sch';go('scheda');setTimeout(()=>{AG.f0=g;addOpen()},260)}
+function trAdd(){let g=TRG;SS='sch';go('scheda');if(Object.keys(S.plan).length)setTimeout(()=>{AG.f0=g;addOpen()},260)}
 function exOpen(i){let D=TRL[i];if(!D)return;EXK=D.k;EXT='rie';anim=1;openL('exd')}
 const dShort=t=>new Date(t).toLocaleDateString(LOC(),{day:'numeric',month:'short'}),cap=s=>s.charAt(0).toUpperCase()+s.slice(1),dDay=t=>cap(new Date(t).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'short'}));
 const STQ=t=>`<i class="stq st${t}">${t.toUpperCase()}</i>`;
@@ -5845,7 +5971,7 @@ async function shareSend(){if(IRN&&IRN.shareImage){let b=shB64();if(!b)return to
    LM() = animazioni lunghe permesse: niente "movimento ridotto" e "Animazione di apertura" accesa.
    Con LM() falso restano solo le transizioni brevi (✓, fogli, cambio scheda). */
 const LM=()=>!RMQ()&&Store.get('ir_spo')!=='0';
-let CUPN=0,LPD=null,SWO=null;
+let CUPN=0,LPC=0,LPD=null,SWO=null;
 /* 1.9.1: coriandoli verdi quando completi una serie (esplodono dal tasto ✓) */
 function ckBurst(b){if(!LM()||!b)return;let r=b.getBoundingClientRect(),c=document.createElement('div'),cols=['#5BE08A','#2FBF6A','#9AF0B8','#1F9D55','#C9F7D9','#FFFFFF'],n=28;c.className='ckb';c.setAttribute('aria-hidden','true');c.style.left=(r.left+r.width/2)+'px';c.style.top=(r.top+r.height/2)+'px';
  c.innerHTML=Array.from({length:n},(_,i)=>{let a=(i/n)*6.283+Math.random()*.4,d=38+Math.random()*46,w=4+(i%3)*2;return `<i style="width:${w}px;height:${i%2?w:w*1.8}px;background:${cols[i%6]};border-radius:${i%3==0?'50%':'2px'};--x:${(Math.cos(a)*d)|0}px;--y:${(Math.sin(a)*d-18)|0}px;--r:${(Math.random()*540-270)|0}deg;animation-duration:${(.7+Math.random()*.35).toFixed(2)}s"></i>`}).join('');
@@ -5887,10 +6013,10 @@ function swDown(ev,el){if(ev.button>0)return;let x0=ev.clientX,y0=ev.clientY,row
  addEventListener('pointermove',mvF,{passive:false});addEventListener('pointerup',upF);addEventListener('pointercancel',upF)}
 function swTap(el,di,i){if(el.dataset.sw)return;if(el.classList.contains('op')){el.classList.remove('op');return}EKO='';EE=EE&&EE[0]==di&&EE[1]==i?null:[di,i];render()}
 /* Scheda: tieni premuto sulla card del giorno → Modifica / Duplica / Elimina */
-function lpDown(ev,di){if(ev.target.closest('button,input,select,.swr,.exed'))return;let x0=ev.clientX,y0=ev.clientY,t=setTimeout(()=>{LPD=di;vib(25);render()},400);
+function lpDown(ev,di){LPC=0;if(ev.target.closest('button:not(.dyo),input,select,.swr,.exed'))return;let x0=ev.clientX,y0=ev.clientY,t=setTimeout(()=>{LPD=di;LPC=1;vib(25);render()},400);
  const c=()=>{clearTimeout(t);removeEventListener('pointerup',c);removeEventListener('pointercancel',c);removeEventListener('pointermove',m)},m=e=>{if(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8)c()};
  addEventListener('pointerup',c);addEventListener('pointercancel',c);addEventListener('pointermove',m)}
-function dupDay(di){let ks=Object.keys(S.plan),d=ks[di],n=d+' (copia)',k=2;while(S.plan[n])n=d+' (copia '+(k++)+')';let np={};ks.forEach(x=>{np[x]=S.plan[x];if(x==d)np[n]=JSON.parse(JSON.stringify(S.plan[d]))});S.plan=np;save();LPD=null;toast('Giorno duplicato');render()}
+function dupDay(di){let P=PL(),ks=Object.keys(P),d=ks[di],n=d+' (copia)',k=2;while(P[n])n=d+' (copia '+(k++)+')';let np={};ks.forEach(x=>{np[x]=P[x];if(x==d)np[n]=JSON.parse(JSON.stringify(P[d]))});plSet(np);plSv();LPD=null;toast('Giorno duplicato');render()}
 const lpMenu=di=>`<div class="lpb" onclick="LPD=null;render()"></div><div class="lpm" role="menu"><button role="menuitem" onclick="LPD=null;RD=${di};render()">Modifica nome</button><button role="menuitem" onclick="dupDay(${di})">Duplica</button><button role="menuitem" class="red" onclick="cfm(this,()=>{LPD=null;delDay(${di})},'Tocca ancora: elimina')">Elimina</button></div>`;
 /* recupero: ultimi 3 secondi rossi che pulsano (+ vibrazione a 3, 2, 1) */
 /* 2.0.5: mentre scrivi (body.kb) la barra del recupero scende e i secondi stanno in alto a destra, al posto dei trattini degli esercizi */
@@ -6106,7 +6232,7 @@ ${wheel('obw',30,200,OB.w,'kg',{st:.5,ih:50,rows:5,cls:'dz',lb:1})}
 <div class="sumr"><span>Obiettivo</span><b>${g?g[1]:''}</b></div><div class="sumr"><span>Livello</span><b>${esc(OB.lv||'')}</b></div>
 <div class="sumr"><span>Promemoria</span><b>${OB.nt?'Nei giorni di allenamento':'No'}</b></div><div class="sumr"><span>Account</span><b>${acc}</b></div></div>
 <div class="card" style="margin-top:10px;padding:14px 16px"><div class="row" style="justify-content:space-between"><div class="lab" style="margin:0">Prossimo rank</div><span style="font-size:13px;color:var(--mu)">Bronzo</span></div><div class="row" style="margin-top:10px">${badgeSVG('ferro',30)}<div class="bar"><i style="width:4%"></i></div>${badgeSVG('bronzo',30)}</div></div>
-<div class="foot col"><button class="btn" style="flex:none" onclick="start();setTimeout(()=>{SS='sch';go('scheda');setTimeout(()=>addOpen(),260)},80)">Crea la mia scheda</button><button class="btn-secondary" style="height:50px" onclick="start()">Vai alla home</button></div>`}
+<div class="foot col"><button class="btn" style="flex:none" onclick="start();setTimeout(()=>{SS='sch';go('scheda')},80)">Crea la mia scheda</button><button class="btn-secondary" style="height:50px" onclick="start()">Vai alla home</button></div>`}
  $('#app').innerHTML=`<div class="nb">${h}</div>`+(AUV.sh?auSheet():'')+(BKR&&(s==0||s==11)?sheet(vBkr()).replace('onclick="closeL()"','onclick="bkrClose()"'):'');
  if(s==1&&!OB.n)setTimeout(()=>{let i=$('#obn');if(i)i.focus()},350)}
 const obNmB=n=>n?`<span>Piacere,</span> <b>${esc(n)}</b>! <span>Io sono Ghisa e ti seguo a ogni serie.</span>`:'<span>Io sono Ghisa. E tu?</span>';

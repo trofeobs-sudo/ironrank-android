@@ -41,7 +41,7 @@ Aggiornato: 10 dicembre 2026 · ultima pubblicata **1.9.7** (main).
 | 2.0.0 | **Aggiungi esercizio** a tutto schermo (layer "add", `vAdd`/`agBody`/`agRow`/`agSheet`, stato `AG`: d, q, f muscolo, a attrezzo, sel, s, r, nw): ricerca it+en, chip muscolo/attrezzo (`exEq`), Usati di recente con "Ultima" (`agLast`), scelta multipla, Crea (attrezzo in `S.cxa`). Disegni Open Exercise Art (`window.OEI` WebP 112 px, `OEAMAP`, `exIc`; senza disegno `exMapIc`). **108 esercizi nuovi** (`NEWX2`, con EXF e inglese): totale 318 | pubblicata |
 | 2.0.2 | **congelamento della streak** (in `streaks()`: `FRZ_OGNI` 4, `FRZ_MAX` 2, `S.frzFrom`; ritorna `frz`, `fzb`, `fd`, `lf`): barra `.skl.fzA` con `FZ.cap`/`FZ.icicles`, `iceFlame`, `ghCube`; casella `.wd2.fzd`; widget `WidgetArt.drawIce` con `ghiaccio.png` (`ghIceSVG`), JSON widget `frz`/`fzb`; codici amico più lunghi, note di aggiornamento solo della versione nuova | sul ramo |
 | 2.0.4 | allenamento rifatto: niente riga meta/legenda/chip recupero/Copia ultima; riga del perché del peso `.wrn`; [−][+][Completa] con `finAsk`/`faBox` (serie scritte non spuntate); Termina → `endAsk`/`endSheet` "Termini qui?"; Riscaldamento e superserie solo dal menu ⋯ (`wuCan`/`wuOpen`, W.wu); recupero nella barra in basso (−15 +15 Salta). Animazione di partenza: solo corpo davanti, muscoli dietro (`BACKG`) specchiati con alone e tratteggio, cronometro parte dopo, lsLiveAsk dopo l'animazione. **Note** per esercizio (`S.nts`, `ntGet`/`ntRow`/`ntOpen`/`ntSave`, max 200, in card e pagina esercizio). Oggi a tendina (`OGT`), **Attività di tutti gli anni** (layer "atv", `vAtv`, `ATY`), giorni della Scheda chiudibili (`PLO`) e Importa da testo in fondo, scritta dati che segue il backup, "da nov 2025", settimana in corso "in corso", griglia rank a 2 colonne, nomi su 2 righe in Aggiungi esercizio; 144 esercizi nuovi (`NEWX3`, `EXKD` tipo, `BWX` corpo libero), attrezzo Elastico, totale 462; **spagnolo, francese, tedesco, portoghese (Brasile)**; kg/lb ricontrollati ovunque | sul ramo |
-| 2.0.5 | superserie nella Scheda (`x.ss`), testi più corti, pesi/timer/fine allenamento, ricalibrazione di tutti i 462 esercizi (muscoli, `EXF`, `SEC`, `EQX`); dettagli in NOVITA.md | sul ramo claude/project-thread-shlsi1, non pubblicata |
+| 2.0.5 | **nuova Scheda**: crea con testo o a mano, Controlla/Completa, nome, Cambia scheda, Schede passate (`S.old`); superserie nella Scheda (`x.ss`), testi più corti, pesi/timer/fine allenamento, ricalibrazione di tutti i 462 esercizi (muscoli, `EXF`, `SEC`, `EQX`); dettagli in NOVITA.md | sul ramo claude/project-thread-0qy6gb, non pubblicata |
 | 1.8.x | altre lingue | da fare |
 
 ## Schermate
@@ -49,7 +49,7 @@ Aggiornato: 10 dicembre 2026 · ultima pubblicata **1.9.7** (main).
 - **Barra in basso:** Oggi · Scheda (con Ghisa) · Progressi · Profilo.
 - **Oggi:** data (→ calendario), saluto, badge complessivo, settimana a 7 caselle, attività (passi, minuti attivi, kcal), streak, Inizia allenamento, esercizi del giorno.
 - **Allenamento:** un esercizio alla volta, serie con kg/rip/✓, riscaldamento, superserie, "Ti mancano X kg", recupero con anello e +15s/Salta, fine allenamento, rank up.
-- **Scheda:** giorni ed esercizi, import Da testo; segmento **Ghisa** (coach a domande pronte: analizza scheda, cosa migliorare, prossimo rank, mese, cosa alleno oggi, devo aumentare il peso, recupero/problemi fisici).
+- **Scheda:** La mia scheda (nome, giorni con i disegni, + Giorno, Cambia scheda, Schede passate), creata incollando il testo o a mano; segmento **Ghisa** (coach a domande pronte: analizza scheda, cosa migliorare, prossimo rank, mese, cosa alleno oggi, devo aumentare il peso, recupero/problemi fisici).
 - **Progressi:** Panoramica (rank complessivo, mappa muscolare Rank/Recupero, griglia gruppi, cuore, come funziona il rank) e Percorso (totali, mese, volume settimanale, Tracker per esercizio).
 - **Profilo:** anello col badge, dati, griglia attività 20 settimane, peso, Condividi profilo.
 - **Impostazioni (1.5.3):** profilo in alto; Allenamento (obiettivi giornalieri, problemi fisici, Samsung Health); Notifiche (ora promemoria, tono Gentile/Cattivo); App (Lingua, suoni, vibrazione, animazione di apertura); Dati (backup, cancella dati con pressione lunga); piè di pagina con versione, novità, Privacy, Termini, Licenze; easter egg con 7 tocchi sulla versione.
@@ -90,7 +90,7 @@ Aggiornato: 10 dicembre 2026 · ultima pubblicata **1.9.7** (main).
 
 ## Dati salvati (chiavi)
 - `S.u` profilo: `n` nome, `sx` sesso, `w` peso, `a` età, `g` obiettivo, `lv` livello, `ts` inizio allenamenti, `wh` storico peso, `nt` notifiche, `rh` ora promemoria, `tn` tono (`g`/`c`), `vb` vibrazione (0 = spenta), `lg` lingua, `un` unità (Fase 4).
-- `S.plan` schede per giorno · `S.log` serie registrate · `S.ses` allenamenti · `S.inj` problemi fisici · `S.nts` note per esercizio (nome normalizzato → testo) · `S.steps`/`S.amin`/`S.kcal` attività.
+- `S.plan` scheda in uso per giorno, `S.pn` nome, `S.pd` inizio, `S.old` schede passate · `S.log` serie registrate · `S.ses` allenamenti · `S.inj` problemi fisici · `S.nts` note per esercizio (nome normalizzato → testo) · `S.steps`/`S.amin`/`S.kcal` attività.
 - Nell'APK i dati stanno nella memoria nativa (`window.IRNative`); nella webapp in localStorage.
 
 ## Note legali

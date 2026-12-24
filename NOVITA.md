@@ -1,4 +1,5 @@
 Rankora 2.0.5
+- Scheda: la crei incollando il testo o a mano, la cambi quando vuoi e ritrovi quelle passate.
 - Superserie: unisci due esercizi nella Scheda e in allenamento partono insieme.
 - Rank: tutti i 462 esercizi ricontrollati, con soglie più vicine ai carichi reali.
 - Allenamento: ogni serie riparte da quanto hai fatto l'ultima volta, e con Usa prendi il peso suggerito.
@@ -11,6 +12,10 @@ Rankora 2.0.5
 - Testi: più brevi e chiari in tutta l'app.
 
 Note tecniche 2.0.5
+- Scheda (24 dic 2026): una sola scheda in uso, con nome `S.pn` e inizio `S.pd` (`S.pa`/`S.pc` = primo inizio e allenamenti di prima, se ripresa). Quelle passate stanno in `S.old` [{n,a,b,c,p:[[giorno,esercizi]]}], in un elenco perché il server riordina le chiavi. `plNew` archivia quella in uso e mette la nuova; storico, record e rank non cambiano. `nextDay` guarda solo gli allenamenti da `S.pd`. `S.nh` ricorda quanti giorni aveva ogni scheda: `streaks` conta le pause e le settimane di prima con la scheda di allora.
+- Creazione: bozza `PB` (`ir_pb`, resta se si esce) nella schermata `pbd`, da testo (`pbNext`) o a mano (`pbHand`). I comandi della Scheda lavorano su `PL()`: la bozza se è aperta, altrimenti `S.plan`; salvano con `plSv`. Righe non capite in `PB.bad`, foglio Completa `pfx` (`FX`), esercizio scelto con `AG.one`. `skDone` chiude insieme tutte le schermate aperte.
+- `parsePlan`: una riga senza numeri che è un esercizio non diventa più un giorno e non sparisce; primo titolo = nome della scheda; muscoli come titoletti dentro Push/Pull/Giorno 1; nome e serie su due righe. Importare non aggiunge più giorni a quelli già presenti.
+- Backup: `bkClean`/`bkS`/`mrg` portano anche i campi nuovi e `x.ss` (le superserie si perdevano nel ripristino). Unendo due schede diverse resta quella del telefono, l'altra va tra le passate.
 - Samsung Health (24 dic 2026): Samsung scrive i passi del giorno in un record solo 00:00–23:59; la lettura "fino ad adesso" ne contava solo la quota di ore già passata. Ora passi, minuti e kcal attive si leggono fino a mezzanotte, e il record lungo (≥12 ore) si prende intero (`HealthDays.kt`, prove in `HealthDaysTest`). Totali e basali restano fino ad adesso, perché Health Connect riempie le ore vuote con le basali. Per i passi, se ci sono dati Samsung valgono solo quelli (Android conta anche i passi del telefono e le due fonti si potevano sommare).
 - Letture in parallelo, ognuna indipendente (`parziale` se una manca), limite di 10 s. Nel JS: `hcSync` legge solo oggi, i 7 giorni alla prima lettura, a giorno cambiato e ogni 30 minuti; parte subito all'apertura (prima dopo 1,5 s), ogni minuto con l'app aperta, e se fallisce riprova dopo 0,5, 2 e 5 s. "Collegato" resta in `ir_hc`. In Impostazioni "dati delle HH:MM" è l'ora in cui Samsung ha scritto gli ultimi passi (`fino`).
 - Esercizi e rank (23 dic 2026): ricontrollati tutti i 462. Riferimenti Strength Level aggiunti in `claude/test-rank/ref.js` (35 con carico, 28 a ripetizioni): fuori scala da 180 a 83 su 2.607 prove (quasi tutti novizi sui pesi leggeri, voluto). `EXF`: circa 140 fattori rifatti (addominali, corpo libero, isometrie, deltoidi posteriori, cavi). Affondi, step-up, split squat e squat bulgaro generici contano il peso del corpo (`b` 0,8), prima senza kg non davano rank. Le versioni con bilanciere o manubri restano a carico.
