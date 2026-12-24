@@ -2,6 +2,9 @@ package com.ironrank.app
 
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
+import android.os.OutcomeReceiver
+import android.os.ext.SdkExtensions
 import android.util.Log
 import androidx.activity.result.ActivityResultLauncher
 import androidx.health.connect.client.HealthConnectClient
@@ -33,6 +36,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeout
 import java.time.Instant
 import java.time.LocalDate
@@ -40,11 +44,14 @@ import java.time.LocalDateTime
 import java.time.Period
 import java.time.ZoneId
 import java.time.ZoneOffset
+import java.util.concurrent.Executor
+import kotlin.coroutines.resume
 import kotlin.reflect.KClass
 
 /**
- * Samsung Health tramite Health Connect: passi, minuti di esercizio e kcal attive
- * di oggi e degli ultimi 7 giorni. Dal JS: window.IronRankNative.healthConnect() / healthRead(giorni).
+ * Dati salute tramite Health Connect: passi, minuti di esercizio e kcal attive di oggi e degli ultimi 7 giorni.
+ * Fonte: "g" Google Health, "s" Samsung Health, "t" il telefono; "" = collegati prima della scelta (Samsung, o la somma di tutte).
+ * Dal JS: window.IronRankNative.healthConnect(fonte) / healthRead(giorni, fonte) / healthApps() / healthOpen(fonte).
  */
 @CapacitorPlugin(name = "IRHealth")
 class IRHealthPlugin : Plugin() {
@@ -62,6 +69,15 @@ class IRHealthPlugin : Plugin() {
     private val pBmr = HealthPermission.getReadPermission(BasalMetabolicRateRecord::class)
     private val perms = setOf(pSteps, pKcal, pEx, pTot, pBmr)
 
+    /** I permessi che servono per una fonte: solo il telefono conta i passi e basta. */
+    private fun permsOf(src: String) = when (src) {
+        "t" -> setOf(pSteps)
+        "g" -> setOf(pSteps, pKcal, pEx, pTot)
+        else -> perms
+    }
+
+    private fun src(call: PluginCall) = call.getString("fonte") ?: ""
+
     private fun prefs() = context.getSharedPreferences("IRNativePrivate", android.content.Context.MODE_PRIVATE)
 
     override fun load() {
@@ -74,7 +90,7 @@ class IRHealthPlugin : Plugin() {
                 scope.launch {
                     try {
                         val g = HealthConnectClient.getOrCreate(context).permissionController.getGrantedPermissions()
-                        if (g.contains(pSteps)) readDays(c, g, 7)
+                        if (g.contains(pSteps)) readDays(c, g, 7, src(c))
                         else c.reject("Permesso non concesso", "denied")
                     } catch (e: Exception) {
                         c.reject(e.message ?: "errore", "errore")
@@ -116,11 +132,11 @@ class IRHealthPlugin : Plugin() {
         scope.launch {
             try {
                 val g = HealthConnectClient.getOrCreate(context).permissionController.getGrantedPermissions()
-                if (g.containsAll(perms)) readDays(call, g, 7)
+                if (g.containsAll(permsOf(src(call)))) readDays(call, g, 7, src(call))
                 else {
                     prefs().edit().putBoolean("hcAsk2", true).apply()
                     ask(call)
-                    launcher?.launch(perms) ?: call.reject("Permessi non disponibili", "errore")
+                    launcher?.launch(permsOf(src(call))) ?: call.reject("Permessi non disponibili", "errore")
                 }
             } catch (e: Exception) {
                 call.reject(e.message ?: "errore", "errore")
@@ -136,15 +152,88 @@ class IRHealthPlugin : Plugin() {
             try {
                 val g = HealthConnectClient.getOrCreate(context).permissionController.getGrantedPermissions()
                 if (!g.contains(pSteps)) call.reject("Non collegato", "no")
-                else if (!g.containsAll(perms) && !prefs().getBoolean("hcAsk2", false) && launcher != null) {
+                else if (src(call) == "" && !g.containsAll(perms) && !prefs().getBoolean("hcAsk2", false) && launcher != null) {
                     // già collegato con una versione precedente: chiede una volta sola i permessi nuovi (calorie totali e basali)
                     prefs().edit().putBoolean("hcAsk2", true).apply()
                     ask(call)
                     launcher?.launch(perms)
-                } else readDays(call, g, (call.getInt("giorni") ?: 7).coerceIn(1, 7))
+                } else readDays(call, g, (call.getInt("giorni") ?: 7).coerceIn(1, 7), src(call))
             } catch (e: Exception) {
                 call.reject(e.message ?: "errore", "errore")
             }
+        }
+    }
+
+    /** Quali fonti ci sono sul telefono: {g:{ok}, s:{ok}, t:{ok}}. */
+    @PluginMethod
+    fun apps(call: PluginCall) {
+        val out = JSObject()
+        for ((k, p) in PKG) out.put(k, JSObject().put("ok", installed(p)))
+        out.put("t", JSObject().put("ok", phoneCounts()))
+        call.resolve(out)
+    }
+
+    private fun installed(pkg: String) = try {
+        context.packageManager.getApplicationInfo(pkg, 0).enabled
+    } catch (_: Exception) {
+        false
+    }
+
+    /** Apre l'app della fonte, o la sua pagina nel Play Store se non c'è. */
+    @PluginMethod
+    fun openApp(call: PluginCall) {
+        val p = PKG[src(call)] ?: return call.reject("Fonte non valida", "errore")
+        try {
+            val i = context.packageManager.getLaunchIntentForPackage(p)
+                ?: Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$p"))
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(i)
+            call.resolve()
+        } catch (e: Exception) {
+            call.reject(e.message ?: "errore", "errore")
+        }
+    }
+
+    /** Da Android 14 (estensione 20) Health Connect conta da solo i passi del telefono. */
+    private fun phoneCounts() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+        SdkExtensions.getExtensionVersion(Build.VERSION_CODES.UPSIDE_DOWN_CAKE) >= 20
+
+    private var phone: Set<DataOrigin>? = null
+
+    /**
+     * Le fonti dei passi contati dal telefono: "android" per quelli fino a giugno 2026, poi un nome diverso su ogni telefono,
+     * che dà Health Connect (getCurrentDeviceDataSource, estensione 22: con reflection, perché non è nell'SDK con cui si compila).
+     */
+    private suspend fun phoneOrigins(): Set<DataOrigin> {
+        phone?.let { return it }
+        val name = safe { withTimeout(3_000L) { devicePackage() } }
+        val all = setOfNotNull(DataOrigin("android"), name?.let { DataOrigin(it) })
+        if (name != null) phone = all
+        return all
+    }
+
+    private suspend fun devicePackage(): String? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return null
+        val hc = context.getSystemService("healthconnect") ?: return null
+        val m = hc.javaClass.methods.firstOrNull { it.name == "getCurrentDeviceDataSource" && it.parameterTypes.size == 2 } ?: return null
+        return suspendCancellableCoroutine { c ->
+            m.invoke(hc, Executor { it.run() }, object : OutcomeReceiver<Any, Throwable> {
+                override fun onResult(result: Any) {
+                    val n = try {
+                        val o = result.javaClass.getMethod("getDeviceDataOrigin").invoke(result)
+                        o?.javaClass?.getMethod("getPackageName")?.invoke(o) as? String
+                    } catch (e: Exception) {
+                        Log.w("IRHealth", "fonte del telefono non letta", e)
+                        null
+                    }
+                    if (c.isActive) c.resume(n)
+                }
+
+                override fun onError(error: Throwable) {
+                    Log.w("IRHealth", "fonte del telefono non letta", error)
+                    if (c.isActive) c.resume(null)
+                }
+            })
         }
     }
 
@@ -171,18 +260,20 @@ class IRHealthPlugin : Plugin() {
             )
         ).associate { it.startTime.toLocalDate() to it.result }
 
-    /** I record scritti da Samsung Health, dal più recente (al massimo 5 pagine). */
-    private suspend fun <T : Record> samsungRecords(client: HealthConnectClient, type: KClass<T>, from: LocalDate, to: LocalDateTime): List<T> {
+    /** I record scritti da una fonte, dal più recente (al massimo 5 pagine). */
+    private suspend fun <T : Record> recordsOf(
+        client: HealthConnectClient, type: KClass<T>, from: LocalDate, to: LocalDateTime, origin: Set<DataOrigin>, pages: Int = 5, size: Int = 1000
+    ): List<T> {
         val out = mutableListOf<T>()
         var token: String? = null
-        for (i in 0 until 5) {
+        for (i in 0 until pages) {
             val r = client.readRecords(
                 ReadRecordsRequest(
                     recordType = type,
                     timeRangeFilter = TimeRangeFilter.between(from.atStartOfDay(), to),
-                    dataOriginFilter = SAMSUNG,
+                    dataOriginFilter = origin,
                     ascendingOrder = false,
-                    pageSize = 1000,
+                    pageSize = size,
                     pageToken = token
                 )
             )
@@ -198,12 +289,12 @@ class IRHealthPlugin : Plugin() {
 
     /**
      * Risponde {passi, minuti, kcal, giorni:{aaaa-mm-gg:{…}}, fino, parziale}.
-     * fino = quando Samsung Health ha scritto gli ultimi passi di oggi (ms); parziale = qualche lettura non è riuscita.
+     * fino = quando la fonte ha scritto gli ultimi passi di oggi (ms); parziale = qualche lettura non è riuscita.
      */
-    private fun readDays(call: PluginCall, granted: Set<String>, n: Int) {
+    private fun readDays(call: PluginCall, granted: Set<String>, n: Int, src: String) {
         scope.launch(Dispatchers.Default) {
             try {
-                val out = withTimeout(TIMEOUT) { days(granted, n) }
+                val out = withTimeout(TIMEOUT) { if (src == "g" || src == "t") daysOf(granted, n, src) else days(granted, n, src == "s") }
                 if (out == null) call.reject("Health Connect non risponde", "lettura") else call.resolve(out)
             } catch (e: TimeoutCancellationException) {
                 call.reject("Health Connect non risponde", "lettura")
@@ -213,7 +304,60 @@ class IRHealthPlugin : Plugin() {
         }
     }
 
-    private suspend fun days(granted: Set<String>, n: Int): JSObject? = coroutineScope {
+    /** Quando sono stati scritti gli ultimi passi di oggi. */
+    private fun lastWrite(recs: List<StepsRecord>?, today: LocalDate): Long? =
+        recs?.filter { rec(it.startTime, it.startZoneOffset, it.endTime, 0.0).day == today }?.maxOfOrNull { it.metadata.lastModifiedTime.toEpochMilli() }
+
+    /**
+     * Google Health o il telefono: contano solo i dati scritti da quella fonte.
+     * Google Health non scrive le kcal attive né le basali, solo le totali: si manda kcalTot e l'app toglie le basali stimate dal profilo.
+     */
+    private suspend fun daysOf(granted: Set<String>, n: Int, src: String): JSObject? = coroutineScope {
+        val client = HealthConnectClient.getOrCreate(context)
+        val now = LocalDateTime.now()
+        val today = now.toLocalDate()
+        val from = today.minusDays(n - 1L)
+        val end = today.plusDays(1).atStartOfDay()
+        val origin = if (src == "g") GOOGLE else phoneOrigins()
+
+        val whole = mutableSetOf<AggregateMetric<*>>(StepsRecord.COUNT_TOTAL)
+        if (src == "g" && granted.contains(pKcal)) whole.add(ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL)
+        if (src == "g" && granted.contains(pEx)) whole.add(ExerciseSessionRecord.EXERCISE_DURATION_TOTAL)
+        val soFar = mutableSetOf<AggregateMetric<*>>()
+        if (src == "g" && granted.contains(pTot)) soFar.add(TotalCaloriesBurnedRecord.ENERGY_TOTAL)
+
+        val aAll = async { safe { group(client, whole, from, end, origin) } }
+        val aNow = async { safe { group(client, soFar, from, now, origin) } }
+        val aRec = async { safe { recordsOf(client, StepsRecord::class, today, end, origin, 1, 50) } }
+        val all = aAll.await()
+        val cal = aNow.await()
+        val recs = aRec.await()
+        if (all == null) return@coroutineScope null
+
+        val days = JSObject()
+        val out = JSObject()
+        for (i in 0 until n) {
+            val d = from.plusDays(i.toLong())
+            val a = all[d]
+            val o = JSObject()
+            a?.get(StepsRecord.COUNT_TOTAL)?.let { o.put("passi", it) }
+            a?.get(ExerciseSessionRecord.EXERCISE_DURATION_TOTAL)?.let { o.put("minuti", it.toMinutes()) }
+            val act = a?.get(ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL)?.inKilocalories ?: 0.0
+            val tot = cal?.get(d)?.get(TotalCaloriesBurnedRecord.ENERGY_TOTAL)?.inKilocalories ?: 0.0
+            if (act >= 1) o.put("kcal", Math.round(act))
+            if (tot > 0) o.put("kcalTot", Math.round(tot))
+            if (o.length() == 0) continue
+            days.put(d.toString(), o)
+            if (d == today) for (k in arrayOf("passi", "minuti", "kcal")) if (o.has(k)) out.put(k, o.getLong(k))
+        }
+        out.put("giorni", days)
+        lastWrite(recs, today)?.let { out.put("fino", it) }
+        if (cal == null || recs == null) out.put("parziale", true)
+        out
+    }
+
+    /** Samsung Health. only = scelta a mano: senza dati Samsung non si ripiega sulla somma di tutte le app. */
+    private suspend fun days(granted: Set<String>, n: Int, only: Boolean): JSObject? = coroutineScope {
         val client = HealthConnectClient.getOrCreate(context)
         val now = LocalDateTime.now()
         val today = now.toLocalDate()
@@ -230,11 +374,11 @@ class IRHealthPlugin : Plugin() {
         if (granted.contains(pBmr)) soFar.add(BasalMetabolicRateRecord.BASAL_CALORIES_TOTAL)
 
         // Tutte insieme, non una dopo l'altra
-        val aAll = async { safe { group(client, whole, from, end) } }
+        val aAll = async { safe { group(client, whole, from, end, if (only) SAMSUNG else emptySet()) } }
         val aNow = async { safe { group(client, soFar, from, now) } }
         val aSam = async { safe { group(client, setOf(StepsRecord.COUNT_TOTAL), from, end, SAMSUNG) } }
-        val aStep = async { safe { samsungRecords(client, StepsRecord::class, from, end) } }
-        val aTot = async { if (granted.contains(pTot)) safe { samsungRecords(client, TotalCaloriesBurnedRecord::class, from, end) } else emptyList() }
+        val aStep = async { safe { recordsOf(client, StepsRecord::class, from, end, SAMSUNG) } }
+        val aTot = async { if (granted.contains(pTot)) safe { recordsOf(client, TotalCaloriesBurnedRecord::class, from, end, SAMSUNG) } else emptyList() }
 
         val all = aAll.await()
         val cal = aNow.await()
@@ -272,8 +416,7 @@ class IRHealthPlugin : Plugin() {
             if (d == today) for (k in arrayOf("passi", "minuti", "kcal")) if (o.has(k)) out.put(k, o.getLong(k))
         }
         out.put("giorni", days)
-        stepRecs?.filter { rec(it.startTime, it.startZoneOffset, it.endTime, 0.0).day == today }
-            ?.maxOfOrNull { it.metadata.lastModifiedTime.toEpochMilli() }?.let { out.put("fino", it) }
+        lastWrite(stepRecs, today)?.let { out.put("fino", it) }
         if (all == null || cal == null || sam == null || stepRecs == null || totRecs == null) out.put("parziale", true)
         out
     }
@@ -284,7 +427,10 @@ class IRHealthPlugin : Plugin() {
     }
 
     companion object {
-        private val SAMSUNG = setOf(DataOrigin("com.sec.android.app.shealth"))
+        // Google Health è l'app Fitbit con il nome nuovo: il nome del pacchetto è rimasto quello
+        private val PKG = linkedMapOf("g" to "com.fitbit.FitbitMobile", "s" to "com.sec.android.app.shealth")
+        private val SAMSUNG = setOf(DataOrigin(PKG.getValue("s")))
+        private val GOOGLE = setOf(DataOrigin(PKG.getValue("g")))
         private const val TIMEOUT = 10_000L
     }
 }

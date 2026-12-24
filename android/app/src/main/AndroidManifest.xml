@@ -31,7 +31,7 @@
 
         </activity>
 
-        <!-- Samsung Health / Health Connect: spiegazione dei permessi (Android 13 e 14+) -->
+        <!-- Dati salute (Health Connect): spiegazione dei permessi (Android 13 e 14+) -->
         <activity
             android:name=".HealthPrivacyActivity"
             android:exported="true"
@@ -138,5 +138,8 @@
 
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
+        <!-- Dati salute: sapere se ci sono e aprirle -->
+        <package android:name="com.fitbit.FitbitMobile" />
+        <package android:name="com.sec.android.app.shealth" />
     </queries>
 </manifest>

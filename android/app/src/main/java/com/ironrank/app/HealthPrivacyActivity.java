@@ -19,7 +19,7 @@ public class HealthPrivacyActivity extends Activity {
         t.setLineSpacing(0, 1.3f);
         L.load(this);
         t.setText(L.t("Rankora e i tuoi dati di salute")
-                + "\n\n" + L.t("Rankora legge da Health Connect (Samsung Health) solo i passi, i minuti di esercizio e le calorie attive di oggi e degli ultimi 7 giorni, per mostrarli nella riga attività e calcolare il Cuore.")
+                + "\n\n" + L.t("Rankora legge da Health Connect solo i passi, i minuti di esercizio e le calorie attive di oggi e degli ultimi 7 giorni, per mostrarli nella riga attività e calcolare il Cuore.")
                 + "\n\n" + L.t("I dati restano solo su questo telefono: Rankora non li invia a nessuno e non scrive nulla in Health Connect.")
                 + "\n\n" + L.t("Puoi togliere il permesso quando vuoi da Health Connect → Autorizzazioni app → Rankora."));
         ScrollView s = new ScrollView(this);
