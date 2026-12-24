@@ -7,6 +7,8 @@ Rankora 2.0.5
 
 Note tecniche, prossima versione (dopo la 2.0.5)
 - Animazioni della Scheda (24 dic 2026): `paint()` chiama `skPre` prima del ridisegno (posizioni di giorni ed esercizi, chiave `data-sk`) e `skPost` dopo: ogni elemento va dalla posizione di prima alla nuova, chi arriva compare, chi va via resta un attimo come copia `.skg` e sfuma. I comandi della Scheda chiamano solo `render()`. Vale per la Scheda, Controlla/Crea a mano e Schede passate. Con `data-sk` `moKids` sposta l'elemento invece di riscriverlo. `skNew` accende gli esercizi appena aggiunti; `skFw` fa entrare di lato la schermata successiva. Niente animazioni se `LM()` è falso.
+- Dati salute (24 dic 2026): finestra al centro `vHc` (livello `hc`, `HCW.v` = pick, wait, ok, miss, big, set) per Google Health (`g`, com.fitbit.FitbitMobile), Samsung Health (`s`) o solo telefono (`t`). La fonte sta in `ir_hs` e si legge solo quella; vuota = collegati con la 2.0.5, come prima. `ir_hc` = '0' dopo Scollega o "Cancella tutto": non si ricollega da sola. Google Health scrive in Health Connect solo le kcal totali: le attive sono totali meno basali stimate. `S.hm` = giorni corretti a mano da collegati: la lettura può solo alzarli.
+- Animazioni della finestra: `hcFx` (ingresso, altezza, icone che si uniscono, cerchi), `hcOut` (uscita e riga in Oggi), `hcNum` (numeri che salgono), tutte con `skAn` dopo `render()`.
 
 Note tecniche 2.0.5
 - Note legali (24 dic 2026): Privacy allineata al sito nelle 6 lingue (account con Google, email e password o senza account; backup e Amici su Supabase in Irlanda; diritti). Contatto: rankora.supportteam@gmail.com. Se cambia un testo qui, cambiarlo anche nel sito.

@@ -38,6 +38,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -206,7 +207,7 @@ class IRHealthPlugin : Plugin() {
      */
     private suspend fun phoneOrigins(): Set<DataOrigin> {
         phone?.let { return it }
-        val name = safe { withTimeout(3_000L) { devicePackage() } }
+        val name = safe { withTimeoutOrNull(3_000L) { devicePackage() } }
         val all = setOfNotNull(DataOrigin("android"), name?.let { DataOrigin(it) })
         if (name != null) phone = all
         return all

@@ -699,8 +699,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .hc0{width:100%;height:80px;display:flex;align-items:center;gap:14px;padding:0 14px;border-radius:18px;background:radial-gradient(120% 160% at 0 50%,rgba(61,220,132,.13),transparent 60%),#0F1116;border:1px solid #22262D;margin-bottom:16px;color:#fff;font:inherit;text-align:left;cursor:pointer}
 .hc0>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.hc0 b{font-size:16px;font-weight:800;white-space:nowrap}.hc0 small{font-size:13px;color:#A3A9B2;font-weight:500;line-height:1.25;text-wrap:balance}
 .hc0 em{flex:none;font-style:normal;height:40px;padding:0 16px;border-radius:99px;background:#fff;color:#050608;font-size:14px;font-weight:800;display:grid;place-items:center}
-.hcqb{position:fixed;inset:0;z-index:12;background:rgba(3,4,6,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;padding:16px;overflow:auto;animation:fi .2s}
-.hcq{width:100%;max-width:350px;border-radius:32px;padding:28px 22px 14px;background:radial-gradient(110% 60% at 50% 0,var(--gl),transparent 70%),#111419;border:1px solid #2A2F36;box-shadow:0 30px 80px #000;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;animation:hcqi .32s cubic-bezier(.2,1.2,.4,1)}@keyframes hcqi{from{transform:scale(.9);opacity:0}}
+.hcqb{position:fixed;inset:0;z-index:12;background:rgba(3,4,6,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;padding:16px;overflow:auto}
+.hcq{width:100%;max-width:350px;border-radius:32px;padding:28px 22px 14px;background:radial-gradient(110% 60% at 50% 0,var(--gl),transparent 70%),#111419;border:1px solid #2A2F36;box-shadow:0 30px 80px #000;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}.hcq>*{flex-shrink:0}
 .hcq h3{font:400 31px/1.12 Anton,Impact,sans-serif;letter-spacing:.4px;margin:18px 0 8px;text-transform:uppercase;overflow-wrap:anywhere}.hcq p{margin:0 0 18px;font-size:15px;line-height:1.45;color:#B4BAC3;max-width:290px;text-wrap:balance}
 .hcqx{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:transparent;color:#8A9099;display:grid;place-items:center;cursor:pointer}
 .hcqt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;width:100%;margin-bottom:16px}
@@ -715,7 +715,12 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .hcqv{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:5px 10px;width:100%;padding:8px 0}.hcqv>span{text-align:left;font-size:15px;font-weight:700}.hcqv b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}.hcqv small{font-size:13px;color:#8A9099;font-weight:600}.hcqv>u{grid-column:1/-1;height:7px;border-radius:9px;display:block;overflow:hidden}.hcqv>u i{display:block;height:100%;border-radius:9px}
 .hcqf{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:#8A9099;margin-top:8px}.hcqf i{width:6px;height:6px;border-radius:9px;background:#3DDC84}
 @media (max-height:700px){.hcq{padding-top:20px}.hcq h3{font-size:26px;margin-top:12px}.hcq p{margin-bottom:14px}.hcqt button{height:82px}}@media (max-height:620px){.hcqa{margin:4px 0 0}.hcqa>span{width:64px;height:64px;border-radius:20px}.hcqa>span>*{transform:scale(.76)}.hcqs{gap:6px}.hcqs div{padding:8px 12px}}
-@media (prefers-reduced-motion:reduce){.hcqb,.hcq,.hcqa.hcqw u{animation:none!important}}
+.hcqg,.hcqt button,.hc0,.actr{transition:transform .16s cubic-bezier(.2,.8,.2,1),border-color .2s,background .2s}.hcqg:active,.hcqt button:active{transform:scale(.96)}.hc0:active,.actr:active{transform:scale(.98)}
+.hch{transform-origin:120px 120px;transform-box:view-box}.lm .hcq .hch,.lm .hc0 .hch{animation:hcht 1.9s ease-in-out infinite}@keyframes hcht{0%,44%,100%{scale:1}12%{scale:1.13}22%{scale:1.01}31%{scale:1.08}}
+.lm .hcqw>span{animation:hcqh 1.5s ease-in-out infinite alternate}.lm .hcqw>span:last-child{animation-delay:-.75s}@keyframes hcqh{from{border-color:#2A2F36;box-shadow:0 0 0 rgba(61,220,132,0)}to{border-color:rgba(61,220,132,.65);box-shadow:0 0 26px rgba(61,220,132,.22)}}
+.lm .hcqm u:first-child{animation:hcqd 1.5s infinite}.lm .actr circle{transition:stroke-dasharray .9s cubic-bezier(.3,.8,.3,1)}.lm .hcqf>i{animation:hcqd 2.2s infinite}
+.hcqj{position:absolute;pointer-events:none;width:84px;height:84px;border-radius:25px;display:grid;place-items:center;background:#181C22;border:1px solid #2A2F36;color:#3DDC84}.hcqj img{width:52px;height:52px;object-fit:contain}.hcqj img.g{width:68px;height:68px}.hcqj.w{background:none;border:3px solid #3DDC84;border-radius:50%}
+@media (prefers-reduced-motion:reduce){.hcqb *,.hc0 *{animation:none!important}}
 .hcl{width:100%;min-height:44px;border-radius:14px;border:1px dashed var(--b2);background:transparent;color:var(--tx2);font:inherit;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;margin:-8px 0 16px}
 .hcl svg{color:#3DDC84}
 .hcx{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}.hcx p{margin:0;font-size:14px;color:var(--tx2);line-height:1.5}.hci{color:#3DDC84;width:72px;height:72px;border-radius:22px;background:rgba(61,220,132,.1);display:grid;place-items:center}
@@ -3575,7 +3580,7 @@ function mig(){if(!S.sesFrom)S.sesFrom=Date.now();if(!S.frzFrom)S.frzFrom=dn(Dat
  /* muscolo scelto a mano nella scheda: vale anche per le serie già registrate con quel nome (prima si perdeva) */
  let gmx={};Object.values(S.plan).flat().forEach(x=>{if(x.gm)gmx[norm(x.e)]=x.g});S.log.forEach(l=>{let g=!l.gm&&gmx[norm(l.e)];if(g){l.g=g;l.gm=1}});planFix();[...Object.values(S.plan).flat(),...S.log].forEach(x=>{if(x.gm)return;let g=reg(x.e);if(g!='Altro')x.g=g;else if(x.g=='Dorso')x.g='Dorso medio'});save()}
 const tgt=x=>esc(x.g)+' · '+(kind(x)=='min'?x.r+' min':x.s+'×'+x.r+(kind(x)=='s'?' s':''))+(x.nt?' · '+esc(x.nt):'');
-function rs(k,msg){if(k=='log'){S.log=[];S.ses=[];S.chk={};S.rm=[];S.lc=S.sesFrom=Date.now()}if(k=='plan'){S.plan={};S.old=[];plMeta();PB=null;Store.del('ir_pb');W={day:null,d:{},f:{}};Store.del('ir_w')}if(k=='all'){S={u:null,plan:{},log:[]};W={day:null,d:{},f:{}};tab='oggi';LAY=[];Store.del('ir');Store.del('ir_w');Store.del('ir_pb');PB=null;Store.del('ir_chat');SPC=[];hcOff();HCS='';Store.del('ir_hs');hcSync.full=0;obOff()}else save();toast(msg||'Dati eliminati');render()}
+function rs(k,msg){if(k=='log'){S.log=[];S.ses=[];S.chk={};S.rm=[];S.lc=S.sesFrom=Date.now()}if(k=='plan'){S.plan={};S.old=[];plMeta();PB=null;Store.del('ir_pb');W={day:null,d:{},f:{}};Store.del('ir_w')}if(k=='all'){S={u:null,plan:{},log:[]};W={day:null,d:{},f:{}};tab='oggi';LAY=[];Store.del('ir');Store.del('ir_w');Store.del('ir_pb');PB=null;Store.del('ir_chat');SPC=[];hcOff();HCS='';Store.del('ir_hs');Store.set('ir_hc','0');hcSync.full=0;obOff()}else save();toast(msg||'Dati eliminati');render()}
 const ic=p=>`<svg class="i" viewBox="0 0 24 24"><path d="${p}"/></svg>`;
 
 /* ---- ICONE (design: Icone.dc.html) — linea, viewBox 24, tratto 1.8–2 ---- */
@@ -3597,7 +3602,7 @@ let SS='sch',PS='pan';
 let LAY=[],LYS=[];/* LYS: dov'era la pagina quando si e' aperto il livello */const topL=()=>LAY[LAY.length-1];
 function openL(n){if(topL()==n)return render();let ky=keepY(n);LYS[LAY.length]=window.scrollY;LAY.push(n);try{history.pushState({ir:LAY.length},'')}catch(e){}if(!ky)window.scrollTo(0,0);render()}
 function closeL(){if(!LAY.length)return;let k=LAY.length;try{history.back()}catch(e){}setTimeout(()=>{if(LAY.length==k)popL()},350)}
-function popL(){let n=LAY.pop();if(n=='tab')tab='oggi';if(n=='sum'){W={day:null,d:{},f:{}};if(RUQ.length)setTimeout(ruNext,420)}if(n=='set')PE=0;if(n=='swp')SWP=null;if(n=='bkr'){BI=null;BKS=null}if(n=='add')EE=null;if(n=='pbd')skRst();if(n=='pfx')FX=null;if(n=='cal'&&CSd!==null)WKo=Math.min(0,Math.floor((CSd-mon0())/7));if(LM()&&/^(imt|pbd|pol)$/.test(n))GDIR=-1;if(keepY(n)){anim=0;let y=window.scrollY;render();window.scrollTo(0,y);return}if(n!='tab'&&n!='sum'){anim=n=='fin'?1:0;BKF=1;render();window.scrollTo(0,LYS[LAY.length]||0);return}window.scrollTo(0,0);anim=1;render()}
+function popL(){let n=LAY.pop();if(n=='tab')tab='oggi';if(n=='sum'){W={day:null,d:{},f:{}};if(RUQ.length)setTimeout(ruNext,420)}if(n=='set')PE=0;if(n=='swp')SWP=null;if(n=='bkr'){BI=null;BKS=null}if(n=='add')EE=null;if(n=='pbd')skRst();if(n=='pfx')FX=null;if(n=='cal'&&CSd!==null)WKo=Math.min(0,Math.floor((CSd-mon0())/7));if(LM()&&/^(imt|pbd|pol)$/.test(n))GDIR=-1;if(keepY(n)){anim=0;let y=window.scrollY,hb=n=='hc'?$('.hcqb'):null;render();window.scrollTo(0,y);if(hb)hcOut(hb);return}if(n!='tab'&&n!='sum'){anim=n=='fin'?1:0;BKF=1;render();window.scrollTo(0,LYS[LAY.length]||0);return}window.scrollTo(0,0);anim=1;render()}
 {let ly=0,tk=0;window.addEventListener('scroll',()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{tk=0;let y=window.scrollY,nv=$('#nav');if(!nv)return;if(y<40||y<ly-6)nv.classList.remove('min');else if(y>ly+6)nv.classList.add('min');ly=y})},{passive:true})}
 window.addEventListener('popstate',()=>{let r=$('#rv');if(r&&r.classList.contains('on')){RUQ=[];r.classList.remove('on');r.innerHTML='';try{history.pushState({ir:LAY.length},'')}catch(e){}return}if(LAY.length)popL()});
 function toast(m){let t=$('#toast');t.classList.toggle('bt',typeof LAY!='undefined'&&LAY[LAY.length-1]=='wk'&&!!W.day&&!W.sum);t.textContent=m;t.classList.add('on');t.onclick=()=>t.classList.remove('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),Math.min(6500,2200+m.length*45))}
@@ -4055,7 +4060,7 @@ function actW(n,isT){let v=actOf(n),f=x=>x===undefined?'—':Math.round(x).toLoc
  return `<button class="act" onclick="PSE=!PSE;render()" aria-label="Attività del giorno">${hRings(v,42)}<span class="al">${row('s','#a3e635',f(v.s),'passi')}${row('m','#38bdf8',f(v.m),'min attivi')}${row('c','#a855f7',f(v.c),'kcal')}</span></button>`}
 function actSave(n){if(n===undefined||n>dn(Date.now()))n=dn(Date.now());let k=dk(n2d(n).getTime()),rd=(id,mx)=>{let s=String($(id).value).trim().replace(/[.\s]/g,'');if(s==='')return null;let v=Math.round(+s);return v>=0&&v<=mx?v:NaN};
  let st=rd('#stp',100000),m=rd('#sam',1440),c=rd('#skc',10000);if([st,m,c].some(x=>Number.isNaN(x)))return toast('Controlla i numeri: uno è troppo alto');
- let pv=heartH().lv;[['steps',st],['amin',m],['kcal',c]].forEach(([f,v])=>{S[f]=S[f]||{};if(v===null)delete S[f][k];else S[f][k]=v});save();let nv=heartH().lv;
+ let pv=heartH().lv;[['steps',st],['amin',m],['kcal',c]].forEach(([f,v])=>{S[f]=S[f]||{};if(v===null)delete S[f][k];else S[f][k]=v});if(HCOK)(S.hm=S.hm||{})[k]=1;save();let nv=heartH().lv;
  PSE=0;toast('Attività salvata'+(nv>pv?' · il cuore migliora!':''));render()}
 let WKo=0,PSE=0;
 const mon0=()=>dn(Date.now())-((new Date().getDay()+6)%7);
@@ -4741,9 +4746,9 @@ const lsum=l=>{let kd=kind(l);if(kd=='s')return l.s.length+' × '+Math.max(...l.
 function emptyPlan(){return `<div class="empty"><span>${icon('scheda',64,'#5E636B',1.5)}</span><b>Ancora nessuna scheda</b><div class="emb"><button class="btn" onclick="SS='sch';go('scheda')">Crea la tua scheda</button></div></div>`}
 
 /* ---- OGGI ---- */
-/* i tre cerchi dell'attività con il cuore in mezzo; an=1 li riempie, hc = colore del cuore */
+/* i tre cerchi dell'attività con il cuore in mezzo; an=1 nella finestra dei dati salute (li riempie hcRing), hc = colore del cuore */
 function rings3(v,z,an,hc){let G=GOAL(),R=[[v.s,G,'#3DDC84',106],[v.m,AGOAL.m,'#36C8F0',81],[v.c,AGOAL.c,'#FF5A7A',56]];
- return `<svg viewBox="0 0 240 240" width="${z}" height="${z}" aria-hidden="true" style="flex:none;overflow:visible"><g transform="rotate(-90 120 120)" fill="none" stroke-width="20" stroke-linecap="round">`+R.map(([x,g,c,r])=>{let C=2*Math.PI*r,p=x?Math.min(1,x/g):0;return `<circle cx="120" cy="120" r="${r}" stroke="${c}" stroke-opacity="0.17"/>`+(p>0?`<circle cx="120" cy="120" r="${r}" stroke="${c}" stroke-dasharray="${(C*p).toFixed(0)} ${C.toFixed(0)}"${(an||anim)&&LM()?` class="rgf" style="--l:${(C*p).toFixed(0)}"`:''}/>`:'')}).join('')+`</g><path d="${HP_D}" transform="translate(120 129) scale(2.5)" fill="${hc||'#FF5A7A'}"/></svg>`}
+ return `<svg viewBox="0 0 240 240" width="${z}" height="${z}" aria-hidden="true" style="flex:none;overflow:visible"><g transform="rotate(-90 120 120)" fill="none" stroke-width="20" stroke-linecap="round">`+R.map(([x,g,c,r])=>{let C=2*Math.PI*r,p=x?Math.min(1,x/g):0;return `<circle cx="120" cy="120" r="${r}" stroke="${c}" stroke-opacity="0.17"/>`+(p>0?`<circle cx="120" cy="120" r="${r}" stroke="${c}" stroke-dasharray="${(C*p).toFixed(0)} ${C.toFixed(0)}"${an?' class="rgc"':anim&&LM()?` class="rgf" style="--l:${(C*p).toFixed(0)}"`:''}/>`:'')}).join('')+`</g><g class="hch"><path d="${HP_D}" transform="translate(120 129) scale(2.5)" fill="${hc||'#FF5A7A'}"/></g></svg>`}
 const AFI=[['#3DDC84','M8.5 3.5c2 0 2.6 2.2 2.4 4.6-.2 2-.9 3.4-2.6 3.4S5.5 10 5.5 7.5s1-4 3-4zM6.3 14h4c0 2-.5 3-2 3s-2-1.200-2-3zM15.5 7c-2 0-2.6 2.2-2.4 4.6.2 2 .9 3.4 2.6 3.4s2.8-1.5 2.8-4-1-4-3-4zM13.7 17.5h4c0 2-.5 3-2 3s-2-1.200-2-3z'],['#36C8F0','M13 2.5 5.5 13.5H11l-1 8 7.5-11H12z'],['#FF5A7A','M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2-5.5 1 1.5 2 2 3 2 0-2.5-.8-4.5 0-6.5z']];
 const afi=(k,z)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true" style="flex:none"><path d="${AFI[k][1]}" fill="${AFI[k][0]}"/></svg>`;
 let OGT=0;
@@ -6280,23 +6285,56 @@ async function hcApps(){if(!HCN()||!IronRankNative.healthApps)return;try{HCI=awa
 const hcHas=k=>k=='t'?!!(HCI.t&&HCI.t.ok):!(HCI[k]&&HCI[k].ok===false);
 /* proposta: l'app che c'è; con tutte e due Samsung, che sui Galaxy ha già i dati */
 const hcDef=()=>{let i=k=>HCI[k]&&HCI[k].ok;return i('s')?'s':i('g')?'g':i('t')?'t':'g'};
-function hcOpen(v){hcApps();HCW={v,s:v=='set'?HCS||'s':hcDef()};anim=0;openL('hc')}
-function hcV(v){HCW.v=v;if(topL()=='hc'){anim=0;render()}}
-function hcPick(k){HCW.s=k;anim=0;render()}
+function hcOpen(v){let r=LAY.length?null:document.querySelector('.actr>svg,.hc0>svg');r=r&&r.getBoundingClientRect();hcApps();HCW={v,s:v=='set'?HCS||'s':hcDef()};anim=0;openL('hc');hcFx(null,r)}
+function hcV(v){let q=topL()=='hc'&&$('.hcq'),o=null;if(q){let b=q.getBoundingClientRect();o={h:q.offsetHeight,v:HCW.v,t:[...q.querySelectorAll('.hcqa>span')].map(e=>{let r=e.getBoundingClientRect();return{x:r.left-b.left,y:r.top-b.top,w:r.width,n:e.cloneNode(true)}})}}
+ HCW.v=v;if(topL()=='hc'){anim=0;render();hcFx(o)}}
+function hcPick(k){if(HCW.s==k)return;HCW.s=k;anim=0;render();vib(8);let e=LM()&&$('.hcqt .on');if(e)skAn(e.firstElementChild,[{transform:'scale(.7)'},{transform:'scale(1.16)',offset:.5},{transform:'none'}],{duration:380})}
+/* animazioni della finestra (solo con LM()): o = com'era prima (altezza, icone da unire), r = cerchio toccato in Oggi, da cui cresce quello grande.
+   Tutto con skAn dopo il ridisegno: un render() nel mezzo non le fa ripartire. */
+function hcFx(o,r){let q=$('.hcq');if(!q)return;if(HCW.v=='ok'&&o)vib([14,70,22]);if(!LM())return;
+ let v=HCW.v,H=q.offsetHeight,ring=q.querySelector(':scope>svg'),up='translateY(16px)',join=v=='ok'&&o&&o.t.length==2,t0=join?430:r?120:60;
+ if(!o){skAn(q.parentNode,[{opacity:0},{opacity:1}],{duration:220,easing:'linear'});if(!r)skAn(q,[{transform:'scale(.88)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,1.3,.4,1)'})}
+ else if(o.h!=H)skAn(q,[{height:o.h+'px',overflow:'hidden'},{height:H+'px',overflow:'hidden'}],{duration:420});
+ [...q.children].filter(e=>e!=ring&&!e.matches('.hcqx,.hcqj')).forEach((e,i)=>skAn(e,[{opacity:0,transform:up},{opacity:1,transform:'none'}],{duration:400,delay:t0+i*50}));
+ q.querySelectorAll('.hcqt button,.hcqs>div').forEach((e,i)=>skAn(e,[{opacity:0,transform:e.matches('button')?'translateY(12px) scale(.9)':'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:380,delay:t0+130+i*80}));
+ if(v=='miss')skAn(q.querySelector('.hcqa>span:last-child'),[0,-7,6,-4,2,0].map(x=>({transform:`translateX(${x}px)`})),{duration:520,delay:320});
+ if(ring){let b=ring.getBoundingClientRect(),z=ring.clientWidth||b.width;
+  if(r&&r.width)skAn(ring,[{transform:`translate(${r.left+r.width/2-b.left-b.width/2}px,${r.top+r.height/2-b.top-b.height/2}px) scale(${r.width/z})`},{transform:'none'}],{duration:520});
+  else skAn(ring,[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:520,delay:join?330:0,easing:'cubic-bezier(.2,1.4,.4,1)'});
+  if(!(r&&v=='big'))hcRing(ring,join?430:120);
+  /* connesso: le due icone si uniscono e diventano il cerchio */
+  if(join){let a=q.getBoundingClientRect(),cx=b.left-a.left+b.width/2,cy=b.top-a.top+b.height/2;
+   o.t.forEach(t=>{let e=t.n;e.className='hcqj';e.style.left=t.x+'px';e.style.top=t.y+'px';e.style.width=e.style.height=t.w+'px';q.appendChild(e);let d=`translate(${cx-t.x-t.w/2}px,${cy-t.y-t.w/2}px)`;
+    skAn(e,[{transform:'none',opacity:1},{transform:d+' scale(.8)',opacity:1,offset:.75},{transform:d+' scale(.3)',opacity:0}],{duration:460,easing:'cubic-bezier(.5,0,.7,.4)',fill:'both'},()=>e.remove())});
+   let w=document.createElement('span');w.className='hcqj w';w.style.left=cx-42+'px';w.style.top=cy-42+'px';q.appendChild(w);skAn(w,[{opacity:0,transform:'scale(.4)'},{opacity:.8,transform:'scale(1)',offset:.2},{opacity:0,transform:'scale(3)'}],{duration:800,delay:360,fill:'both'},()=>w.remove())}}
+ if(v=='big')q.querySelectorAll('.hcqv').forEach((e,i)=>{skAn(e.querySelector('u i'),[{transform:'scaleX(0)',transformOrigin:'0 50%'},{transform:'none',transformOrigin:'0 50%'}],{duration:850,delay:220+i*110});hcNum(e.querySelector('b'),0,750,220+i*110)})}
+/* i tre cerchi si riempiono uno dopo l'altro */
+function hcRing(g,d){g.querySelectorAll('.rgc').forEach((c,i)=>{let l=parseFloat(c.getAttribute('stroke-dasharray'))||0;skAn(c,[{strokeDashoffset:l+'px',opacity:0},{opacity:1,offset:.12},{strokeDashoffset:'0px',opacity:1}],{duration:1050,delay:d+i*140,easing:'cubic-bezier(.3,.8,.3,1)'})})}
+/* un numero che sale dal valore di prima a quello scritto; se la pagina lo cambia nel mezzo si ferma */
+function hcNum(e,from,ms,d){let x=e&&e.firstChild;if(!x||x.nodeType!=3)return;let end=x.nodeValue,to=+end.replace(/\D/g,'');if(!/\d/.test(end)||to==from)return;let t0=performance.now()+(d||0),was=x.nodeValue=nfG(from);
+ (function f(t){if(!x.isConnected||x.nodeValue!==was)return;let p=Math.min(1,Math.max(0,(t-t0)/ms));if(p>=1){x.nodeValue=end;return}was=x.nodeValue=nfG(from+(to-from)*(1-Math.pow(1-p,3)));requestAnimationFrame(f)})(performance.now())}
+/* la riga in Oggi: i numeri salgono da quelli di prima (vals) */
+const hcVals=()=>[...document.querySelectorAll('.actr b')].map(e=>+e.textContent.replace(/\D/g,'')||0);
+function hcRow(vals){if(!LM())return;document.querySelectorAll('.actr b').forEach((e,i)=>hcNum(e,vals[i]||0,900,0))}
+/* la finestra si chiude: resta un attimo come copia e sfuma. Appena connessi, la riga in Oggi si riempie */
+function hcOut(b){let nw=HCW.nw;HCW.nw=0;if(!LM())return;if(b.isConnected)b=b.cloneNode(true);skGh(b);b.removeAttribute('onclick');document.body.appendChild(b);
+ let q=b.querySelector('.hcq');if(q)skAn(q,[{transform:'none'},{transform:'translateY(10px) scale(.93)'}],{duration:210,easing:'ease-in',fill:'both'});skAn(b,[{opacity:1},{opacity:0}],{duration:210,easing:'linear',fill:'both'},()=>b.remove());
+ let a=nw&&!LAY.length&&$('.actr');if(!a)return;skAn(a,[{transform:'scale(.95)',opacity:.3},{transform:'none',opacity:1}],{duration:480,delay:90,easing:'cubic-bezier(.2,1.3,.4,1)'});a.querySelectorAll('circle[stroke-dasharray]').forEach(c=>c.classList.add('rgc'));hcRing(a.querySelector('svg'),160);hcRow([])}
 /* "Scollega": Rankora smette di leggere e all'apertura non si ricollega da sola */
 function hcCut(){hcOff();Store.set('ir_hc','0');HCS='';Store.del('ir_hs');closeL();toast('Dati salute scollegati')}
 function hcGo(){let k=HCW.s;if(HCW.v=='set'&&k==(HCS||'s'))return closeL();
  if(!HCN())return toast('Si connette dall\'app installata sul telefono');
  if(!hcHas(k))return hcApp(k);hcConnect(k)}
-function hcApp(k){if(IronRankNative.healthOpen)Promise.resolve(IronRankNative.healthOpen(k)).catch(()=>toast('Non sono riuscito ad aprire l\'app'))}
+function hcApp(k){hcSync.full=0;if(IronRankNative.healthOpen)Promise.resolve(IronRankNative.healthOpen(k)).catch(()=>toast('Non sono riuscito ad aprire l\'app'))}
 async function hcConnect(k){let was=HCW.v,open=()=>topL()=='hc'&&HCW.v=='wait';
- if(HCB&&Date.now()-HCB<12e4&&hcConnect.on)return;hcConnect.on=1;let my=HCB=Date.now();HCW.s=k;hcV('wait');
- try{let r=await IronRankNative.healthConnect(k);HCS=k;Store.set('ir_hs',k);HCT=0;hcApply(r);hcSync.full=!r||!r.parziale?Date.now():0;
+ if(HCB&&Date.now()-HCB<12e4&&hcConnect.on){HCW.s=hcConnect.k;return hcV('wait')}/* la richiesta di prima e' ancora aperta */
+ hcConnect.k=k;let my=HCB=hcConnect.on=Date.now();HCW.s=k;hcV('wait');
+ try{let r=await IronRankNative.healthConnect(k);HCS=k;Store.set('ir_hs',k);HCT=0;hcApply(r);HCW.nw=1;hcSync.full=!r||!r.parziale?Date.now():0;
   if(open())hcV(hcNone(r)&&k!='t'?'miss':'ok');else{toast('Sei connesso');render()}}
  catch(e){let c=e&&e.code;if(c=='denied'||c=='no')hcOff();toast(c=='aggiorna'?'Installa o aggiorna Health Connect dal Play Store, poi tocca di nuovo Connetti':c=='assente'?'Health Connect non è disponibile su questo telefono':c=='denied'?'Manca il permesso: attivalo in Health Connect':'Non sono riuscito a connettermi');if(open())hcV(HCOK?was:'pick')}
- finally{hcConnect.on=0;if(HCB==my)HCB=0}}
+ finally{if(hcConnect.on==my)hcConnect.on=0;if(HCB==my)HCB=0}}
 const hcNone=r=>!!(r&&r.giorni&&!r.parziale&&!Object.keys(r.giorni).some(k=>['passi','minuti','kcal'].some(q=>+r.giorni[k][q]>0)));
-/* salva passi, minuti e kcal dei giorni letti (solo valori > 0: i giorni senza dati tengono quelli scritti a mano).
+/* salva passi, minuti e kcal dei giorni letti (solo valori > 0: i giorni senza dati tengono quelli scritti a mano; in un giorno corretto a mano, S.hm, valgono solo valori più alti).
    1.2.0: Samsung Health scrive solo le calorie totali; se mancano le attive si usano totali − basali (stima col peso se manca il basale) */
 /* 2.0.5: "collegato" resta in memoria (ir_hc), così all'apertura il pulsante Collega non ricompare; HCT = ora degli ultimi passi scritti da Samsung */
 let HCOK=Store.get('ir_hc')==='1'?1:0,HCT=0;/* ir_hc = '0': scollegato a mano */
@@ -6305,7 +6343,7 @@ const hcHM=()=>{let d=new Date(HCT);return HCT&&dk(HCT)==dk(Date.now())?String(d
 const hcWhen=()=>HCOK?hcNm():'connetti';
 function hcApply(r){if(!r||typeof r!='object'||!S.u)return 0;let g=r.giorni,n=0;if(!g){g={};g[dk(Date.now())]={passi:r.passi,minuti:r.minuti,kcal:r.kcal}}
  S.steps=S.steps||{};S.amin=S.amin||{};S.kcal=S.kcal||{};
- Object.keys(g).forEach(k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return;let o=g[k]||{};if(!(+o.kcal>0)&&+o.kcalTot>0){let u=S.u,bm=10*(u.w||70)+6.25*(u.sx=='f'?163:175)-5*(u.a||30)+(u.sx=='f'?-161:5),fr=k==dk(Date.now())?(Date.now()-new Date().setHours(0,0,0,0))/864e5:1;o=Object.assign({},o,{kcal:+o.kcalTot-(+o.kcalBmr>0?+o.kcalBmr:bm*fr)})}[['steps','passi',100000],['amin','minuti',1440],['kcal','kcal',10000]].forEach(([f,q,mx])=>{let v=Math.round(+o[q]);if(v>0&&v<=mx&&S[f][k]!==v){S[f][k]=v;n++}})});
+ Object.keys(g).forEach(k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return;let o=g[k]||{};if(!(+o.kcal>0)&&+o.kcalTot>0){let u=S.u,bm=10*(u.w||70)+6.25*(u.sx=='f'?163:175)-5*(u.a||30)+(u.sx=='f'?-161:5),fr=k==dk(Date.now())?(Date.now()-new Date().setHours(0,0,0,0))/864e5:1;o=Object.assign({},o,{kcal:+o.kcalTot-(+o.kcalBmr>0?+o.kcalBmr:bm*fr)})}[['steps','passi',100000],['amin','minuti',1440],['kcal','kcal',10000]].forEach(([f,q,mx])=>{let v=Math.round(+o[q]);if(v>0&&v<=mx&&S[f][k]!==v&&!(S.hm&&S.hm[k]&&S[f][k]>v)){S[f][k]=v;n++}})});
  if(!HCOK){HCOK=1;Store.set('ir_hc','1')}if(+r.fino>0)HCT=+r.fino;if(n)save();return n}
 /* 2.0.5: legge solo oggi (veloce); tutti i 7 giorni alla prima lettura, a giorno cambiato e ogni 30 minuti.
    Se la lettura non riesce (Health Connect occupato o app non ancora in primo piano) riprova dopo 0,5, 2 e 5 secondi. */
@@ -6315,8 +6353,8 @@ async function hcSync(k=0){if(!HCN()||!IronRankNative.healthRead||document.hidde
  try{let r=await hcWait(IronRankNative.healthRead(all?7:1,HCS),HCOK?15e3:12e4);if(HCB!=my)return;n=hcApply(r);if(r&&r.parziale)again=1;else if(all)hcSync.full=now}
  catch(e){let c=e&&e.code;if(HCB!=my)return;if(c=='no'||c=='denied'||c=='assente')hcOff();else if(c!='aggiorna')again=1}
  finally{if(HCB==my)HCB=0}
- if(topL()=='hc'&&HCW.v=='miss'&&n)hcV('ok');
- else if((n||o0!=HCOK)&&!LAY.length&&!hcEd()||w0!=hcWhen()&&topL()=='set')render();
+ if(topL()=='hc'&&HCW.v=='miss'&&n){HCW.nw=1;hcV('ok')}
+ else if((n||o0!=HCOK)&&!LAY.length&&!hcEd()||w0!=hcWhen()&&topL()=='set'){let v=hcVals();render();if(v.length&&!LAY.length)hcRow(v)}
  if(again&&HCOK&&k<3)hcSync.t=setTimeout(()=>hcSync(k+1),[500,2e3,5e3][k])}
 /* mentre si scrivono passi e calorie a mano la schermata non si tocca */
 const hcEd=()=>{let a=document.activeElement;return!!PSE||!!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))};
