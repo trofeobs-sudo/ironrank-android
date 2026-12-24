@@ -268,7 +268,7 @@ label.btn{display:flex}
 .seg{background:var(--sg);border:1px solid var(--sgb);border-radius:14px;padding:4px;gap:4px}
 .seg button{color:var(--tx2);font-size:14px;font-weight:600;border-radius:11px;min-height:40px;padding:0 6px}
 .seg button.on{background:#FFFFFF;color:var(--on);font-weight:700;box-shadow:none}
-.seg.sm{background:var(--sg)}.seg.sty{display:grid;grid-template-columns:1fr 1fr}
+.ekm{display:flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;padding:0;background:none;border:0;color:var(--mu,#8B929C);font:inherit;font-size:13px;font-weight:600}.ekm svg{width:14px;height:14px}.seg.sm{background:var(--sg)}.seg.sty{display:grid;grid-template-columns:1fr 1fr}
 /* chip */
 .chip{border-radius:99px;background:transparent;border:1px solid var(--b2);color:var(--tx2);font-size:13px;font-weight:600;min-height:36px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .chip.on{background:#FFFFFF;border-color:#FFFFFF;color:var(--on)}
@@ -2100,8 +2100,9 @@ Crea la tua scheda|Crea tu rutina|Crée ton programme|Erstelle deinen Plan|Crie 
 Tutti gli esercizi sono salvati|Todos los ejercicios están guardados|Tous les exercices sont enregistrés|Alle Übungen sind gespeichert|Todos os exercícios estão salvos
 Ultimo esercizio|Último ejercicio|Dernier exercice|Letzte Übung|Último exercício
 Nessun esercizio importato|Ningún ejercicio importado|Aucun exercice importé|Keine Übungen importiert|Nenhum exercício importado
-Con carico|Con carga|Avec charge|Mit Gewicht|Com carga
-Senza carico|Sin carga|Sans charge|Ohne Gewicht|Sem carga
+Come si segna|Cómo se registra|Comment le noter|So wird erfasst|Como registrar
+Peso e ripetizioni|Peso y repeticiones|Poids et répétitions|Gewicht und Wdh.|Peso e repetições
+Solo ripetizioni|Solo repeticiones|Répétitions seules|Nur Wdh.|Só repetições
 Ancora una serie. Poi un'altra.|Una serie más. Y luego otra.|Encore une série. Puis une autre.|Noch ein Satz. Dann noch einer.|Mais uma série. Depois outra.
 Mi hai trovato. Ora vai ad allenarti.|Me has encontrado. Ahora ve a entrenar.|Tu m'as trouvé. Maintenant, va t'entraîner.|Du hast mich gefunden. Jetzt geh trainieren.|Você me achou. Agora vá treinar.
 Il ferro non mente.|El hierro no miente.|Le fer ne ment pas.|Eisen lügt nicht.|O ferro não mente.
@@ -4081,6 +4082,12 @@ function mv(di,i,k){let a=S.plan[dK(di)],x=a&&a[i];if(!x)return;let b=[];a.forEa
  let n=b.findIndex(u=>u.includes(x)),u=b[n],p=u.indexOf(x);if(u[p+k]){delete u[0].ss;u.reverse();u[0].ss=1}else{if(!b[n+k])return;[b[n],b[n+k]]=[b[n+k],b[n]]}
  a.splice(0,a.length,...b.flat());EE=[di,a.indexOf(x)];save();render()}
 function exUpd(di,i,f,v){let x=S.plan[dK(di)][i];if(f=='nt')x.nt=String(v).slice(0,40);else{let n=Math.round(+v);if(!(n>=1&&n<=(f=='s'?20:600)))return toast(f=='s'?'Serie da 1 a 20':'Valore non valido'),render();x[f]=n}save();render()}
+/* 2.0.5: come si segna un esercizio lo decide l'app. La scelta sta in "Altre opzioni"; resta aperta per i nomi che l'app non riconosce e se è diversa da quella automatica */
+let EKO='';
+const exKA=x=>{let q=norm(x.e).trim();return DB.some(d=>norm(d.n)==q)||exMatch(x.e,1)?kind({e:x.e}):null};
+function exKH(di,i,x,kd){let a=x.g=='Cardio'?'min':exKA(x),ky=di+'|'+i+'|'+x.e,op=a!==kd||EKO==ky;
+ return op?`<div class="lbl">Come si segna</div><div class="seg sm sty">${[['','Peso e ripetizioni'],['nl','Solo ripetizioni'],['s','Secondi'],['min','Minuti']].map(o=>`<button class="${kd==o[0]?'on':''}" aria-pressed="${kd==o[0]}" onclick="exKind(${di},${i},'${o[0]}')">${o[1]}</button>`).join('')}</div>`
+  :`<button class="ekm" aria-expanded="false" onclick="EKO=${esc(JSON.stringify(ky))};vib(6);render()">Altre opzioni ${CHEV}</button>`}
 function exKind(di,i,k){let x=S.plan[dK(di)][i];x.u=k||'k';x.nl=k=='nl'?1:0;if(k=='min'){x.s=1;if(x.r<5)x.r=20}if(k=='s'&&x.r<10)x.r=30;ssFix(S.plan[dK(di)]);save();render()}
 function exGrp(di,i,g){let x=S.plan[dK(di)][i],q=norm(x.e);x.g=g;x.gm=1;Object.values(S.plan).flat().forEach(y=>{if(norm(y.e)==q){y.g=g;y.gm=1}});S.log.forEach(l=>{if(norm(l.e)==q){l.g=g;l.gm=1}});save();toast(x.e+' → '+g+' (anche nello storico)');render()}
 /* aggiunta guidata: ricorda giorno e gruppo */
@@ -4821,10 +4828,10 @@ function vPlan(){
    if(sw>i)h+=`<div class="uni"><small>Superserie</small>`;
    h+=`<div class="swc"><button class="swd" onclick="cfm(this,()=>rmEx(${di},${i}),'Tocca ancora')" aria-label="Elimina ${esc(x.e)}">${ic(icT)}</button><button class="exr2 swr${op?' o':''}" onpointerdown="swDown(event,this)" onclick="swTap(this,${di},${i})" aria-expanded="${op}"><span>${esc(x.e)}${kd=='nl'?' <small>senza carico</small>':''}</span><b>${xs(x)}</b></button></div>`;
    if(op)h+=`<div class="exed"><div class="row" style="gap:8px"><div style="flex:1"><div class="lbl" style="margin-top:0">Serie</div><input type="number" inputmode="numeric" value="${x.s}" ${kd=='min'?'disabled':''} onchange="exUpd(${di},${i},'s',this.value)"></div><div style="flex:1"><div class="lbl" style="margin-top:0">${kd=='s'?'Secondi':kd=='min'?'Minuti':'Ripetizioni'}</div><input type="number" inputmode="numeric" value="${x.r}" onchange="exUpd(${di},${i},'r',this.value)"></div></div>`
-    +`<div class="lbl">Tipo</div><div class="seg sm sty">${[['','Con carico'],['nl','Senza carico'],['s','Secondi'],['min','Minuti']].map(o=>`<button class="${kd==o[0]?'on':''}" onclick="exKind(${di},${i},'${o[0]}')">${o[1]}</button>`).join('')}</div>`
     +`<div class="lbl">Muscolo</div><select onchange="exGrp(${di},${i},this.value)">${DBG.concat(DBG.includes(x.g)?[]:[x.g]).map(g=>`<option ${g==x.g?'selected':''}>${esc(g)}</option>`).join('')}</select>`
     +(kd=='min'||ex.length<2?'':`<div class="lbl">Superserie con</div><button class="unf" aria-haspopup="dialog" onclick="ssOpen(${di},${i})"><span>${sw<0?'Nessuno':esc(ex[sw].e)}</span>${CHEV}</button>`)
     +`<div class="lbl">Nota</div><input value="${esc(x.nt||'')}" maxlength="40" placeholder="Es. presa stretta, 8-10 rip" onchange="exUpd(${di},${i},'nt',this.value)">`
+    +exKH(di,i,x,kd)
     +`<div class="row sp" style="margin-top:12px"><div class="row" style="gap:6px"><button class="ibk sm" onclick="mv(${di},${i},-1)" aria-label="Sposta su">${ic(icU)}</button><button class="ibk sm" onclick="mv(${di},${i},1)" aria-label="Sposta giù">${ic(icD)}</button></div><button class="ibk sm" onclick="cfm(this,()=>rmEx(${di},${i}),'Togli')" aria-label="Togli esercizio">${ic(icT)}</button></div></div>`;
    if(sw>=0&&sw<i)h+=`</div>`});
   h+=`<button class="btn-secondary sm" onclick="addOpen(${di})">+ Aggiungi esercizio</button></div>`});
@@ -5875,7 +5882,7 @@ function swDown(ev,el){if(ev.button>0)return;let x0=ev.clientX,y0=ev.clientY,row
  const upF=e=>{removeEventListener('pointermove',mvF);removeEventListener('pointerup',upF);removeEventListener('pointercancel',upF);row.style.transition='';
   if(!mv){row.style.transform='';return}let dx=e.clientX-x0,open=dx0+dx<-50;row.style.transform='';row.classList.toggle('op',open);setTimeout(()=>row.parentNode&&row.parentNode.classList.remove('on'),300);if(open){vib(10);document.querySelectorAll('.swr.op').forEach(r=>{if(r!=row)r.classList.remove('op')})}row.dataset.sw=1;setTimeout(()=>delete row.dataset.sw,50)};
  addEventListener('pointermove',mvF,{passive:false});addEventListener('pointerup',upF);addEventListener('pointercancel',upF)}
-function swTap(el,di,i){if(el.dataset.sw)return;if(el.classList.contains('op')){el.classList.remove('op');return}EE=EE&&EE[0]==di&&EE[1]==i?null:[di,i];render()}
+function swTap(el,di,i){if(el.dataset.sw)return;if(el.classList.contains('op')){el.classList.remove('op');return}EKO='';EE=EE&&EE[0]==di&&EE[1]==i?null:[di,i];render()}
 /* Scheda: tieni premuto sulla card del giorno → Modifica / Duplica / Elimina */
 function lpDown(ev,di){if(ev.target.closest('button,input,select,.swr,.exed'))return;let x0=ev.clientX,y0=ev.clientY,t=setTimeout(()=>{LPD=di;vib(25);render()},400);
  const c=()=>{clearTimeout(t);removeEventListener('pointerup',c);removeEventListener('pointercancel',c);removeEventListener('pointermove',m)},m=e=>{if(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8)c()};
@@ -6509,7 +6516,7 @@ Object.assign(TX.en,{'Il peso resta':'Weight stays','Il peso sale':'Weight goes 
 'Serie medio-alte, più volume':'Medium-high reps, more volume','Serie lunghe e recuperi brevi':'Long sets and short rests','Bruciare di più e restare costante':'Burn more and stay consistent','Tocca ancora per confermare':'Tap again to confirm',
 'Secondi per serie':'Seconds per set',
 'In recupero':'Recovering','Non hai ancora allenato questo gruppo.':'You haven\'t trained this group yet.','Mostra codice di backup':'Show backup code','Riprendi allenamento':'Resume workout','Crea la tua scheda':'Create your plan','Tutti gli esercizi sono salvati':'All exercises are saved','Ultimo esercizio':'Last exercise',
-'Nessun esercizio importato':'No exercises imported','Con carico':'Weighted','Senza carico':'Bodyweight',
+'Nessun esercizio importato':'No exercises imported','Come si segna':'How it is logged','Peso e ripetizioni':'Weight and reps','Solo ripetizioni':'Reps only','Altre opzioni':'More options',
 'Ancora una serie. Poi un\'altra.':'One more set. Then another.','Mi hai trovato. Ora vai ad allenarti.':'You found me. Now go train.','Il ferro non mente.':'Iron doesn\'t lie.','Shhh, stavo dormendo.':'Shhh, I was sleeping.','Sette tocchi, zero ripetizioni.':'Seven taps, zero reps.',
 'Sei al massimo':'You\'re at the top','Più ripetizioni':'Most reps','Carico max':'Max weight','La serie migliore di ogni seduta.':'The best set of each session.','Il carico più alto di ogni seduta, senza drop.':'The heaviest weight of each session, without drops.','Allenamenti':'Workouts','Allenati per salire':'Train to rank up',
 

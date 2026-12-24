@@ -24,7 +24,7 @@ Note tecniche 2.0.5
 - Mappa: muscolo senza rank `MOFF` (#262A31), prima era quasi uguale al Ferro.
 - Profilo: dopo l'animazione di ingresso la card copriva i pulsanti in alto; ora `.pft` sta sopra e l'animazione non lascia livelli (`backwards`).
 - Traduzioni: aggiunti i testi che restavano in italiano o tradotti a metà nelle altre lingue (volume nella scheda del muscolo, menu e modifica degli esercizi in Scheda, importazione, ripristino, passi, "Prossimo" nel riepilogo). I segnaposto dentro una `textarea` non passano da `trDom`: vanno scritti con `I(it,en)`.
-- Scheda: i quattro pulsanti "Tipo" nella modifica di un esercizio sono su due righe (`.sty`), prima uscivano dal riquadro sui telefoni stretti.
+- Scheda: il "Tipo" lo decide l'app dall'esercizio (`exKA`). La scelta a mano ("Come si segna": Peso e ripetizioni, Solo ripetizioni, Secondi, Minuti) sta sotto "Altre opzioni" (`exKH`, `EKO`); è già aperta per i nomi che l'app non riconosce e quando è diversa da quella automatica.
 - Testi: circa 140 scritte accorciate o tolte, tabella approvata il 23 dic 2026. Regole: se basta il titolo niente descrizione; una frase sola; sempre rank (non grado), record (non PR), allenamento (non seduta); niente formule né dettagli interni. Problemi fisici nella riga del peso: `PRB(zona, kg)`. Numeri con il punto delle migliaia: `nfG`. Senza rete il messaggio è uno solo: "Sei offline. Riprova tra poco."
 
 Rankora 2.0.4
