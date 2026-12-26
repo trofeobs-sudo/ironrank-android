@@ -12,9 +12,12 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.view.View;
 import android.webkit.WebView;
+import android.widget.RemoteViews;
 
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
@@ -23,6 +26,7 @@ import androidx.core.content.ContextCompat;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.File;
 import java.lang.ref.WeakReference;
 import java.util.Locale;
 
@@ -92,7 +96,14 @@ public class SerieLive extends BroadcastReceiver {
 
     static void show(Context c, String json) {
         try {
-            JSONObject o = new JSONObject(json);
+            JSONObject o = new JSONObject(json), old = state(c);
+            if (old != null) {
+                // la pagina non conosce questi due: record della serie appena fatta e "Tocca a te"
+                if (old.has("pr")) o.put("pr", old.optLong("pr"));
+                if (old.has("go")) o.put("go", old.optString("go"));
+                long re = old.optLong("re", 0);
+                if (re > 0 && re <= System.currentTimeMillis() + 700 && o.optLong("re", 0) == 0) o.put("go", key(o, cur(o)));
+            }
             save(c, o);
             post(c, o, false);
         } catch (Exception ignored) {
@@ -132,6 +143,13 @@ public class SerieLive extends BroadcastReceiver {
             if (t.optInt("ok") == 0 && t.optInt("sk") == 0 && !"r".equals(t.optString("t"))) return true;
         }
         return false;
+    }
+
+    /** Nome stabile della serie in p: gli indici di "ex" scalano quando un esercizio è completato. */
+    private static String key(JSONObject o, int[] p) {
+        if (p == null) return "";
+        JSONObject x = o.optJSONArray("ex").optJSONObject(p[0]);
+        return x.optInt("ei") + "-" + x.optJSONArray("s").optJSONObject(p[1]).optInt("j", p[1]);
     }
 
     private static String num(double k, double f, boolean lb) {
@@ -287,6 +305,16 @@ public class SerieLive extends BroadcastReceiver {
                 .setRequestPromotedOngoing(NOWBAR)
                 .setContentIntent(open(c, Intent.ACTION_MAIN, 0));
 
+        boolean record = resting && o.optLong("pr", 0) == re;
+        boolean go = p != null && !resting && key(o, p).equals(o.optString("go"));
+        if (!NOWBAR) {
+            // tavola NotStretta: disegno nostro dentro la cornice di sistema (nome dell'app e icona li mette il telefono)
+            views(c, b, o, p, resting, record, go, fx);
+            if (resting) scheduleAlarm(c, re); else cancelAlarm(c);
+            send(c, b, alert);
+            return;
+        }
+
         String chip;
         if (p == null) {
             b.setStyle(new NotificationCompat.BigTextStyle().bigText(L.t("Tutte le serie sono fatte. Apri il riepilogo per salvarlo.")));
@@ -352,18 +380,132 @@ public class SerieLive extends BroadcastReceiver {
             if (fx.icon != null) b.setLargeIcon(fx.icon);
         }
         // Android 16: Live Update (Now Bar / chip nella barra di stato) se il sistema lo consente
-        if (NOWBAR && chip != null) b.setShortCriticalText(chip);
+        if (chip != null) b.setShortCriticalText(chip);
         Bundle ex2 = new Bundle();
         ex2.putBoolean("android.requestPromotedOngoing", NOWBAR);
         // 1.9.5: NIENTE "android.ongoingActivityNoti.automation": su One UI 8.5 è la strada di Gemini e la pillola
         // compariva come "Gemini intelligence". Sui Samsung serve Opzioni sviluppatore › "Notifiche live per tutte le app".
         b.addExtras(ex2);
+        send(c, b, alert);
+    }
+
+    private static void send(Context c, NotificationCompat.Builder b, boolean alert) {
         android.app.Notification n = b.build();
         if (alert) vibrate(c, new long[]{0, 200, 100, 200});
         try {
             NotificationManagerCompat.from(c).notify(NID, n);
         } catch (SecurityException ignored) {
         }
+    }
+
+    // ---------- aspetto della notifica (tavola NotStretta) ----------
+
+    /** Colore di un testo: dalla 12 lo sceglie il telefono (chiaro o scuro) anche se il tema cambia a notifica aperta. */
+    private static void tint(Context c, RemoteViews v, int id, int col) {
+        if (Build.VERSION.SDK_INT >= 31) v.setColor(id, "setTextColor", col);
+        else v.setTextColor(id, ContextCompat.getColor(c, col));
+    }
+
+    /** Titolo, sottotitolo e numero (o tempo che scende da solo, se end > 0). */
+    private static void riga(Context c, RemoteViews v, String tit, int titC, String sub, int subC, String num, long end) {
+        v.setTextViewText(R.id.ls_titolo, tit);
+        tint(c, v, R.id.ls_titolo, titC);
+        v.setTextViewText(R.id.ls_sotto, sub);
+        tint(c, v, R.id.ls_sotto, subC);
+        v.setViewVisibility(R.id.ls_numero, num == null ? View.GONE : View.VISIBLE);
+        if (num != null) v.setTextViewText(R.id.ls_numero, num);
+        v.setViewVisibility(R.id.ls_tempo, end > 0 ? View.VISIBLE : View.GONE);
+        if (end > 0) {
+            v.setChronometerCountDown(R.id.ls_tempo, true);
+            v.setChronometer(R.id.ls_tempo, SystemClock.elapsedRealtime() + end - System.currentTimeMillis(), null, true);
+        } else v.setChronometer(R.id.ls_tempo, SystemClock.elapsedRealtime(), null, false);
+    }
+
+    private static void views(Context c, NotificationCompat.Builder b, JSONObject o, int[] p, boolean resting, boolean record, boolean go, Fx fx) {
+        RemoteViews small = new RemoteViews(c.getPackageName(), R.layout.ls_riga), big;
+        String tit, sub, num = null;
+        int titC = R.color.ls_testo, subC = R.color.ls_tenue, icon = R.drawable.ic_stat_ironrank, col = 0xFF343841;
+        long end = 0;
+        if (p == null) {
+            big = new RemoteViews(c.getPackageName(), R.layout.ls_finita);
+            tit = L.t("Allenamento finito");
+            int n = doneSets(o) + o.optInt("dn", 0);
+            long min = (System.currentTimeMillis() - o.optLong("t0", 0)) / 60000;
+            sub = (min > 0 && min < 600 ? min + " min · " : "") + (n == 1 ? L.t("1 serie") : L.n("%d serie", n));
+            icon = R.drawable.ic_stat_fatta;
+            col = GREEN;
+            big.setTextViewText(R.id.ls_riepilogo, L.t("Apri il riepilogo"));
+            big.setOnClickPendingIntent(R.id.ls_riepilogo, open(c, A_FINE, 1));
+            android.graphics.BitmapFactory.Options op = new android.graphics.BitmapFactory.Options();
+            op.inSampleSize = 4; // 1120×1024 → 280×256
+            android.graphics.Bitmap g = android.graphics.BitmapFactory.decodeFile(new File(new File(c.getFilesDir(), "ghisa"), "trofeo.png").getPath(), op);
+            if (g != null) big.setImageViewBitmap(R.id.ls_ghisa, g);
+            else big.setViewVisibility(R.id.ls_ghisa, View.GONE);
+        } else {
+            big = new RemoteViews(c.getPackageName(), R.layout.ls_aperta);
+            JSONObject x = o.optJSONArray("ex").optJSONObject(p[0]);
+            JSONArray ss = x.optJSONArray("s");
+            JSONObject s = ss.optJSONObject(p[1]);
+            String name = x.optString("n"), val = what(o, x, s);
+            // barra: le serie di questo esercizio (il riscaldamento non conta)
+            boolean started = false;
+            big.removeAllViews(R.id.ls_barra);
+            for (int j = 0; j < ss.length(); j++) {
+                JSONObject t = ss.optJSONObject(j);
+                boolean ok = t.optInt("ok") == 1;
+                started |= ok;
+                if ("r".equals(t.optString("t"))) continue;
+                RemoteViews sg = new RemoteViews(c.getPackageName(), R.layout.ls_segmento);
+                sg.setInt(R.id.ls_seg, "setBackgroundResource", ok ? (record ? R.drawable.ls_seg_record : R.drawable.ls_seg_fatta)
+                        : j == p[1] ? R.drawable.ls_seg_attuale : R.drawable.ls_seg_traccia);
+                big.addView(R.id.ls_barra, sg);
+            }
+            big.setViewVisibility(R.id.ls_tasti_serie, resting ? View.GONE : View.VISIBLE);
+            big.setViewVisibility(R.id.ls_tasti_recupero, resting ? View.VISIBLE : View.GONE);
+            if (resting) {
+                tit = record ? L.t("Nuovo record") : fx != null && fx.title != null ? fx.title : L.t("Recupero");
+                if (record) titC = R.color.ls_oro;
+                // se dopo tocca a un altro esercizio (o a una superserie) serve il nome, altrimenti il peso
+                sub = L.t("Poi") + " " + (!started || x.optInt("pt", -1) >= 0 ? name : val);
+                end = o.optLong("re", 0);
+                icon = record ? R.drawable.ic_stat_record : R.drawable.ic_stat_fatta;
+                col = record ? GOLD : GREEN;
+                big.setTextViewText(R.id.ls_piu15, "+15 s");
+                big.setOnClickPendingIntent(R.id.ls_piu15, act(c, A_P15, 4));
+                big.setTextViewText(R.id.ls_salta_rec, L.t("Salta"));
+                big.setContentDescription(R.id.ls_salta_rec, L.t("Salta recupero"));
+                big.setOnClickPendingIntent(R.id.ls_salta_rec, act(c, A_SR, 5));
+            } else {
+                tit = name;
+                sub = (go ? L.t("Tocca a te") + " · " : "") + setLabel(x, p[1]);
+                num = val;
+                if (go) { subC = R.color.ls_verde; col = GREEN; }
+                big.setTextViewText(R.id.ls_fatta, L.t("Serie fatta"));
+                big.setOnClickPendingIntent(R.id.ls_fatta, act(c, A_OK, 1));
+                boolean kg = x.optString("kd", "").isEmpty() && !(x.optInt("bw") == 1 && s.optDouble("k", 0) <= 0);
+                big.setViewVisibility(R.id.ls_meno, kg ? View.VISIBLE : View.GONE);
+                big.setViewVisibility(R.id.ls_piu, kg ? View.VISIBLE : View.GONE);
+                big.setViewVisibility(R.id.ls_salta, kg ? View.GONE : View.VISIBLE);
+                if (kg) {
+                    String u = o.optString("u", "kg"), st = num(o.optDouble("st", 2.5), o.optDouble("f", 1), "lb".equals(u));
+                    big.setTextViewText(R.id.ls_meno, "−" + st);
+                    big.setContentDescription(R.id.ls_meno, "−" + st + " " + u);
+                    big.setOnClickPendingIntent(R.id.ls_meno, act(c, A_DN, 2));
+                    big.setTextViewText(R.id.ls_piu, "+" + st);
+                    big.setContentDescription(R.id.ls_piu, "+" + st + " " + u);
+                    big.setOnClickPendingIntent(R.id.ls_piu, act(c, A_UP, 3));
+                } else {
+                    big.setTextViewText(R.id.ls_salta, L.t("Salta"));
+                    big.setOnClickPendingIntent(R.id.ls_salta, act(c, A_SK, 6));
+                }
+            }
+        }
+        riga(c, small, tit, titC, sub, subC, num, end);
+        riga(c, big, tit, titC, sub, subC, num, end);
+        b.setSmallIcon(icon).setColor(col)
+                .setContentTitle(tit).setContentText(num == null ? sub : sub + " · " + num)
+                .setStyle(new NotificationCompat.DecoratedCustomViewStyle())
+                .setCustomContentView(small).setCustomBigContentView(big);
     }
 
     // ---------- disegni per l'icona grande ----------
@@ -486,7 +628,7 @@ public class SerieLive extends BroadcastReceiver {
         JSONObject o = state(c);
         if (o == null || o.optLong("re", 0) <= 0) { if (pr != null) pr.finish(); return; }
         try {
-            o.put("re", 0);
+            o.put("re", 0).put("go", key(o, cur(o)));
             save(c, o);
             queue(c, new JSONObject().put("a", "rest").put("end", 0));
         } catch (Exception ignored) { }
@@ -578,6 +720,7 @@ public class SerieLive extends BroadcastReceiver {
                     JSONObject q = ex.getJSONObject(rx);
                     q.put("rs", Math.min(600, q.optInt("rs", o.optInt("rest", 90)) + 15));
                 }
+                if (o.has("pr")) o.put("pr", re);
                 queue(c, new JSONObject().put("a", "rest").put("end", re).put("add", 1));
             } else if (A_SR.equals(a)) {
                 o.put("re", 0);
@@ -628,6 +771,9 @@ public class SerieLive extends BroadcastReceiver {
                         x.put("pk", kk);
                     }
                     celLast = nx == null || (toPt ? !left(x) : nx[0] != p[0]);
+                    o.remove("pr");
+                    o.remove("go");
+                    if (celPr && re > 0) o.put("pr", re);
                     o.put("le", p[0]).put("lj", p[1]);
                     queue(c, new JSONObject().put("a", "ok").put("ei", ei).put("j", s.optInt("j", p[1]))
                             .put("k", s.opt("k")).put("r", s.opt("r")).put("nx", nx == null ? -1 : ex.getJSONObject(nx[0]).optInt("ei")).put("end", re));

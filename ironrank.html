@@ -7117,7 +7117,9 @@ function lsState(){let ex=[],ce=0;
  ex.forEach(x=>{let q=ssPart(x.ei),k=q?ex.findIndex(y=>y.ei==q.o):-1;if(k>=0)x.pt=k});
  /* rs = recupero dell'esercizio; rx = esercizio del recupero in corso (−1 dopo il riscaldamento): +15 dalla notifica vale per lui */
  let tv=$('#tm')&&$('#tm').style.display=='flex',rx=W.rt?ex.findIndex(x=>norm(x.n)==W.rt.e):-1;
- return{day:W.day,t0:W.t0,ce,ex,rx,rest:gRest(),re:tv&&T.end>Date.now()?T.end:0,u:UNL(),f:isLb()?1/LB:1,st:isLb()?5*LB:2.5}}
+ /* dn = serie fatte negli esercizi già completati: servono al totale di "Allenamento finito" */
+ let dn=0;W.pl.forEach((x,ei)=>{if(W.f[ei])(W.d[ei]||[]).forEach(t=>{if(t.ok&&t.t!='r')dn++})});
+ return{day:W.day,t0:W.t0,dn,ce,ex,rx,rest:gRest(),re:tv&&T.end>Date.now()?T.end:0,u:UNL(),f:isLb()?1/LB:1,st:isLb()?5*LB:2.5}}
 function lsSync(force){if(!IRN||!IRN.lsShow)return;
  if(!lsOn()||!W.day||W.sum||!W.pl){if(LSJ!==''){IRN.lsHide();LSJ=''}return}
  lsPull(1);let j=JSON.stringify(lsState());if(!force&&j==LSJ)return;
