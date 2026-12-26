@@ -1,0 +1,10 @@
+// tutte le prove, 4 alla volta. Una prova che fallisce si ripete una volta (tempi del browser); se fallisce ancora, esce con errore e la versione non si pubblica.
+const {spawn}=require('child_process'),fs=require('fs'),path=require('path');process.chdir(__dirname);fs.mkdirSync('out',{recursive:true});
+const APP=process.env.APP||path.join(__dirname,'..','ironrank.html'),R='../claude/test-rank/';
+const J=[...[0,1,2,3].map(i=>['sim.js',i]),['sk.js'],['w2.js','c'],['more.js'],['w1.js'],['w2.js','d'],['notifica.js'],['emergenza.js'],['giro.js','360x740','it'],['giro.js','320x568','de'],['giro.js','320x568','fr'],['nb.js'],['hc2.js'],['fix.js'],['rp.js'],...'account amici backup online'.split(' ').map(x=>['data.js',x]),...'zero typo input swap days hist close full'.split(' ').map(x=>['odd.js',x]),['w2.js','a'],['w2.js','b'],...'abc'.split('').map(x=>['ss.js',x]),
+ [R+'suite.js',APP,'out/suite.json'],[R+'edge.js',APP,'out/edge.json']].filter(j=>!process.argv[2]||j.join(' ').includes(process.argv[2]));
+const run=j=>new Promise(ok=>{const t=Date.now(),c=spawn('node',j.map(String),{env:{...process.env,APP}});let o='';c.stdout.on('data',d=>o+=d);c.stderr.on('data',d=>o+=d);const k=setTimeout(()=>{o+='\nTEMPO SCADUTO';c.kill('SIGKILL')},240e3);
+ c.on('close',e=>{clearTimeout(k);const m=[...o.matchAll(/falliti (\d+)/g)].pop(),bad=/suite/.test(j[0])?/^KO/m.test(o)||!/errori pagina \[\]/.test(o):/edge/.test(j[0])?!/^\d+ \[\]/m.test(o):!m||+m[1]>0;ok({bad:bad||e!==0,o,s:Math.round((Date.now()-t)/1000)})})});
+(async()=>{const q=J.slice(),bad=[],t=Date.now();await Promise.all([1,2,3,4].map(async()=>{while(q.length){const j=q.shift(),n=path.basename(String(j[0]))+' '+j.slice(1).filter(x=>!/[/\\]/.test(x)).join(' ');let r=await run(j),again='';if(r.bad){again=' (secondo tentativo)';console.log('— '+n+' da ripetere\n'+r.o.slice(-1500));r=await run(j)}
+ console.log((r.bad?'NO ':'ok ')+n+' '+r.s+'s'+again);if(r.bad){bad.push(n);console.log(r.o.slice(-3000))}}}));
+ console.log(bad.length?'\nFALLITE: '+bad.join(', '):'\nTutte le prove passate ('+J.length+' gruppi, '+Math.round((Date.now()-t)/1000)+'s)');process.exit(bad.length?1:0)})();

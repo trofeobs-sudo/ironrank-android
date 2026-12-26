@@ -75,6 +75,10 @@ public class SerieLive extends BroadcastReceiver {
     static synchronized void queue(Context c, JSONObject a) {
         try {
             JSONArray q = new JSONArray(sp(c).getString("lsq", "[]"));
+            // quando è stata fatta e di quale allenamento è: la pagina può leggerla ore dopo, ad allenamento già chiuso
+            JSONObject o = state(c);
+            a.put("at", System.currentTimeMillis());
+            if (o != null && o.optLong("t0", 0) > 0) a.put("t0", o.optLong("t0"));
             q.put(a);
             sp(c).edit().putString("lsq", q.toString()).apply();
         } catch (Exception ignored) {

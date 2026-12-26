@@ -1,0 +1,8 @@
+const {go,ex,st,at}=require('./w1.js');const L=require('./lib.js');const D=864e5;
+const PL={Push:[ex('Panca piana','Petto',4,8),ex('Panca inclinata manubri','Petto',3,10),ex('Lento avanti manubri','Spalle',3,10),ex('Alzate laterali','Spalle',4,12),ex('Push down','Tricipiti',3,12)],
+Pull:[ex('Lat machine','Dorsali',4,10),ex('Rematore bilanciere','Dorso medio',3,8),ex('Pulley','Dorso medio',3,10),ex('Curl bilanciere','Bicipiti',3,10),ex('Curl a martello','Bicipiti',3,12)],
+Legs:[ex('Squat','Quadricipiti',4,8),ex('Leg press','Quadricipiti',3,10),ex('Leg curl','Femorali',3,12),ex('Hip thrust','Glutei',3,10),ex('Calf in piedi','Polpacci',4,15)]};
+const B={'Panca piana':62,'Panca inclinata manubri':22,'Lento avanti manubri':18,'Alzate laterali':8,'Push down':25,'Lat machine':55,'Rematore bilanciere':50,'Pulley':50,'Curl bilanciere':25,'Curl a martello':12,'Squat':80,'Leg press':140,'Leg curl':35,'Hip thrust':80,'Calf in piedi':60};
+const log=[],ses=[];const ds=Object.keys(PL);let n=0;for(let w=9;w>=0;w--)for(const [i,off] of [[0,6],[1,4],[2,2]]){const d=at-(w*7+off-1)*D;if(d>=at)continue;const day=ds[i];const pr=9-w;PL[day].forEach(x=>{let k=B[x.e]*(1+Math.min(pr,6)*.03);k=Math.round(k/2.5)*2.5||2.5;log.push({d,t0:d-36e5,day,e:x.e,g:x.g,u:'k',s:Array.from({length:x.s},(_,j)=>({k,r:Math.max(5,x.r-(j>1?1:0))}))})});ses.push({day,t0:d-36e5,t1:d-6e5,tot:5,done:5,ok:true});n++}
+const S={...st([],log),plan:PL,ses};S.pn='PPL';S.pd=at-65*D;
+module.exports={S,go,L,at,ex,D};

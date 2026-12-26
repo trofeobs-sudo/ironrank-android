@@ -11,7 +11,24 @@ env:
   # impronta SHA-256 del certificato della chiave IronRank: se la firma non coincide la build si ferma
   IR_CERT_SHA256: 7126503d1bd82201d0fa7eb47b37a5cfb3d8f92468660494bf3f8f4f08c5652e
 jobs:
+  # prove automatiche: se falliscono, l'APK non si compila e la versione non esce (vedi prove/LEGGIMI.md)
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: prove/package-lock.json }
+      - name: Browser per le prove
+        working-directory: prove
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Prove
+        working-directory: prove
+        run: node tutte.js
   apk:
+    needs: prove
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

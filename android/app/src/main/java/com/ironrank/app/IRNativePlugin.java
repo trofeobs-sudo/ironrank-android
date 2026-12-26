@@ -161,31 +161,13 @@ public class IRNativePlugin extends Plugin {
         /** {id, at (ms), title, text, mood, ch: "recupero"|"promemoria"} */
         @JavascriptInterface
         public boolean schedule(String json) {
-            try {
-                JSONObject o = new JSONObject(json);
-                int id = o.getInt("id");
-                long at = o.getLong("at");
-                String ch = o.optString("ch", "promemoria");
-                Intent i = new Intent(act, NotifReceiver.class);
-                i.putExtra("id", id);
-                i.putExtra("title", o.optString("title"));
-                i.putExtra("text", o.optString("text"));
-                i.putExtra("mood", o.optString("mood", "felice"));
-                i.putExtra("ch", ch);
-                PendingIntent pi = PendingIntent.getBroadcast(act, id, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-                AlarmManager am = (AlarmManager) act.getSystemService(Context.ALARM_SERVICE);
-                boolean exact = "recupero".equals(ch) && (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms());
-                if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
-                else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
-                return true;
-            } catch (Exception e) {
-                return false;
-            }
+            return NotifReceiver.plan(act, json);
         }
 
         @JavascriptInterface
         public void cancel(int id) {
             try {
+                NotifReceiver.forget(act, id);
                 Intent i = new Intent(act, NotifReceiver.class);
                 PendingIntent pi = PendingIntent.getBroadcast(act, id, i, PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE);
                 if (pi != null) {
@@ -325,7 +307,17 @@ public class IRNativePlugin extends Plugin {
                 return ok;
             }
             prefs.edit().putString(key, value).apply();
+            if (!checking.getAndSet(true)) disk.execute(this::checkDisk);
             return true;
+        }
+
+        private final java.util.concurrent.ExecutorService disk = java.util.concurrent.Executors.newSingleThreadExecutor();
+        private final java.util.concurrent.atomic.AtomicBoolean checking = new java.util.concurrent.atomic.AtomicBoolean();
+
+        /** apply() non dice se la scrittura è fallita (memoria piena): un commit() vuoto, fuori dalla pagina, aspetta quella in corso, la ritenta se serve e risponde. */
+        private void checkDisk() {
+            checking.set(false);
+            if (!prefs.edit().commit()) js("window.saveKo&&saveKo()");
         }
 
         @JavascriptInterface

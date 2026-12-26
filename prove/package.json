@@ -1,0 +1,7 @@
+{
+  "name": "rankora-prove",
+  "private": true,
+  "description": "Prove automatiche di ironrank.html",
+  "scripts": { "test": "node tutte.js" },
+  "devDependencies": { "playwright": "1.63.0" }
+}

@@ -1,0 +1,24 @@
+// serie segnate dalla notifica mentre Android ha chiuso l'app: niente si perde e niente finisce in un altro allenamento
+const N=require('./nat.js'),L=require('./lib.js'),ok=(n,p,i)=>L.ok('notifica',n,p,i),H=36e5;
+const cop=x=>JSON.parse(JSON.stringify(x));
+const mk=(h,agg,tag=1)=>{const d=N.data(.2),la=Date.now()-h*H,t0=la-3e5;
+ const w={day:'Giorno A',t0,la,ci:0,pl:cop(d.plan['Giorno A']),f:{},li:{},d:{0:[{k:80,r:8,ok:1},{k:80,r:8},{k:80,r:8},{k:80,r:8}],1:[{k:15,r:12},{k:15,r:12}],2:[{k:40,r:8}],3:[{k:0,r:45}]}};
+ const q=[[0,1],[0,2],[0,3],[1,0],[1,1]].map(([ei,j],i)=>Object.assign({a:'ok',ei,j,k:ei?15:80,r:ei?12:8,nx:ei,end:0},tag?{t0,at:la+(i+1)*3e5}:{}));return{d,w,t0,la,q:agg?agg(q,t0,la):q}};
+const run=async(m,ls={})=>{const r=await N.open({ls:Object.assign({ir:m.d,ir_w:m.w,lsq:m.q},ls),wait:2200});r.st=()=>r.p.evaluate(t0=>({day:W.day,sum:!!W.sum,ok:W.day?Object.values(W.d).flat().filter(s=>s.ok).length:0,log:S.log.filter(l=>l.t0==t0).map(l=>[l.e,l.s.length,l.d]),ses:S.ses.filter(x=>x.t0==t0),q:JSON.parse(localStorage.getItem('N:lsq')||'[]').length}),m.t0);return r};
+(async()=>{
+ for(const tag of [1,0])for(const h of [3.6,20]){const m=mk(h,0,tag),r=await run(m),s=await r.st(),n=`${h} ore${tag?'':' (coda della 2.0.5)'}: `;
+  if(tag){ok(n+'chiuso e tutte le serie salvate',!s.day&&JSON.stringify(s.log.map(x=>x.slice(0,2)))==JSON.stringify([['Panca piana',4],['Croci ai cavi',2]]),s);
+   ok(n+'una seduta sola, che finisce con l\'ultima serie',s.ses.length==1&&s.ses[0].t1==m.la+15e5,s.ses)}
+  ok(n+'coda vuota',s.q==0,s.q);
+  const b=await r.p.evaluate(async()=>{const n0=S.log.length;sd(1);await new Promise(r=>setTimeout(r,600));return[W.day,Object.values(W.d).flat().filter(s=>s.ok).length,S.log.length-n0]});ok(n+'il prossimo allenamento parte pulito',b[0]=='Giorno B'&&b[1]==0&&b[2]==0,b);ok(n+'nessun errore',!r.errs.length,r.errs);await r.c.close()}
+ // l'app è ferma da 3,2 ore ma l'ultima serie è di poco fa: si continua
+ {const m=mk(3.2,(q,t0,la)=>q.map((a,i)=>({...a,at:Date.now()-(6-i)*6e4,end:i==4?Date.now()+6e4:0}))),r=await run(m),s=await r.st();ok('serie recenti: resta aperto con 6 serie',s.day=='Giorno A'&&s.ok==6&&!s.log.length,s);const t=await r.p.evaluate(()=>[$('#tm').style.display,T.end-Date.now()]);ok('serie recenti: il recupero continua',t[0]=='flex'&&t[1]>4e4&&t[1]<6e4,t);await r.p.reload();await r.p.waitForTimeout(900);const z=await r.st();ok('serie recenti: riaprendo ancora non cambia',z.ok==6&&z.day=='Giorno A',z);ok('serie recenti: nessun errore',!r.errs.length,r.errs);await r.c.close()}
+ // tutte le serie dalla notifica: si apre il riepilogo
+ {const m=mk(.3,(q,t0)=>[...q,...[[2,0],[3,0]].map(([ei,j])=>({a:'ok',ei,j,k:ei==2?40:0,r:ei==2?8:45,nx:-1,end:0,t0,at:Date.now()-5e3})),{a:'fin',t0,at:Date.now()}]),r=await run(m);await r.p.waitForTimeout(600);const s=await r.st();ok('Apri il riepilogo: quattro esercizi salvati',s.sum&&s.log.length==4&&s.ses.length==1,s);ok('Apri il riepilogo: nessun errore',!r.errs.length,r.errs);await r.c.close()}
+ // "Apri il riepilogo" toccato il giorno dopo: si salva con l'ora vera
+ {const m=mk(20,(q,t0)=>[...q,{a:'fin',t0,at:Date.now()}]),r=await run(m),s=await r.st();ok('riepilogo il giorno dopo: durata giusta',!s.day&&s.ses.length==1&&s.ses[0].t1-s.ses[0].t0<2*H,s);await r.c.close()}
+ // ad app aperta: vale solo la coda di questo allenamento
+ {const r=await N.open({ls:{ir:N.data(.2)},wait:500});const x=await r.p.evaluate(async()=>{sd(0);await new Promise(r=>setTimeout(r,200));W.pl.forEach((x,i)=>W.d[i]=W.d[i]||initSets(x));const put=a=>localStorage.setItem('N:lsq',JSON.stringify(a)),n=()=>Object.values(W.d).flat().filter(s=>s.ok).length,o=[];put([{a:'ok',ei:0,j:0,k:80,r:8,nx:0,end:0,t0:5,at:Date.now()},{a:'fin',t0:5,at:Date.now()}]);lsPull();await new Promise(r=>setTimeout(r,200));o.push(n(),!!W.sum);put([{a:'k',ei:0,j:0,k:77.5,t0:W.t0,at:Date.now()},{a:'ok',ei:0,j:0,k:77.5,r:8,nx:0,end:Date.now()+9e4,t0:W.t0,at:Date.now()}]);lsPull();o.push(n(),W.d[0][0].k,$('#tm').style.display);
+   put([{a:'rest',end:Date.now()+105e3,add:1,t0:W.t0,at:Date.now()}]);lsPull();o.push(W.rt.s);return o});ok('app aperta: le azioni di un altro allenamento non valgono',x[0]==0&&!x[1],x);ok('app aperta: la serie si segna e parte il recupero',x[2]==1&&x[3]==77.5&&x[4]=='flex',x);ok('app aperta: +15 si ricorda',x[5]==135,x);ok('app aperta: nessun errore',!r.errs.length,r.errs);
+  const t=await r.p.evaluate(async()=>{W={day:null,d:{},f:{}};LAY=[];matchMedia=()=>({matches:false});sd(1);await new Promise(r=>setTimeout(r,6000));const j=__c.filter(x=>x[0]=='lsShow').pop();return[JSON.parse(j[1]).t0,W.t0]});ok('dopo l\'animazione di partenza la notifica ha lo stesso allenamento',t[0]==t[1],t);await r.c.close()}
+ L.done('out/notifica.json');await N.close();process.exit()})().catch(e=>{console.log('STOP',e.message.slice(0,600));process.exit(1)});
