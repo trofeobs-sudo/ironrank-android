@@ -11,6 +11,13 @@ def dump():
 def shot(n):
     open(f'{D}/{n}.png','wb').write(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout)
     x=re.findall(r' text="([^"]+)"',dump());print('==',n,x,file=LOG,flush=True);print(n,x)
+def rec(n):
+    # con il tempo che scorre uiautomator non legge: tasti toccati per posizione
+    l,t,r,b=BOX;x=l+(r-l)*(.25 if n==0 else .75);sh('shell',f'input tap {int(x)} {(t+b)//2}')
+def box():
+    global BOX;x=dump();g=lambda t:list(map(int,re.search(r' text="'+re.escape(t)+r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x).groups()))
+    a,b=g('Serie fatta'),g('+2,5');BOX=(a[0],a[1],b[2],a[3])
+def foto(n):open(f'{D}/{n}.png','wb').write(subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout)
 def tap(t):
     x=dump()
     m=re.search(r' text="'+re.escape(t)+r'"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)
@@ -43,12 +50,25 @@ sh('shell','input keyevent HOME')
 st(base([ex('Panca piana',[S(80,'8') for _ in range(4)]),ex('Croci ai cavi',[S(15,'12') for _ in range(3)],ei=1,pk=15)]))
 bc('LS_DN');time.sleep(1);bc('LS_UP');time.sleep(2);shade();shot('1-serie')
 tap('+2,5');time.sleep(2);shot('2-peso')
-tap('Serie fatta');time.sleep(1);shot('3-record');time.sleep(16);shot('4-tocca')
-tap('Serie fatta');time.sleep(3);shot('5-recupero');tap('+15 s');time.sleep(1);shot('5b-piu15');tap('Salta');time.sleep(2);shot('6-saltato')
+box();tap('Serie fatta');time.sleep(1);foto('3-record');time.sleep(17);shot('4-tocca')
+tap('Serie fatta');time.sleep(3);foto('5-recupero');rec(0);time.sleep(1);foto('5b-piu15');rec(1);time.sleep(2);shot('6-saltato')
 sh('shell','cmd uimode night no');time.sleep(3);shade();shot('7-chiaro')
-sh('shell','input keyevent SLEEP');time.sleep(2);sh('shell','input keyevent WAKEUP');time.sleep(3);shot('8-blocco');sh('shell','wm dismiss-keyguard');sh('shell','cmd uimode night yes')
+sh('shell','input keyevent SLEEP');time.sleep(2);sh('shell','input keyevent WAKEUP');time.sleep(3);foto('8-blocco');sh('shell','wm dismiss-keyguard');sh('shell','cmd uimode night yes')
 st(base([ex('Lento avanti con manubri da seduto',[S(102.5,'12',1),S(102.5,'12')]),ex('Trazioni alla sbarra',[S(None,'10'),S(None,'10')],ei=1,bw=1)]));bc('LS_DN');bc('LS_UP');time.sleep(2);shade();shot('9-lungo')
-tap('Serie fatta');time.sleep(3);shot('10-poi-altro');tap('Salta');time.sleep(2);shot('11-corpo-libero')
+tap('Serie fatta');time.sleep(3);foto('10-poi-altro');rec(1);time.sleep(2);shot('11-corpo-libero')
 st(base([ex('Panca piana',[S(80,'8',1),S(80,'8',1),S(80,'8')])],dn=7));bc('LS_DN');bc('LS_UP');time.sleep(2);shade();tap('Serie fatta');time.sleep(4);shot('12-finito')
 sh('shell','cmd uimode night no');time.sleep(3);shade();shot('13-finito-chiaro')
 open(D+'/logcat.txt','w').write(sh('logcat','-d','-t','4000'))
+
+from PIL import Image,ImageDraw
+import glob,io,base64
+im=[]
+for f in sorted(glob.glob(D+'/*.png'),key=lambda f:int(re.match(r'\d+',os.path.basename(f)).group()) if os.path.basename(f)[0].isdigit() else 99):
+    i=Image.open(f).convert('RGB');w=540;i=i.resize((w,i.height*w//i.width));i=i.crop((0,0,w,i.height if 'blocco' in f else 620));ImageDraw.Draw(i).text((5,2),os.path.basename(f),fill=(255,0,0));im.append(i)
+H=max(i.height for i in im);R=[im[k:k+5] for k in range(0,len(im),5)];hs=[max(i.height for i in r) for r in R]
+o=Image.new('RGB',(2700,sum(hs)),(90,90,90));y=0
+for r,h in zip(R,hs):
+    for k,i in enumerate(r):o.paste(i,(k*540,y))
+    y+=h
+b=io.BytesIO();o.save(b,'JPEG',quality=80);e=base64.b64encode(b.getvalue()).decode()
+for k in range(0,len(e),4000):print('B64:'+e[k:k+4000])
