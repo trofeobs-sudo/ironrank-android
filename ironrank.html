@@ -531,6 +531,13 @@ body:has(.fin){background:radial-gradient(120% 50% at 50% 0%,rgba(63,203,107,.16
 .fst>div{padding:12px 14px;border-radius:18px;background:var(--c1);border:1px solid var(--bd);display:flex;flex-direction:column;min-width:0}
 .fst small{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:1px}.fst b{font-size:32px;line-height:1.15;font-variant-numeric:tabular-nums}.fst em{font-style:normal;font-size:14px;font-weight:700;color:var(--tx2)}
 .fsk{font-size:13px;font-weight:600;color:#F5D77E;padding:10px 14px;border-radius:14px;background:rgba(242,194,58,.08);border:1px solid rgba(242,194,58,.22);line-height:1.4}.fsk.ok{color:#7BE29B;background:rgba(63,203,107,.08);border-color:rgba(63,203,107,.25)}
+.stkr{position:relative;height:50px;flex:none}
+.stkb{position:absolute;inset:0;border-radius:16px;border:1px solid #23262C;background:#0D0F13;white-space:nowrap;box-sizing:border-box}
+.stkb .cl{position:absolute;inset:0;border-radius:15px;overflow:hidden}.stkb .cl i{position:absolute;top:-10px;bottom:-10px;width:70px;left:0;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
+.stkb .gp{position:absolute;left:50%;top:0;height:48px;width:max-content;display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;letter-spacing:-.1px}.stkb .gp>*{flex:none}
+.stkb .fl{height:48px;overflow:visible;pointer-events:none}
+.stkb .nm{font:400 29px/1.2 Anton,sans-serif;display:inline-flex;height:1.2em;transform-origin:0 60%;position:relative;z-index:1}.stkb .nm>span{display:grid;flex:none;margin-right:.5px;clip-path:inset(0 -6px)}.stkb .nm i{font-style:normal;grid-area:1/1;text-align:center}
+.stkb button{position:absolute;right:8px;top:7px;min-height:34px;min-width:34px;border:0;border-radius:11px;padding:0 13px;font:inherit;font-size:14px;font-weight:800;color:#0B0608;display:grid;place-items:center;cursor:pointer}.stkb button::after{content:"";position:absolute;inset:-8px}.stkb button.ic{padding:0;width:38px}
 .fmp{border-radius:20px;background:var(--c0);border:1px solid var(--bd);padding:12px 14px;display:flex;align-items:center;gap:10px}
 .fmp>svg{width:26%;max-width:104px;height:auto;flex:none}
 .fml{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}.fml small{font-size:13px;font-weight:700;color:var(--mu)}
@@ -2256,6 +2263,13 @@ Streak di squadra|Racha de equipo|Streak d'équipe|Team-Streak|Sequência da equ
 La squadra|El equipo|L'équipe|Das Team|A equipe
 settimane|semanas|semaines|Wochen|semanas
 di fila|seguidas|d'affilée|in Folge|seguidas
+Condividi la streak|Compartir la racha|Partager le streak|Streak teilen|Compartilhar a sequência
+fiamma arancione|llama naranja|flamme orange|orange Flamme|chama laranja
+fiamma rossa|llama roja|flamme rouge|rote Flamme|chama vermelha
+fiamma rosa|llama rosa|flamme rose|rosa Flamme|chama rosa
+fiamma viola|llama morada|flamme violette|lila Flamme|chama roxa
+fiamma verde|llama verde|flamme verte|grüne Flamme|chama verde
+fiamma dorata|llama dorada|flamme dorée|goldene Flamme|chama dourada
 insieme|juntos|ensemble|zusammen|juntos
 su|de|sur|von|de
 ce l'hanno fatta|lo han logrado|ont réussi|haben es geschafft|conseguiram
@@ -4347,6 +4361,7 @@ function moSame(o,n){if(moSig(o)!=moSig(n))return false;if(o.nodeType!=1)return 
  if(MO1.some(c=>n.classList.contains(c))||MOX.some(c=>o.classList.contains(c)&&!n.classList.contains(c)))return false;
  return !(o.dataset.c&&!n.dataset.c||o.dataset.done)}
 function moNode(o,n){
+ if(o.nodeType==1&&o.dataset.own&&o.dataset.own===n.dataset.own)return;/* data-own: il contenuto lo disegna chi lo possiede (riga della streak) */
  if(o.nodeType!=1){if(o.nodeValue!==n.nodeValue){TRD.set(o,n.nodeValue);o.nodeValue=n.nodeValue}return}
  for(const x of [...o.attributes])if(!n.hasAttribute(x.name)&&!(x.name=='open'&&o.nodeName=='DETAILS'))o.removeAttribute(x.name);
  for(const x of n.attributes)if(o.getAttribute(x.name)!==x.value)o.setAttribute(x.name,x.value);
@@ -4390,6 +4405,7 @@ function render(){
  let mo=paint(a,s.h);document.body.classList.toggle('wkv',!!a.querySelector('.wt2'));W.jf=null;
  {let k=topL()+'|'+(EE||'');if(!mo&&render.k==k){a.querySelectorAll('.sheet,.shb,.exed').forEach(e=>e.classList.add('na'))}render.k=k}
  if(W.jt){let b=a.querySelector(`[data-ck="${W.jt}"]`);if(b){if(W.jtr)trophy(b,W.jd);else ckFx(b)}W.jt=0;W.jtr=0;W.jd=0}
+ STK.on(a.querySelector('.stkr'));
  a.classList.remove('out');sw();if(window.UPDW&&!(W.day&&!W.sum)&&topL()!='sum'){window.UPDW=0;setTimeout(()=>{if(typeof updShow=='function'&&UPD)updShow()},800)}if(W.sa){W.sa=0;cup();if((W.pr||[]).length)setTimeout(()=>confetti(),500)}if(CUPN){CUPN=0;cup()}if(GDIR){a.classList.remove('inr','inl');void a.offsetWidth;a.classList.add(GDIR>0?'inr':'inl');GDIR=0}
  if(anim){anim=0;[...a.children].forEach((c,i)=>{if(i)c.style.animation=`up .5s cubic-bezier(.2,.8,.2,1) ${Math.min(i,8)*40}ms backwards`});a.querySelectorAll('.bar i').forEach(b=>{let w=b.style.width;b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=w))})}
 }
@@ -6535,7 +6551,8 @@ function vSum(){
  let h=`<div class="fin${W.sa?' rc':''}"><div class="fnh"><svg viewBox="0 0 240 240" width="60" height="60" aria-hidden="true" style="flex:none"><circle class="ckc2" cx="120" cy="120" r="96" fill="none" stroke="#3FCB6B" stroke-width="20" stroke-linecap="round"/><path class="ckp2" d="M82 122l26 26 52-56" fill="none" stroke="#3FCB6B" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg><div><small>Allenamento completato</small><b>${esc(W.day)}</b><span>${dt}</span></div><span class="ghf" aria-hidden="true">${ghisaSVG(pr.length?'fiero':'felice',50,LM())}</span></div>`;
  let st=[['Durata',fmt(dur),'',`data-c="${dur}" data-f="1"`],['Volume',nfG(vU(vol)),UNL(),`data-c="${Math.round(vU(vol))}" data-n="1"`],['Serie',sets,'',`data-c="${sets}"`],['Record',pr.length,'',`data-c="${pr.length}"`]];
  h+=`<div class="fst">${st.map(([l,v,u,dc])=>`<div><small>${l}</small><span><b class="anton" ${dc}>${v}</b>${u?` <em>${u}</em>`:''}</span></div>`).join('')}</div>`;
- if(rc)h+=`<div class="fsk${rc.ok?' ok':''}">${rc.ok?`Vale per la streak ✓ · ${rc.done}/${rc.tot}`:`Non vale per la streak: ${rc.done} eserciz${rc.done==1?'io':'i'}, ne servivano ${Math.ceil(rc.tot*.8)}. Per il rank vale.`}</div>`;
+ let sv=STK.val(rc);if(sv)h+=`<div class="stkr" data-nt data-own="stk${sv}"></div>`;
+ else if(rc)h+=`<div class="fsk${rc.ok?' ok':''}">${rc.ok?`Vale per la streak ✓ · ${rc.done}/${rc.tot}`:`Non vale per la streak: ${rc.done} eserciz${rc.done==1?'io':'i'}, ne servivano ${Math.ceil(rc.tot*.8)}. Per il rank vale.`}</div>`;
  if(rc)h+=fbCard(rc);
  if(gs.length){c4Sprite();h+=`<div class="fmp">${bodyPair('tr',{gs},W.sa&&LM()?0:false)}<div class="fml"><small>Muscoli allenati</small>${gs.map(g=>`<span><i style="background:${RCS[recOf(g).s][1]}"></i>${esc(g)}</span>`).join('')}</div></div>`}
  if(pr.length)h+=`<div class="fpr">${pr.map(e=>{let ls=L.map(i=>S.log[i]).filter(l=>l.e==e),bs=null,bv=-1;ls.forEach(l=>l.s.forEach(s=>{let v=exv(l,s);if(v>bv){bv=v;bs={l,s}}}));return `<div>${TROPHY}<span><b>${esc(e)}</b><small>Nuovo record</small></span><em>${bs?setTxt(bs.l,bs.s):''}</em></div>`}).join('')}</div>`;
@@ -6717,16 +6734,102 @@ const SHL={
   D.stats.slice(0,3).forEach(([l,v],k)=>{let cx=80+145+k*314.7;t.push([l.toUpperCase(),cx,834,{f:'700 30px Inter',ls:3,a:'center',op:.9,sh}]);t.push([v,cx,876,{f:'400 120px Anton',a:'center',sh}])});
   let lw=cW(x,'RANKORA',{f:'400 48px Anton',ls:6}),sx=(1080-(60+16+lw))/2;s+=`<g transform="translate(${sx.toFixed(0)} 1169)" filter="url(#lsh)">${logoSVG(60)}</g>`;t.push(['RANKORA',sx+76,1174,{f:'400 48px Anton',ls:6,sh}]);
   return{h:1350,svg:shWrap(1080,1350,s),t}}};
+/* ===== STREAK NEL RIEPILOGO: al posto di "Vale per la streak" il numero sale e la fiamma fa un saltello.
+   Ai traguardi (FL) cambia colore con un secondo salto e si può condividere (SHL.stk, SHL.stks).
+   Parte una volta sola, quando si apre il riepilogo; con LM() falso si vede solo lo stato finale. */
+const STK=(()=>{
+const cl=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t,seg=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**3,back=x=>1+2.7*(x-1)**3+1.7*(x-1)**2,col=mixH,rgba=(h,o)=>`rgba(${rgbOf(h)},${o})`;
+/* c = fuori (basso, alto), dentro (basso, alto), cuore. s = grandezza, h = lingue ai lati [interne, esterne], em = faville, w = larghezza visibile */
+const FL=[
+ {n:1,nm:'arancione',en:'orange',s:1,h:[0,0],em:2,c:['#FF7A1F','#FFC53D','#FF4A2E','#FF8A2B','#FFF0B8']},
+ {n:10,nm:'rossa',en:'red',s:1,h:[.6,0],em:3,c:['#F0242C','#FF8A3C','#A8062A','#E8203A','#FFD08A']},
+ {n:25,nm:'rosa',en:'pink',s:1.03,h:[.78,0],em:3,c:['#FF2E93','#FFA3D4','#B80B78','#F0208C','#FFE6F3']},
+ {n:50,nm:'viola',en:'purple',s:1.06,h:[.82,.68],em:4,c:['#6A2BFF','#C9A1FF','#3C10A8','#7434F2','#EFE4FF']},
+ {n:100,nm:'verde',en:'green',s:1.09,h:[.9,.82],em:5,c:['#0FA955','#A2F58A','#056B41','#17B862','#F0FFD6']},
+ {n:200,nm:'dorata',en:'golden',s:1.13,h:[.96,.95],em:6,c:['#F0A512','#FFF3B0','#B25200','#F08A0A','#FFFFFF']}];
+const lvOf=n=>{let k=0;FL.forEach((f,i)=>{if(n>=f.n)k=i});return k};
+const key=(k,t)=>{let i=k.findIndex(p=>p[0]>t);if(i<0)return k[k.length-1][1];if(!i)return k[0][1];let[a,x]=k[i-1],[b,y]=k[i],u=(t-a)/(b-a);return mix(x,y,u*u*(3-2*u))};
+const GREY=['#5A5F68','#6A7079','#42464E','#4C515A','#8A9099'],dgC=i=>i==0?'#FF9A2E':col(FL[i].c[0],FL[i].c[1],.5);
+const AC='M12 11.6c.7 1.9 2.9 2.7 2.9 5a2.9 2.9 0 0 1-5.8 0c0-1.5 1-2.4 1.6-2.9 0 1.1.6 1.7 1.2 1.7 0-1.7-.5-2.8.1-3.8z';
+const pts=(d,n)=>{let p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);let L=p.getTotalLength();return Array.from({length:n},(_,i)=>{let q=p.getPointAtLength(L*i/n);return[q.x,q.y]})},PA=pts(FLAME,72),
+ H1=pts('M-1 -.1C2.4 0 5.3 -1.2 6.7 -4C7.7 -6.3 7.1 -9 8.6 -12.4C5 -10.8 1.6 -8.4 .4 -4.6Z',44),H2=pts('M.5 -.4C4 -.4 7.4 -1.9 8.9 -4.2C10 -5.9 10 -7.2 11.4 -9.6C8.3 -8.6 5.2 -7 3.6 -4.2Z',44),PC=pts(AC,40).map(([x,y])=>[x,y-1.7]);
+/* piega i punti: più in alto, più ondeggia. k = scala attorno alla base, w = quanto si muove */
+const bend=(P,t,w,k=1)=>'M'+P.map(([x,y])=>{let h=(18.5-y)/16,X=(x-12)*(1+w*.05*Math.sin(8*h-t*12))+w*1.25*Math.max(0,h)**1.6*Math.sin(3.6*h-t*7.5),Y=(y-18.5)*(1+w*.05*Math.sin(t*9));return(X*k).toFixed(2)+' '+(Y*k).toFixed(2)}).join('L')+'Z';
+/* lingua di lato: m = 1 destra, -1 sinistra */
+const horn=(P,t,w,k,m)=>'M'+P.map(([x,y])=>{let h=-y/12;return(m*x*k+w*.8*h*h*Math.sin(2.5*h-t*7+m*1.3)).toFixed(2)+' '+(y*k*(1+w*.07*Math.sin(t*8+m*1.7))).toFixed(2)}).join('L')+'Z';
+let GN=0;const mkF=()=>{let i='stk'+(++GN),g=(k,y)=>`<linearGradient id="${k}${i}" x1="0" y1="1" x2="0" y2="0"><stop/><stop offset="${y}"/></linearGradient>`;return`<defs>${g('fa',.95)}${g('fb',.8)}${g('fc',.9)}</defs><path class="x0" fill="url(#fb${i})"/><path class="x4" fill="url(#fc${i})"/><path class="x1" fill="url(#fa${i})"/><path class="x2" fill="url(#fb${i})"/><path class="x3"/>`};
+/* disegna la fiamma f (origine = base). on = 0 spenta, 1 accesa; wh = quanto è bianca; gr = crescita delle fiammelle */
+function flameIn(el,f,t,on=1,wh=0,gr=1){let q=s=>el.querySelector(s),w=mix(.25,1,on),c=f.c.map((x,i)=>col(on<1?col(GREY[i],x,on):x,'#FFFFFF',wh)),st=el.querySelectorAll('stop');[c[0],c[1],c[2],c[3],c[2],col(c[0],c[1],.35)].forEach((x,i)=>st[i].setAttribute('stop-color',x));
+ let g=Math.max(0,gr),hn=(P,k)=>k*g>.02?horn(P,t,w,k*g,1)+horn(P,t,w,k*g,-1):'';q('.x0').setAttribute('d',hn(H2,f.h[1]));q('.x4').setAttribute('d',hn(H1,f.h[0]));q('.x1').setAttribute('d',bend(PA,t,w));q('.x2').setAttribute('d',bend(PA,t+.07,w*.8,.72));q('.x3').setAttribute('d',bend(PC,t+.14,w*.6,.92));q('.x3').setAttribute('fill',c[4]);return c}
+
+/* primo salto e atterraggio; al traguardo il secondo, più alto */
+const J0=.35,L0=.88,J1=1.6,L1=2.32,BX=19,BY=41,Z=2.12,FW=[25,27,32,38,44,50],WAIT=1.35;
+const unit=n=>I(n+(n==1?' allenamento':' allenamenti')+' di fila',n+(n==1?' workout':' workouts')+' in a row'),short=n=>I(n+' di fila',n+' in a row'),noN=(s,n)=>s.replace(n+' ','');
+/* numero da mostrare: solo se l'allenamento vale ed è il primo valido di quel giorno (gli altri non alzano la streak) */
+function val(rc){if(!rc||!rc.ok)return 0;if(W.stk===undefined){let d=dn(rc.t0),k=streaks();W.stk=k.cur>0&&S.ses.filter(x=>x.ok&&dn(x.t0)==d).length==1?k.cur:0}return W.stk}
+function on(box){if(!box||box._stk)return;box._stk=1;
+ let n=W.stk,a=lvOf(n-1),b=lvOf(n),up=a!=b,fw=FW[b],to=String(n),from=String(n-1).padStart(to.length);
+ let u=noN(up?short(n):unit(n),n);
+ box.innerHTML=`<div class="stkb"><div class="cl"><i></i></div><div class="gp" role="img" aria-label="${esc(unit(n))}"><svg class="fl" width="${fw}" viewBox="${BX-fw/2} 0 ${fw} 48" aria-hidden="true"><defs><radialGradient id="stkg"><stop stop-opacity=".75"/><stop offset="1" stop-opacity="0"/></radialGradient></defs><ellipse cx="${BX}" cy="26" rx="34" ry="22" fill="url(#stkg)"/><ellipse cx="${BX}" cy="${BY}" fill="none"/><ellipse cx="${BX}" cy="${BY+1}" fill="#000"/><g>${mkF()}</g><g>${'<circle/>'.repeat(6)}</g><g>${'<circle/>'.repeat(16)}</g></svg><span class="nm" aria-hidden="true">${[...to].map((d,i)=>`<span data-r="${from[i]!=d?1:0}"><i>${from[i]==' '?'&nbsp;':from[i]}</i><i>${d}</i></span>`).join('')}</span><span class="un" aria-hidden="true">${esc(u)}</span></div>${up?`<button style="background:${dgC(b)}" onclick="STK.share()">${esc(I('Condividi','Share'))}</button>`:''}</div>`;
+ let row=box.firstChild,shine=row.querySelector('.cl i'),grp=row.querySelector('.gp'),nm=row.querySelector('.nm'),un=row.querySelector('.un'),sh=row.querySelector('button'),K=[...row.querySelector('.fl').children],gst=K[0].querySelectorAll('stop'),G=K[1],Wv=K[2],SD=K[3],F=K[4],E=[...K[5].children],Q=[...K[6].children],LX=0,RW=row.offsetWidth;
+ const fit=()=>{if(!sh)return;/* scritta lunga e telefono stretto: il pulsante diventa un'icona */if(grp.offsetWidth+sh.offsetWidth+30>RW){sh.classList.add('ic');sh.setAttribute('aria-label',I('Condividi','Share'));sh.innerHTML=icon('condividi',18,'#0B0608',2.4)}LX=-(sh.offsetWidth+8)/2};fit();
+ const set=(e,o)=>{for(let k in o)e.setAttribute(k,o[k])};
+ function draw(t,lite){
+let M=J1+.36,nw=up&&t>=M,f=FL[nw?b:a],B=up&&t>=L1?L1:L0,on=seg(t,J0+.1,L0-.05),wh=nw?1-seg(t,M,L1+.05):up?seg(t,J1-.25,M):0;
+ let y=0,q=1,rot=0;const hop=(s,l,h,tw)=>{if(t>=s&&t<l){let u=(t-s)/(l-s);y=h*4*u*(1-u);rot=tw*Math.sin(u*Math.PI*2);q=1+.24*Math.abs(1-2*u)}let e=t-l;if(e>=0&&e<.26){let u=e/.26;y=h*.16*4*u*(1-u)}};
+ hop(J0,L0,24,-10);if(up&&t>=J1-.22)hop(J1,L1,38,14);
+ const sq=(s,l)=>{if(t>=s-.22&&t<s)q=mix(1,.66,Math.sin(seg(t,s-.22,s)*Math.PI/2));if(t>=l&&t<l+.5)q=key([[l,.56],[l+.12,1.2],[l+.26,.9],[l+.38,1.05],[l+.5,1]],t)};sq(J0,L0);if(up)sq(J1,L1);
+ let gr=nw?back(seg(t,L1-.05,L1+.35)||.001):back(seg(t,L0,L0+.35)||.001),c=flameIn(F,f,t,on,wh**2*.92,gr),z=Z*f.s;
+ F.setAttribute('transform',`translate(${BX} ${(BY-y).toFixed(2)}) rotate(${rot.toFixed(1)} 0 -14) scale(${(z/Math.sqrt(q)).toFixed(4)} ${(z*q).toFixed(4)})`);
+ set(SD,{rx:Math.max(3,11-y*.18),ry:1.7,opacity:Math.max(.12,.5-y*.012)});
+ let hit=B==L1?seg(t,L1,L1+.6):seg(t,L0,L0+.6);gst.forEach(e=>e.setAttribute('stop-color',c[0]));G.setAttribute('cy',26-y*.7);G.setAttribute('opacity',on*(.55+.1*Math.sin(t*6)+(t>B?.5*(1-hit):0)));
+ let u0=seg(t,B,B+.45),wv=out(u0);Wv.setAttribute('rx',8+wv*(B==L1?30:22));Wv.setAttribute('ry',1+wv*(B==L1?4.2:3.4));Wv.setAttribute('stroke',c[1]);Wv.setAttribute('stroke-width',2.4*(1-u0));Wv.setAttribute('opacity',u0>0&&u0<1?.8:0);
+ Q.forEach((e,i)=>{let big=B==L1,u=seg(t,B,B+.45+(i%4)*.09),A=-Math.PI*(i+.5)/16,d=(12+(i*7%13))*(big?2.3:1.5)*out(u);e.setAttribute('cx',BX+Math.cos(A)*d*1.05);e.setAttribute('cy',BY-3+Math.sin(A)*d+12*u*u);e.setAttribute('r',Math.max(0,(1.5+i%3*.55)*(1-u)*(big?1.3:1)));e.setAttribute('fill',f.c[[0,1,4][i%3]]);e.setAttribute('opacity',u>0&&u<1?1:0)});
+ E.forEach((e,i)=>{let u=((t*.62+i*.37)%1+1)%1;e.setAttribute('cx',BX+((i*29%19)-9)+2*Math.sin(t*3+i*2));e.setAttribute('cy',BY-17-u*26);e.setAttribute('r',(1.1+i%2*.5)*(1-u*.7));e.setAttribute('fill',c[1]);e.setAttribute('opacity',i<f.em&&y<1?seg(t,B+.3,B+.7)*Math.sin(u*Math.PI)*.95:0)});
+ if(lite)return;
+ /* numero: scorre quando la fiamma atterra */
+ let base=dgC(a),cc=up?col(base,dgC(b),seg(t,L1-.1,L1+.15)):base;[...nm.children].forEach((e,i,L)=>{let[x,v]=e.children;if(e.dataset.r==1){let u=seg(t,L0-.03+(L.length-1-i)*.06,L0+.34+(L.length-1-i)*.06),w=u?back(u):0;x.style.transform=`translateY(${w*105}%)`;v.style.transform=`translateY(${(w-1)*105}%)`;x.style.color='#8B919A';v.style.color=cc}else{v.style.visibility='hidden';x.style.color=t<L0?'#8B919A':cc}});
+ let p=seg(t,L0,L0+.4),p2=up?seg(t,L1,L1+.45):0;nm.style.transform=`scale(${1+.08*Math.sin(p*Math.PI)+.13*Math.sin(p2*Math.PI)})`;un.style.color=col('#A3A9B2','#FFFFFF',seg(t,L0,L0+.2));
+ /* tutto al centro; al traguardo il gruppo scorre a sinistra e lascia posto a Condividi */
+ let mv=up?seg(t,L1+.4,L1+.85):0;mv=mv*mv*(3-2*mv);grp.style.transform=`translateX(calc(-50% + ${(LX*mv).toFixed(1)}px))`;
+ let o=seg(t,L0,L0+.25),C=dgC(nw?b:a),kk=p2>0&&p2<1?.2*(1-p2):p>0&&p<1?.12*(1-p):0,fx=mix(50,20,mv);
+ row.style.background=`radial-gradient(90% 190% at ${fx}% 50%,${rgba(C,(.26*o+kk).toFixed(3))},${rgba(C,(.05*o+kk*.6).toFixed(3))}),#0D0F13`;row.style.borderColor=col('#23262C',col(C,'#0D0F13',.45),o);
+ row.style.transform=`translateY(${(t>B&&t<B+.18?Math.sin((t-B)/.18*Math.PI)*(B==L1?2.5:1.5):0).toFixed(2)}px)`;
+ let S=seg(t,B+.05,B+.6);shine.style.transform=`translateX(${mix(-90,RW+22,S)}px) skewX(-18deg)`;shine.style.opacity=S>0&&S<1?1:0;
+ if(sh){let v=seg(t,L1+.65,L1+1);sh.style.opacity=v;sh.style.transform=`scale(${v?back(v):0})`;sh.style.pointerEvents=v?'':'none'}}
+ let end=(up?L1:L0)+1.1;
+ if(W.stkd||!LM()){W.stkd=1;draw(up?20.2:20);if(!LM())return}
+ let t=W.stkd?20:-WAIT,last=0,sk=0,done=!!W.stkd,b1=0,b2=0;W.stkd=1;if(!done)draw(0);
+ document.fonts&&document.fonts.ready.then(()=>{if(row.isConnected&&sh)LX=-(sh.offsetWidth+8)/2});
+ const f=q=>{if(!row.isConnected)return;requestAnimationFrame(f);if(last)t+=Math.min(.05,(q-last)/1000);last=q;if(t<0)return;
+  if(!b1&&!done&&t>=L0){b1=1;vib(18)}if(!b2&&!done&&up&&t>=L1){b2=1;vib([30,40,60])}
+  /* finita l'animazione si muove solo la fiamma, a metà dei fotogrammi */
+  if(t>end){if(!done){done=1;draw(t)}else if(sk=!sk)draw(t,1)}else draw(t)};
+ requestAnimationFrame(f)}
+/* ---- immagini: storia 1080×1920 e adesivo trasparente 1080×1350 ---- */
+function img(x,st){let n=W.stk||streaks().cur,b=lvOf(n),f=FL[b],C=dgC(b),N='#08080C',w=1080,h=st?1920:1350,sv=document.createElementNS('http://www.w3.org/2000/svg','svg'),sd=st?undefined:'rgba(0,0,0,0.55)',t=[];sv.innerHTML=mkF();flameIn(sv,f,20.2);
+ let dots=Array.from({length:16},(_,i)=>`<circle cx="${(540+Math.cos(i*2.4)*(250+i*37%150)).toFixed(1)}" cy="${((st?720:400)-Math.abs(Math.sin(i*2.4))*(330+i*23%60)+150).toFixed(1)}" r="${4+i%4*3}" fill="${f.c[i%2?1:4]}" opacity=".85"/>`).join('');
+ let bg=st?`<defs><radialGradient id="bgl" gradientUnits="userSpaceOnUse" cx="540" cy="860" r="1000">${[0,.2,.4,.6,.8,1].map(q=>`<stop offset="${q}" stop-color="${col(N,f.c[2],.62*(1-q)**2)}"/>`).join('')}</radialGradient></defs><rect width="1080" height="1920" fill="url(#bgl)"/>`:'';
+ /* logo come nel marchio: manubrio senza quadrato, centrato sull'altezza vera delle lettere */
+ let lf={f:'400 60px Anton',ls:7,sh:sd};x.save();x.textBaseline='top';cFont(x,lf,'RANKORA');let M=x.measureText('RANKORA'),A=x.measureText('N'),H=A.actualBoundingBoxAscent+A.actualBoundingBoxDescent;x.restore();
+ let m=H*1.13/52,lw=M.actualBoundingBoxRight+M.actualBoundingBoxLeft,gp=H*.36,lx=(w-78*m-gp-lw)/2,yc=st?165:1262;
+ t.push(['RANKORA',lx+78*m+gp+M.actualBoundingBoxLeft,yc-H/2+A.actualBoundingBoxAscent,lf]);
+ let k=(st?47:40)*(f.h[1]>.9?.88:.94),u=noN(unit(n),n),fn=I('fiamma '+f.nm,f.en+' flame');
+ if(st)t.push([String(n),540,1235,{f:'400 330px Anton',c:C,a:'center',max:960}],[u,540,1580,{f:'800 60px Inter',a:'center',max:960}],[(S.u.n?S.u.n+' · ':'')+fn,540,1668,{f:'700 40px Inter',c:'#C9CED6',a:'center',max:920}]);
+ else t.push([String(n),540,745,{f:'400 280px Anton',c:C,a:'center',max:960,sh:sd}],[u,540,1058,{f:'800 56px Inter',a:'center',max:960,sh:sd}]);
+ return{h,svg:shWrap(w,h,`${bg}<g transform="translate(540 ${st?1150:715}) scale(${k})">${sv.innerHTML}</g>${dots}<g transform="translate(${(lx-11*m).toFixed(2)} ${(yc-50*m).toFixed(2)}) scale(${m.toFixed(4)})">${LGP+LGR+LGB+LGC}</g>`),t}}
+SHL.stk=x=>img(x,1);SHL.stks=x=>img(x,0);
+return{val,on,share:()=>shareOpen('stk'),rgb:()=>rgbOf(dgC(lvOf(W.stk||1)))}})();
 async function shareMake(f){f=f||SHF;try{await Promise.all(['400 100px Anton','800 40px Inter','700 30px Inter','600 26px Inter'].map(q=>document.fonts.load(q)));await document.fonts.ready}catch(e){}
  let c=document.createElement('canvas');c.width=1080;let x=c.getContext('2d'),L=SHL[f](x);c.height=L.h;x=c.getContext('2d');
  let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(L.svg);await img.decode();x.drawImage(img,0,0);
  L.t.forEach(a=>cText(x,...a));return c.toDataURL('image/png')}
 function shareOpen(f){SHF=f||(tab=='prof'?'story':'card');SHC={};anim=0;openL('shr');shGen()}
 function shGen(){let f=SHF;if(SHC[f])return;SHC[f]='…';shareMake(f).then(u=>{SHC[f]=u;if(topL()=='shr'&&SHF==f)render()}).catch(()=>{SHC[f]='err';if(topL()=='shr'&&SHF==f)render()})}
-const SHN={story:['storia',''],sticker:['adesivo','Sfondo trasparente, da mettere su una foto.'],card:['card','Coi tuoi muscoli migliori.']};
-function vShare(){let f=SHF,u=SHC[f],D=shData(),st=f=='story';
- return `<div class="shs">${scrHd('Condividi profilo')}<div class="shp${st?'':' tr'}" style="aspect-ratio:${st?'9/16':'4/5'};width:${st?270:300}px;box-shadow:0 0 0 1px #22262C,0 24px 60px rgba(${D.rgb},0.18)">${u&&u!='…'?u=='err'?'<div class="mu" style="padding:30px;text-align:center">Non sono riuscito a creare l\'immagine</div>':`<img src="${u}" alt="Anteprima: ${SHN[f][0]}">`:'<div class="mu dots" style="text-align:center">Preparo l\'immagine</div>'}</div>`
- +`<div class="shc" role="tablist">${[['story','Storia'],['sticker','Adesivo su foto'],['card','Card rank']].map(([k,l])=>`<button role="tab" aria-selected="${f==k}" class="${f==k?'on':''}" onclick="SHF='${k}';shGen();render()">${l}</button>`).join('')}</div>${SHN[f][1]?`<p class="shn">${SHN[f][1]}</p>`:''}`
+const SHN={story:['storia',''],sticker:['adesivo','Sfondo trasparente, da mettere su una foto.'],card:['card','Coi tuoi muscoli migliori.'],stk:['streak',''],stks:['streak-adesivo','Sfondo trasparente, da mettere su una foto.']};
+function vShare(){let f=SHF,u=SHC[f],K=f=='stk'||f=='stks',rg=K?STK.rgb():shData().rgb,st=f=='story'||f=='stk';
+ return `<div class="shs">${scrHd(K?'Condividi la streak':'Condividi profilo')}<div class="shp${st?'':' tr'}" style="aspect-ratio:${st?'9/16':'4/5'};width:${st?270:300}px;box-shadow:0 0 0 1px #22262C,0 24px 60px rgba(${rg},0.18)">${u&&u!='…'?u=='err'?'<div class="mu" style="padding:30px;text-align:center">Non sono riuscito a creare l\'immagine</div>':`<img src="${u}" alt="Anteprima: ${SHN[f][0]}">`:'<div class="mu dots" style="text-align:center">Preparo l\'immagine</div>'}</div>`
+ +`<div class="shc" role="tablist">${(K?[['stk','Storia'],['stks','Adesivo su foto']]:[['story','Storia'],['sticker','Adesivo su foto'],['card','Card rank']]).map(([k,l])=>`<button role="tab" aria-selected="${f==k}" class="${f==k?'on':''}" onclick="SHF='${k}';shGen();render()">${l}</button>`).join('')}</div>${SHN[f][1]?`<p class="shn">${SHN[f][1]}</p>`:''}`
  +`<div class="shbt"><button class="btn" onclick="shareSend()">${icon('condividi',20,'#050608',2.2)}Condividi nelle storie</button><button class="btn-secondary" onclick="shareSave()">${icon('scarica',18)}Salva immagine</button></div></div>`}
 async function shBlob(){let u=SHC[SHF];if(!u||u=='…'||u=='err'){toast('Aspetta un attimo: preparo l\'immagine');return null}return await (await fetch(u)).blob()}
 const shB64=()=>{let u=SHC[SHF];return u&&u.startsWith('data:')?u.slice(u.indexOf(',')+1):null};
@@ -7561,7 +7664,7 @@ TXP.en.push([/^(\d+) giorni fa$/,(m,n)=>n+' days ago']);
 const INJA={spalla:'neutral-grip dumbbell presses, light lateral raises below shoulder height, cables instead of the barbell. Avoid behind-the-neck press, dips and heavy bench if they hurt',gomito:'neutral grip (hammer curls, cable rope), light weights and slow movement. Avoid skull crushers and heavy straight-bar curls',polso:'machines and cables, neutral grip, wraps or straps. Avoid wide-hand push-ups and wrist curls if they hurt',collo:'head in line, no heavy shrugs, machines with back support. Avoid loads on the shoulders (barbell squats) if they pull',schiena:'machines with back support, chest-supported rows, light leg press. Avoid deadlifts, good mornings and bent-over rows',anca:'reduced range of motion, machines, light glute bridge. Avoid deep squats and long lunges if they hurt',ginocchio:'leg curl, hip thrust, light partial-range leg extension. Avoid deep squats, lunges and jumps if they hurt',caviglia:'seated exercises and machines (leg extension, light seated calf). Avoid lunges, jumps and standing squats if they hurt'};
 Object.assign(TX.en,{'Sono guarito':'I\'ve healed'});
 /* 2.0.4: testi che in inglese restavano in italiano */
-Object.assign(TX.en,{'corpo':'BW','Migliore':'Best','= in 3 mesi':'= in 3 months','= in 1 mese':'= in 1 month','= in 1 anno':'= in 1 year','= dall\'inizio':'= since the start','1A':'1Y','Minuti attivi al giorno':'Active minutes per day','Calorie attive al giorno':'Active calories per day','Preparo l\'immagine':'Preparing the image','Trascurato':'Neglected','Passi':'Steps','Minuti attivi':'Active minutes','Inserisci a mano':'Enter by hand','Togli una serie':'Remove a set','Aggiungi una serie':'Add a set',
+Object.assign(TX.en,{'Condividi la streak':'Share your streak','corpo':'BW','Migliore':'Best','= in 3 mesi':'= in 3 months','= in 1 mese':'= in 1 month','= in 1 anno':'= in 1 year','= dall\'inizio':'= since the start','1A':'1Y','Minuti attivi al giorno':'Active minutes per day','Calorie attive al giorno':'Active calories per day','Preparo l\'immagine':'Preparing the image','Trascurato':'Neglected','Passi':'Steps','Minuti attivi':'Active minutes','Inserisci a mano':'Enter by hand','Togli una serie':'Remove a set','Aggiungi una serie':'Add a set',
  'La serie migliore di ogni seduta. Il riscaldamento non conta.':'The best set of each session. Warm-up doesn\'t count.','Massimale stimato = peso × (1 + rip ÷ 30), sulla serie migliore di ogni seduta. Il riscaldamento non conta.':'Estimated max = weight × (1 + reps ÷ 30), from the best set of each session. Warm-up doesn\'t count.','Il carico più alto di ogni seduta, senza drop. Il riscaldamento non conta.':'The heaviest load of each session, without drops. Warm-up doesn\'t count.',
  'Con Rankora installato come app sul telefono, passi, minuti attivi e calorie arrivano da soli da Samsung Health, tramite Health Connect: ti chiederà il permesso una volta sola.':'With Rankora installed as an app on your phone, steps, active minutes and calories come in on their own from Samsung Health, through Health Connect: it will ask for permission just once.','Qui dentro Claude il collegamento non è possibile, quindi per ora puoi inserirli a mano: tocca la riga dell\'attività in Oggi.':'Connecting isn\'t possible here inside Claude, so for now you can enter them by hand: tap the activity row in Today.',
  'sale':'goes up','resta':'stays','scende per un problema fisico':'goes down for an injury','meno aiuto':'less help','più aiuto':'more help','Meno aiuto':'Less help','Più aiuto':'More help','La copia online resta nel tuo account: la ritrovi accedendo di nuovo.':'The online copy stays in your account: you\'ll find it when you sign in again.','Per riavere anche la copia online serve il codice di recupero: crealo prima, in Impostazioni alla voce Backup.':'To get the online copy back too you need the recovery code: create it first, in Settings under Backup.','Alcuni dati erano rovinati e li ho sistemati: controlla lo storico':'Some data was damaged and I repaired it: check your history'});
