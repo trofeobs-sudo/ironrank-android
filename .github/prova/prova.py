@@ -53,11 +53,25 @@ tap('+2,5');time.sleep(2);shot('2-peso')
 box();tap('Serie fatta');time.sleep(1);foto('3-record');time.sleep(17);shot('4-tocca')
 tap('Serie fatta');time.sleep(3);foto('5-recupero');rec(0);time.sleep(1);foto('5b-piu15');rec(1);time.sleep(2);shot('6-saltato')
 sh('shell','cmd uimode night no');time.sleep(3);shade();shot('7-chiaro')
-sh('shell','input keyevent SLEEP');time.sleep(2);sh('shell','input keyevent WAKEUP');time.sleep(3);foto('8-blocco');sh('shell','wm dismiss-keyguard');sh('shell','cmd uimode night yes')
+sh('shell','cmd uimode night yes')
 st(base([ex('Lento avanti con manubri da seduto',[S(102.5,'12',1),S(102.5,'12')]),ex('Trazioni alla sbarra',[S(None,'10'),S(None,'10')],ei=1,bw=1)]));bc('LS_DN');bc('LS_UP');time.sleep(2);shade();shot('9-lungo')
 tap('Serie fatta');time.sleep(3);foto('10-poi-altro');rec(1);time.sleep(2);shot('11-corpo-libero')
 st(base([ex('Panca piana',[S(80,'8',1),S(80,'8',1),S(80,'8')])],dn=7));bc('LS_DN');bc('LS_UP');time.sleep(2);shade();tap('Serie fatta');time.sleep(4);shot('12-finito')
 sh('shell','cmd uimode night no');time.sleep(3);shade();shot('13-finito-chiaro')
+sh('shell','cmd uimode night yes');sh('shell','cmd statusbar collapse');sh('shell','locksettings set-disabled false');sh('shell','locksettings set-pin 1234');sh('shell','settings put secure lock_screen_allow_private_notifications 1');sh('shell','settings put secure lock_screen_show_only_unseen_notifications 0')
+st(base([ex('Panca piana',[S(80,'8',1),S(80,'8'),S(80,'8')],rs=90)]))
+sh('shell','input keyevent SLEEP');time.sleep(3);bc('LS_DN');bc('LS_UP');time.sleep(2)
+sh('shell','input keyevent WAKEUP');time.sleep(3);foto('14-blocco')
+x=dump()
+if 'Serie fatta' not in x:
+    m=re.search(r'content-desc="Expand"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x) or re.search(r' text="Panca piana"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)
+    if m:
+        a=list(map(int,m.groups()));X,Y=(a[0]+a[2])//2,(a[1]+a[3])//2
+        if 'content-desc="Expand"' in x:sh('shell',f'input tap {X} {Y}')
+        else:sh('shell',f'input swipe {X} {Y} {X} {Y+500} 500')
+        time.sleep(2)
+foto('15-blocco-aperta');tap('Serie fatta');time.sleep(3);foto('16-blocco-fatta')
+sh('shell','locksettings clear --old 1234')
 open(D+'/logcat.txt','w').write(sh('logcat','-d','-t','4000'))
 
 from PIL import Image,ImageDraw

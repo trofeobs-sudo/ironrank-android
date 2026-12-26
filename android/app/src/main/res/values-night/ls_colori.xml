@@ -5,8 +5,8 @@
     <color name="ls_tenue">#A3A9B2</color>
     <color name="ls_verde">#5BE08A</color>
     <color name="ls_oro">#F2C14E</color>
-    <color name="ls_traccia">#3C404A</color>
-    <color name="ls_tasto">#2D3038</color>
+    <color name="ls_traccia">#4A4E59</color>
+    <color name="ls_tasto">#3F434D</color>
     <color name="ls_tasto_pieno">#FFFFFF</color>
     <color name="ls_tasto_pieno_testo">#050608</color>
     <color name="ls_tocco">#33808080</color>

@@ -400,18 +400,27 @@ public class SerieLive extends BroadcastReceiver {
 
     // ---------- aspetto della notifica (tavola NotStretta) ----------
 
-    /** Colore di un testo: dalla 12 lo sceglie il telefono (chiaro o scuro) anche se il tema cambia a notifica aperta. */
-    private static void tint(Context c, RemoteViews v, int id, int col) {
-        if (Build.VERSION.SDK_INT >= 31) v.setColor(id, "setTextColor", col);
-        else v.setTextColor(id, ContextCompat.getColor(c, col));
+    /**
+     * Testo con il suo colore. Dalla 12 il colore segue il tema (chiaro o scuro) anche a notifica aperta; prima si colora
+     * solo il testo speciale (verde, oro) e per gli altri vale il colore scritto nel layout, che segue il tema da solo.
+     */
+    private static void text(Context c, RemoteViews v, int id, String t, int col, int normal) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            v.setTextViewText(id, t);
+            v.setColor(id, "setTextColor", col);
+        } else if (col == normal) {
+            v.setTextViewText(id, t);
+        } else {
+            android.text.SpannableString s = new android.text.SpannableString(t);
+            s.setSpan(new android.text.style.ForegroundColorSpan(ContextCompat.getColor(c, col)), 0, t.length(), 0);
+            v.setTextViewText(id, s);
+        }
     }
 
     /** Titolo, sottotitolo e numero (o tempo che scende da solo, se end > 0). */
     private static void riga(Context c, RemoteViews v, String tit, int titC, String sub, int subC, String num, long end) {
-        v.setTextViewText(R.id.ls_titolo, tit);
-        tint(c, v, R.id.ls_titolo, titC);
-        v.setTextViewText(R.id.ls_sotto, sub);
-        tint(c, v, R.id.ls_sotto, subC);
+        text(c, v, R.id.ls_titolo, tit, titC, R.color.ls_testo);
+        text(c, v, R.id.ls_sotto, sub, subC, R.color.ls_tenue);
         v.setViewVisibility(R.id.ls_numero, num == null ? View.GONE : View.VISIBLE);
         if (num != null) v.setTextViewText(R.id.ls_numero, num);
         v.setViewVisibility(R.id.ls_tempo, end > 0 ? View.VISIBLE : View.GONE);
