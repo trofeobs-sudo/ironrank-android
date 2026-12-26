@@ -1,0 +1,13 @@
+// richieste di amicizia: mando, l'altro accetta o rifiuta, richieste incrociate, server senza le richieste (vecchio sql)
+const L=require('./lib.js'),SRV=require('./srv.js'),ok=(n,p,i)=>L.ok('richieste',n,p,i);
+(async()=>{const at=+new Date('2026-12-26T18:00:00+01:00'),sv=SRV();sv.conf=1;let clk=at;sv.now=()=>clk;
+ const mk=async(n,lg='it')=>{const h=await L.open({at,srv:sv.route,ls:{ir:{u:L.user({n,lg}),plan:{},log:[],ses:[]}}});h.code=await h.p.evaluate(async()=>{tab='prog';PS='ami';render();AMX.nm=S.u.n;await amName();return AM.me.code});return h};
+ const add=(h,c)=>h.p.evaluate(async c=>{AMS='inv';AMX.cd=c;render();amPeek();await new Promise(r=>setTimeout(r,600));await amAdd();return[(AM.fr||[]).length,$('#toast').innerText,!!AMS]},c),syn=h=>h.p.evaluate(async()=>{await amSync(1);render();return[(AM.fr||[]).length,amRq().map(x=>x.n).join(),$('#toast').innerText,$('#app').innerText]});
+ const a=await mk('Marco'),b=await mk('Giulia <b>x</b>'),c=await mk('Li','en');
+ let r=await add(a,b.code);ok('mando: non siamo ancora amici',r[0]==0&&/Richiesta mandata a Giulia/.test(r[1])&&!r[2],r);await add(a,b.code);
+ r=await syn(b);ok('l\'altra vede una richiesta sola',r[0]==0&&r[1]=='Marco'&&/Vuole essere tuo amico/.test(r[3]),r);await b.p.screenshot({path:'out/richiesta.png'});
+ await b.p.click('text=Accetta');await b.p.waitForTimeout(500);r=await syn(b);ok('accetta: amici',r[0]==1&&!r[1]&&!/Vuole essere/.test(r[3]),r);r=await syn(a);ok('chi ha mandato lo viene a sapere',r[0]==1&&/nella tua squadra/.test(r[2]),r);r=await a.p.evaluate(async()=>{toast('x');await amSync(1);return $('#toast').innerText});ok('una volta sola',r=='x',r);
+ await add(a,c.code);r=await syn(c);ok('in inglese',/Wants to be your friend/.test(r[3])&&/Accept/.test(r[3]),r);await c.p.click('text=Decline');await c.p.waitForTimeout(400);r=await syn(c);ok('rifiuta: niente amicizia',r[0]==0&&!r[1],r);r=await syn(a);ok('rifiuta: chi ha mandato resta con gli amici di prima',r[0]==1,r);
+ await add(a,c.code);r=await add(c,a.code);ok('richieste incrociate: subito amici',r[0]==1,r);r=await syn(a);ok('anche dall\'altra parte',r[0]==2,r);
+ sv.mode='off';await b.p.evaluate(()=>{AM.rq=[{id:'z',n:'Z',c:'#fff',snap:{}}];render()});await b.p.click('text=Accetta');await b.p.waitForTimeout(300);r=await b.p.evaluate(()=>[amRq().length,$('#toast').innerText]);ok('senza rete: la richiesta resta',r[0]==1&&/offline/.test(r[1]),r);
+ for(const h of [a,b,c])ok('nessun errore',!h.errs.length,h.errs);L.done('out/amici.json');await L.close();process.exit()})().catch(e=>{console.log('STOP',e.message.slice(0,600));process.exit(1)});

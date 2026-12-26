@@ -1,13 +1,14 @@
-// server finto: stesse funzioni degli sql in /mnt/project-files/amici
+// server finto: stesse funzioni degli sql in /mnt/project-files/amici (conf = con amici-conferma.sql: richiesta da accettare)
 const crypto=require('crypto');
-module.exports=function(){const D={users:{},tok:{},prof:{},fr:[],ch:[],cheers:[],bk:{},moved:{},trys:{},mode:'ok',log:[]};
+module.exports=function(){const D={users:{},tok:{},prof:{},fr:[],rq:[],ch:[],cheers:[],bk:{},moved:{},trys:{},mode:'ok',log:[]};
  const id=()=>crypto.randomUUID(),ses=u=>{const t='t'+id(),r='r'+id();D.tok[t]=u;D.tok[r]=u;return{access_token:t,refresh_token:r,expires_in:3600,user:{id:u,email:D.users[u].email||'',app_metadata:{provider:D.users[u].email?'email':'anonymous'},identities:D.users[u].email?[{}]:[]}}};
  const h=c=>String(c||'').toUpperCase().replace(/[^0-9A-Z]/g,'');const now=()=>new Date(D.now?D.now():Date.now()).toISOString();
  const rpc={am_me(u,a){let p=D.prof[u];if(!p){p=D.prof[u]={id:u,name:'Atleta',color:'#5B8CF0',snap:{}}}p.name=((a.p_name||'').trim()||p.name).slice(0,24);p.color=a.p_color||p.color;p.snap=a.p_snap||p.snap;if(!p.code)p.code=(p.name.normalize('NFD').replace(/[^A-Za-z]/g,'')+'XXX').slice(0,3).toUpperCase()+String(100+Object.keys(D.prof).length);return{id:u,name:p.name,color:p.color,code:p.code}},
   am_peek(u,a){let c=a.p_code.replace(/\s/g,'').toUpperCase(),p=Object.values(D.prof).find(p=>p.code==c&&p.id!=u);return p?{id:p.id,name:p.name,color:p.color,snap:p.snap}:null},
-  am_add(u,a){let p=rpc.am_peek(u,a);if(!p)return null;[[u,p.id],[p.id,u]].forEach(([x,y])=>{if(!D.fr.some(f=>f.a==x&&f.b==y))D.fr.push({a:x,b:y,at:now()})});return p},
+  am_add(u,a){let p=rpc.am_peek(u,a);if(!p)return null;if(D.conf&&!D.fr.some(f=>f.a==u&&f.b==p.id)){let i=D.rq.findIndex(q=>q.a==p.id&&q.b==u);if(i<0){if(!D.rq.some(q=>q.a==u&&q.b==p.id))D.rq.push({a:u,b:p.id});return{pending:true,id:p.id,name:p.name,color:p.color}}D.rq.splice(i,1)}[[u,p.id],[p.id,u]].forEach(([x,y])=>{if(!D.fr.some(f=>f.a==x&&f.b==y))D.fr.push({a:x,b:y,at:now()})});return p},
+  am_answer(u,a){let i=D.rq.findIndex(q=>q.a==a.p_id&&q.b==u);if(i<0)return false;D.rq.splice(i,1);if(a.p_ok)[[u,a.p_id],[a.p_id,u]].forEach(([x,y])=>D.fr.push({a:x,b:y,at:now()}));return true},
   am_remove(u,a){D.fr=D.fr.filter(f=>!(f.a==u&&f.b==a.p_id||f.b==u&&f.a==a.p_id));return null},
-  am_state(u,a){return{friends:D.fr.filter(f=>f.a==u).map(f=>({id:f.b,name:D.prof[f.b].name,color:D.prof[f.b].color,snap:D.prof[f.b].snap,at:now(),since:f.at})),challenges:D.ch.filter(c=>c.members.includes(u)),cheers:D.cheers.filter(c=>c.to==u&&c.at>a.p_since).map(c=>({from:c.from,at:c.at}))}},
+  am_state(u,a){return{requests:D.conf?D.rq.filter(q=>q.b==u).map(q=>({id:q.a,name:D.prof[q.a].name,color:D.prof[q.a].color})):undefined,friends:D.fr.filter(f=>f.a==u).map(f=>({id:f.b,name:D.prof[f.b].name,color:D.prof[f.b].color,snap:D.prof[f.b].snap,at:now(),since:f.at})),challenges:D.ch.filter(c=>c.members.includes(u)),cheers:D.cheers.filter(c=>c.to==u&&c.at>a.p_since).map(c=>({from:c.from,at:c.at}))}},
   am_cheer(u,a){if(!D.fr.some(f=>f.a==u&&f.b==a.p_to))return false;D.cheers.push({from:u,to:a.p_to,at:now()});return true},
   am_challenge(u,a){D.ch.push({id:D.ch.length+1,kind:a.p_kind,by:u,members:[...a.p_members,u],starts:now(),ends:new Date(Date.parse(now())+a.p_days*864e5).toISOString()});return D.ch.length},
   bk_put(u,a){if(D.moved[u])return{moved:true};let b=D.bk[u]=D.bk[u]||{};b.data=JSON.parse(JSON.stringify(a.p_data));b.n=a.p_n;b.t=now();return{t:b.t,code:!!b.rc}},
