@@ -37,10 +37,17 @@ stop();put('IRNativePrivate',dict(ls=LS,lsq=json.dumps(q)));start()
 s=json.loads(get('CapacitorStorage','ir'));L=[(l['e'],len(l['s'])) for l in s['log'] if l.get('t0')==t0];ok('riaperta dopo 4 ore: tutte le serie salvate',L==[('Panca piana',3),('Croci ai cavi',2)],L);ok('allenamento chiuso',not get('IRLive','ir_w'));ok('coda vuota',not get('IRNativePrivate','lsq'))
 ok('nessun errore segnato',not get('CapacitorStorage','ir_err'),get('CapacitorStorage','ir_err'))
 # promemoria dopo il riavvio
-al=lambda:len(re.findall(r'NotifReceiver',sh('dumpsys alarm | grep -A1 "'+PK+'"')))
+def al():
+    x=sh('dumpsys alarm');m=re.search(r'\n\s*(\d+ pending alarms|Pending alarm batches)',x);x=x[m.start():] if m else 'SEZIONE?';e=re.search(r'\n\s*(Past-due|Removal history|Broadcast ref count|Top Alarms|Alarm Stats|LazyAlarmStore)',x)
+    return len(re.findall(r'(?m)^\s*tag=\S*'+re.escape(PK)+r'/\.NotifReceiver',x[:e.start()] if e else x))
+assert re.search(r'pending alarms|Pending alarm batches',sh('dumpsys alarm'))
 sv=json.loads(get('IRNativePrivate','sveglie') or '{}');ok('promemoria segnati',len(sv)>=1,sv);time.sleep(1)
 stop();n0=al();bc('android.intent.action.BOOT_COMPLETED','NotifReceiver');n1=al();ok(f'dopo il riavvio la sveglia torna ({n0} -> {n1})',n0==0 and n1>0,sh('dumpsys alarm | grep -B1 -A3 '+PK)[:800])
 # telefono che non riesce a scrivere
-start(20);print('blocco cartella:',sh(f'chattr +i {D}; lsattr -d {D}'));sh('input tap 540 1100');sh('input keyevent HOME');time.sleep(2)
+stop();print('blocco cartella:',sh(f'chattr +i {D}; lsattr -d {D}'));start(1);v=''
+for _ in range(12):
+    v=scr()
+    if 'Non riesco a salvare' in v:break
+ok('memoria bloccata: avviso visibile','Non riesco a salvare' in v,re.findall(r'text="([^"]+)"',v)[:20])
 print(sh('logcat -d -b crash | tail -20'))
 sh(f'chattr -i {D}');print('FALLITE',bad);sys.exit(1 if bad else 0)
