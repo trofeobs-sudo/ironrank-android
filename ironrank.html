@@ -1021,7 +1021,7 @@ body:not(.lm) .tg2,body:not(.lm) .tg2 b{transition-duration:.12s;transition-timi
 .ntn button.on{border-color:#FFFFFF;background:rgba(255,255,255,.06)}
 .ntp{border-radius:20px;background:#1A1D22;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .ntp .nti{flex:none;width:38px;height:38px;border-radius:11px;background:#FFF1C9;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ntp .nb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ntp .ntb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .ntp .nh{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#8A9099}
 .ntp b{font-size:14px;font-weight:800}
 .ntp p{margin:0;font-size:13px;font-weight:500;color:#C9CED6;line-height:1.35}
@@ -6020,7 +6020,7 @@ function vNt(){let u=S.u,on=ntOn(),rh=u.rh||18,tn=u.tn=='c'?'c':'g',gd=esc(nextD
  return `<div class="nth"><h3 class="ssh">Notifiche</h3><button class="tgb" role="switch" aria-checked="${on}" aria-label="Notifiche" onclick="stg(this,'tgNt')"><i class="tg2 tgl${on?' on':''}"><b></b></i></button></div>`
   +`<div class="ntw${on?'':' off'}"><div class="sgr"><span class="sgt">Ora del promemoria</span><div class="nhs">${hs}</div><span class="nhn">Solo se non ti sei ancora allenato.</span></div>`
   +`<div class="sgr"><span class="sgt">Tono di Ghisa</span><div class="ntn" role="radiogroup" aria-label="Tono di Ghisa">${[['g','Gentile','felice'],['c','Cattivo','arrabbiato']].map(([v,l,m])=>`<button role="radio" aria-checked="${tn==v}" class="${tn==v?'on':''}" onclick="ntTone('${v}')">${ghisaSVG(m,56,tn==v&&LM())}<span>${l}</span></button>`).join('')}</div></div>`
-  +`<div class="sgr"><span class="sgt">Esempio</span><div class="ntp"><span class="nti">${ghisaSVG(ex.m,34,false)}</span><span class="nb"><span class="nh"><span>Rankora</span><span>${String(rh).padStart(2,'0')}:00</span></span><b>${ex.t}</b><p>${ex.x}</p></span></div></div></div>`}
+  +`<div class="sgr"><span class="sgt">Esempio</span><div class="ntp"><span class="nti">${ghisaSVG(ex.m,34,false)}</span><span class="ntb"><span class="nh"><span>Rankora</span><span>${String(rh).padStart(2,'0')}:00</span></span><b>${ex.t}</b><p>${ex.x}</p></span></div></div></div>`}
 function ntH(h){S.u.rh=h;save();ntPlan();vib(8);render()}
 function ntTone(t){S.u.tn=t;save();ntPlan();vib(8);render()}
 
