@@ -44,10 +44,10 @@ assert re.search(r'pending alarms|Pending alarm batches',sh('dumpsys alarm'))
 sv=json.loads(get('IRNativePrivate','sveglie') or '{}');ok('promemoria segnati',len(sv)>=1,sv);time.sleep(1)
 stop();n0=al();bc('android.intent.action.BOOT_COMPLETED','NotifReceiver');n1=al();ok(f'dopo il riavvio la sveglia torna ({n0} -> {n1})',n0==0 and n1>0,sh('dumpsys alarm | grep -B1 -A3 '+PK)[:800])
 # telefono che non riesce a scrivere
-stop();print('blocco cartella:',sh(f'chattr +i {D}; lsattr -d {D}'));start(1);v=''
-for _ in range(12):
-    v=scr()
-    if 'Non riesco a salvare' in v:break
-ok('memoria bloccata: avviso visibile','Non riesco a salvare' in v,re.findall(r'text="([^"]+)"',v)[:20])
+JS="new Promise(f=>{S.rst={'Panca piana':%d};save();setTimeout(()=>f([document.querySelector('#toast').className,document.querySelector('#toast').textContent]),2500)})"
+def pag(n):r=subprocess.run(['node','.github/prova/pagina.js',JS%n],capture_output=True,text=True);return r.stdout+r.stderr
+start(25);v=pag(75);ok('memoria libera: nessun avviso','Non riesco' not in v and v.startswith('['),v)
+print('blocco cartella:',sh(f'chattr +i {D}; lsattr -d {D}'));v=pag(90);ok('memoria bloccata: avviso visibile','Non riesco a salvare' in v and 'on' in v,v)
+sh(f'chattr -i {D}');pag(105);time.sleep(2);ok('memoria tornata: dati scritti',json.loads(get('CapacitorStorage','ir')).get('rst')=={'Panca piana':105},'')
 print(sh('logcat -d -b crash | tail -20'))
 sh(f'chattr -i {D}');print('FALLITE',bad);sys.exit(1 if bad else 0)
