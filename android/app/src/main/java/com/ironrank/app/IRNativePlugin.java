@@ -102,7 +102,7 @@ public class IRNativePlugin extends Plugin {
         /** "sam" se è un Samsung con Android 16+ (Now Bar: serve l'opzione sviluppatore), "sam-dev" se le opzioni sviluppatore sono già attive */
         @JavascriptInterface
         public String lsSam() {
-            if (Build.VERSION.SDK_INT < 36 || !SerieLive.samsung()) return "";
+            if (!SerieLive.NOWBAR || Build.VERSION.SDK_INT < 36 || !SerieLive.samsung()) return "";
             return SerieLive.devOn(act) ? "sam-dev" : "sam";
         }
 

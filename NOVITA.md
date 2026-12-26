@@ -6,6 +6,7 @@ Rankora 2.0.5
 - Correzioni: backup online senza account, mappa muscolare, pulsanti del profilo e schermate più fluide.
 
 Note tecniche, prossima versione (dopo la 2.0.5)
+- Now Bar spenta (26 dic 2026): `SerieLive.NOWBAR = false`. Niente promozione a Live Update, niente guida al primo allenamento, niente voce "Now Bar" in Impostazioni (`lsLive()` risponde "na", `lsSam()` vuoto). Resta la notifica con i tasti, anche sulla schermata di blocco. Per riaccenderla basta `true`.
 - Cambia esercizio (24 dic 2026): senza ricerca l'elenco è ordinato da `swSim`: stesso movimento (`SWF`, famiglie per muscolo), stessa inclinazione, attrezzo diverso, già fatti, esercizi comuni; scendono varianti della stessa postazione, versioni particolari (`SWV`), elastico ed esercizi già nell'allenamento di oggi. Prima: già fatti, poi ordine alfabetico.
 - Numeri fuori dal solito (24 dic 2026): il controllo c'era solo sulla ✓ e solo sui kg; "Sì, salva tutte" e i numeri cambiati dopo la ✓ lo saltavano. Ora `nbGate` controlla ogni salvataggio dell'allenamento (`fin`, `wEnd`, `endW`, `swOpen`) e apre `nbBox` nella card (Correggi / Sì, è giusto). Limite: 2,5 volte il massimo dell'esercizio, per kg e ripetizioni (ripetizioni solo sopra 30, secondi 180, minuti 120). `s.w`: 1/2 chiesto, 4/8 confermato. Vale anche modificando un allenamento passato (`heSave`). Senza domanda: `autoClose`, che salva da solo un allenamento dimenticato.
 - "Termini qui?": conta anche gli esercizi con serie spuntate ma senza Completa (`wHas`), che venivano già salvati; la streak usa lo stesso conto di `recSes`.

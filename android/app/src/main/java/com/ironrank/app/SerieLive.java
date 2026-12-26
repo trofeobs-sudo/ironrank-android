@@ -32,9 +32,16 @@ import java.util.Locale;
  * I tasti (al massimo 3) funzionano senza sbloccare: la notifica cambia subito qui, e le azioni
  * vanno in coda ("lsq"); la pagina le applica all'allenamento con IRNative.lsTake() (window.lsPull).
  * Stato "ls" (scritto dalla pagina con IRNative.lsShow): {day,t0,rest,re,rx,u,f,ex:[{ei,n,rs,kd,bw,s:[{k,r,ok,t}]}]}
- * Su Android 16 chiede la promozione a Live Update (Now Bar / chip in alto) con il modello di sistema.
+ * La promozione a Live Update di Android 16 (Now Bar / chip in alto) è spenta: vedi NOWBAR.
  */
 public class SerieLive extends BroadcastReceiver {
+
+    /**
+     * Now Bar / Live Update: spenta il 26 dic 2026 (scelta di Trofeo). One UI la mostra solo per le app nella lista
+     * di Samsung; per le altre serve un interruttore nelle Opzioni sviluppatore. Resta la normale notifica con i tasti.
+     * Con true tornano la promozione, la guida al primo allenamento e la voce "Now Bar" in Impostazioni.
+     */
+    static final boolean NOWBAR = false;
 
     static final int NID = 77;
     static final String CH = "allenamento_live";
@@ -177,9 +184,9 @@ public class SerieLive extends BroadcastReceiver {
         nm.createNotificationChannel(ch);
     }
 
-    /** "ok" | "no" (aggiornamenti live spenti per l'app) | "na" (Android prima della 16) */
+    /** "ok" | "no" (aggiornamenti live spenti per l'app) | "na" (Now Bar spenta o Android prima della 16) */
     static String live(Context c) {
-        if (Build.VERSION.SDK_INT < 36) return "na";
+        if (!NOWBAR || Build.VERSION.SDK_INT < 36) return "na";
         try {
             NotificationManager nm = c.getSystemService(NotificationManager.class);
             return nm.canPostPromotedNotifications() ? "ok" : "no";
@@ -277,7 +284,7 @@ public class SerieLive extends BroadcastReceiver {
                 .setCategory(NotificationCompat.CATEGORY_PROGRESS)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setRequestPromotedOngoing(true)
+                .setRequestPromotedOngoing(NOWBAR)
                 .setContentIntent(open(c, Intent.ACTION_MAIN, 0));
 
         String chip;
@@ -345,9 +352,9 @@ public class SerieLive extends BroadcastReceiver {
             if (fx.icon != null) b.setLargeIcon(fx.icon);
         }
         // Android 16: Live Update (Now Bar / chip nella barra di stato) se il sistema lo consente
-        if (chip != null) b.setShortCriticalText(chip);
+        if (NOWBAR && chip != null) b.setShortCriticalText(chip);
         Bundle ex2 = new Bundle();
-        ex2.putBoolean("android.requestPromotedOngoing", true);
+        ex2.putBoolean("android.requestPromotedOngoing", NOWBAR);
         // 1.9.5: NIENTE "android.ongoingActivityNoti.automation": su One UI 8.5 è la strada di Gemini e la pillola
         // compariva come "Gemini intelligence". Sui Samsung serve Opzioni sviluppatore › "Notifiche live per tutte le app".
         b.addExtras(ex2);
