@@ -1,0 +1,16 @@
+# Rankora per iPhone (web app)
+
+**BOZZA (27 dic 2026): mai compilata né provata, mancano icone e `prova.js`. In attesa delle scelte di Trofeo.**
+Nasce da `ironrank.html`, lo stesso file dell'app Android, che qui NON si modifica: `node web/build.js` crea `web/dist/`.
+
+- `ponte.js` va in testa: finto `window.IRNative` con solo ciò che un iPhone sa fare (memoria, copie di backup in IndexedDB, accesso con Google). I metodi che mancano spengono da soli widget, notifiche e schermata di blocco.
+- `coda.js` va in fondo: guida per aggiungere l'app alla Home, passaggi tolti (promemoria, dati salute, vibrazione), accesso da web, uso senza rete.
+- `account.html`: dove portano i link delle email (conferma, nuova password). Si apre in Safari, che non vede i dati dell'app sulla Home.
+- `sw.js`: uso senza rete. Il nome della cache cambia a ogni build; la versione nuova si vede alla riapertura.
+- `icona.svg`: logo A a tutto quadro (gli angoli li taglia iOS).
+
+Prove: `node web/prova.js` (dopo la build; server locale, Supabase finto, schermo iPhone ma motore Chromium: Safari va provato a mano).
+Per usarla senza aggiungerla alla Home: `?web=1`.
+
+Pubblicazione: `web/dist/` va nella cartella `app/` del sito Netlify → https://rankora-app.netlify.app/app/
+Supabase › Authentication › URL Configuration › Redirect URLs: `https://rankora-app.netlify.app/app/**`

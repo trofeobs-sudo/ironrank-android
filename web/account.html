@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Rankora</title><link rel="icon" href="icona-192.png">
+<style>body{margin:0;background:#050608;color:#eef1f6;font-family:system-ui,-apple-system,sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh}main{max-width:380px;width:100%;box-sizing:border-box;padding:28px 24px}img{border-radius:17px}h1{font-size:28px;line-height:1.15;margin:20px 0 10px}p{color:#a3a6ad;font-size:16px;line-height:1.45}input,button{width:100%;box-sizing:border-box;height:56px;border-radius:18px;font:600 16px system-ui,sans-serif;border:1.5px solid #2a2e37;background:#15181e;color:#fff;padding:0 18px;margin-top:10px}button{background:#fff;color:#050608;border:0;font-weight:700}button:disabled{opacity:.4}#m{color:#FF8FA0;min-height:22px}</style></head>
+<body><main><img src="icona-180.png" width="76" height="76" alt=""><h1 id="t"></h1><p id="p"></p><form id="f" hidden><input id="w" type="password" autocomplete="new-password" minlength="8" required><button id="b"></button><p id="m" role="alert"></p></form></main>
+<script>
+/* link delle email: conferma dell'account e nuova password. Qui siamo in Safari: l'accesso vero si fa nell'app sulla Home. */
+(function(){
+var T={it:['Email confermata','Torna su Rankora dalla schermata Home: se non entri da solo, tocca Accedi.','Nuova password','Almeno 8 caratteri.','Salva','Password cambiata','Apri Rankora dalla schermata Home e accedi con quella nuova.','Il link è scaduto','Torna su Rankora e chiedine uno nuovo.','Non riesco a salvarla: riprova.','Usa una password diversa da quella di prima.'],
+en:['Email confirmed','Go back to Rankora from your Home Screen. If you aren\'t signed in automatically, tap Sign in.','New password','At least 8 characters.','Save','Password changed','Open Rankora from your Home Screen and sign in with the new one.','This link has expired','Go back to Rankora and ask for a new one.','Couldn\'t save it: try again.','Use a different password from the old one.'],
+es:['Email confirmado','Vuelve a Rankora desde la pantalla de inicio: si no entras automáticamente, inicia sesión.','Nueva contraseña','Al menos 8 caracteres.','Guardar','Contraseña cambiada','Abre Rankora desde la pantalla de inicio e inicia sesión con la nueva.','El enlace ha caducado','Vuelve a Rankora y pide uno nuevo.','No se ha podido guardar: inténtalo de nuevo.','Usa una contraseña distinta de la anterior.'],
+fr:['E-mail confirmé','Retourne sur Rankora depuis l\'écran d\'accueil. Si tu n\'es pas connecté automatiquement, connecte-toi.','Nouveau mot de passe','Au moins 8 caractères.','Enregistrer','Mot de passe modifié','Ouvre Rankora depuis l\'écran d\'accueil et connecte-toi avec le nouveau.','Le lien a expiré','Retourne sur Rankora et demandes-en un nouveau.','Impossible de l\'enregistrer : réessaie.','Utilise un mot de passe différent de l\'ancien.'],
+de:['E-Mail bestätigt','Geh über den Home-Bildschirm zurück zu Rankora. Falls du nicht automatisch angemeldet wirst, melde dich an.','Neues Passwort','Mindestens 8 Zeichen.','Speichern','Passwort geändert','Öffne Rankora über den Home-Bildschirm und melde dich mit dem neuen an.','Der Link ist abgelaufen','Geh zurück zu Rankora und fordere einen neuen an.','Speichern nicht möglich: Versuch es noch mal.','Nimm ein anderes Passwort als bisher.'],
+pt:['E-mail confirmado','Volte ao Rankora pela Tela de Início: se não entrar automaticamente, faça login.','Nova senha','Pelo menos 8 caracteres.','Salvar','Senha alterada','Abra o Rankora pela Tela de Início e entre com a nova.','O link expirou','Volte ao Rankora e peça um novo.','Não consegui salvar: tente de novo.','Use uma senha diferente da anterior.']};
+var l=String(navigator.language||'').slice(0,2),t=T[l]||T.en,$=function(i){return document.getElementById(i)},q=new URLSearchParams(location.hash.slice(1)),s=new URLSearchParams(location.search);
+document.documentElement.lang=T[l]?l:'en';history.replaceState(null,'',location.pathname);
+function show(a,b){$('t').textContent=t[a];$('p').textContent=t[b];$('f').hidden=true}
+var tok=q.get('access_token');
+if(!tok||q.get('error')||s.get('error'))return show(7,8);
+if(q.get('type')!='recovery')return show(0,1);
+$('t').textContent=t[2];$('p').textContent=t[3];$('b').textContent=t[4];$('w').setAttribute('aria-label',t[2]);$('f').hidden=false;
+$('f').onsubmit=function(e){e.preventDefault();$('b').disabled=true;$('m').textContent='';
+ fetch('@@URL@@/auth/v1/user',{method:'PUT',headers:{apikey:'@@KEY@@','Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({password:$('w').value})})
+ .then(function(r){if(r.ok)return show(5,6);return r.json().catch(function(){return{}}).then(function(j){$('b').disabled=false;if(r.status==401||r.status==403)return show(7,8);$('m').textContent=/different/i.test(j.msg||j.message||'')?t[10]:t[9]})})
+ .catch(function(){$('b').disabled=false;$('m').textContent=t[9]})};
+})();
+</script></body></html>

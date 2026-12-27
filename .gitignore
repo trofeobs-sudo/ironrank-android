@@ -4,3 +4,4 @@ www/
 *.jks
 *.keystore
 prove/out/
+web/dist/
