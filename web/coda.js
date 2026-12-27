@@ -40,6 +40,7 @@ var _set=vSet;vSet=function(){return _set.apply(this,arguments)
  .replace(/<button class="srx"[^>]*aria-label="Vibrazione"[^]*?<\/button>/,'').replace(/<button class="srx" onclick="hcOpen[^]*?<\/button>/,'').replace(/<button onclick="sOpen\('snw'\)">[^<]*<\/button>/,'')};
 /* il cerchio in Oggi: niente app della salute, si scrive a mano */
 var _hc=hcOpen;hcOpen=function(v){if(v!='pick')return _hc(v);PSE=1;render()};
+var _rn=render;render=function(){_rn.apply(this,arguments);document.querySelectorAll('.hc0').forEach(function(b){var m=b.querySelector('small'),e=b.querySelector('em');if(m)m.remove();if(e)e.textContent=LT('Aggiungi')})};
 var _jump=obJump;obJump=function(ns,k){if(ns==8){OB.nt=0;ns=k<0?7:AM.acc&&AM.acc.em?10:9;if(ns==9)AUV.v='save'}return _jump(ns,k)};
 var _onb=onb;onb=function(){_onb.apply(this,arguments);var a=document.getElementById('app');
  if(OB.s==0){var f=a.querySelector('.feat small');if(f)f.remove()}
@@ -57,8 +58,8 @@ var _su=auSignup;auSignup=function(){att={em:String(AUV.em||'').trim().toLowerCa
 /* email confermata in Safari: tornando nell'app si entra da soli (la password resta solo in memoria, finché l'app è aperta) */
 var prova=0;async function entra(){if(prova||!att||AUV.v!='chk')return;prova=1;try{var j=await _auF('POST','/auth/v1/token?grant_type=password',{email:att.em,password:att.pw});if(att&&AUV.v=='chk'){att=null;await auDone(j,'signup')}}catch(e){}prova=0}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)entra()});window.addEventListener('focus',entra);
-var _vau=vAu;vAu=function(){var h=_vau.apply(this,arguments);if(AUV.v!='chk')return h;return h.replace(/onclick="auMailApp\(\)">[^]*?<\/button>/,'onclick="'+(att?'IRWEB.entra()':"AUV.v=\\'in\\';render()".replace(/\\/g,''))+'"><span>Accedi</span></button>')};
-IRWEB.entra=async function(){await entra();if(AUV.v=='chk')toast('Conferma prima l\'email: apri il link che ti abbiamo mandato')};
+var _vau=vAu;vAu=function(){var h=_vau.apply(this,arguments);if(AUV.v!='chk')return h;return h.replace(/onclick="auMailApp\(\)">[^]*?<\/button>/,'onclick="IRWEB.entra()"><span>Accedi</span></button>')};
+IRWEB.entra=async function(){if(!att){AUV.v='in';return render()}await entra();if(AUV.v=='chk')toast('Conferma prima l\'email: apri il link che ti abbiamo mandato')};
 /* andata e ritorno da Google: il benvenuto riparte da dov'era */
 IRWEB.pausa=function(){if(!S.u)Store.set('ir_obw',JSON.stringify({t:Date.now(),o:OB}))};
 try{var w=JSON.parse(Store.get('ir_obw'));if(w){Store.del('ir_obw');if(!S.u&&Date.now()-w.t<9e5){Object.assign(OB,w.o);AUV={v:OB.s==11?'in':'save'}}}}catch(e){}

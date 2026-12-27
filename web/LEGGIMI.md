@@ -1,6 +1,5 @@
 # Rankora per iPhone (web app)
 
-**BOZZA (27 dic 2026): mai compilata né provata, mancano icone e `prova.js`. In attesa delle scelte di Trofeo.**
 Nasce da `ironrank.html`, lo stesso file dell'app Android, che qui NON si modifica: `node web/build.js` crea `web/dist/`.
 
 - `ponte.js` va in testa: finto `window.IRNative` con solo ciò che un iPhone sa fare (memoria, copie di backup in IndexedDB, accesso con Google). I metodi che mancano spengono da soli widget, notifiche e schermata di blocco.
