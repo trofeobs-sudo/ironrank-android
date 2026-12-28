@@ -1,11 +1,11 @@
-Rankora 2.0.5
-- Scheda: la crei incollando il testo o a mano, la cambi quando vuoi e ritrovi quelle passate. Ora ci sono anche le superserie.
-- Allenamento: ogni serie riparte dai pesi dell'ultima volta, con un timer più comodo e un nuovo finale.
-- Rank: tutti i 462 esercizi ricontrollati, con soglie più vicine ai carichi reali.
-- Samsung Health: passi del giorno completi e aggiornati più spesso.
-- Correzioni: backup online senza account, mappa muscolare, pulsanti del profilo e schermate più fluide.
+Rankora 2.0.6
+- Streak animata a fine allenamento, con traguardi da condividere a 10, 25, 50, 100 e 200.
+- Dati salute: ora anche da Google Health o dai passi del telefono, oltre a Samsung Health.
+- Allenamento: recupero ricordato per ogni esercizio, peso più basso dopo una pausa ed esercizi simili in cima quando ne cambi uno.
+- Scheda: nuove animazioni, ricerca degli esercizi e "Incolla il testo" più precisi.
+- Correzioni: serie dalla notifica sempre salvate, promemoria dopo il riavvio, richieste di amicizia da accettare e immagini da condividere nella tua lingua.
 
-Note tecniche, prossima versione (dopo la 2.0.5)
+Note tecniche 2.0.6
 - Immagini da condividere nelle 6 lingue (28 dic 2026): storia, adesivo e card del profilo avevano le scritte in italiano in ogni lingua, perché il canvas non passa dalla traduzione della pagina. Ora ogni scritta di `SHL`/`shData` usa `trS` (il nome della persona no); `max` stringe quelle lunghe.
 - Amici ricontrollata (26 dic 2026): i dati degli altri passano SEMPRE da `amFr`/`amSn` (colore, numeri, date, id della forma giusta) prima di finire nella pagina; sul server lo stesso controllo è in `amici-sicurezza.sql` (vale anche per la 2.0.5). `amDemo` non cancella più `AM.acc`: quello che c'era resta in `AM.kp` e torna con `amOut`; nell'esempio niente codice né inviti.
 - Amici, sincronizzazione: `amSync` anche all'apertura, tornando nell'app e quando torna la rete (prima solo a fine allenamento o aprendo Amici). `AMV` cambia a ogni mia azione: una risposta partita prima si butta e si rifà. Il nome cambiato nel Profilo va anche agli amici. Pallino (`nd`, `sgd`) su Progressi e Amici con richieste ricevute.
@@ -33,6 +33,13 @@ Note tecniche, prossima versione (dopo la 2.0.5)
 - Scheda del muscolo: la percentuale del volume non compare finché quel muscolo non è stato allenato nella settimana (prima "−100%").
 - Risposte di Ghisa (24 dic 2026): `GA` riscritto. I pesi vengono solo da `sugW` ("Cosa alleno oggi?", "Devo aumentare il peso?", "Cosa posso migliorare?"), quindi dicono sempre la stessa cosa del Suggerito, pause comprese (`pau`). `stuckL` = esercizi fermi (né massimale né peso migliori nelle ultime 3 volte). I muscoli secondari contano come nel rank (`indS`, `hitG`); quelli con un problema segnato non vengono mai spinti (niente "Pochi", "Punto debole" o rank da attaccare). Il mese scorso si confronta alla stessa data; il primo rank non è una salita.
 - `PRB`: con un problema "non superare X" (era "resta a X"). `refEx` e `gapFor` ignorano le serie fuori scala. `ghisaOk` toglie dalle notifiche le frasi fuori posto ("Primo allenamento", "Buongiorno" di sera, "Poche ore").
+
+Rankora 2.0.5
+- Scheda: la crei incollando il testo o a mano, la cambi quando vuoi e ritrovi quelle passate. Ora ci sono anche le superserie.
+- Allenamento: ogni serie riparte dai pesi dell'ultima volta, con un timer più comodo e un nuovo finale.
+- Rank: tutti i 462 esercizi ricontrollati, con soglie più vicine ai carichi reali.
+- Samsung Health: passi del giorno completi e aggiornati più spesso.
+- Correzioni: backup online senza account, mappa muscolare, pulsanti del profilo e schermate più fluide.
 
 Note tecniche 2.0.5
 - Note legali (24 dic 2026): Privacy allineata al sito nelle 6 lingue (account con Google, email e password o senza account; backup e Amici su Supabase in Irlanda; diritti). Contatto: rankora.supportteam@gmail.com. Se cambia un testo qui, cambiarlo anche nel sito.
