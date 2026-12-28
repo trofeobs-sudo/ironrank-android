@@ -8,6 +8,8 @@ var libera=casa;try{libera=casa||sessionStorage.getItem('ir_web')=='1'}catch(e){
 
 /* ---- guida: aggiungere Rankora alla schermata Home (guida.js) ---- */
 if(!libera)IRWEB.guida(iOS);
+IRWEB.conta(casa?'/app':libera?'/app/browser':'/app/guida');
+if(iOS){var _rest=rest;rest=function(){_rest.apply(this,arguments);IRWEB.recupero()}}
 
 /* ---- uso senza rete e versione nuova: si ricarica quando si torna nell'app, mai con un allenamento aperto ---- */
 var nuova=0;

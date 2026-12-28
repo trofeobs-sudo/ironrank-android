@@ -4,6 +4,7 @@ Nasce da `ironrank.html`, lo stesso file dell'app Android, che qui NON si modifi
 
 - `ponte.js` va in testa: finto `window.IRNative` con solo ciò che un iPhone sa fare (memoria, copie di backup in IndexedDB, accesso con Google). I metodi che mancano spengono da soli widget, notifiche e schermata di blocco.
 - `guida.js`: guida per aggiungere l'app alla Home (design in /mnt/project-files/design/guida-home). Riconosce iPad, iOS 27, iOS 26 e precedenti dalla versione di Safari; i nomi dei tasti sono quelli del manuale Apple nelle 6 lingue.
+- `testi.js`: privacy della versione iPhone, avviso al primo recupero, statistiche Umami (`/app/guida` = guida aperta, `/app` = aperta dalla Home). Se cambia l'indirizzo del sito va cambiato anche lì.
 - `coda.js` va in fondo: passaggi tolti (promemoria, dati salute, vibrazione), accesso da web, uso senza rete.
 - `account.html`: dove portano i link delle email (conferma, nuova password). Si apre in Safari, che non vede i dati dell'app sulla Home.
 - `sw.js`: uso senza rete. Il nome della cache cambia a ogni build; la versione nuova si vede alla riapertura.
