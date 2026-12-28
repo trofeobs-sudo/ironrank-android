@@ -1,3 +1,9 @@
 #irg{position:fixed;inset:0;z-index:99999;background:#050608;overflow:auto}
 /* niente app della salute su iPhone */
 .hcl{display:none!important}
+
+/* a tutto schermo l'app passa sotto l'orologio: lo spazio in alto si conta una volta sola e vale anche per benvenuto e accesso */
+:root{padding-top:0!important}
+.nb{padding-top:calc(14px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+.amsheet{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))!important}
+.shp img{-webkit-touch-callout:default}

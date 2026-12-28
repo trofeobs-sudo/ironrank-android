@@ -11,6 +11,7 @@ Nasce da `ironrank.html`, lo stesso file dell'app Android, che qui NON si modifi
 - `icona.svg`: logo A a tutto quadro (gli angoli li taglia iOS).
 
 Prove: `node web/prova.js` (dopo la build; server locale, Supabase finto, schermo iPhone ma motore Chromium: Safari va provato a mano).
+Prove con il motore di Safari: `web/safari/` (WebKit su Linux: stesso motore, non un iPhone vero). Hanno trovato i testi sovrapposti nelle immagini da condividere e lo spazio doppio sotto l'orologio.
 Per usarla senza aggiungerla alla Home: `?web=1`.
 
 Pubblicazione: `web/dist/` va nella cartella `app/` del sito Netlify → https://rankora-app.netlify.app/app/

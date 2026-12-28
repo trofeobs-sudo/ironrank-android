@@ -34,7 +34,17 @@ var _onb=onb;onb=function(){_onb.apply(this,arguments);var a=document.getElement
  if(p){p.textContent=LT('Passo {n} di {n2}',{n:Math.min(8,OB.s),n2:8})}
  if(OB.s==10){var r=a.querySelectorAll('.sumr')[2];if(r)r.remove()}};
 /* immagini e backup: foglio Condividi di iOS (Salva immagine, Salva su File) */
-if(iOS)shareSave=function(){return shareSend()};
+/* senza attese prima di share(): Safari vuole che parta subito dal tocco. Se non si può, si salva tenendo premuta l'anteprima */
+if(iOS)shareSend=shareSave=async function(){var b=shB64();if(!b)return toast('Aspetta un attimo: preparo l\'immagine');
+ try{var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);var f=new File([u],'rankora-'+SHN[SHF][0]+'.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e&&e.name=='AbortError')return}
+ toast(IRWEB.testo('i'))};
+/* immagini da condividere: Safari mette textBaseline 'top' più in basso di Chrome e i testi si sovrappongono. Si riportano dove li mette Chrome:
+   K = distanza tra 'top' e la linea di base in Chrome, per pixel di carattere */
+(function(){var X=CanvasRenderingContext2D.prototype,K={Anton:.781375,Inter:.80064},ft=X.fillText,mt=X.measureText;
+ function sp(x){var m=/([\d.]+)px\s+"?(\w+)/.exec(x.font);if(!m||!K[m[2]])return 0;x.textBaseline='alphabetic';var a=mt.call(x,'H').actualBoundingBoxAscent;x.textBaseline='top';return a-mt.call(x,'H').actualBoundingBoxAscent-K[m[2]]*m[1]}
+ X.fillText=function(t,a,b){if(this.textBaseline=='top')b-=sp(this);return arguments.length>3?ft.call(this,t,a,b,arguments[3]):ft.call(this,t,a,b)};
+ X.measureText=function(t){var m=mt.call(this,t);if(this.textBaseline!='top')return m;var d=sp(this);return{width:m.width,actualBoundingBoxLeft:m.actualBoundingBoxLeft,actualBoundingBoxRight:m.actualBoundingBoxRight,actualBoundingBoxAscent:m.actualBoundingBoxAscent+d,actualBoundingBoxDescent:m.actualBoundingBoxDescent-d}}})();
 var _bk=bkGo;bkGo=function(){if(BKRUN)return;_bk();try{var f=new File([bkData()],bkName('m'),{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).catch(function(){})}catch(e){}bkDl()};
 
 /* ---- accesso: i link delle email si aprono in Safari (account.html), non dentro l'app ---- */
