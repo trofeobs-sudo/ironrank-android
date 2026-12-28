@@ -1,11 +1,16 @@
 Prossima versione (non ancora pubblicata)
 - Oggi: la finestra con passi, minuti attivi e calorie si apre dalla riga che tocchi e ci rientra quando la chiudi.
-- Le schede in basso scorrono di lato, senza più lo schermo vuoto tra una e l'altra.
+- App più fluida appena la apri: le schede sono già pronte al primo tocco.
+- Finestre, calendario, Impostazioni e tendine si aprono e si chiudono in modo graduale.
+- Correzioni: "Cosa c'è di nuovo" aggiornato e testi tagliati sugli schermi piccoli.
 
 Note tecniche (28 dic 2026)
-- Finestra "Oggi" (`HCW.v` = big): `hcGrow(b,a,k)` porta cerchio, icone e numeri dalla riga `.actr` al loro posto nella finestra e ritorno; `hcGeo` misura i posti prima che partano le animazioni (`HCM`). Si può chiudere e riaprire a metà. Sfondo scuro senza sfocatura solo qui: sfocare tutto lo schermo mentre si muove pesa sui telefoni.
+- "Cosa c'è di nuovo" (`REL_NOTES`) nella 2.0.6 mostrava ancora le righe della 2.0.5: va cambiato a ogni versione, con le 6 lingue.
+- Prima apertura: `warm` prepara le altre tre schede (`.wrm`, disegnate ma invisibili) quando non si muove niente: a logo fermo durante l'apertura animata, dopo 0,9 s senza, e di nuovo a giorno cambiato, perché `rkSig` svuota i calcoli. Un tocco la rimanda. Tolte le sfocature dalle entrate `up` e `pop2` e le larghezze animate dalle barre (ora `scaleX`).
+- Cambio scheda: aspetto di prima; `go` muove subito la barra e sfuma la pagina, `goDo` disegna la nuova quando quella di prima è già sparita. `TGO` = ultima scheda toccata, `TBK` = si sta tornando a Oggi.
+- Fogli che si chiudono: `shOut`, chiamata da `paint` per ogni foglio che sparisce, da qualunque strada. Schermate intere: `opIn`. Voci in alto (La mia scheda / Ghisa…): `segPill`. Giorno in Oggi: `dayGo`; tendina: `ogT`; calendario e anni: `fxIn`.
+- Finestra "Oggi" (`HCW.v` = big): `hcGrow(b,a,k)` porta cerchio, icone e numeri dalla riga `.actr` al loro posto nella finestra e ritorno; `hcGeo` misura i posti prima che partano le animazioni (`HCM`). Sfondo scuro senza sfocatura solo qui: sfocare tutto lo schermo mentre si muove pesa sui telefoni.
 - Modulo per scrivere i dati a mano: si apre e si chiude con `pseT(1/0)`, non più con `PSE=…;render()`.
-- Cambio scheda: `go` muove subito la barra, `goDo` disegna la pagina, `tabOut`/`tabIn` spostano quella vecchia (`.tgh`) e quella nuova insieme, solo con transform e opacity. `TGO` = ultima scheda toccata, `TBK` = si sta tornando a Oggi.
 - `closeL`: la chiusura di riserva dopo 350 ms ora conta le chiusure (`PN`); prima, chiudendo e riaprendo in fretta, chiudeva la schermata appena aperta.
 - Prove: `prove/animazioni.js` e, con il motore di Safari, `web/safari/animazioni.py`.
 

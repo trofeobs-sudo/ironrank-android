@@ -55,7 +55,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .rt{animation:rise .7s .7s both}
 button{touch-action:manipulation}
 
-@keyframes up{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes up{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes bump{50%{transform:scale(1.3) translateY(-2px)}}
 @keyframes dash{from{stroke-dashoffset:276.5}}
 .chip:active,.ck:active,.nav button:active{transform:scale(.92)}
@@ -91,7 +91,7 @@ button{touch-action:manipulation}
 .rc>*{animation:pop2 .75s cubic-bezier(.2,1.2,.3,1) both}
 .rc>*:nth-child(1){animation-delay:.05s}.rc>*:nth-child(2){animation-delay:.3s}.rc>*:nth-child(3){animation-delay:.95s}.rc>*:nth-child(4){animation-delay:1.1s}.rc>*:nth-child(5){animation-delay:1.25s}.rc>*:nth-child(6){animation-delay:1.4s}.rc>*:nth-child(7){animation-delay:1.55s}.rc>*:nth-child(8){animation-delay:1.7s}.rc>*:nth-child(9){animation-delay:1.85s}
 .rc .tl div{animation:pop2 .6s cubic-bezier(.2,1.3,.3,1) both}.rc .tl div:nth-child(1){animation-delay:.4s}.rc .tl div:nth-child(2){animation-delay:.55s}.rc .tl div:nth-child(3){animation-delay:.7s}.rc .tl div:nth-child(4){animation-delay:.85s}
-@keyframes pop2{from{opacity:0;transform:translateY(40px) scale(.8) rotate(-3deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pop2{from{opacity:0;transform:translateY(40px) scale(.8) rotate(-3deg)}to{opacity:1;transform:none}}
 .rc .ckc{stroke-dasharray:176;animation:ckd 1s .2s ease-out both}.rc .ckp{stroke-dasharray:50;animation:ckd2 .6s .9s ease-out both}
 @keyframes ckd{from{stroke-dashoffset:176}}@keyframes ckd2{from{stroke-dashoffset:50}}
 .sw{animation:shk .45s .55s}
@@ -607,7 +607,7 @@ body.lm .flx i{animation:spinr 1.4s linear infinite}body.lm .flx svg{animation:f
 /* anelli e barre che si riempiono */
 .rgf{animation:rgFill 1.5s cubic-bezier(.3,.8,.3,1) both}@keyframes rgFill{from{stroke-dashoffset:var(--l)}}
 .rkbar{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.1)}.rkbar i{display:block;height:100%;border-radius:4px}
-.rkbar i.tr8{animation:barT 2.8s cubic-bezier(.3,.8,.3,1) both;box-shadow:0 0 14px var(--gl)}@keyframes barT{from{width:6%}}
+.rkbar i.tr8{animation:barT 2.8s cubic-bezier(.3,.8,.3,1) both;box-shadow:0 0 14px var(--gl)}.rkbar i.tr8{transform-origin:0 50%}@keyframes barT{from{transform:scaleX(.06)}}
 /* badge: riflesso metallico / olografico */
 .bfx{position:relative;display:inline-block;flex:none}
 .bfx .bsh,.bfx .bhl{position:absolute;inset:0;clip-path:polygon(50% 15%,79.5% 32%,79.5% 66%,50% 83%,20.5% 66%,20.5% 32%);pointer-events:none;overflow:hidden}
@@ -654,9 +654,9 @@ body.lm .bfx.holo{animation:tilt 4s ease-in-out infinite}body.lm .bfx .bhl{anima
 html,body{overflow-x:hidden;overflow-x:clip}
 #app.bkin{animation:bkIn .2s ease-out}@keyframes bkIn{from{opacity:.4}}.mpb .c4 use{transition:fill .25s}
 @media (prefers-reduced-motion:reduce){#app.bkin{animation:none!important}.mpb .c4 use{transition:none}}
+/* schede preparate prima del tocco (warm): si disegnano davvero, ma non si vedono */
+.wrm{position:fixed;inset:0;max-width:520px;margin:0 auto;padding:20px 16px;overflow:hidden;z-index:-1;opacity:.004;pointer-events:none;contain:strict}.wrm *{animation:none!important;transition:none!important}
 #app.inr{animation:inR .25s ease-out}#app.inl{animation:inL .25s ease-out}
-/* cambio scheda: la pagina di prima (.tgh) esce di lato mentre entra la nuova. Le animazioni spostate nella pagina che esce ripartirebbero da capo: ferme */
-.tgh{position:fixed;inset:0;overflow:hidden;pointer-events:none}.tgh>div{position:absolute;box-sizing:border-box;will-change:transform}.tgh *{animation:none!important;transition:none!important}
 @keyframes inR{from{opacity:0;transform:translateX(24px)}}@keyframes inL{from{opacity:0;transform:translateX(-24px)}}
 /* animazione di apertura (5 s, un tocco salta) */
 /* 1.8.1: animazione di apertura dal design (tavola Apertura): luce sulla sbarra, dischi, collari oro, icona, nome. 5 s */
@@ -1577,7 +1577,9 @@ body.lm .nb .in{animation:nbi .4s cubic-bezier(.2,.9,.3,1) both}@keyframes nbi{f
 textarea.mono.txa{height:calc(100dvh - 210px);min-height:240px;border-radius:22px;background:#0E1014;color:#E4E7EB;padding:18px;font-size:14px;line-height:1.75;margin:0}
 /* Scheda: animazioni (skPre/skPost) */
 .dc .exed{animation:none;position:relative}.dc .uni,.dc .era{background:inherit}.dc .era{position:relative;border-radius:0 0 21px 21px}.dc .uni::before{transform-origin:top}
-.skg{pointer-events:none!important}
+.skg{pointer-events:none!important}.skg.na{animation:none!important}
+/* il tasto bianco che scorre tra le voci (segPill) */
+.seg.mv{position:relative}.seg.mv button{position:relative;z-index:1}.seg.mv button.on{background:transparent;transition:color .2s}.seg .sgp{position:absolute;left:0;top:0;border-radius:11px;background:#FFFFFF}
 .hd3 input,.dyh input{animation:fi .22s}
 .sheet .bigc,.sheet .two2~.rowb{animation:sin .36s .07s cubic-bezier(.2,.8,.2,1) backwards}.sheet .bigc+.bigc{animation-delay:.12s}.sheet .two2~.rowb{animation-delay:.17s}.sheet.na .bigc,.sheet.na .rowb{animation:none}
 /* 2.0.4 allenamento */
@@ -1679,6 +1681,12 @@ textarea.mono.txa{height:calc(100dvh - 210px);min-height:240px;border-radius:22p
 #irf .a{background:#fff;color:#050608;border-color:#fff}
 #irf .c{border:0;min-height:44px;color:#A3A9B2;font-size:15px}
 #irf small{color:#6F7680;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+/* testi che uscivano o venivano tagliati (28 dic 2026) */
+.hc0{height:auto;min-height:80px;padding:10px 14px}.hc0 b{white-space:normal;line-height:1.2}
+.dyo small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.3}
+.tt3 span,.ext small{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}.pfh{height:auto;min-height:50px;padding:7px 14px;line-height:1.2}.nth .ssh{min-width:0;overflow-wrap:anywhere}
+@media(max-width:380px){.bt2 button{font-size:14px;gap:7px;padding:6px 8px}}
+@media(max-width:340px){.hc0{gap:10px;padding:10px}.hc0 em{padding:0 12px;font-size:13px}.nth .ssh{font-size:18px}.tt3>div{padding:10px 9px}.tt3 b{font-size:24px}.ext{padding:12px 11px}.ext small{letter-spacing:.3px}}
 </style></head><body>
 <div id="sp"></div>
 <div id="app"></div>
@@ -2873,6 +2881,12 @@ Fine allenamento: dopo l'ultima serie scegli se terminare o aggiungere un eserci
 Samsung Health: passi del giorno interi e aggiornati da soli mentre usi l'app.|Samsung Health: los pasos del día completos y actualizados solos mientras usas la app.|Samsung Health : les pas du jour au complet, mis à jour tout seuls pendant que tu utilises l'app.|Samsung Health: vollständige Tagesschritte, die sich beim Nutzen der App von selbst aktualisieren.|Samsung Health: os passos do dia completos e atualizados sozinhos enquanto você usa o app.
 App più fluida: le schermate non si ricaricano più quando apri, chiudi o cambi qualcosa.|App más fluida: las pantallas ya no se recargan al abrir, cerrar o cambiar algo.|App plus fluide : les écrans ne se rechargent plus quand tu ouvres, fermes ou changes quelque chose.|Flüssigere App: Bildschirme laden nicht mehr neu, wenn du etwas öffnest, schließt oder änderst.|App mais fluido: as telas não recarregam mais quando você abre, fecha ou muda algo.
 Scheda: la crei incollando il testo o a mano, la cambi quando vuoi e ritrovi quelle passate.|Rutina: créala pegando el texto o a mano, cámbiala cuando quieras y recupera las anteriores.|Programme : crée-le en collant le texte ou à la main, change-le quand tu veux et retrouve les anciens.|Plan: Text einfügen oder selbst erstellen, jederzeit wechseln und frühere Pläne wiederfinden.|Ficha: crie colando o texto ou do zero, troque quando quiser e recupere as anteriores.
+Streak animata a fine allenamento, con traguardi da condividere a 10, 25, 50, 100 e 200.|Racha animada al acabar el entrenamiento, con metas para compartir a los 10, 25, 50, 100 y 200.|Série animée en fin de séance, avec des paliers à partager à 10, 25, 50, 100 et 200.|Animierter Streak am Trainingsende, mit Meilensteinen zum Teilen bei 10, 25, 50, 100 und 200.|Sequência animada no fim do treino, com marcos para compartilhar em 10, 25, 50, 100 e 200.
+Dati salute: anche da Google Health o dai passi del telefono, oltre a Samsung Health.|Datos de salud: también desde Google Health o los pasos del teléfono, además de Samsung Health.|Données de santé : aussi depuis Google Health ou les pas du téléphone, en plus de Samsung Health.|Gesundheitsdaten: jetzt auch von Google Health oder den Schritten des Handys, zusätzlich zu Samsung Health.|Dados de saúde: também do Google Health ou dos passos do celular, além do Samsung Health.
+Allenamento: recupero ricordato per ogni esercizio, peso più basso dopo una pausa ed esercizi simili in cima quando ne cambi uno.|Entrenamiento: descanso recordado para cada ejercicio, menos peso tras una pausa y ejercicios parecidos primero al cambiar uno.|Séance : repos mémorisé pour chaque exercice, poids plus léger après une pause et exercices similaires en premier quand tu en changes.|Training: Pause pro Übung gemerkt, weniger Gewicht nach einer Auszeit und ähnliche Übungen zuerst beim Tauschen.|Treino: descanso lembrado para cada exercício, menos peso depois de uma pausa e exercícios parecidos primeiro ao trocar um.
+Scheda: nuove animazioni, ricerca degli esercizi e "Incolla il testo" più precisi.|Plan: nuevas animaciones, y búsqueda de ejercicios y "Pegar el texto" más precisas.|Programme : nouvelles animations, recherche d'exercices et « Coller le texte » plus précis.|Plan: neue Animationen, genauere Übungssuche und genaueres "Text einfügen".|Ficha: novas animações, e busca de exercícios e "Colar o texto" mais precisas.
+Oggi: tocca passi, minuti e calorie e la finestra si apre dalla riga, poi ci rientra.|Hoy: toca pasos, minutos y calorías y la ventana sale de la fila y luego vuelve a ella.|Aujourd'hui : touche pas, minutes et calories, la fenêtre sort de la ligne puis y retourne.|Heute: Tippe auf Schritte, Minuten und Kalorien, das Fenster öffnet sich aus der Zeile und kehrt dorthin zurück.|Hoje: toque em passos, minutos e calorias e a janela sai da linha e depois volta para ela.
+App più fluida appena la apri, con finestre e schermate che si aprono e si chiudono in modo graduale.|App más fluida desde que la abres, con ventanas y pantallas que se abren y cierran de forma gradual.|Appli plus fluide dès l'ouverture, avec des fenêtres et des écrans qui s'ouvrent et se ferment en douceur.|Flüssigere App ab dem ersten Tippen, Fenster und Ansichten öffnen und schließen sich sanft.|App mais fluida desde que você abre, com janelas e telas que abrem e fecham aos poucos.
 Superserie: unisci due esercizi nella Scheda e in allenamento partono insieme.|Superseries: une dos ejercicios en tu plan y empiezan juntos en el entrenamiento.|Supersets : associe deux exercices dans ton programme et ils démarrent ensemble à la séance.|Supersätze: Verbinde zwei Übungen im Plan, im Training starten sie zusammen.|Supersérie: una dois exercícios na ficha e eles começam juntos no treino.
 Rank: tutti i 462 esercizi ricontrollati, con soglie più vicine ai carichi reali.|Rangos: los 462 ejercicios revisados, con umbrales más cercanos a las cargas reales.|Rangs : les 462 exercices revus, avec des seuils plus proches des charges réelles.|Ränge: alle 462 Übungen überprüft, mit Schwellen näher an realen Gewichten.|Ranks: todos os 462 exercícios revistos, com limites mais próximos das cargas reais.
 Testi: più brevi e chiari in tutta l'app.|Textos: más breves y claros en toda la app.|Textes : plus courts et plus clairs dans toute l'app.|Texte: kürzer und klarer in der ganzen App.|Textos: mais curtos e claros em todo o app.
@@ -3746,7 +3760,7 @@ let LAY=[],LYS=[];/* LYS: dov'era la pagina quando si e' aperto il livello */con
 function openL(n){if(topL()==n)return render();let ky=keepY(n);LYS[LAY.length]=window.scrollY;LAY.push(n);try{history.pushState({ir:LAY.length},'')}catch(e){}if(!ky)window.scrollTo(0,0);render()}
 /* se il tasto Indietro non risponde si chiude da soli; PN conta le chiusure: chi riapre subito non viene richiuso */
 let PN=0;function closeL(){if(!LAY.length)return;let k=PN;try{history.back()}catch(e){}setTimeout(()=>{if(PN==k)popL()},350)}
-function popL(){PN++;let n=LAY.pop();if(n=='tab'){TDIR=-1;tab='oggi';if(TBK){TBK=0;if(TGO)setTimeout(goDo,0)}}if(n=='sum'){W={day:null,d:{},f:{}};if(RUQ.length)setTimeout(ruNext,420)}if(n=='set')PE=0;if(n=='swp')SWP=null;if(n=='bkr'){BI=null;BKS=null}if(n=='add')EE=null;if(n=='amsh'){AMS='';AMX.peek=null;AMX.cd='';AMX.pk=0}if(n=='pbd')skRst();if(n=='pfx')FX=null;if(n=='cal'&&CSd!==null)WKo=Math.min(0,Math.floor((CSd-mon0())/7));if(LM()&&/^(imt|pbd|pol)$/.test(n))GDIR=-1;if(keepY(n)){anim=0;let y=window.scrollY,hb=n=='hc'?$('.hcqb'):null;if(hb&&HCM){let q=hb.querySelector('.hcq'),c=getComputedStyle(q);q._t=c.transform;q._c=c.clipPath}render();window.scrollTo(0,y);if(hb)hcOut(hb);return}if(n!='tab'&&n!='sum'){anim=n=='fin'?1:0;BKF=1;render();window.scrollTo(0,LYS[LAY.length]||0);return}if(n!='tab')window.scrollTo(0,0);anim=1;render();window.scrollTo(0,0)}
+function popL(){PN++;let n=LAY.pop();if(n=='tab'){GDIR=-1;tab='oggi';if(TBK){TBK=0;if(TGO)setTimeout(goDo,0)}}if(n=='sum'){W={day:null,d:{},f:{}};if(RUQ.length)setTimeout(ruNext,420)}if(n=='set')PE=0;if(n=='swp')SWP=null;if(n=='bkr'){BI=null;BKS=null}if(n=='add')EE=null;if(n=='amsh'){AMS='';AMX.peek=null;AMX.cd='';AMX.pk=0}if(n=='pbd')skRst();if(n=='pfx')FX=null;if(n=='cal'&&CSd!==null)WKo=Math.min(0,Math.floor((CSd-mon0())/7));if(LM()&&/^(imt|pbd|pol)$/.test(n))GDIR=-1;if(keepY(n)){anim=0;let y=window.scrollY,hb=n=='hc'?$('.hcqb'):null;if(hb&&HCM){let q=hb.querySelector('.hcq'),c=getComputedStyle(q);q._t=c.transform;q._c=c.clipPath}render();window.scrollTo(0,y);if(hb)hcOut(hb);return}if(n!='tab'&&n!='sum'){anim=n=='fin'?1:0;BKF=1;render();window.scrollTo(0,LYS[LAY.length]||0);return}window.scrollTo(0,0);anim=1;render()}
 {let ly=0,tk=0;window.addEventListener('scroll',()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{tk=0;let y=window.scrollY,nv=$('#nav');if(!nv)return;if(y<40||y<ly-6)nv.classList.remove('min');else if(y>ly+6)nv.classList.add('min');ly=y})},{passive:true})}
 window.addEventListener('popstate',()=>{let r=$('#rv');if(r&&r.classList.contains('on')){RUQ=[];r.classList.remove('on');r.innerHTML='';try{history.pushState({ir:LAY.length},'')}catch(e){}return}if(LAY.length)popL()});
 function toast(m){let t=$('#toast');t.classList.toggle('bt',typeof LAY!='undefined'&&LAY[LAY.length-1]=='wk'&&!!W.day&&!W.sum);t.textContent=m;t.classList.add('on');t.onclick=()=>t.classList.remove('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),Math.min(6500,2200+m.length*45))}
@@ -4333,21 +4347,15 @@ function rk0(g,ts){let ky=g+'|'+(ts||'');if(RKC[ky])return RKC[ky];let dv=bwU()*
 const col=g=>gC(rk(g));
 let anim=0;
 let GDIR=0;
-/* cambio scheda: prima si muove la barra in basso, poi si disegna la pagina; intanto quella di prima resta ferma, mai uno schermo vuoto.
-   TGO = scheda chiesta e non ancora disegnata (con due tocchi veloci vale l'ultimo) */
-let TGO='',TBK=0,TDIR=0,TGH=null;/* TBK: si sta tornando a Oggi (Indietro non ha ancora risposto): il tocco dopo aspetta */const tabI=t=>TABS.findIndex(x=>x[0]==t);
-function go(t){if(t==(TGO||tab))return;let w=TGO;TGO=t;navOn(t);if(!w)requestAnimationFrame(()=>setTimeout(goDo,0))}
-function goDo(){if(TBK)return;let t=TGO;TGO='';if(!t||t==tab)return;if(t=='oggi'&&topL()=='tab'){TBK=1;return closeL()}TDIR=Math.sign(tabI(t)-tabI(tab));
- if(t!='oggi'&&!LAY.length){LYS[0]=0;LAY.push('tab');try{history.pushState({ir:1},'')}catch(e){}}tab=t;anim=1;render();window.scrollTo(0,0)}
+/* cambio scheda: la barra si muove al tocco, la pagina di prima sfuma e solo dopo si disegna la nuova: il lavoro pesante cade quando non si muove niente.
+   TGO = scheda chiesta e non ancora disegnata (con due tocchi veloci vale l'ultimo); TBK: si sta tornando a Oggi e Indietro non ha ancora risposto: il tocco dopo aspetta */
+let TGO='',TBK=0,TOA=null;const tabI=t=>TABS.findIndex(x=>x[0]==t),tabEnd=()=>{if(TOA){TOA.cancel();TOA=null}};
+function go(t){if(t==(TGO||tab))return;WRM.l=Date.now();let w=TGO;TGO=t;navOn(t);if(w)return;
+ if(LM()&&!TOA)try{TOA=$('#app').animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-8px)'}],{duration:90,easing:'ease',fill:'both'})}catch(e){}setTimeout(goDo,TOA?95:0)}
+function goDo(){if(TBK)return;let t=TGO;TGO='';if(!t||t==tab)return tabEnd();if(t=='oggi'&&topL()=='tab'){TBK=1;return closeL()}GDIR=Math.sign(tabI(t)-tabI(tab));
+ if(t!='oggi'&&!LAY.length){LYS[0]=0;LAY.push('tab');try{history.pushState({ir:1},'')}catch(e){}}tab=t;anim=1;window.scrollTo(0,0);render()}
 function navOn(k){let nv=$('#nav'),ti=nv.querySelector('.tind');if(ti)ti.style.transform='translateX('+Math.max(0,tabI(k))*100+'%)';
  nv.querySelectorAll('button').forEach(b=>{let on=b.dataset.t==k;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
-/* tabOut toglie la pagina di prima da #app senza ricrearla e la tiene dov'era; tabIn le fa scorrere insieme. Solo transform e opacity */
-function tabOut(a){let x=0,o=1;if(TGH){let c=getComputedStyle(a);o=+c.opacity;x=c.transform=='none'?0:new DOMMatrix(c.transform).m41;TGH.remove();TGH=null}a.getAnimations().forEach(n=>n.cancel());
- let g=document.createElement('div'),d=document.createElement('div'),c=getComputedStyle(a);g.className='tgh';d.style.cssText=`left:${a.offsetLeft}px;top:${a.offsetTop-window.scrollY}px;width:${a.offsetWidth}px;padding:${c.paddingTop} ${c.paddingRight} ${c.paddingBottom} ${c.paddingLeft}`;
- d.append(...a.childNodes);skGh(d);g.appendChild(d);a.before(g);d.querySelectorAll('svg').forEach(e=>{if(e._gs)try{e.setCurrentTime(performance.now()/1000);e.pauseAnimations()}catch(x){}});TGH=g;g._x=x;g._o=o;return g}
-function tabIn(a,g,dir){let D=Math.min(window.innerWidth,560),o={duration:380,easing:'cubic-bezier(.3,.75,.2,1)'};
- skAn(g.firstChild,[{transform:`translateX(${g._x}px)`,opacity:g._o},{transform:`translateX(${-dir*D}px)`,opacity:0}],Object.assign({fill:'both'},o),()=>{g.remove();if(TGH==g)TGH=null});
- skAn(a,[{transform:`translateX(${dir*D+g._x}px)`,opacity:0},{transform:'none',opacity:1}],o)}
 const segm=(v,opts,fn)=>`<div class="seg">${opts.map(o=>`<button class="${v==o[0]?'on':''}" onclick="${fn}='${o[0]}';anim=1;render()">${o[1]}</button>`).join('')}</div>`;
 const hdr=(t,r='')=>`<div class="hd"><h1>${t}</h1>${r}</div>`;
 function scr(){
@@ -4418,11 +4426,35 @@ function moKids(o,n){let A=[...o.childNodes],B=[...n.childNodes],i=0,j=B.length,
 /* elementi uguali: nei campi conta anche quello che era stato scritto */
 function moVal(o,n){if(o.nodeType!=1)return;let f=/^(INPUT|TEXTAREA|SELECT)$/.test(o.nodeName)?[o]:o.querySelectorAll('input,textarea,select');if(!f.length)return;
  let g=f[0]===o?[n]:n.querySelectorAll('input,textarea,select');f.forEach((e,i)=>{let v=g[i];if(!v||e.type=='file')return;if(e.type=='checkbox'||e.type=='radio'){e.checked=v.checked;return}if(e.value!==v.value)e.value=v.value})}
-function paint(a,h){let k=scrK(),t=topL(),same=paint.k===k&&!anim&&!GDIR&&a.firstChild,sk=skPre(a,k,same),bk=BKF;
+/* fogli dal basso: quando si chiudono scendono (copia), da qualunque strada: X, sfondo, Indietro. Un foglio gia' sceso col dito o con .out non riparte */
+const SHQ=':scope>.shb,:scope>.sheet,.agdim,.agsh,.amscrim,.amsheet';
+function shOut(L){L.forEach(({n,y,t,o})=>{if(o)return;let f=/shb|agdim|amscrim/.test(n.className);skGh(n);n.classList.add('na');n.removeAttribute('onclick');document.body.appendChild(n);n.scrollTop=y;
+ skAn(n,f?[{opacity:1},{opacity:0}]:[{transform:t},{transform:'translateY(100%)'}],{duration:240,easing:f?'linear':'cubic-bezier(.4,0,.9,.6)',fill:'both'},()=>n.remove())})}
+/* una schermata intera che si apre: sale e compare, tutta insieme */
+function opIn(a){[...a.children].forEach(c=>skAn(c,getComputedStyle(c).position=='fixed'?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'}))}
+/* una parte che cambia al suo posto (giorno, anno) */
+function fxIn(q){if(LM())document.querySelectorAll(q).forEach(e=>skAn(e,[{opacity:.15,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240}))}
+function segPill(a,o){let s=a.querySelector(':scope>.seg'),b=s&&s.querySelector('.on');if(!b||!o||o.n!=s.children.length||Math.abs(o.x-b.offsetLeft)<2)return;
+ let i=document.createElement('i');i.className='sgp';i.style.width=b.offsetWidth+'px';i.style.height=b.offsetHeight+'px';s.classList.add('mv');s.appendChild(i);
+ let y=b.offsetTop;skAn(i,[{transform:`translate(${o.x}px,${y}px)`},{transform:`translate(${b.offsetLeft}px,${y}px)`}],{duration:300,fill:'both'},()=>{i.remove();s.classList.remove('mv')})}
+const segPos=a=>{let s=a.querySelector(':scope>.seg'),b=s&&s.querySelector('.on');if(!b)return null;s.style.position='relative';return{x:b.offsetLeft,n:s.children.length}};
+/* prima schermata al primo tocco: si preparano le altre tre schede quando non si muove niente (calcoli, caratteri, disegni). Senza, il primo cambio
+   dopo l'apertura o a giorno nuovo costa piu' del doppio degli altri. Si ferma se si tocca lo schermo, e riprova dopo */
+let WRM={d:'',q:[],t:0,l:0};
+function warm(ms){if(!S.u||WRM.d==dk(Date.now()))return;WRM.d=dk(Date.now());WRM.q=TABS.map(t=>t[0]).filter(t=>t!=tab);clearTimeout(WRM.t);WRM.t=setTimeout(warmDo,ms)}
+function warmDo(){let nx=ms=>{clearTimeout(WRM.t);WRM.t=setTimeout(warmDo,ms)};if(!WRM.q.length||!S.u)return;if(document.hidden||TGO||topL()&&topL()!='tab'||Date.now()-WRM.l<900)return nx(500);
+ let k=WRM.q.shift(),t0=tab,L0=LAY,a0=anim,c0=CUPN,d;if(k==tab)return nx(20);
+ try{tab=k;LAY=k=='oggi'?[]:['tab'];anim=0;let h=scr().h;d=document.createElement('div');d.className='wrm';d.setAttribute('aria-hidden','true');d.inert=true;d.innerHTML=h;d.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));trDom(d)}catch(e){d=null}finally{tab=t0;LAY=L0;anim=a0;CUPN=c0}
+ if(d){document.body.appendChild(d);setTimeout(()=>d.remove(),130)}nx(200)}
+addEventListener('pointerdown',()=>{WRM.l=Date.now()},{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)warm(900)});
+function paint(a,h){let k=scrK(),t=topL(),same=paint.k===k&&!anim&&!GDIR&&a.firstChild,sk=skPre(a,k,same),bk=BKF,k0=paint.k,G=LM(),op=!same&&G&&!bk&&!anim&&!GDIR&&k0&&k!='acc|'+AUV.v,
+  sh=same&&G&&!SKK.test(k)?[...a.querySelectorAll(SHQ)].map(n=>({n,y:n.scrollTop,t:getComputedStyle(n).transform,o:n.classList.contains('out')})):[],sp=!same&&G&&/^tab/.test(k0||'')&&k.split('|')[1]==k0.split('|')[1]?segPos(a):null;
  if(!same)a.innerHTML=h;
  else{let d=document.createElement('template');d.innerHTML='<div>'+h+'</div>';let n=d.content.firstChild;trDom(n);n.querySelectorAll('[aria-label],[placeholder],[title]').forEach(e=>TRE.add(e));
   if(paint.t!==t)a.querySelectorAll(':scope>.sheet').forEach(e=>e.remove());
   moKids(a,n)}
+ if(sh.length&&!a.querySelector(SHQ))shOut(sh);if(op)opIn(a);if(sp)segPill(a,sp);
  if(!same&&BKF&&LM()){a.classList.remove('bkin','inr','inl');void a.offsetWidth;a.classList.add('bkin')}
  paint.k=k;paint.t=t;BKF=0;setScr();ghSync(a);skPost(a,k,sk,same,bk);return same}
 /* Ghisa segue un orologio unico: anche se viene ridisegnato non riparte da capo */
@@ -4433,15 +4465,12 @@ function render(){
  if(!nv.dataset.b){nv.dataset.b=1;nv.innerHTML=`<div class="ti"><i class="tind"></i>${TABS.map(t=>`<button data-t="${t[0]}" onclick="go('${t[0]}')" aria-label="${t[1]}">${icon(t[2],24)}<span>${t[1]}</span></button>`).join('')}</div>`}
  navOn(TGO||tab);nv.querySelectorAll('button').forEach(b=>{if(b.dataset.t=='prog')b.classList.toggle('nd',amRq().length>0)});
  let a=$('#app'),s=scr();nv.style.display=s.full?'none':'';
- let td=TDIR,tg=td&&LM()&&a.firstChild&&/^tab/.test(paint.k||'')?tabOut(a):null;TDIR=0;
- let mo=paint(a,s.h);document.body.classList.toggle('wkv',!!a.querySelector('.wt2'));W.jf=null;
+ tabEnd();let mo=paint(a,s.h);document.body.classList.toggle('wkv',!!a.querySelector('.wt2'));W.jf=null;
  {let k=topL()+'|'+(EE||'');if(!mo&&render.k==k){a.querySelectorAll('.sheet,.shb,.exed').forEach(e=>e.classList.add('na'))}render.k=k}
  if(W.jt){let b=a.querySelector(`[data-ck="${W.jt}"]`);if(b){if(W.jtr)trophy(b,W.jd);else ckFx(b)}W.jt=0;W.jtr=0;W.jd=0}
  STK.on(a.querySelector('.stkr'));
  a.classList.remove('out');sw();if(window.UPDW&&!(W.day&&!W.sum)&&topL()!='sum'){window.UPDW=0;setTimeout(()=>{if(typeof updShow=='function'&&UPD)updShow()},800)}if(W.sa){W.sa=0;cup();if((W.pr||[]).length)setTimeout(()=>confetti(),500)}if(CUPN){CUPN=0;cup()}if(GDIR){a.classList.remove('inr','inl');void a.offsetWidth;a.classList.add(GDIR>0?'inr':'inl');GDIR=0}
- if(tg){anim=0;tabIn(a,tg,td);/* cerchi e barre si riempiono quando la pagina è quasi arrivata */
-  a.querySelectorAll('.rgf,.tr8').forEach(e=>e.style.animationDelay='.24s');a.querySelectorAll('.bar i').forEach(b=>{let w=b.style.width;b.style.width='0';setTimeout(()=>b.style.width=w,260)})}
- if(anim){anim=0;[...a.children].forEach((c,i)=>{if(i)c.style.animation=`up .5s cubic-bezier(.2,.8,.2,1) ${Math.min(i,8)*40}ms backwards`});a.querySelectorAll('.bar i').forEach(b=>{let w=b.style.width;b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=w))})}
+ if(anim){anim=0;[...a.children].forEach((c,i)=>{if(i)c.style.animation=`up .5s cubic-bezier(.2,.8,.2,1) ${Math.min(i,8)*40}ms backwards`});if(LM())a.querySelectorAll('.bar i').forEach(b=>skAn(b,[{transform:'scaleX(0)',transformOrigin:'0 50%'},{transform:'none',transformOrigin:'0 50%'}],{duration:1000,delay:60,easing:'ease'}))}
 }
 
 
@@ -4452,7 +4481,7 @@ const OBG=[['Ipertrofia','Costruire muscoli','Serie medio-alte, più volume','M6
 const OBL=[['Principiante','Meno di un anno'],['Intermedio','Conosci gli esercizi, carichi in crescita'],['Avanzato','Anni di allenamento, progressi lenti']];
 const OBX=[['Sto iniziando ora',0,'Prima volta in palestra'],['Meno di 6 mesi',3,''],['Da 6 mesi a 1 anno',9,''],['Da 1 a 2 anni',18,''],['Più di 2 anni',36,'Il bonus principianti non serve più']];
 function obNt(v){vib(12);OB.dir=1;let o=document.querySelector('.ob');o.classList.add('out');setTimeout(()=>{OB.nt=v;render()},170)}
-function start(){S.u=obMkU();save();if(IS_APP)setTimeout(()=>{try{obUp(1)}catch(e){}},3000);LAY=[];tab='oggi';anim=1;render();window.scrollTo(0,0);toast('Benvenuto in Rankora, '+S.u.n+'!');if(IS_APP&&S.u.nt&&IRN.askNotif)setTimeout(()=>IRN.askNotif(),1500)}
+function start(){S.u=obMkU();save();if(IS_APP)setTimeout(()=>{try{obUp(1)}catch(e){}},3000);LAY=[];tab='oggi';anim=1;render();warm(1200);window.scrollTo(0,0);toast('Benvenuto in Rankora, '+S.u.n+'!');if(IS_APP&&S.u.nt&&IRN.askNotif)setTimeout(()=>IRN.askNotif(),1500)}
 const dn=t=>{let d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const fmt=ms=>{let t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60);return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(t%60).padStart(2,'0')};
 const BWFC=new Map(),bwf=e=>{let q=norm(e);if(BWFC.has(q))return BWFC.get(q);let v=bwf0(q);BWFC.set(q,v);return v},bwf0=q=>{if(BWX[q]!==undefined)return BWX[q];if(/assistit/.test(q))return 0;/* 2.0.5: per gli esercizi dell'elenco vale la stessa quota usata dal rank */{let f=EXF[q];if(f&&f.b!==undefined)return f.b}if(/hyperext|iperest|back extension/.test(q))return .45;if(/push-?up|piegament/.test(q))return .64;if(/dip su panca/.test(q))return .6;if(/dip alla macchina|seated dip|dip machine/.test(q))return 0;if(/dip alle parallele|\bdip\b/.test(q))return .95;if(/trazioni|pull-?up|\bchin-?ups?\b/.test(q))return 1;if(/leg raise/.test(q))return .25;if(/ab wheel/.test(q))return .3;if(/criss cross/.test(q))return .12;if(/crunch(?! ai cavi)/.test(q))return .15;if(/bridge a terra/.test(q))return .5;/* 2.0.4: gli altri a corpo libero (squat a corpo libero, sit-up, muscle-up…) usano la quota di EXF: niente kg obbligatori */let f=exfOf(q);return f&&f.b||0};
@@ -5335,13 +5364,20 @@ function rings3(v,z,an,hc){let G=GOAL(),R=[[v.s,G,'#3DDC84',106],[v.m,AGOAL.m,'#
 const AFI=[['#3DDC84','M8.5 3.5c2 0 2.6 2.2 2.4 4.6-.2 2-.9 3.4-2.6 3.4S5.5 10 5.5 7.5s1-4 3-4zM6.3 14h4c0 2-.5 3-2 3s-2-1.200-2-3zM15.5 7c-2 0-2.6 2.2-2.4 4.6.2 2 .9 3.4 2.6 3.4s2.8-1.5 2.8-4-1-4-3-4zM13.7 17.5h4c0 2-.5 3-2 3s-2-1.200-2-3z'],['#36C8F0','M13 2.5 5.5 13.5H11l-1 8 7.5-11H12z'],['#FF5A7A','M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2-5.5 1 1.5 2 2 3 2 0-2.5-.8-4.5 0-6.5z']];
 const afi=(k,z)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true" style="flex:none"><path d="${AFI[k][1]}" fill="${AFI[k][0]}"/></svg>`;
 let OGT=0;
+/* giorno scelto in Oggi: i numeri vanno a quelli del giorno nuovo, il resto cambia con una dissolvenza */
+function dayGo(n){if(CSd===n)return;let v=hcVals(),a=$('#app'),q=[...a.children].map(e=>e.outerHTML);CSd=n;PSE=0;render();if(!LM())return;hcRow(v);
+ [...a.children].forEach(e=>{if(!e.matches('.hhd,.wk2,.actr,.xsn')&&!q.includes(e.outerHTML))skAn(e,[{opacity:.15},{opacity:1}],{duration:260})})}
+/* tendina "Oggi · n esercizi" */
+function ogT(){let c=$('.tnd'),h=c?c.offsetHeight:0,l=c&&c.querySelector('.tnl');OGT=!OGT;vib(6);render();c=$('.tnd');if(!c||!LM())return;let h1=c.offsetHeight;
+ if(!OGT&&l){l=skGh(l.cloneNode(true));l.classList.add('na');c.appendChild(l);skAn(l,[{opacity:1},{opacity:0}],{duration:220,fill:'both'})}
+ skAn(c,[{height:h+'px'},{height:h1+'px'}],{duration:300},()=>{if(l)l.remove()})}
 function vHome(){
  let today=dn(Date.now()),sel=CSd===null?today:CSd,{vd,pd}=marks(),days=Object.keys(S.plan),o=ovd(),now=new Date(),SKF=streaks();
  let h=xSnow()+`<div class="hhd"><button class="hdt" onclick="openL('cal')" aria-label="Apri il calendario"><small>${GG[now.getDay()]} ${now.getDate()} ${now.toLocaleDateString(LOC(),{month:'long'})} ›</small><b>Ciao, ${esc(S.u.n)}</b></button><button class="hbd" onclick="go('prog')" aria-label="Rank complessivo: ${gN(o)}">${bdg(o,52)}</button></div>`;
  if(!days.length&&!S.log.length&&!W.day)return h+emptyPlan();
  let wm=sel-((n2d(sel).getDay()+6)%7),cells='';
  for(let k=0;k<7;k++){let n=wm+k,dt=n2d(n),fu=n>today,t=n==today,s=n==sel&&!t,tr=vd.has(n)||pd.has(n),fzc=!tr&&SKF.fd.has(n);
-  cells+=`<button class="wd2${t?' t':''}${s?' s':''}${fzc?' fzd':''}" ${fu?'disabled':`onclick="CSd=${t?'null':n};PSE=0;render()"`} aria-label="${dt.toLocaleDateString(LOC(),{weekday:'long',day:'numeric'})}${tr?', allenato':''}"><span>${WDL()[k]}</span><b>${dt.getDate()}</b>${fzc?`<i class="fz">${iceFlame(13)}</i>`:`<i${tr?' class="on"':''}></i>`}</button>`}
+  cells+=`<button class="wd2${t?' t':''}${s?' s':''}${fzc?' fzd':''}" ${fu?'disabled':`onclick="dayGo(${t?'null':n})"`} aria-label="${dt.toLocaleDateString(LOC(),{weekday:'long',day:'numeric'})}${tr?', allenato':''}"><span>${WDL()[k]}</span><b>${dt.getDate()}</b>${fzc?`<i class="fz">${iceFlame(13)}</i>`:`<i${tr?' class="on"':''}></i>`}</button>`}
  h+=`<div class="wk2">${cells}</div>`;
  let v=actOf(sel),av=v,f=x=>x===undefined?'—':nfG(x);
  let a0=sel==today&&!HCOK&&v.s===undefined&&v.m===undefined&&v.c===undefined;
@@ -5359,7 +5395,7 @@ function vHome(){
  let lab=sel==today?'Oggi':n2d(sel).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'});
  if(ix.length){
   h+=`<div class="dl">${secT(lab+' · '+ix.length+' eserciz'+(ix.length==1?'io':'i'))}`+ix.map(i=>HE&&HE.i==i?heForm(i):hrow(i)).join('')+`</div>`}
- else if(sel==today&&days.length&&!W.day){let nd=nextDay(),ex=S.plan[nd]||[],gs=[...new Set(ex.map(x=>x.g))].slice(0,4);if(ex.length)h+=`<div class="tnd${OGT?' op':''}"><button onclick="OGT=!OGT;vib(6);render()" aria-expanded="${!!OGT}"><span><small>${'Oggi · '+ex.length+' eserciz'+(ex.length==1?'io':'i')}</small><b>${esc(nd)}</b><em>${gs.map(esc).join(' · ')}</em></span><i class="chv"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#C9CED6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>${OGT?`<div class="tnl">${ex.map((x,i)=>`<div><i>${i+1}</i><span>${esc(x.e)}</span><b>${xs(x)}</b></div>`).join('')}</div>`:''}</div>`}
+ else if(sel==today&&days.length&&!W.day){let nd=nextDay(),ex=S.plan[nd]||[],gs=[...new Set(ex.map(x=>x.g))].slice(0,4);if(ex.length)h+=`<div class="tnd${OGT?' op':''}"><button onclick="ogT()" aria-expanded="${!!OGT}"><span><small>${'Oggi · '+ex.length+' eserciz'+(ex.length==1?'io':'i')}</small><b>${esc(nd)}</b><em>${gs.map(esc).join(' · ')}</em></span><i class="chv"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#C9CED6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>${OGT?`<div class="tnl">${ex.map((x,i)=>`<div><i>${i+1}</i><span>${esc(x.e)}</span><b>${xs(x)}</b></div>`).join('')}</div>`:''}</div>`}
  else if(sel!=today)h+=`<div class="dl">${secT(lab)}<div class="irow"><span class="mu">Giorno di riposo</span></div></div>`;
  if(topL()=='pick'){let nx=nextDay(),ord=[nx,...days.filter(d=>d!=nx)];
   h+=`<div class="shb" onclick="closeL()"></div><div class="sheet"><div class="grab"></div><h3 class="sht">Scegli il giorno</h3>`+ord.map(d=>{let i=days.indexOf(d),ex=S.plan[d],gs=[...new Set(ex.map(x=>x.g))].filter(x=>x!='Cardio'),nm=new Set(ex.map(x=>x.e)),ll=[...S.log].reverse().find(l=>nm.has(l.e)),ago=ll?dn(Date.now())-ldn(ll):null;
@@ -5964,7 +6000,7 @@ function vAtv(){let{vd,pd}=marks(),today=dn(Date.now()),now=new Date(),cy=now.ge
   for(let q=0;q<nd;q++){let n=n0+q;if(vd.has(n))k++;c+=`<i class="${n>today?'':vd.has(n)?'d1':pd.has(n)?'d3':''}${n==today?' d2':''}"></i>`}
   let fu=f>now;mos+=`<div class="avm${fu?' avf':''}"><h4>${f.toLocaleDateString(LOC(),{month:'short'}).replace('.','')}<span>${fu?'':k}</span></h4><div class="avd">${c}</div></div>`}
  return `<div class="avh">${ibk('closeL()','Indietro')}<h2 class="anton">ATTIVITÀ</h2></div>`
-  +`<div class="avy">${ys.map(v=>`<button class="${v==y?'on':''}" onclick="ATY=${v};vib(6);render()">${v}</button>`).join('')}</div>`
+  +`<div class="avy">${ys.map(v=>`<button class="${v==y?'on':''}" onclick="ATY=${v};vib(6);render();fxIn('.avs,.avg')">${v}</button>`).join('')}</div>`
   +`<div class="avs"><div><b class="anton">${dy.length}</b><small>${dy.length==1?'allenamento':'allenamenti'}</small></div><div><b class="anton">${hrs} h</b><small>in palestra</small></div><div><b class="anton">${wk}</b><small>${wk==1?'settimana attiva':'settimane attive'}</small></div></div>`
   +`<div class="avg">${mos}</div><div class="avl"><span><i style="background:#fff"></i>completo</span><span><i style="background:rgba(255,255,255,.35)"></i>incompleto</span><span><i style="box-shadow:0 0 0 1.5px #F2C14E"></i>oggi</span></div><div style="height:30px"></div>`}
 
@@ -6014,8 +6050,8 @@ function seSave(){let u=S.u,f=SE;
    Chiavi nuove in u: tn tono di Ghisa ('g' | 'c', di base 'g'), vb vibrazione (0 = spenta, di base accesa), lg lingua, un unità (Fase 4). */
 const IR_VER='2.0.6';
 const irVer=()=>{try{return IS_APP&&IRN.appVersion?String(IRN.appVersion()):IR_VER}catch(e){return IR_VER}};
-/* novità della versione installata (le stesse righe di NOVITA.md): "Cosa c'è di nuovo" funziona anche senza internet */
-const REL_NOTES=["Scheda: la crei incollando il testo o a mano, la cambi quando vuoi e ritrovi quelle passate.", "Superserie: unisci due esercizi nella Scheda e in allenamento partono insieme.", "Rank: tutti i 462 esercizi ricontrollati, con soglie più vicine ai carichi reali.", "Allenamento: ogni serie riparte da quanto hai fatto l'ultima volta, e con Usa prendi il peso suggerito.", "Recupero: il timer è più comodo e, mentre scrivi, resta in alto senza coprire le serie.", "Fine allenamento: dopo l'ultima serie scegli se terminare o aggiungere un esercizio.", "Samsung Health: passi del giorno interi e aggiornati da soli mentre usi l'app.", "App più fluida: le schermate non si ricaricano più quando apri, chiudi o cambi qualcosa.", "Mappa muscolare: i muscoli di rank Ferro ora si distinguono da quelli non allenati.", "Profilo: i pulsanti Impostazioni e Condividi rispondono su tutta la superficie.", "Testi: più brevi e chiari in tutta l'app."];
+/* DA CAMBIARE A OGNI VERSIONE insieme a NOVITA.md (nella 2.0.6 erano rimaste quelle della 2.0.5). Novità della versione installata (le stesse righe di NOVITA.md): "Cosa c'è di nuovo" funziona anche senza internet */
+const REL_NOTES=["Streak animata a fine allenamento, con traguardi da condividere a 10, 25, 50, 100 e 200.", "Dati salute: anche da Google Health o dai passi del telefono, oltre a Samsung Health.", "Allenamento: recupero ricordato per ogni esercizio, peso più basso dopo una pausa ed esercizi simili in cima quando ne cambi uno.", "Scheda: nuove animazioni, ricerca degli esercizi e \"Incolla il testo\" più precisi.", "Oggi: tocca passi, minuti e calorie e la finestra si apre dalla riga, poi ci rientra.", "App più fluida appena la apri, con finestre e schermate che si aprono e si chiudono in modo graduale."];
 const SSH=['sed','spf','sgo','snt','sdl','slg','sbk','snw','slx','sob'];
 const SI={obiettivi:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12h.01',problemi:'M8.5 3.5l12 12-5 5-12-12zM6 11l7-7M11 18l7-7M10.5 10.5h.01M13.5 13.5h.01',health:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM7.5 12h2.5l1.5-2.5 2 4 1.5-1.5h1.5',notifiche:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',lingua:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z',suoni:'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',vibrazione:'M8 3h8v18H8zM4 8v8M20 8v8M11 18h2',animazione:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z',cancella:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',ok:'M5 12.5l4.5 4.5L19 7',down:'M12 3v12M7 10l5 5 5-5M5 20h14',restore:'M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4',folder:'M4 7h6l2 2h8v10H4z',arrow:'M12 11v5M9.5 13.5L12 16l2.5-2.5'};
 const sic=(d,c='#FFFFFF',z=18,w=2)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" aria-hidden="true" style="flex:none"><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -6322,6 +6358,7 @@ TXP.en.unshift([/^Importati ([\d.,]+) esercizi$/,'$1 exercises imported'],[/^([\
  [/^Salvato · ([\d.,\s]+)\/([\d.,\s]+) serie$/,'Saved · $1/$2 sets'],[/^Prossimo: (.+?) · ti mancano (.+?) su (.+)$/,(m,g,k,x)=>'Next: '+trS(g)+' · '+k+' to go on '+enLow(x)],[/^Prossimo: (.+?) · (.+? × \d+) su (.+)$/,(m,g,k,x)=>'Next: '+trS(g)+' · '+k+' on '+enLow(x)],[/^Prossimo: (.+?) · (\d+)% fatto$/,(m,g,n)=>'Next: '+trS(g)+' · '+n+'% done']);
 /* nome di esercizio in minuscolo ("panca piana") → inglese */
 function enLow(x){let u=x[0].toUpperCase()+x.slice(1),t=trS(u);if(t!==u)return t;u=x.toLowerCase();for(const k in TX.en)if(k.toLowerCase()==u&&typeof TX.en[k]=='string')return TX.en[k];return x}
+Object.assign(TX.en,{"Streak animata a fine allenamento, con traguardi da condividere a 10, 25, 50, 100 e 200.": "Animated streak at the end of your workout, with milestones to share at 10, 25, 50, 100 and 200.", "Dati salute: anche da Google Health o dai passi del telefono, oltre a Samsung Health.": "Health data: now also from Google Health or your phone's steps, besides Samsung Health.", "Allenamento: recupero ricordato per ogni esercizio, peso più basso dopo una pausa ed esercizi simili in cima quando ne cambi uno.": "Workout: rest remembered for each exercise, lighter weight after a break, and similar exercises first when you swap one.", "Scheda: nuove animazioni, ricerca degli esercizi e \"Incolla il testo\" più precisi.": "Plan: new animations, and more accurate exercise search and \"Paste text\".", "Oggi: tocca passi, minuti e calorie e la finestra si apre dalla riga, poi ci rientra.": "Today: tap steps, minutes and calories and the window grows out of the row, then goes back into it.", "App più fluida appena la apri, con finestre e schermate che si aprono e si chiudono in modo graduale.": "Smoother app from the first tap, with windows and screens that open and close gradually."});
 Object.assign(TX.en,{"Samsung Health: passi del giorno interi e aggiornati da soli mentre usi l'app.":"Samsung Health: your full daily steps, updated on their own while you use the app.","Rank: tutti i 462 esercizi ricontrollati, con soglie più vicine ai carichi reali.":"Ranks: all 462 exercises rechecked, with thresholds closer to real-world loads.","Superserie: unisci due esercizi nella Scheda e in allenamento partono insieme.":"Supersets: pair two exercises in your plan and they start together in the workout.","Testi: più brevi e chiari in tutta l'app.":"Wording: shorter and clearer throughout the app.","Allenamento: ogni serie riparte da quanto hai fatto l'ultima volta, e con Usa prendi il peso suggerito.":"Workout: every set starts from what you did last time, and Use gives you the suggested weight.","Recupero: il timer è più comodo e, mentre scrivi, resta in alto senza coprire le serie.":"Rest: the timer is easier to reach and, while you type, it stays at the top without covering your sets.","Fine allenamento: dopo l'ultima serie scegli se terminare o aggiungere un esercizio.":"End of workout: after the last set, choose whether to finish or add an exercise.","App più fluida: le schermate non si ricaricano più quando apri, chiudi o cambi qualcosa.": "Smoother app: screens no longer reload when you open, close or change something.", "Mappa muscolare: i muscoli di rank Ferro ora si distinguono da quelli non allenati.": "Muscle map: Iron-rank muscles now stand out from untrained ones.", "Profilo: i pulsanti Impostazioni e Condividi rispondono su tutta la superficie.": "Profile: the Settings and Share buttons respond across their whole surface."});
 Object.assign(TX.en,{"Allenamento rifatto: schermata più pulita, nuova animazione di partenza e note su ogni esercizio.": "Workout redesigned: cleaner screen, new start animation and notes on every exercise.", "144 esercizi nuovi, ognuno col suo disegno: ora sono 462, anche con l'elastico.": "144 new exercises, each with its own drawing: 462 in total, resistance bands included.", "Correzioni a rank, allenamento e backup online, più affidabile con due telefoni.": "Fixes to ranks, workouts and online backup, now more reliable with two phones."});
 Object.assign(TX.en,{'Nuove lingue: spagnolo, francese, tedesco e portoghese. Si scelgono in Impostazioni › Lingua.':'New languages: Spanish, French, German and Portuguese. Choose yours in Settings › Language.','Chili e libbre: lo stesso peso è uguale ovunque, anche cambiando unità o lingua.':'Kilos and pounds: the same weight is the same everywhere, even when you change unit or language.'});
@@ -7190,7 +7227,7 @@ function vHc(){let v=HCW.v,k=HCW.s,n=CSd===null?dn(Date.now()):CSd,isT=n==dn(Dat
 
 /* ---- CALENDARIO ---- */
 function prInfo(){let b={},days=new Set(),ls=new Set();[...S.log].sort((x,y)=>x.d-y.d).forEach(l=>{if(kind(l)=='nl'||kind(l)=='min')return;let m=Math.max(...l.s.map(s=>exv(l,s))),k=norm(l.e);if(b[k]&&m>b[k]+1e-6){days.add(ldn(l));ls.add(l)}if(!b[k]||m>b[k])b[k]=m});return{days,ls}}
-function calSel(n){CSd=n;HE=null;render()}
+function calSel(n){CSd=n;HE=null;render();fxIn('.cdt')}
 function vCal(){
  let now=new Date(),base=new Date(now.getFullYear(),now.getMonth()+CMo,1),y=base.getFullYear(),mo=base.getMonth(),first=(base.getDay()+6)%7,dim=new Date(y,mo+1,0).getDate(),today=dn(now.getTime()),{vd,pd}=marks(),P=prInfo(),sel=CSd===null?today:CSd;
  let h=`<div class="shd">${ibk('closeL()','Indietro')}<h1 style="text-transform:capitalize">${base.toLocaleDateString(LOC(),{month:'long'})} ${base.getFullYear()}</h1>${ibk('calGo(-1)','Mese precedente',icon('indietro',18))}<button class="ibk" ${CMo==0?'disabled':''} onclick="calGo(1)" aria-label="Mese successivo">${CHEV.replace('#5E636B','#C9CED6').replace(/16/g,'18')}</button></div>`;
@@ -7687,7 +7724,7 @@ window.auPull=auPull;
 setTimeout(()=>amSync(1),3500);window.addEventListener('online',()=>setTimeout(()=>amSync(1),1500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(amSync,1200)});
 /* se una schermata non si disegna: un secondo tentativo (può essere un momento di passaggio), poi la schermata di emergenza */
 {let r1=render,rt=0;render=function(){try{r1.apply(this,arguments);clearTimeout(rt);rt=0}catch(e){irLog(e,'schermata '+(topL()||tab));if(!rt)rt=setTimeout(()=>{try{paint.k=null;r1();rt=0}catch(x){irFail(x,'schermata '+(topL()||tab))}},300)}}}
-render();splash();window.IROK=1;
+render();splash();window.IROK=1;/* con l'apertura animata si aspetta il momento in cui il logo e' fermo */warm($('#sp')&&$('#sp').classList.contains('on')?3200:900);
 TX.en['Recupero']='Recovery';Object.assign(TX.en,{'Fragile':'Fragile','Debole':'Weak','In forma':'Fit','Forte':'Strong','Atletico':'Athletic','Cuore':'Heart',
 
 
