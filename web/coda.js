@@ -6,24 +6,8 @@ var iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacI
 if(q.get('web')=='1')try{sessionStorage.setItem('ir_web','1')}catch(e){}
 var libera=casa;try{libera=casa||sessionStorage.getItem('ir_web')=='1'}catch(e){}
 
-/* ---- guida: aggiungere Rankora alla schermata Home ---- */
-var G={
-it:{t:'Metti Rankora sulla schermata Home',i:'Bastano pochi secondi. Poi si apre come un\'app, anche senza rete.',s:['Apri il menu di Safari accanto all\'indirizzo e tocca <b>Condividi</b>','Scorri le voci e tocca <b>Aggiungi alla schermata Home</b>. Se non c\'è, apri l\'elenco completo','Lascia tutto com\'è e tocca <b>Aggiungi</b>','Apri Rankora dalla nuova icona'],b:'Prima apri questa pagina in Safari',bs:'Tocca il menu in alto a destra, poi scegli di aprirla nel browser.',c:'Copia il link',ok:'Copiato',a:'Questa versione è per iPhone',as:'Aprila in Safari su un iPhone.',w:'Continua qui'},
-en:{t:'Put Rankora on your Home Screen',i:'It takes a few seconds. Then it opens like an app, even offline.',s:['Open the Safari menu next to the address and tap <b>Share</b>','Scroll and tap <b>Add to Home Screen</b>. If it isn\'t there, open the full list','Leave everything as it is and tap <b>Add</b>','Open Rankora from the new icon'],b:'First open this page in Safari',bs:'Tap the menu at the top right, then choose to open it in the browser.',c:'Copy the link',ok:'Copied',a:'This version is for iPhone',as:'Open it in Safari on an iPhone.',w:'Continue here'},
-es:{t:'Pon Rankora en la pantalla de inicio',i:'Son unos segundos. Después se abre como una app, también sin conexión.',s:['Abre el menú de Safari junto a la dirección y toca <b>Compartir</b>','Desliza y toca <b>Añadir a pantalla de inicio</b>. Si no aparece, abre la lista completa','Deja todo como está y toca <b>Añadir</b>','Abre Rankora desde el nuevo icono'],b:'Primero abre esta página en Safari',bs:'Toca el menú de arriba a la derecha y elige abrirla en el navegador.',c:'Copiar el enlace',ok:'Copiado',a:'Esta versión es para iPhone',as:'Ábrela en Safari en un iPhone.',w:'Continuar aquí'},
-fr:{t:'Ajoute Rankora à l\'écran d\'accueil',i:'Quelques secondes suffisent. Ensuite, elle s\'ouvre comme une app, même hors ligne.',s:['Ouvre le menu de Safari à côté de l\'adresse et touche <b>Partager</b>','Fais défiler et touche <b>Sur l\'écran d\'accueil</b>. Si tu ne le vois pas, ouvre la liste complète','Ne change rien et touche <b>Ajouter</b>','Ouvre Rankora depuis la nouvelle icône'],b:'Ouvre d\'abord cette page dans Safari',bs:'Touche le menu en haut à droite, puis choisis de l\'ouvrir dans le navigateur.',c:'Copier le lien',ok:'Copié',a:'Cette version est pour iPhone',as:'Ouvre-la dans Safari sur un iPhone.',w:'Continuer ici'},
-de:{t:'Leg Rankora auf den Home-Bildschirm',i:'Dauert nur Sekunden. Danach öffnet es sich wie eine App, auch offline.',s:['Öffne das Safari-Menü neben der Adresse und tippe auf <b>Teilen</b>','Scrolle und tippe auf <b>Zum Home-Bildschirm</b>. Falls es fehlt, öffne die ganze Liste','Lass alles, wie es ist, und tippe auf <b>Hinzufügen</b>','Öffne Rankora über das neue Symbol'],b:'Öffne diese Seite zuerst in Safari',bs:'Tippe oben rechts auf das Menü und öffne sie im Browser.',c:'Link kopieren',ok:'Kopiert',a:'Diese Version ist für das iPhone',as:'Öffne sie in Safari auf einem iPhone.',w:'Hier weitermachen'},
-pt:{t:'Coloque o Rankora na Tela de Início',i:'Leva poucos segundos. Depois ele abre como um app, mesmo sem internet.',s:['Abra o menu do Safari ao lado do endereço e toque em <b>Compartilhar</b>','Role e toque em <b>Adicionar à Tela de Início</b>. Se não aparecer, abra a lista completa','Deixe tudo como está e toque em <b>Adicionar</b>','Abra o Rankora pelo novo ícone'],b:'Primeiro abra esta página no Safari',bs:'Toque no menu no canto superior direito e escolha abrir no navegador.',c:'Copiar o link',ok:'Copiado',a:'Esta versão é para iPhone',as:'Abra no Safari em um iPhone.',w:'Continuar aqui'}};
-function guida(){
- var l=String(navigator.language||'').slice(0,2),t=G[l]||G.en,ua=navigator.userAgent,dentro=iOS&&/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance|Line\//i.test(ua),
- e=document.createElement('div');e.id='irg';e.lang=G[l]?l:'en';
- var li=t.s.map(function(x,i){return '<li><i>'+(i+1)+'</i><span>'+x+'</span></li>'}).join('');
- e.innerHTML='<div><img src="icona-180.png" width="84" height="84" alt=""><h1>'+(iOS?(dentro?t.b:t.t):t.a)+'</h1><p>'+(iOS?(dentro?t.bs:t.i):t.as)+'</p>'+(iOS&&!dentro?'<ol>'+li+'</ol>':'<button class="c">'+t.c+'</button>')+(iOS?'':'<button class="w">'+t.w+'</button>')+'</div>';
- var c=e.querySelector('.c'),w=e.querySelector('.w');
- if(c)c.onclick=function(){try{navigator.clipboard.writeText(IRWEB.base).then(function(){c.textContent=t.ok},function(){c.textContent=IRWEB.base})}catch(x){c.textContent=IRWEB.base}};
- if(w)w.onclick=function(){try{sessionStorage.setItem('ir_web','1')}catch(x){}e.remove()};
- document.body.appendChild(e)}
-if(!libera)guida();
+/* ---- guida: aggiungere Rankora alla schermata Home (guida.js) ---- */
+if(!libera)IRWEB.guida(iOS);
 
 /* ---- uso senza rete e versione nuova: si ricarica quando si torna nell'app, mai con un allenamento aperto ---- */
 var nuova=0;

@@ -1,12 +1,3 @@
-#irg{position:fixed;inset:0;z-index:99999;background:#050608;color:#eef1f6;overflow:auto;display:grid;place-items:center;font-family:Inter,system-ui,sans-serif}
-#irg>div{max-width:400px;width:100%;box-sizing:border-box;padding:calc(28px + env(safe-area-inset-top,0px)) 24px calc(28px + env(safe-area-inset-bottom,0px))}
-#irg img{border-radius:19px;display:block}
-#irg h1{font:400 34px/1.1 Anton,sans-serif;margin:22px 0 10px;letter-spacing:.3px}
-#irg p{color:#a3a6ad;font-size:16px;line-height:1.45;margin:0 0 22px}
-#irg ol{list-style:none;margin:0;padding:0}
-#irg li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid #1d2128;font-size:16px;line-height:1.4}
-#irg li i{flex:none;width:28px;height:28px;border-radius:50%;background:#F2C14E;color:#050608;font:800 14px/28px Inter,sans-serif;text-align:center}
-#irg button{display:block;width:100%;height:56px;border:0;border-radius:18px;background:#fff;color:#050608;font:700 16px Inter,sans-serif;margin-top:10px}
-#irg button.w{background:#181b22;color:#eef1f6}
+#irg{position:fixed;inset:0;z-index:99999;background:#050608;overflow:auto}
 /* niente app della salute su iPhone */
 .hcl{display:none!important}
