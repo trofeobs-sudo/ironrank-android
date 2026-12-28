@@ -6,6 +6,7 @@ Rankora 2.0.5
 - Correzioni: backup online senza account, mappa muscolare, pulsanti del profilo e schermate più fluide.
 
 Note tecniche, prossima versione (dopo la 2.0.5)
+- Immagini da condividere nelle 6 lingue (28 dic 2026): storia, adesivo e card del profilo avevano le scritte in italiano in ogni lingua, perché il canvas non passa dalla traduzione della pagina. Ora ogni scritta di `SHL`/`shData` usa `trS` (il nome della persona no); `max` stringe quelle lunghe.
 - Amici ricontrollata (26 dic 2026): i dati degli altri passano SEMPRE da `amFr`/`amSn` (colore, numeri, date, id della forma giusta) prima di finire nella pagina; sul server lo stesso controllo è in `amici-sicurezza.sql` (vale anche per la 2.0.5). `amDemo` non cancella più `AM.acc`: quello che c'era resta in `AM.kp` e torna con `amOut`; nell'esempio niente codice né inviti.
 - Amici, sincronizzazione: `amSync` anche all'apertura, tornando nell'app e quando torna la rete (prima solo a fine allenamento o aprendo Amici). `AMV` cambia a ogni mia azione: una risposta partita prima si butta e si rifà. Il nome cambiato nel Profilo va anche agli amici. Pallino (`nd`, `sgd`) su Progressi e Amici con richieste ricevute.
 - Amici, richieste mandate: `AM.st` = [{id,n,c}], riga "In attesa" con Annulla (`amSent`, `amCancel`); il server le dice in `sent` e le toglie con `am_cancel` (in `amici-conferma.sql`). I fogli sono il livello `amsh`: si aprono con `amOpen`, si chiudono con `amShut` o con Indietro. `amCdN` pulisce il codice (trattini, messaggio incollato). Prova: `prove/amici2.js`.

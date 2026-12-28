@@ -2221,6 +2221,8 @@ Carico max|Carga máx.|Charge max|Max. Gewicht|Carga máx.
 La serie migliore di ogni seduta.|La mejor serie de cada sesión.|La meilleure série de chaque séance.|Der beste Satz jeder Einheit.|A melhor série de cada sessão.
 Il carico più alto di ogni seduta, senza drop.|La carga más alta de cada sesión, sin drops.|La charge la plus lourde de chaque séance, sans drops.|Das höchste Gewicht jeder Einheit, ohne Dropsätze.|A maior carga de cada sessão, sem drops.
 Allenamenti|Entrenamientos|Séances|Trainings|Treinos
+In costruzione|En construcción|En construction|Im Aufbau|Em construção
+I migliori|Los mejores|Les meilleurs|Die besten|Os melhores
 Allenati per salire|Entrena para subir|Entraîne-toi pour monter|Trainiere, um aufzusteigen|Treine para subir
 Health Connect non è disponibile su questo telefono|Health Connect no está disponible en este teléfono|Health Connect n'est pas disponible sur ce téléphone|Health Connect ist auf diesem Handy nicht verfügbar|O Health Connect não está disponível neste celular
 Qui dentro Claude il collegamento non è possibile|Aquí dentro de Claude no es posible conectar|La connexion n'est pas possible ici dans Claude|Hier in Claude ist die Verbindung nicht möglich|Aqui dentro do Claude não é possível conectar
@@ -5677,7 +5679,7 @@ function vPlan(){let ds=Object.keys(S.plan),t=topL();
 function impTextOpen(){xWarm();skFw();openL('imt')}
 const impEs=()=>`Push:&#10;${esc(exD('Panca piana'))} 4x8-10&#10;${esc(exD('Croci ai cavi'))} 3x12&#10;Pull:&#10;${esc(exD('Trazioni'))} 4x6 ${I('recupero','rest').toLowerCase()} 2 min`;
 function vImpT(){return scrHd('Incolla il testo')
- +`<textarea id="ta" class="mono txa" aria-label="Testo della scheda" oninput="PIt=this.value" placeholder="${impEs()}">${esc(PIt)}</textarea><div class="ffix"><button class="btn" onclick="pbNext()">Avanti</button></div>`}
+ +`<textarea id="ta" class="mono txa" aria-label="${trS('Testo della scheda')}" oninput="PIt=this.value" placeholder="${impEs()}">${esc(PIt)}</textarea><div class="ffix"><button class="btn" onclick="pbNext()">Avanti</button></div>`}
 /* "PUSH" → "Push" */
 const capN=s=>s.length>3&&s==s.toUpperCase()&&s!=s.toLowerCase()?s[0]+s.slice(1).toLowerCase().replace(/ ([a-h])$/,m=>m.toUpperCase()):s;
 function pbNext(){let t=(($('#ta')||{}).value||PIt||'').replace(/\?(?=\s|$)/g,'');if(!t.trim())return toast('Incolla prima il testo della scheda');
@@ -6726,9 +6728,9 @@ function exHist(D){let kg=D.u=='kg',h=D.ses.slice().reverse().slice(0,60).map(o=
    con i font già caricati (Anton, Inter), perché un SVG usato come immagine non vede i font della pagina. */
 let SHF='story',SHC={};
 function shData(){let u=S.u,o=ovd(),d=dg(o),st=pst(),sk=streaks(),tv=vU(st.vol)/1000,acc=d<0?'#C9CED6':RUC[GRD[d]];
- return{u,o,d,lv:GRD[d]||null,name:d<0?'IN COSTRUZIONE':GRN[d].toUpperCase(),acc,rgb:rgbOf(acc),
+ return{u,o,d,lv:GRD[d]||null,name:trS(d<0?'In costruzione':GRN[d]).toUpperCase(),acc,rgb:rgbOf(acc),
   tp:GR.map(g=>({g,r:rk(g)})).filter(x=>dg(x.r)>=0).sort((a,b)=>dg(b.r)-dg(a.r)||b.r.p-a.r.p).slice(0,3),
-  stats:[['Allenamenti',String(st.ses),''],['Streak',String(sk.cur),'di fila'],['Record',String(prCount()),''],['Volume',tv>=10?String(Math.round(tv)):tv.toFixed(1).replace('.',DEC()),isLb()?'k lb':'t']]}}
+  stats:[[trS('Allenamenti'),String(st.ses),''],['Streak',String(sk.cur),trS('di fila')],[trS('Record'),String(prCount()),''],[trS('Volume'),tv>=10?String(Math.round(tv)):tv.toFixed(1).replace('.',DEC()),isLb()?'k lb':'t']]}}
 const shWrap=(w,h,s)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${s}</svg>`;
 function cFont(x,o,t){x.font=o.f;try{x.letterSpacing=(o.ls||0)+'px'}catch(e){}if(o.max){let sz=+o.f.match(/(\d+)px/)[1];while(sz>16&&x.measureText(t).width>o.max){sz-=4;x.font=o.f.replace(/\d+px/,sz+'px')}}}
 function cW(x,t,o){x.save();cFont(x,o,t);let w=x.measureText(t).width;x.restore();return w}
@@ -6736,18 +6738,19 @@ function cText(x,t,px,py,o){x.save();cFont(x,o,t);x.textBaseline='top';x.textAli
  if(o.sh){x.shadowColor=o.sh;x.shadowBlur=o.sb||28;x.shadowOffsetY=o.so??4}
  if(o.grad){let g=x.createLinearGradient(0,py,0,py+o.gh);o.grad.forEach(([p,c])=>g.addColorStop(p,c));x.fillStyle=g}else x.fillStyle=o.c||'#FFFFFF';
  x.globalAlpha=o.op??1;x.fillText(t,px,py);x.restore()}
-const shMonth=()=>new Date().toLocaleDateString(LOC(),{month:'short',year:'numeric'}).replace('.','');
+const shMonth=()=>new Date().toLocaleDateString(LOC(),{month:'short',year:'numeric'}).replace('.','').replace(' de ',' ');
+const shRk=()=>{let r=trS('Rank complessivo');return LANG=='de'?r:r.toLowerCase()};
 /* gruppi migliori: badge + nome + grado */
-function shTop(D,x,x0,y0,bz,gap,fn,fg,max){let s='',t=[];D.tp.forEach((it,k)=>{let y=y0+k*(bz+gap);s+=`<g transform="translate(${x0} ${y})">${bdg(it.r,bz)}</g>`;t.push([it.g,x0+bz+18,y+bz*.12,{f:`800 ${fn}px Inter`,max}]);t.push([gN(it.r),x0+bz+18,y+bz*.12+fn*1.25,{f:`600 ${fg}px Inter`,c:'#A3A9B2'}])});return{s,t}}
+function shTop(D,x,x0,y0,bz,gap,fn,fg,max){let s='',t=[];D.tp.forEach((it,k)=>{let y=y0+k*(bz+gap);s+=`<g transform="translate(${x0} ${y})">${bdg(it.r,bz)}</g>`;t.push([trS(it.g),x0+bz+18,y+bz*.12,{f:`800 ${fn}px Inter`,max}]);t.push([trS(gN(it.r)),x0+bz+18,y+bz*.12+fn*1.25,{f:`600 ${fg}px Inter`,c:'#A3A9B2',max}])});return{s,t}}
 const SHL={
  card(x){let D=shData(),s='',t=[];
   s+=`<g transform="translate(90 96)">${logoSVG(58)}</g>`;t.push(['RANKORA',164,102,{f:'400 46px Anton',ls:6}]);t.push([shMonth(),990,110,{f:'700 30px Inter',c:'#C9CED6',a:'right'}]);
   s+=`<g transform="translate(90 325)">${badgeSVG(D.lv,270)}</g>`;
-  t.push(['RANK COMPLESSIVO',404,333,{f:'700 32px Inter',c:'#C9CED6',ls:4}]);t.push([D.name,404,378,{f:'400 150px Anton',c:D.acc,ls:6,max:586}]);t.push([D.u.n,404,538,{f:'800 48px Inter',max:586}]);
+  t.push([shRk().toUpperCase(),404,333,{f:'700 32px Inter',c:'#C9CED6',ls:4,max:586}]);t.push([D.name,404,378,{f:'400 150px Anton',c:D.acc,ls:6,max:586}]);t.push([D.u.n,404,538,{f:'800 48px Inter',max:586}]);
   s+=`<rect x="90" y="766" width="900" height="488" rx="48" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="2"/>`;
   s+=bodyC4('f','rank',{inline:1,w:210,x:134,y:802})+bodyC4('b','rank',{inline:1,w:210,x:366,y:802});
-  t.push(['I MIGLIORI',620,836,{f:'700 28px Inter',c:'#A3A9B2',ls:3}]);
-  if(D.tp.length){let r=shTop(D,x,620,898,84,28,38,26,250);s+=r.s;t=t.concat(r.t)}else t.push(['Allenati per salire',620,898,{f:'600 28px Inter',c:'#A3A9B2'}]);
+  t.push([trS('I migliori').toUpperCase(),620,836,{f:'700 28px Inter',c:'#A3A9B2',ls:3,max:340}]);
+  if(D.tp.length){let r=shTop(D,x,620,898,84,28,38,26,250);s+=r.s;t=t.concat(r.t)}else t.push([trS('Allenati per salire'),620,898,{f:'600 28px Inter',c:'#A3A9B2',max:340}]);
   return{h:1350,svg:shWrap(1080,1350,s),t}},
  story(x){let D=shData(),c=D.rgb,cx=540,cy=446,R=270,rays='';
   for(let a=0;a<360;a+=20){let p=d=>[cx+R*Math.cos(d*Math.PI/180),cy+R*Math.sin(d*Math.PI/180)].map(v=>v.toFixed(1)).join(' ');rays+=`M${cx} ${cy}L${p(a)}A${R} ${R} 0 0 1 ${p(a+6)}Z`}
@@ -6756,15 +6759,15 @@ const SHL={
    +`<path d="${rays}" fill="rgb(${c})" fill-opacity="0.35" mask="url(#rmk)"/><g transform="translate(350 256)">${badgeSVG(D.lv,380)}</g>`,t=[];
   let lw=cW(x,'RANKORA',{f:'400 52px Anton',ls:6}),sx=(1080-(64+18+lw))/2;s+=`<g transform="translate(${sx.toFixed(0)} 110)">${logoSVG(64,'#FFFFFF',D.acc)}</g>`;t.push(['RANKORA',sx+82,114,{f:'400 52px Anton',ls:6}]);
   t.push([D.name,540,668,{f:'400 190px Anton',ls:8,a:'center',max:900,grad:[[0,'#FFF3B8'],[.55,D.acc],[1,'#A8640E']],gh:190}]);
-  t.push([D.u.n+' · rank complessivo',540,872,{f:'700 40px Inter',c:'#C9CED6',a:'center',max:900}]);
+  t.push([D.u.n+' · '+shRk(),540,872,{f:'700 40px Inter',c:'#C9CED6',a:'center',max:900}]);
   D.stats.forEach(([l,v,u],k)=>{let X=90+(k%2)*470,Y=976+Math.floor(k/2)*221;s+=`<rect x="${X}" y="${Y}" width="430" height="193" rx="32" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"/>`;
-   t.push([l.toUpperCase(),X+32,Y+28,{f:'700 30px Inter',c:'#A3A9B2',ls:3}]);t.push([v,X+32,Y+70,{f:'400 100px Anton'}]);if(u)t.push([u,X+32+cW(x,v,{f:'400 100px Anton'})+12,Y+118,{f:'400 44px Anton',c:'#A3A9B2'}])});
+   t.push([l.toUpperCase(),X+32,Y+28,{f:'700 30px Inter',c:'#A3A9B2',ls:3,max:366}]);t.push([v,X+32,Y+70,{f:'400 100px Anton'}]);if(u)t.push([u,X+32+cW(x,v,{f:'400 100px Anton'})+12,Y+118,{f:'400 44px Anton',c:'#A3A9B2'}])});
   s+=bodyC4('f','rank',{inline:1,w:190,x:90,y:1452})+bodyC4('b','rank',{inline:1,w:190,x:300,y:1452});
   if(D.tp.length){let r=shTop(D,x,560,1480,92,22,40,28,318);s+=r.s;t=t.concat(r.t)}
   return{h:1920,svg:shWrap(1080,1920,s),t}},
  sticker(x){let D=shData(),sh='rgba(0,0,0,0.55)',s=`<defs><filter id="lsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="9" flood-color="#000000" flood-opacity="0.5"/></filter></defs><g transform="translate(390 120)">${badgeSVG(D.lv,300)}</g>`,t=[];
   t.push([D.name,540,428,{f:'400 170px Anton',ls:8,a:'center',max:920,sh}]);t.push([D.u.n,540,604,{f:'700 44px Inter',a:'center',max:920,sh}]);
-  D.stats.slice(0,3).forEach(([l,v],k)=>{let cx=80+145+k*314.7;t.push([l.toUpperCase(),cx,834,{f:'700 30px Inter',ls:3,a:'center',op:.9,sh}]);t.push([v,cx,876,{f:'400 120px Anton',a:'center',sh}])});
+  D.stats.slice(0,3).forEach(([l,v],k)=>{let cx=80+145+k*314.7;t.push([l.toUpperCase(),cx,834,{f:'700 30px Inter',ls:3,a:'center',op:.9,sh,max:290}]);t.push([v,cx,876,{f:'400 120px Anton',a:'center',sh}])});
   let lw=cW(x,'RANKORA',{f:'400 48px Anton',ls:6}),sx=(1080-(60+16+lw))/2;s+=`<g transform="translate(${sx.toFixed(0)} 1169)" filter="url(#lsh)">${logoSVG(60)}</g>`;t.push(['RANKORA',sx+76,1174,{f:'400 48px Anton',ls:6,sh}]);
   return{h:1350,svg:shWrap(1080,1350,s),t}}};
 /* ===== STREAK NEL RIEPILOGO: al posto di "Vale per la streak" il numero sale e la fiamma fa un saltello.
@@ -6861,7 +6864,7 @@ function shareOpen(f){SHF=f||(tab=='prof'?'story':'card');SHC={};anim=0;openL('s
 function shGen(){let f=SHF;if(SHC[f])return;SHC[f]='…';shareMake(f).then(u=>{SHC[f]=u;if(topL()=='shr'&&SHF==f)render()}).catch(()=>{SHC[f]='err';if(topL()=='shr'&&SHF==f)render()})}
 const SHN={story:['storia',''],sticker:['adesivo','Sfondo trasparente, da mettere su una foto.'],card:['card','Coi tuoi muscoli migliori.'],stk:['streak',''],stks:['streak-adesivo','Sfondo trasparente, da mettere su una foto.']};
 function vShare(){let f=SHF,u=SHC[f],K=f=='stk'||f=='stks',rg=K?STK.rgb():shData().rgb,st=f=='story'||f=='stk';
- return `<div class="shs">${scrHd(K?'Condividi la streak':'Condividi profilo')}<div class="shp${st?'':' tr'}" style="aspect-ratio:${st?'9/16':'4/5'};width:${st?270:300}px;box-shadow:0 0 0 1px #22262C,0 24px 60px rgba(${rg},0.18)">${u&&u!='…'?u=='err'?'<div class="mu" style="padding:30px;text-align:center">Non sono riuscito a creare l\'immagine</div>':`<img src="${u}" alt="Anteprima: ${SHN[f][0]}">`:'<div class="mu dots" style="text-align:center">Preparo l\'immagine</div>'}</div>`
+ return `<div class="shs">${scrHd(K?'Condividi la streak':'Condividi profilo')}<div class="shp${st?'':' tr'}" style="aspect-ratio:${st?'9/16':'4/5'};width:${st?270:300}px;box-shadow:0 0 0 1px #22262C,0 24px 60px rgba(${rg},0.18)">${u&&u!='…'?u=='err'?'<div class="mu" style="padding:30px;text-align:center">Non sono riuscito a creare l\'immagine</div>':`<img src="${u}" alt="${trS(K?'Condividi la streak':'Condividi profilo')}">`:'<div class="mu dots" style="text-align:center">Preparo l\'immagine</div>'}</div>`
  +`<div class="shc" role="tablist">${(K?[['stk','Storia'],['stks','Adesivo su foto']]:[['story','Storia'],['sticker','Adesivo su foto'],['card','Card rank']]).map(([k,l])=>`<button role="tab" aria-selected="${f==k}" class="${f==k?'on':''}" onclick="SHF='${k}';shGen();render()">${l}</button>`).join('')}</div>${SHN[f][1]?`<p class="shn">${SHN[f][1]}</p>`:''}`
  +`<div class="shbt"><button class="btn" onclick="shareSend()">${icon('condividi',20,'#050608',2.2)}Condividi nelle storie</button><button class="btn-secondary" onclick="shareSave()">${icon('scarica',18)}Salva immagine</button></div></div>`}
 async function shBlob(){let u=SHC[SHF];if(!u||u=='…'||u=='err'){toast('Aspetta un attimo: preparo l\'immagine');return null}return await (await fetch(u)).blob()}
@@ -7662,7 +7665,7 @@ Object.assign(TX.en,{'Il peso resta':'Weight stays','Il peso sale':'Weight goes 
 'In recupero':'Recovering','Non hai ancora allenato questo gruppo.':'You haven\'t trained this group yet.','Mostra codice di backup':'Show backup code','Riprendi allenamento':'Resume workout','Crea la tua scheda':'Create your plan','Tutti gli esercizi sono salvati':'All exercises are saved','Ultimo esercizio':'Last exercise',
 'Nessun esercizio importato':'No exercises imported','Come si segna':'How it is logged','Peso e ripetizioni':'Weight and reps','Solo ripetizioni':'Reps only','Altre opzioni':'More options',
 'Ancora una serie. Poi un\'altra.':'One more set. Then another.','Mi hai trovato. Ora vai ad allenarti.':'You found me. Now go train.','Il ferro non mente.':'Iron doesn\'t lie.','Shhh, stavo dormendo.':'Shhh, I was sleeping.','Sette tocchi, zero ripetizioni.':'Seven taps, zero reps.',
-'Sei al massimo':'You\'re at the top','Più ripetizioni':'Most reps','Carico max':'Max weight','La serie migliore di ogni seduta.':'The best set of each session.','Il carico più alto di ogni seduta, senza drop.':'The heaviest weight of each session, without drops.','Allenamenti':'Workouts','Allenati per salire':'Train to rank up',
+'Sei al massimo':'You\'re at the top','Più ripetizioni':'Most reps','Carico max':'Max weight','La serie migliore di ogni seduta.':'The best set of each session.','Il carico più alto di ogni seduta, senza drop.':'The heaviest weight of each session, without drops.','Allenamenti':'Workouts','Allenati per salire':'Train to rank up','I migliori':'Top muscles',
 
 'Health Connect non è disponibile su questo telefono':'Health Connect isn\'t available on this phone','Qui dentro Claude il collegamento non è possibile':'Connecting isn\'t possible here inside Claude','Scegli il tuo obiettivo':'Choose your goal','Scegli il tuo livello':'Choose your level'});
 TXP.en.push(
