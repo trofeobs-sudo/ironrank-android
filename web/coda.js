@@ -25,7 +25,7 @@ document.addEventListener('pointerdown',function(){try{if(AC&&AC.state!='running
 var _set=vSet;vSet=function(){return _set.apply(this,arguments)
  .replace(/<button class="srx"[^>]*aria-label="Vibrazione"[^]*?<\/button>/,'').replace(/<button class="srx" onclick="hcOpen[^]*?<\/button>/,'').replace(/<button onclick="sOpen\('snw'\)">[^<]*<\/button>/,'')};
 /* il cerchio in Oggi: niente app della salute, si scrive a mano */
-var _hc=hcOpen;hcOpen=function(v){if(v!='pick')return _hc(v);PSE=1;render()};
+var _hc=hcOpen;hcOpen=function(v){if(v!='pick')return _hc(v);pseT(1)};
 var _rn=render;render=function(){_rn.apply(this,arguments);document.querySelectorAll('.hc0').forEach(function(b){var m=b.querySelector('small'),e=b.querySelector('em');if(m)m.remove();if(e)e.textContent=LT('Aggiungi')})};
 var _jump=obJump;obJump=function(ns,k){if(ns==8){OB.nt=0;ns=k<0?7:AM.acc&&AM.acc.em?10:9;if(ns==9)AUV.v='save'}return _jump(ns,k)};
 var _onb=onb;onb=function(){_onb.apply(this,arguments);var a=document.getElementById('app');

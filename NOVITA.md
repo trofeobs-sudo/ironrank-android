@@ -1,3 +1,14 @@
+Prossima versione (non ancora pubblicata)
+- Oggi: la finestra con passi, minuti attivi e calorie si apre dalla riga che tocchi e ci rientra quando la chiudi.
+- Le schede in basso scorrono di lato, senza più lo schermo vuoto tra una e l'altra.
+
+Note tecniche (28 dic 2026)
+- Finestra "Oggi" (`HCW.v` = big): `hcGrow(b,a,k)` porta cerchio, icone e numeri dalla riga `.actr` al loro posto nella finestra e ritorno; `hcGeo` misura i posti prima che partano le animazioni (`HCM`). Si può chiudere e riaprire a metà. Sfondo scuro senza sfocatura solo qui: sfocare tutto lo schermo mentre si muove pesa sui telefoni.
+- Modulo per scrivere i dati a mano: si apre e si chiude con `pseT(1/0)`, non più con `PSE=…;render()`.
+- Cambio scheda: `go` muove subito la barra, `goDo` disegna la pagina, `tabOut`/`tabIn` spostano quella vecchia (`.tgh`) e quella nuova insieme, solo con transform e opacity. `TGO` = ultima scheda toccata, `TBK` = si sta tornando a Oggi.
+- `closeL`: la chiusura di riserva dopo 350 ms ora conta le chiusure (`PN`); prima, chiudendo e riaprendo in fretta, chiudeva la schermata appena aperta.
+- Prove: `prove/animazioni.js` e, con il motore di Safari, `web/safari/animazioni.py`.
+
 Rankora 2.0.6
 - Streak animata a fine allenamento, con traguardi da condividere a 10, 25, 50, 100 e 200.
 - Dati salute: ora anche da Google Health o dai passi del telefono, oltre a Samsung Health.

@@ -54,7 +54,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .rb:after{animation-delay:1.2s}
 .rt{animation:rise .7s .7s both}
 button{touch-action:manipulation}
-#app{transition:opacity .09s ease,transform .09s ease}#app.out{opacity:0;transform:translateY(-8px)}
+
 @keyframes up{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @keyframes bump{50%{transform:scale(1.3) translateY(-2px)}}
 @keyframes dash{from{stroke-dashoffset:276.5}}
@@ -655,6 +655,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
 #app.bkin{animation:bkIn .2s ease-out}@keyframes bkIn{from{opacity:.4}}.mpb .c4 use{transition:fill .25s}
 @media (prefers-reduced-motion:reduce){#app.bkin{animation:none!important}.mpb .c4 use{transition:none}}
 #app.inr{animation:inR .25s ease-out}#app.inl{animation:inL .25s ease-out}
+/* cambio scheda: la pagina di prima (.tgh) esce di lato mentre entra la nuova. Le animazioni spostate nella pagina che esce ripartirebbero da capo: ferme */
+.tgh{position:fixed;inset:0;overflow:hidden;pointer-events:none}.tgh>div{position:absolute;box-sizing:border-box;will-change:transform}.tgh *{animation:none!important;transition:none!important}
 @keyframes inR{from{opacity:0;transform:translateX(24px)}}@keyframes inL{from{opacity:0;transform:translateX(-24px)}}
 /* animazione di apertura (5 s, un tocco salta) */
 /* 1.8.1: animazione di apertura dal design (tavola Apertura): luce sulla sbarra, dischi, collari oro, icona, nome. 5 s */
@@ -707,6 +709,8 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .hc0>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.hc0 b{font-size:16px;font-weight:800;white-space:nowrap}.hc0 small{font-size:13px;color:#A3A9B2;font-weight:500;line-height:1.25;text-wrap:balance}
 .hc0 em{flex:none;font-style:normal;height:40px;padding:0 16px;border-radius:99px;background:#fff;color:#050608;font-size:14px;font-weight:800;display:grid;place-items:center}
 .hcqb{position:fixed;inset:0;z-index:12;background:rgba(3,4,6,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;padding:16px;overflow:auto}
+.hcqb.big{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.hcqk{position:fixed;inset:0;background:rgba(3,4,6,.84);pointer-events:none}
+.hcqb.big .hcq{transform-origin:0 0}.hcq>.hcqr{position:absolute;left:0;top:0;margin:0;pointer-events:none;transform-origin:0 0;transition:none}.hcqr>svg,.hcqr b,.hcqr small svg{visibility:hidden}.hcqv b{display:inline-block}
 .hcq{width:100%;max-width:350px;border-radius:32px;padding:28px 22px 14px;background:radial-gradient(110% 60% at 50% 0,var(--gl),transparent 70%),#111419;border:1px solid #2A2F36;box-shadow:0 30px 80px #000;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}.hcq>*{flex-shrink:0}
 .hcq h3{font:400 31px/1.12 Anton,Impact,sans-serif;letter-spacing:.4px;margin:18px 0 8px;text-transform:uppercase;overflow-wrap:anywhere}.hcq p{margin:0 0 18px;font-size:15px;line-height:1.45;color:#B4BAC3;max-width:290px;text-wrap:balance}
 .hcqx{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:transparent;color:#8A9099;display:grid;place-items:center;cursor:pointer}
@@ -3740,8 +3744,9 @@ let SS='sch',PS='pan';
 /* ---- LIVELLI (tasto Indietro di Android): ogni schermata "sopra" aggiunge una voce alla cronologia ---- */
 let LAY=[],LYS=[];/* LYS: dov'era la pagina quando si e' aperto il livello */const topL=()=>LAY[LAY.length-1];
 function openL(n){if(topL()==n)return render();let ky=keepY(n);LYS[LAY.length]=window.scrollY;LAY.push(n);try{history.pushState({ir:LAY.length},'')}catch(e){}if(!ky)window.scrollTo(0,0);render()}
-function closeL(){if(!LAY.length)return;let k=LAY.length;try{history.back()}catch(e){}setTimeout(()=>{if(LAY.length==k)popL()},350)}
-function popL(){let n=LAY.pop();if(n=='tab')tab='oggi';if(n=='sum'){W={day:null,d:{},f:{}};if(RUQ.length)setTimeout(ruNext,420)}if(n=='set')PE=0;if(n=='swp')SWP=null;if(n=='bkr'){BI=null;BKS=null}if(n=='add')EE=null;if(n=='amsh'){AMS='';AMX.peek=null;AMX.cd='';AMX.pk=0}if(n=='pbd')skRst();if(n=='pfx')FX=null;if(n=='cal'&&CSd!==null)WKo=Math.min(0,Math.floor((CSd-mon0())/7));if(LM()&&/^(imt|pbd|pol)$/.test(n))GDIR=-1;if(keepY(n)){anim=0;let y=window.scrollY,hb=n=='hc'?$('.hcqb'):null;render();window.scrollTo(0,y);if(hb)hcOut(hb);return}if(n!='tab'&&n!='sum'){anim=n=='fin'?1:0;BKF=1;render();window.scrollTo(0,LYS[LAY.length]||0);return}window.scrollTo(0,0);anim=1;render()}
+/* se il tasto Indietro non risponde si chiude da soli; PN conta le chiusure: chi riapre subito non viene richiuso */
+let PN=0;function closeL(){if(!LAY.length)return;let k=PN;try{history.back()}catch(e){}setTimeout(()=>{if(PN==k)popL()},350)}
+function popL(){PN++;let n=LAY.pop();if(n=='tab'){TDIR=-1;tab='oggi';if(TBK){TBK=0;if(TGO)setTimeout(goDo,0)}}if(n=='sum'){W={day:null,d:{},f:{}};if(RUQ.length)setTimeout(ruNext,420)}if(n=='set')PE=0;if(n=='swp')SWP=null;if(n=='bkr'){BI=null;BKS=null}if(n=='add')EE=null;if(n=='amsh'){AMS='';AMX.peek=null;AMX.cd='';AMX.pk=0}if(n=='pbd')skRst();if(n=='pfx')FX=null;if(n=='cal'&&CSd!==null)WKo=Math.min(0,Math.floor((CSd-mon0())/7));if(LM()&&/^(imt|pbd|pol)$/.test(n))GDIR=-1;if(keepY(n)){anim=0;let y=window.scrollY,hb=n=='hc'?$('.hcqb'):null;if(hb&&HCM){let q=hb.querySelector('.hcq'),c=getComputedStyle(q);q._t=c.transform;q._c=c.clipPath}render();window.scrollTo(0,y);if(hb)hcOut(hb);return}if(n!='tab'&&n!='sum'){anim=n=='fin'?1:0;BKF=1;render();window.scrollTo(0,LYS[LAY.length]||0);return}if(n!='tab')window.scrollTo(0,0);anim=1;render();window.scrollTo(0,0)}
 {let ly=0,tk=0;window.addEventListener('scroll',()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{tk=0;let y=window.scrollY,nv=$('#nav');if(!nv)return;if(y<40||y<ly-6)nv.classList.remove('min');else if(y>ly+6)nv.classList.add('min');ly=y})},{passive:true})}
 window.addEventListener('popstate',()=>{let r=$('#rv');if(r&&r.classList.contains('on')){RUQ=[];r.classList.remove('on');r.innerHTML='';try{history.pushState({ir:LAY.length},'')}catch(e){}return}if(LAY.length)popL()});
 function toast(m){let t=$('#toast');t.classList.toggle('bt',typeof LAY!='undefined'&&LAY[LAY.length-1]=='wk'&&!!W.day&&!W.sum);t.textContent=m;t.classList.add('on');t.onclick=()=>t.classList.remove('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),Math.min(6500,2200+m.length*45))}
@@ -4328,7 +4333,21 @@ function rk0(g,ts){let ky=g+'|'+(ts||'');if(RKC[ky])return RKC[ky];let dv=bwU()*
 const col=g=>gC(rk(g));
 let anim=0;
 let GDIR=0;
-function go(t){if(t==tab)return;GDIR=Math.sign(TABS.findIndex(x=>x[0]==t)-TABS.findIndex(x=>x[0]==tab));$('#app').classList.add('out');setTimeout(()=>{if(t=='oggi'){if(topL()=='tab'){$('#app').classList.remove('out');return closeL()}}else if(!LAY.length){LYS[0]=0;LAY.push('tab');try{history.pushState({ir:1},'')}catch(e){}}tab=t;anim=1;window.scrollTo(0,0);render()},90)}
+/* cambio scheda: prima si muove la barra in basso, poi si disegna la pagina; intanto quella di prima resta ferma, mai uno schermo vuoto.
+   TGO = scheda chiesta e non ancora disegnata (con due tocchi veloci vale l'ultimo) */
+let TGO='',TBK=0,TDIR=0,TGH=null;/* TBK: si sta tornando a Oggi (Indietro non ha ancora risposto): il tocco dopo aspetta */const tabI=t=>TABS.findIndex(x=>x[0]==t);
+function go(t){if(t==(TGO||tab))return;let w=TGO;TGO=t;navOn(t);if(!w)requestAnimationFrame(()=>setTimeout(goDo,0))}
+function goDo(){if(TBK)return;let t=TGO;TGO='';if(!t||t==tab)return;if(t=='oggi'&&topL()=='tab'){TBK=1;return closeL()}TDIR=Math.sign(tabI(t)-tabI(tab));
+ if(t!='oggi'&&!LAY.length){LYS[0]=0;LAY.push('tab');try{history.pushState({ir:1},'')}catch(e){}}tab=t;anim=1;render();window.scrollTo(0,0)}
+function navOn(k){let nv=$('#nav'),ti=nv.querySelector('.tind');if(ti)ti.style.transform='translateX('+Math.max(0,tabI(k))*100+'%)';
+ nv.querySelectorAll('button').forEach(b=>{let on=b.dataset.t==k;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+/* tabOut toglie la pagina di prima da #app senza ricrearla e la tiene dov'era; tabIn le fa scorrere insieme. Solo transform e opacity */
+function tabOut(a){let x=0,o=1;if(TGH){let c=getComputedStyle(a);o=+c.opacity;x=c.transform=='none'?0:new DOMMatrix(c.transform).m41;TGH.remove();TGH=null}a.getAnimations().forEach(n=>n.cancel());
+ let g=document.createElement('div'),d=document.createElement('div'),c=getComputedStyle(a);g.className='tgh';d.style.cssText=`left:${a.offsetLeft}px;top:${a.offsetTop-window.scrollY}px;width:${a.offsetWidth}px;padding:${c.paddingTop} ${c.paddingRight} ${c.paddingBottom} ${c.paddingLeft}`;
+ d.append(...a.childNodes);skGh(d);g.appendChild(d);a.before(g);d.querySelectorAll('svg').forEach(e=>{if(e._gs)try{e.setCurrentTime(performance.now()/1000);e.pauseAnimations()}catch(x){}});TGH=g;g._x=x;g._o=o;return g}
+function tabIn(a,g,dir){let D=Math.min(window.innerWidth,560),o={duration:380,easing:'cubic-bezier(.3,.75,.2,1)'};
+ skAn(g.firstChild,[{transform:`translateX(${g._x}px)`,opacity:g._o},{transform:`translateX(${-dir*D}px)`,opacity:0}],Object.assign({fill:'both'},o),()=>{g.remove();if(TGH==g)TGH=null});
+ skAn(a,[{transform:`translateX(${dir*D+g._x}px)`,opacity:0},{transform:'none',opacity:1}],o)}
 const segm=(v,opts,fn)=>`<div class="seg">${opts.map(o=>`<button class="${v==o[0]?'on':''}" onclick="${fn}='${o[0]}';anim=1;render()">${o[1]}</button>`).join('')}</div>`;
 const hdr=(t,r='')=>`<div class="hd"><h1>${t}</h1>${r}</div>`;
 function scr(){
@@ -4412,14 +4431,16 @@ function render(){
  lgApply();rkSig();document.body.classList.toggle('lm',LM());let nv=$('#nav');
  if(!S.u){nv.style.display='none';paint.k=null;return onb()}
  if(!nv.dataset.b){nv.dataset.b=1;nv.innerHTML=`<div class="ti"><i class="tind"></i>${TABS.map(t=>`<button data-t="${t[0]}" onclick="go('${t[0]}')" aria-label="${t[1]}">${icon(t[2],24)}<span>${t[1]}</span></button>`).join('')}</div>`}
- {let ti=nv.querySelector('.tind');if(ti)ti.style.transform='translateX('+Math.max(0,TABS.findIndex(t=>t[0]==tab))*100+'%)'}
- nv.querySelectorAll('button').forEach(b=>{let on=b.dataset.t==tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');if(b.dataset.t=='prog')b.classList.toggle('nd',amRq().length>0)});
+ navOn(TGO||tab);nv.querySelectorAll('button').forEach(b=>{if(b.dataset.t=='prog')b.classList.toggle('nd',amRq().length>0)});
  let a=$('#app'),s=scr();nv.style.display=s.full?'none':'';
+ let td=TDIR,tg=td&&LM()&&a.firstChild&&/^tab/.test(paint.k||'')?tabOut(a):null;TDIR=0;
  let mo=paint(a,s.h);document.body.classList.toggle('wkv',!!a.querySelector('.wt2'));W.jf=null;
  {let k=topL()+'|'+(EE||'');if(!mo&&render.k==k){a.querySelectorAll('.sheet,.shb,.exed').forEach(e=>e.classList.add('na'))}render.k=k}
  if(W.jt){let b=a.querySelector(`[data-ck="${W.jt}"]`);if(b){if(W.jtr)trophy(b,W.jd);else ckFx(b)}W.jt=0;W.jtr=0;W.jd=0}
  STK.on(a.querySelector('.stkr'));
  a.classList.remove('out');sw();if(window.UPDW&&!(W.day&&!W.sum)&&topL()!='sum'){window.UPDW=0;setTimeout(()=>{if(typeof updShow=='function'&&UPD)updShow()},800)}if(W.sa){W.sa=0;cup();if((W.pr||[]).length)setTimeout(()=>confetti(),500)}if(CUPN){CUPN=0;cup()}if(GDIR){a.classList.remove('inr','inl');void a.offsetWidth;a.classList.add(GDIR>0?'inr':'inl');GDIR=0}
+ if(tg){anim=0;tabIn(a,tg,td);/* cerchi e barre si riempiono quando la pagina è quasi arrivata */
+  a.querySelectorAll('.rgf,.tr8').forEach(e=>e.style.animationDelay='.24s');a.querySelectorAll('.bar i').forEach(b=>{let w=b.style.width;b.style.width='0';setTimeout(()=>b.style.width=w,260)})}
  if(anim){anim=0;[...a.children].forEach((c,i)=>{if(i)c.style.animation=`up .5s cubic-bezier(.2,.8,.2,1) ${Math.min(i,8)*40}ms backwards`});a.querySelectorAll('.bar i').forEach(b=>{let w=b.style.width;b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=w))})}
 }
 
@@ -4518,7 +4539,7 @@ function actW(n,isT){let v=actOf(n),f=x=>x===undefined?'—':Math.round(x).toLoc
 function actSave(n){if(n===undefined||n>dn(Date.now()))n=dn(Date.now());let k=dk(n2d(n).getTime()),rd=(id,mx)=>{let s=String($(id).value).trim().replace(/[.\s]/g,'');if(s==='')return null;let v=Math.round(+s);return v>=0&&v<=mx?v:NaN};
  let st=rd('#stp',100000),m=rd('#sam',1440),c=rd('#skc',10000);if([st,m,c].some(x=>Number.isNaN(x)))return toast('Controlla i numeri: uno è troppo alto');
  let pv=heartH().lv;[['steps',st],['amin',m],['kcal',c]].forEach(([f,v])=>{S[f]=S[f]||{};if(v===null)delete S[f][k];else S[f][k]=v});if(HCOK)(S.hm=S.hm||{})[k]=1;save();let nv=heartH().lv;
- PSE=0;toast('Attività salvata'+(nv>pv?' · il cuore migliora!':''));render()}
+ toast('Attività salvata'+(nv>pv?' · il cuore migliora!':''));pseT(0)}
 let WKo=0,PSE=0;
 const mon0=()=>dn(Date.now())-((new Date().getDay()+6)%7);
 function wkGo(k){WKo=Math.min(0,WKo+k);render()}
@@ -5324,9 +5345,9 @@ function vHome(){
  h+=`<div class="wk2">${cells}</div>`;
  let v=actOf(sel),av=v,f=x=>x===undefined?'—':nfG(x);
  let a0=sel==today&&!HCOK&&v.s===undefined&&v.m===undefined&&v.c===undefined;
- if(!a0)h+=`<button class="actr" onclick="${HCOK?"hcOpen('big')":'PSE=!PSE;render()'}" aria-label="Attività del giorno: passi, minuti attivi e calorie">${rings3(v,54)}<span class="act3"><span><b>${f(v.s)}</b><small style="color:#3DDC84">${afi(0,13)}<span>passi</span></small></span><span><b>${f(v.m)}</b><small style="color:#36C8F0">${afi(1,13)}<span>min attivi</span></small></span><span><b>${f(v.c)}</b><small style="color:#FF7A93">${afi(2,13)}<span>kcal</span></small></span></span></button>`;
+ if(!a0)h+=`<button class="actr" onclick="${HCOK?"hcOpen('big')":'pseT(PSE?0:1)'}" aria-label="Attività del giorno: passi, minuti attivi e calorie">${rings3(v,54)}<span class="act3"><span><b>${f(v.s)}</b><small style="color:#3DDC84">${afi(0,13)}<span>passi</span></small></span><span><b>${f(v.m)}</b><small style="color:#36C8F0">${afi(1,13)}<span>min attivi</span></small></span><span><b>${f(v.c)}</b><small style="color:#FF7A93">${afi(2,13)}<span>kcal</span></small></span></span></button>`;
  else if(!PSE)h+=`<button class="hc0" onclick="hcOpen('pick')">${rings3({},54,0,'#3DDC84')}<span><b>La tua salute</b><small>Passi e calorie da soli</small></span><em>Connetti</em></button>`;
- if(PSE)h+=`<div class="card"><div class="mu" style="margin-bottom:10px">Attività di ${sel==today?'oggi':n2d(sel).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})} </div>${HCOK?'':`<button class="hcl" style="margin:0 0 12px" onclick="PSE=0;hcOpen('pick')">${SHI}Connetti la tua salute</button>`}<div class="row" style="gap:8px"><div style="flex:1.3"><div class="lbl" style="margin-top:0">Passi</div><input id="stp" type="number" inputmode="numeric" placeholder="8500" value="${av.s??''}"></div><div style="flex:1"><div class="lbl" style="margin-top:0">Minuti</div><input id="sam" type="number" inputmode="numeric" placeholder="45" value="${av.m??''}"></div><div style="flex:1"><div class="lbl" style="margin-top:0">Kcal</div><input id="skc" type="number" inputmode="numeric" placeholder="300" value="${av.c??''}"></div></div><div class="row" style="margin-top:10px"><button class="btn-secondary" style="flex:1" onclick="PSE=0;render()">Annulla</button><button class="btn" style="flex:2;min-height:52px" onclick="actSave(${sel})">Salva</button></div></div>`;
+ if(PSE)h+=`<div class="card psc"><div class="mu" style="margin-bottom:10px">Attività di ${sel==today?'oggi':n2d(sel).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})} </div>${HCOK?'':`<button class="hcl" style="margin:0 0 12px" onclick="PSE=0;hcOpen('pick')">${SHI}Connetti la tua salute</button>`}<div class="row" style="gap:8px"><div style="flex:1.3"><div class="lbl" style="margin-top:0">Passi</div><input id="stp" type="number" inputmode="numeric" placeholder="8500" value="${av.s??''}"></div><div style="flex:1"><div class="lbl" style="margin-top:0">Minuti</div><input id="sam" type="number" inputmode="numeric" placeholder="45" value="${av.m??''}"></div><div style="flex:1"><div class="lbl" style="margin-top:0">Kcal</div><input id="skc" type="number" inputmode="numeric" placeholder="300" value="${av.c??''}"></div></div><div class="row" style="margin-top:10px"><button class="btn-secondary" style="flex:1" onclick="pseT(0)">Annulla</button><button class="btn" style="flex:2;min-height:52px" onclick="actSave(${sel})">Salva</button></div></div>`;
  let sk=SKF,risk=sk.cur&&!sk.today&&sk.left==0;
  if(sk.frz)h+=`<div class="skl fzA">${FZ.cap()}${iceFlame(22)}<span>${sk.cur} allenament${sk.cur==1?'o':'i'} di fila</span><em>record ${sk.best}</em><span class="ghm" aria-hidden="true">${ghCube('sorpreso',28,0)}</span>${FZ.icicles([[10,11],[15,7],[81,12],[86,7]])}</div>`;
  else h+=`<div class="skl">${sk.cur>=7?flameFx():`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="${FLAME}" fill="#FF8A33"/></svg>`}<span>${sk.cur} allenament${sk.cur==1?'o':'i'} di fila</span><em${risk?' class="rk"':''}>${risk?'ultimo giorno!':'record '+sk.best}</em>${ghisaMini(ghisaMood(sk))}</div>`;
@@ -7053,7 +7074,33 @@ function hcV(v){let q=topL()=='hc'&&$('.hcq'),o=null;if(q){let b=q.getBoundingCl
 function hcPick(k){if(HCW.s==k)return;HCW.s=k;anim=0;render();vib(8);let e=LM()&&$('.hcqt .on');if(e)skAn(e.firstElementChild,[{transform:'scale(.7)'},{transform:'scale(1.16)',offset:.5},{transform:'none'}],{duration:380})}
 /* animazioni della finestra (solo con LM()): o = com'era prima (altezza, icone da unire), r = cerchio toccato in Oggi, da cui cresce quello grande.
    Tutto con skAn dopo il ridisegno: un render() nel mezzo non le fa ripartire. */
-function hcFx(o,r){let q=$('.hcq');if(!q)return;if(HCW.v=='ok'&&o)vib([14,70,22]);if(!LM())return;
+/* la finestra "Oggi" (big) nasce dalla riga toccata e ci rientra quando si chiude: si apre il ritaglio, e cerchio, icone e numeri vanno dal loro posto nella riga
+   a quello nella finestra (e ritorno). hcGeo misura i posti, senza animazioni in corso; hcGrow muove: k = 1 apre, 0 chiude */
+let HCM=null;
+function hcGeo(q){let b=q.getBoundingClientRect(),R=e=>{let r=e.getBoundingClientRect();return{x:r.left-b.left,y:r.top-b.top,w:r.width}},v=[...q.querySelectorAll('.hcqv')];
+ return{x:b.left,y:b.top,w:b.width,h:b.height,p:[q.querySelector(':scope>svg'),...v.map(e=>e.firstElementChild),...v.map(e=>e.querySelector('b'))].map(e=>({e,r:R(e)}))}}
+function hcGrow(b,a,k){let q=b.querySelector('.hcq'),M=HCM,r=a.getBoundingClientRect(),s=r.width/M.w,D=k?460:360,ez=k?'cubic-bezier(.3,.8,.2,1)':'cubic-bezier(.4,.1,.2,1)',
+  mv=(e,kf,x)=>skAn(e,k?kf:kf.reverse(),Object.assign({duration:D,easing:ez,fill:k?'backwards':'both'},x)),T=[...a.querySelectorAll('.act3>span')],F=[a.querySelector(':scope>svg'),...T.map(e=>e.querySelector('small svg')),...T.map(e=>e.querySelector('b'))],
+  c=skGh(a.cloneNode(true)),cs=q._c||'none',now=!k&&q._t&&(q._t!='none'||cs!='none')?{transform:q._t,clipPath:cs}:{transform:'none',clipPath:'inset(0px 0px 0px 0px round 32px)'};
+ q.querySelectorAll('.hcqr').forEach(e=>e.remove());c.classList.add('hcqr');c.style.cssText=`width:${r.width}px;height:${r.height}px;transform:scale(${1/s})`;q.prepend(c);
+ mv(c,[{opacity:1},{opacity:0}],k?{duration:200,easing:'linear',fill:'both'}:{duration:200,delay:D-200,easing:'linear'});
+ mv(q,[{transform:`translate(${r.left-M.x}px,${r.top-M.y}px) scale(${s})`,clipPath:`inset(0px 0px ${Math.max(0,M.h-r.height/s)}px 0px round ${18/s}px)`},now]);
+ mv(b.querySelector('.hcqk'),[{opacity:0},k?{opacity:1}:{}],{easing:'linear',duration:k?260:D});
+ M.p.forEach(({e,r:t},i)=>{let f=F[i]&&F[i].getBoundingClientRect();if(!f||!t.w)return;/* i numeri: la casella nella riga è più larga del testo, vale il corpo del carattere */let z=i>3?parseFloat(getComputedStyle(F[i]).fontSize)/parseFloat(getComputedStyle(e).fontSize)/s:f.width/s/t.w;mv(e,[{transformOrigin:'0 0',transform:`translate(${(f.left-r.left)/s-t.x}px,${(f.top-r.top)/s-t.y}px) scale(${z})`},k?{transformOrigin:'0 0',transform:'none'}:{transformOrigin:'0 0'}])});
+ let L=[...q.querySelectorAll(':scope>h3,.hcqv>span,.hcqv small,.hcqv>u,:scope>.hcqf,:scope>.hcql,:scope>.hcqx')];
+ L.forEach((e,i)=>k?skAn(e,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:300,delay:(i?150:230)+i*18}):skAn(e,[{},{opacity:0}],{duration:130,easing:'linear',fill:'both'}));
+ if(k)q.querySelectorAll('.hcqv u i').forEach((e,i)=>skAn(e,[{transform:'scaleX(0)',transformOrigin:'0 50%'},{transform:'none',transformOrigin:'0 50%'}],{duration:760,delay:240+i*80}));return D}
+/* il modulo per scrivere a mano: si apre sotto la riga e spinge giù il resto, poi si richiude */
+function pseT(v){let a=$('#app'),top=()=>{let e=a.querySelector(':scope>.skl');return e?e.getBoundingClientRect().top:null},y=top(),f=a.querySelector(':scope>.psc'),r=f&&f.getBoundingClientRect(),had=!!a.querySelector('.actr'),vals=hcVals();
+ PSE=v;render();if(!LM()||topL()&&topL()!='tab')return;let n=a.querySelector(':scope>.psc'),e=a.querySelector(':scope>.skl'),d=y===null||!e?0:top()-y,o={duration:360};
+ if(d)for(;e;e=e.nextElementSibling)if(getComputedStyle(e).position!='fixed')skAn(e,[{transform:`translateY(${-d}px)`},{transform:'none'}],o);
+ if(n&&!f)skAn(n,[{opacity:0,clipPath:'inset(0 0 100% 0 round 18px)',transform:'translateY(-10px)'},{opacity:1,clipPath:'inset(0 0 0% 0 round 18px)',transform:'none'}],o);
+ if(f&&!n){let g=skGh(f.cloneNode(true));g.style.cssText=`position:absolute;margin:0;left:${r.left}px;top:${r.top+window.scrollY}px;width:${r.width}px`;document.body.appendChild(g);
+  skAn(g,[{opacity:1,clipPath:'inset(0 0 0% 0 round 18px)'},{opacity:0,clipPath:'inset(0 0 100% 0 round 18px)'}],{duration:260,fill:'both'},()=>g.remove());
+  let w=a.querySelector('.actr'),h=a.querySelector('.hc0');if(h)skAn(h,[{opacity:0},{opacity:1}],o);
+  if(w){hcRow(vals);if(!had){skAn(w,[{opacity:0},{opacity:1}],o);w.querySelectorAll('circle[stroke-dasharray]').forEach(c=>c.classList.add('rgc'));hcRing(w.querySelector('svg'),160)}}}}
+function hcFx(o,r){let q=$('.hcq');if(!q)return;HCM=null;document.querySelectorAll('.hcqb.skg').forEach(e=>e.remove());
+ {let a=HCW.v=='big'&&!o&&r&&LM()&&$('.actr');if(a){a.getAnimations().forEach(n=>n.cancel());HCM=hcGeo(q);hcGrow(q.parentNode,a,1);a.style.opacity='0';return}}if(HCW.v=='ok'&&o)vib([14,70,22]);if(!LM())return;
  let v=HCW.v,H=q.offsetHeight,ring=q.querySelector(':scope>svg'),up='translateY(16px)',join=v=='ok'&&o&&o.t.length==2,t0=join?430:r?120:60;
  if(!o){skAn(q.parentNode,[{opacity:0},{opacity:1}],{duration:220,easing:'linear'});if(!r)skAn(q,[{transform:'scale(.88)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,1.3,.4,1)'})}
  else if(o.h!=H)skAn(q,[{height:o.h+'px',overflow:'hidden'},{height:H+'px',overflow:'hidden'}],{duration:420});
@@ -7079,7 +7126,8 @@ function hcNum(e,from,ms,d){let x=e&&e.firstChild;if(!x||x.nodeType!=3)return;le
 const hcVals=()=>[...document.querySelectorAll('.actr b')].map(e=>+e.textContent.replace(/\D/g,'')||0);
 function hcRow(vals){if(!LM())return;document.querySelectorAll('.actr b').forEach((e,i)=>hcNum(e,vals[i]||0,900,0))}
 /* la finestra si chiude: resta un attimo come copia e sfuma. Appena connessi, la riga in Oggi si riempie */
-function hcOut(b){let nw=HCW.nw;HCW.nw=0;if(!LM())return;if(b.isConnected)b=b.cloneNode(true);skGh(b);b.removeAttribute('onclick');document.body.appendChild(b);
+function hcOut(b){let nw=HCW.nw,A=$('.actr'),M=HCM;HCW.nw=0;HCM=null;if(A)A.style.opacity='';if(!LM())return;if(b.isConnected){b=b.cloneNode(true);M=null}skGh(b);b.removeAttribute('onclick');document.body.appendChild(b);
+ if(M&&A&&!LAY.length){let q=b.querySelector('.hcq');if(!q._t||q._t=='none')M=hcGeo(q);HCM=M;let D=hcGrow(b,A,0);HCM=null;skAn(A,[{opacity:0},{opacity:0}],{duration:D},()=>b.remove());return}
  let q=b.querySelector('.hcq');if(q)skAn(q,[{transform:'none'},{transform:'translateY(10px) scale(.93)'}],{duration:210,easing:'ease-in',fill:'both'});skAn(b,[{opacity:1},{opacity:0}],{duration:210,easing:'linear',fill:'both'},()=>b.remove());
  let a=nw&&!LAY.length&&$('.actr');if(!a)return;skAn(a,[{transform:'scale(.95)',opacity:.3},{transform:'none',opacity:1}],{duration:480,delay:90,easing:'cubic-bezier(.2,1.3,.4,1)'});a.querySelectorAll('circle[stroke-dasharray]').forEach(c=>c.classList.add('rgc'));hcRing(a.querySelector('svg'),160);hcRow([])}
 /* "Scollega": Rankora smette di leggere e all'apertura non si ricollega da sola */
@@ -7131,14 +7179,14 @@ const HCST={g:['Tocca Connessioni','Apri App partner','Tocca Configura e accetta
 function hcTl(){return `<div class="hcqt" role="group">${['g','s','t'].filter(k=>k!='t'||hcHas('t')||HCS=='t').map(k=>`<button class="${HCW.s==k?'on':''}" aria-pressed="${HCW.s==k}" onclick="hcPick('${k}')">${hcIc(k,28)}<span>${k=='t'?'Solo telefono':HCNM[k]}</span></button>`).join('')}</div>`}
 function vHc(){let v=HCW.v,k=HCW.s,n=CSd===null?dn(Date.now()):CSd,isT=n==dn(Date.now()),A=actOf(v=='big'?n:dn(Date.now())),gl='rgba(61,220,132,.2)',b='',
  lnk=c=>`<div class="hcqa ${c}"><span>${logoSVG(56)}</span><i><u></u><u></u><u></u></i><span${c=='hcqm'?' style="color:#F2C14E"':''}>${hcIc(k,42)}</span></div>`,
- man=LAY.includes('set')?`<button class="hcql" onclick="closeL()">Non ora</button>`:`<button class="hcql" onclick="closeL();setTimeout(()=>{PSE=1;render()},380)">Li scrivo a mano</button>`;
+ man=LAY.includes('set')?`<button class="hcql" onclick="closeL()">Non ora</button>`:`<button class="hcql" onclick="closeL();setTimeout(()=>pseT(1),400)">Li scrivo a mano</button>`;
  if(v=='pick')b=rings3({s:GOAL()*.76,m:AGOAL.m*.76,c:AGOAL.c*.6},132,1)+`<h3>Connetti la tua salute</h3><p>Passi, minuti e calorie entrano da soli nel tuo cerchio.</p>${hcTl()}<button class="hcqg" onclick="hcGo()">${HCN()&&!hcHas(k)?'Scarica l\'app':'Connetti'}</button>${man}`;
  if(v=='wait')b=lnk('hcqw')+`<h3>Connetto…</h3><p>Android ti chiede cosa condividere: consenti tutto.</p>`;
  if(v=='ok')b=rings3(A,168,1)+`<h3>Sei connesso</h3><p>${A.s>0?'Oggi hai già fatto '+nfG(A.s)+' passi.':'Da adesso i tuoi passi si contano da soli.'}</p><button class="hcqg" onclick="closeL()">Andiamo</button><span style="height:8px"></span>`;
  if(v=='miss'){gl='rgba(242,193,78,.18)';b=lnk('hcqm')+`<h3>Ci siamo quasi</h3><p>${HCNM[k]} deve ancora condividere i dati. Lo fai una volta sola.</p><div class="hcqs">${(HCST[k]||[]).map((x,i)=>`<div><i>${i+1}</i><span>${x}</span></div>`).join('')}</div><button class="hcqg" onclick="hcApp('${k}')">${k=='s'?'Apri Samsung Health':'Apri Google Health'}</button><button class="hcql" onclick="closeL()">Più tardi</button>`}
- if(v=='big'){gl='rgba(255,90,122,.14)';b=rings3(A,196,1)+`<h3>${isT?'Oggi':n2d(n).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'short'})}</h3>`+[['Passi',A.s,GOAL()],['Minuti attivi',A.m,AGOAL.m],['Calorie',A.c,AGOAL.c]].map(([l,x,g],i)=>`<div class="hcqv">${afi(i,20)}<span>${l}</span><div><b>${x===undefined?'—':nfG(x)}</b> <small>/ ${nfG(g)}</small></div><u style="background:${AFI[i][0]}2b"><i style="background:${AFI[i][0]};width:${Math.min(100,(x||0)/g*100).toFixed(0)}%"></i></u></div>`).join('')+`<div class="hcqf"><i></i><span>${hcNm()}</span>${isT&&hcHM()?`<span>&middot; ${hcHM()}</span>`:''}</div><button class="hcql" onclick="closeL();setTimeout(()=>{PSE=1;render()},380)">Correggi a mano</button>`}
+ if(v=='big'){gl='rgba(255,90,122,.14)';b=rings3(A,196,1)+`<h3>${isT?'Oggi':n2d(n).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'short'})}</h3>`+[['Passi',A.s,GOAL()],['Minuti attivi',A.m,AGOAL.m],['Calorie',A.c,AGOAL.c]].map(([l,x,g],i)=>`<div class="hcqv">${afi(i,20)}<span>${l}</span><div><b>${x===undefined?'—':nfG(x)}</b> <small>/ ${nfG(g)}</small></div><u style="background:${AFI[i][0]}2b"><i style="background:${AFI[i][0]};width:${Math.min(100,(x||0)/g*100).toFixed(0)}%"></i></u></div>`).join('')+`<div class="hcqf"><i></i><span>${hcNm()}</span>${isT&&hcHM()?`<span>&middot; ${hcHM()}</span>`:''}</div><button class="hcql" onclick="closeL();setTimeout(()=>pseT(1),400)">Correggi a mano</button>`}
  if(v=='set')b=rings3(A,110,1)+`<h3>Dati salute</h3><p>Conto i passi da una sola app, così non si sommano.</p>${hcTl()}<button class="hcqg" onclick="hcGo()">${k==(HCS||'s')?'Fatto':HCN()&&!hcHas(k)?'Scarica l\'app':'Connetti'}</button><button class="hcql no" onclick="hcCut()">Scollega</button>`;
- return `<div class="hcqb" onclick="if(event.target==this)closeL()"><div class="hcq" role="dialog" aria-modal="true" style="--gl:${gl}"><button class="hcqx" onclick="closeL()" aria-label="Chiudi">${hcSv(HCG.x,20)}</button>${b}</div></div>`}
+ return `<div class="hcqb${v=='big'?' big':''}" onclick="if(event.target==this)closeL()">${v=='big'?'<i class="hcqk"></i>':''}<div class="hcq" role="dialog" aria-modal="true" style="--gl:${gl}"><button class="hcqx" onclick="closeL()" aria-label="Chiudi">${hcSv(HCG.x,20)}</button>${b}</div></div>`}
 
 /* ---- CALENDARIO ---- */
 function prInfo(){let b={},days=new Set(),ls=new Set();[...S.log].sort((x,y)=>x.d-y.d).forEach(l=>{if(kind(l)=='nl'||kind(l)=='min')return;let m=Math.max(...l.s.map(s=>exv(l,s))),k=norm(l.e);if(b[k]&&m>b[k]+1e-6){days.add(ldn(l));ls.add(l)}if(!b[k]||m>b[k])b[k]=m});return{days,ls}}
