@@ -1,5 +1,5 @@
-/** @OnlyCurrentDoc */
 // Email per i tester di Rankora. Le immagini sono in fondo al progetto (IMG, base64).
+var MODULO = '1f1wkoqN_nvTRObLugQiGRWCp2UdcYV4xrNZxsuQ-w_0'; // iscrizione tester
 var SUPPORTO = 'rankora.supportteam@gmail.com';
 var LINK = {
   parere: 'https://docs.google.com/forms/d/18BBMvKUWFdHUdbWG1vYMu-sz6qgcLdJYjEDOo1IMsA4/viewform',
@@ -99,7 +99,7 @@ function conferma(e) {
 // Da eseguire una volta: collega la conferma al modulo.
 function collega() {
   ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
-  ScriptApp.newTrigger('conferma').forForm(FormApp.getActiveForm()).onFormSubmit().create();
+  ScriptApp.newTrigger('conferma').forForm(FormApp.openById(MODULO)).onFormSubmit().create();
 }
 
 // Manda le altre email solo a Rankora Support.
