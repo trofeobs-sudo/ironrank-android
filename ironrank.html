@@ -1696,10 +1696,12 @@ textarea.mono.txa{height:calc(100dvh - 210px);min-height:240px;border-radius:22p
 .wlr b{flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.25}.wlr em{flex:none;font-style:normal;font-size:14px;font-weight:700;color:#A3A9B2}.wlr.on{border-color:#fff}.wlr.f b{color:#8A9099}
 .wlr .ok{width:26px;height:26px;border-radius:9px;background:#fff;display:grid;place-items:center}.wlr .ok svg{width:16px;height:16px}.wli{flex:none;width:44px;height:44px;display:grid;place-items:center}
 .wls.an .wlr{animation:swo .38s calc(.08s + var(--j)*.035s) cubic-bezier(.2,.8,.2,1) backwards}.wls.an .wlr .ok{animation:wlk .4s calc(.24s + var(--j)*.035s) cubic-bezier(.2,1.5,.4,1) backwards}@keyframes wlk{from{opacity:0;transform:scale(.3)}}
-.rcb{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);margin-bottom:14px;font-size:14px;line-height:1.4;color:#C9CED6}.rcb>span{display:flex;flex-direction:column;gap:2px;min-width:0}.rcb b{color:#fff;font-size:15px}.rcb strong{color:#fff;font-weight:700}.rcb strong:last-child{white-space:nowrap}.rkn.rk0{flex-direction:column;align-items:flex-start;gap:2px}.rkn.rk0 em{white-space:normal}.rcb small{font-size:13px;color:#A3A9B2}.rcb .rcf{width:22px;height:22px;margin:0;color:#fff}
+.rcn{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);margin-bottom:14px;font-size:14px;line-height:1.4;color:#C9CED6}.rcn>span{display:flex;flex-direction:column;gap:2px;min-width:0}.rcn b{color:#fff;font-size:15px}.rcn strong{color:#fff;font-weight:700}.rcn strong:last-child{white-space:nowrap}.rkn.rk0{flex-direction:column;align-items:flex-start;gap:2px}.rkn.rk0 em{white-space:normal}.rcn small{font-size:13px;color:#A3A9B2}.rcn .rcf{width:22px;height:22px;margin:0;color:#fff}
 .rcf{flex:none;color:#C9CED6}.rcf path{transform-origin:12px 12px}.gg3 .rcf{margin-left:auto}
 body.lm .rcf{animation:rcfI .45s .12s cubic-bezier(.2,1.5,.4,1) backwards}body.lm .rcf path{animation:rcfH 1.1s .2s cubic-bezier(.3,.7,.2,1) backwards}@keyframes rcfI{from{opacity:0;transform:scale(.3)}}@keyframes rcfH{from{transform:rotate(-360deg)}}
-body.lm .rcb{animation:sin .38s .08s cubic-bezier(.2,.8,.2,1) backwards}body.lm .sheet.na .rcb,body.lm .sheet.na .rcf,body.lm .sheet.na .rcf path{animation:none}
+body.lm .rcn{animation:sin .38s .08s cubic-bezier(.2,.8,.2,1) backwards}body.lm .sheet.na .rcn,body.lm .sheet.na .rcf,body.lm .sheet.na .rcf path{animation:none}
+.fav{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);font-size:14px;line-height:1.4;color:#C9CED6}.fav>i{flex:none;display:flex}.fav>span{display:flex;flex-direction:column;gap:2px;min-width:0}.fav b{color:#fff;font-size:15px}.fav strong{color:#fff;font-weight:700}.fav small{font-size:13px;color:#A3A9B2}
+body.lm .fin.rc .fav{animation:sin .38s .5s cubic-bezier(.2,.8,.2,1) backwards}body.lm .fin.rc .fav>i{animation:rcfI .45s .75s cubic-bezier(.2,1.5,.4,1) backwards}
 .gg3 button{transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .2s}.gg3 button:active{transform:scale(.96);background:#1C2026}
 body.lm details.hw[open]>p{animation:sin .3s cubic-bezier(.2,.8,.2,1)}
 .exb .xsb{width:78px!important;min-width:78px;font-size:14px!important;white-space:nowrap}
@@ -1815,6 +1817,9 @@ const LXT=`Il rank va da Ferro a Campione e dice quanto sei forte rispetto a pes
 Da riconfermare|Por reconfirmar|À reconfirmer|Zu bestätigen|A reconfirmar
 da riconfermare|por reconfirmar|à reconfirmer|zu bestätigen|a reconfirmar
 Rifai|Repite|Refais|Wiederhole|Refaça
+Nuovo nella media:|Nuevo en la media:|Nouveau dans la moyenne :|Neu im Durchschnitt:|Novo na média:
+Nuovi nella media:|Nuevos en la media:|Nouveaux dans la moyenne :|Neu im Durchschnitt:|Novos na média:
+Per questo è sceso un po'. Allenandoti risale.|Por eso ha bajado un poco. Entrenando vuelve a subir.|C'est pour ça qu'il a un peu baissé. En t'entraînant, il remonte.|Darum ist er etwas gesunken. Mit Training steigt er wieder.|Por isso desceu um pouco. Treinando, volta a subir.
 Intanto il rank resta.|Mientras tanto, el rango se queda.|En attendant, le rang reste.|Dein Rang bleibt solange.|Enquanto isso, o rank fica.
 Allena almeno {n} muscoli|Entrena al menos {n} músculos|Entraîne au moins {n} muscles|Trainiere mindestens {n} Muskeln|Treine pelo menos {n} músculos
 Il rank conta. Per la streak servivano {n} esercizi.|El rango cuenta. Para la racha hacían falta {n} ejercicios.|Le rang compte. Pour le streak, il fallait {n} exercices.|Der Rang zählt. Für den Streak waren {n} Übungen nötig.|O rank conta. Para a sequência eram precisos {n} exercícios.
@@ -4587,7 +4592,7 @@ function dayIntro(){let c={};(W.pl||[]).forEach(x=>{if(GR.includes(x.g))c[x.g]=(
  const end=()=>{if(done)return;done=true;tms.forEach(clearTimeout);if(W.t0&&!Object.keys(W.f||{}).length&&!Object.values(W.d||{}).some(a=>(a||[]).some(s=>s.ok))){W.t0=Date.now();W.la=W.t0;sw();try{lsSync()}catch(e){}/* la notifica deve avere lo stesso t0 */}d.classList.add('out');setTimeout(()=>d.remove(),450)};
  tms.push(setTimeout(end,T));d.onclick=end;return T}
 function sd(i){let d=Object.keys(S.plan)[i];if(d===undefined||!S.plan[d].length)return toast('Questo giorno non ha esercizi');
- W={day:d,pl:JSON.parse(JSON.stringify(S.plan[d])),d:{},f:{},li:{},t0:Date.now(),la:Date.now(),pr:[],ru:[],r0:Object.fromEntries(GR.map(g=>[g,rk(g).i])),d0:Object.fromEntries(GR.map(g=>[g,dg(rk(g))])),o0:ovr().oi};ssFix(W.pl);W.pl.forEach((x,k)=>{if(x.ss)(W.ss=W.ss||{})[k]=1});
+ W={day:d,pl:JSON.parse(JSON.stringify(S.plan[d])),d:{},f:{},li:{},t0:Date.now(),la:Date.now(),pr:[],ru:[],r0:Object.fromEntries(GR.map(g=>[g,rk(g).i])),d0:Object.fromEntries(GR.map(g=>[g,dg(rk(g))])),o0:ovr().oi,v0:ovr().av,n0:GR.filter(g=>!(rk(g).r>0))};ssFix(W.pl);W.pl.forEach((x,k)=>{if(x.ss)(W.ss=W.ss||{})[k]=1});
  startEL();wl(1);anim=1;if(topL()=='pick'){LAY[LAY.length-1]='wk';window.scrollTo(0,0);render()}else openL('wk');setTimeout(()=>{let t=0;try{t=dayIntro()||0}catch(e){}setTimeout(()=>{try{lsLiveAsk()}catch(e){}},t+600)},20)}
 let EL=0;
 const exDone=(x,a)=>(a||[]).filter(s=>s.ok&&s.t!='r').length>=Math.max(1,x.s-1);
@@ -6463,7 +6468,7 @@ const setTxt=(l,s)=>{let kd=kind(l);return kd=='s'?s.r+' s':kd=='min'?s.r+' min'
 const RCF='<svg class="rcf" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function musDet(g){let c=rk(g),d=dg(c),col=gC(c),h='';
  h+=`<div class="mdh">${bdgFx(c,66)}<div class="mdt"><span class="mdn"><b>${esc(g)}</b><em style="color:${d<0?'var(--mu)':col}">${d<0?'Senza rank':gN(c)}</em></span><span class="bar mdb"><i style="width:${d<0?0:dgp(c)}%;background:linear-gradient(90deg,${col},${mixH(col,'#FFFFFF',.45)})"></i></span><small>${d<0?'Allenalo per avere il rank':d>=6?'Rank massimo':dgp(c)+'% verso '+gNx(c)}</small></div></div>`;
- {let q=cfOf(g);if(q)h+=`<div class="rcb">${RCF}<span><b>${tt('Da riconfermare','To reconfirm')}</b><span>${tt('Rifai','Repeat')} <strong>${esc(q.l.e)}</strong> <strong>${setTxt(q.l,q.s)}</strong></span><small>${tt('Intanto il rank resta.','Your rank stays in the meantime.')}</small></span></div>`}
+ {let q=cfOf(g);if(q)h+=`<div class="rcn">${RCF}<span><b>${tt('Da riconfermare','To reconfirm')}</b><span>${tt('Rifai','Repeat')} <strong>${esc(q.l.e)}</strong> <strong>${setTxt(q.l,q.s)}</strong></span><small>${tt('Intanto il rank resta.','Your rank stays in the meantime.')}</small></span></div>`}
  let rx=refEx(g),G=rx&&gapFor(g,rx.x,rx.r);
  if(G)h+=`<div class="mgo" style="background:${G.col}14;border-color:${G.col}40;color:${mixH(G.col,'#FFFFFF',.6)}">${badgeSVG(G.lv,30)}<span>${gapTxt(G,rx.x.e,1)}</span></div>`;
  let sets=[];S.log.forEach(l=>{if(rkG(l)==g)l.s.forEach(s=>sets.push({l,s,v:sc(l,s)}))});
@@ -6691,6 +6696,9 @@ function fbDraw(ch){let rc=fbRc(),d=$('#fbg');if(!rc||!d)return;d.outerHTML=fbCa
 function fbSet(v){let rc=fbRc();if(!rc)return;let ch=rc.fb!=v;rc.fb=v;if(v!='male')delete rc.fc;vib(15);save();fbDraw(ch)}
 function fbChip(i){let rc=fbRc();if(!rc||rc.fb!='male')return;let t=FBC[i],c=rc.fc=rc.fc||[];if(c.includes(t))c.splice(c.indexOf(t),1);else c.push(t);if(!c.length)delete rc.fc;vib(10);save();fbDraw(0)}
 const fbLine=x=>x&&x.fb&&FBF[x.fb]?`<div class="fbl">${FBF[x.fb]}<b>${FBL(x.fb,(FBK.find(k=>k[0]==x.fb)||[0,''])[1])}</b>${(x.fc||[]).map(t=>`<em>${esc(t)}</em>`).join('')}</div>`:'';
+/* il complessivo è una media: un muscolo allenato per la prima volta può abbassarla. Si dice solo quando succede */
+function avgNew(){if(!W||!W.n0||!(W.v0>0))return null;let o=ovd();if(!(o.av>0)||Math.round(o.av*100)>=Math.round(W.v0*100))return null;let n=W.n0.filter(g=>rk(g).r>0);return n.length?{n,o}:null}
+function avgCard(){let a=avgNew();return a?`<div class="fav"><i>${badgeSVG(GRD[dg(a.o)],38)}</i><span><b>Rank complessivo</b><span>${a.n.length>1?tt('Nuovi nella media:','New in the average:'):tt('Nuovo nella media:','New in the average:')} ${a.n.map(g=>`<strong>${g}</strong>`).join(', ')}</span><small>${tt("Per questo è sceso un po'. Allenandoti risale.",'That is why it dropped a little. Keep training and it climbs back.')}</small></span></div>`:''}
 function vSum(){
  let L=[],vol=0,sets=0,gs=[];S.log.forEach((l,i)=>{if(l.t0==W.t0||(!l.t0&&l.d>=W.t0)){L.push(i);sets+=l.s.length;l.s.forEach(s=>vol+=vk(l,s)*s.r);if(GR.includes(l.g)&&!gs.includes(l.g))gs.push(l.g)}});
  let rc=[...(S.ses||[])].reverse().find(x=>x.t0==W.t0),end=new Date(rc?rc.t1:W.t0+(W.dur||0)),pr=W.pr||[],dur=W.dur||0;
@@ -6701,6 +6709,7 @@ function vSum(){
  let sv=STK.val(rc);if(sv)h+=`<div class="stkr" data-nt data-own="stk${sv}"></div>`;
  else if(rc)h+=`<div class="fsk${rc.ok?' ok':' so'}">${rc.ok?`Vale per la streak ✓ · ${rc.done}/${rc.tot}`:tt(`Il rank conta. Per la streak servivano ${Math.ceil(rc.tot*.8)} esercizi.`,`Rank counts. For the streak you needed ${Math.ceil(rc.tot*.8)} exercises.`)}</div>`;
  if(rc)h+=fbCard(rc);
+ h+=avgCard();
  if(gs.length){c4Sprite();h+=`<div class="fmp">${bodyPair('tr',{gs},W.sa&&LM()?0:false)}<div class="fml"><small>Muscoli allenati</small>${gs.map(g=>`<span><i style="background:${RCS[recOf(g).s][1]}"></i>${esc(g)}</span>`).join('')}</div></div>`}
  if(pr.length)h+=`<div class="fpr">${pr.map(e=>{let ls=L.map(i=>S.log[i]).filter(l=>l.e==e),bs=null,bv=-1;ls.forEach(l=>l.s.forEach(s=>{let v=exv(l,s);if(v>bv){bv=v;bs={l,s}}}));return `<div>${TROPHY}<span><b>${esc(e)}</b><small>Nuovo record</small></span><em>${bs?setTxt(bs.l,bs.s):''}</em></div>`}).join('')}</div>`;
  h+=`<details class="card fex"><summary>Esercizi · ${L.length}</summary>${L.map(i=>HE&&HE.i==i?heForm(i):hrow(i)).join('')}<div class="mu" style="font-size:12px;margin-top:6px">Peso sbagliato? Tocca l'esercizio.</div></details>`;

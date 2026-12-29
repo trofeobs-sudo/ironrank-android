@@ -1,3 +1,12 @@
+Prossima versione (non ancora pubblicata)
+- Fine allenamento: se il rank complessivo scende perché hai allenato un muscolo nuovo, ora l'app te lo dice.
+- Correzione: le pillole dei muscoli in "Recupero" erano diventate troppo grandi.
+
+Note tecniche (29 dic 2026, media del complessivo)
+- `avgNew`/`avgCard` nel riepilogo: `W.v0` = media alla partenza, `W.n0` = muscoli senza rank alla partenza. Compare solo se la media scende e c'è un muscolo nuovo.
+- `.rcb` è la pillola del recupero: il riquadro "Da riconfermare" l'aveva riusata nella 2.0.7. Ora è `.rcn`.
+- Prova: `prove/rank.js`.
+
 Rankora 2.0.7
 - Rank più preciso: conta il peso che avevi quel giorno. Obiettivo e problemi fisici non lo cambiano più.
 - Rank complessivo: media dei soli muscoli allenati, da 5 in su.
