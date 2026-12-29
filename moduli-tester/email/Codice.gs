@@ -33,7 +33,7 @@ var TESTI = {
       p: 'Your application has been accepted. Three steps and you\'re in.',
       l: ['Open the link below in Safari.', 'Tap Share, then "Add to Home Screen".', 'Open Rankora from the new icon, train as usual and log your sets for two weeks.'],
       b: 'Open Rankora', n: 'Until launch, please don\'t post or share photos, videos, screenshots or links of the app.' } },
-  giorno3: { img: 'verde', link: 'parere', problema: true,
+  giorno3: { img: 'verde', link: 'parere', problema: 'pulsante',
     it: { o: 'Come sta andando con Rankora?', t: 'Come sta andando?',
       p: 'Usi Rankora da qualche giorno. Raccontaci la tua prima impressione: bastano due minuti.',
       b: 'Dai il tuo parere', n: 'Alla domanda "Da quanto usi Rankora?" scegli "Da qualche giorno".' },
@@ -68,7 +68,8 @@ function componi(tipo, lingua, nome) {
     '<p style="margin:0' + (x.b ? ' 0 24px' : '') + ';' + F + 'font-size:16px;line-height:1.55;color:#c9ced6;">' + ciao + '</p>' +
     (passi ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px;">' + passi + '</table>' : '') +
     (x.b ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#F2C14E" style="background:#F2C14E;border-radius:16px;"><a href="' + LINK[T.link] + '" style="display:block;padding:17px 20px;' + F + 'font-size:16px;font-weight:700;color:#120d02;text-decoration:none;">' + x.b + '</a></td></tr></table>' : '') +
-    (T.problema ? '<p style="margin:18px 0 0;text-align:center;' + F + 'font-size:14px;color:#8a9099;">' + (it ? 'Qualcosa non va? ' : 'Something wrong? ') + '<a href="' + LINK.problema + '" style="color:#F2C14E;text-decoration:underline;">' + (it ? 'Segnala un problema' : 'Report a problem') + '</a></p>' : '') +
+    (T.problema == 'pulsante' ? '<p style="margin:26px 0 14px;padding-top:24px;border-top:1px solid #23272f;' + F + 'font-size:16px;line-height:1.55;color:#c9ced6;"><b style="color:#ffffff;">' + (it ? 'Qualcosa non funziona?' : 'Something not working?') + '</b><br>' + (it ? 'Segnalacelo appena succede: ci vuole un minuto e lo sistemiamo prima del lancio.' : 'Report it as soon as it happens: it takes a minute and we\'ll fix it before launch.') + '</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="border:1px solid #F2C14E;border-radius:16px;"><a href="' + LINK.problema + '" style="display:block;padding:16px 20px;' + F + 'font-size:16px;font-weight:700;color:#F2C14E;text-decoration:none;">' + (it ? 'Segnala un problema' : 'Report a problem') + '</a></td></tr></table>' :
+     T.problema ? '<p style="margin:18px 0 0;text-align:center;' + F + 'font-size:14px;color:#8a9099;">' + (it ? 'Qualcosa non va? ' : 'Something wrong? ') + '<a href="' + LINK.problema + '" style="color:#F2C14E;text-decoration:underline;">' + (it ? 'Segnala un problema' : 'Report a problem') + '</a></p>' : '') +
     '</td></tr></table></td></tr>' +
     '<tr><td align="center" style="padding:20px 12px 0;' + F + 'font-size:13px;line-height:1.5;color:#8a9099;">' + x.n + '</td></tr>' +
     '<tr><td align="center" style="padding:14px 12px 0;' + F + 'font-size:12px;line-height:1.5;color:#6b717a;">&copy; 2027 Rankora &middot; <a href="' + site + 'privacy.html" style="color:#6b717a;text-decoration:underline;">Privacy</a> &middot; <a href="' + site + 'terms.html" style="color:#6b717a;text-decoration:underline;">' + (it ? 'Termini' : 'Terms') + '</a></td></tr>' +
