@@ -33,7 +33,7 @@ const open=async(S,o={})=>{const r=await L.open(Object.assign({at,ls:{ir:S},rm:1
   // 4. secondo allenamento dello stesso giorno: la streak non sale, resta la riga di prima
   await p.evaluate(()=>{RUQ=[];const v=document.querySelector('#rv');v.classList.remove('on');v.innerHTML='';__adv(72e5)});await fine(p);await p.waitForTimeout(300);const q=await stato(p);ok(`secondo ${n}`,/Vale per la streak/.test(q.old||''),q);await r.ctx.close()}
  // 5. non vale, streak spezzata
- {const r=await open(mk(9));await fine(r.p,1);await r.p.waitForTimeout(150);const s=await stato(r.p);ok('non vale',/Non vale/.test(s.old||''),s);await r.ctx.close()}
+ {const r=await open(mk(9));await fine(r.p,1);await r.p.waitForTimeout(150);const s=await stato(r.p);ok('non vale',/^Il rank conta\. Per la streak servivano \d+/.test(s.old||''),s);await r.ctx.close()}
  {const r=await open(mk(3,{},20));await fine(r.p);await r.p.waitForTimeout(150);const s=await stato(r.p);ok('spezzata riparte da 1',s.n=='1'&&!s.btn,s);await r.ctx.close()}
  // 6. prima un allenamento che non vale, poi uno valido: sale una volta
  {const r=await open(mk(9));await fine(r.p,1);await r.p.click('text=Fatto');await r.p.waitForTimeout(600);await r.p.evaluate(()=>{RUQ=[];const v=document.querySelector('#rv');v.classList.remove('on');v.innerHTML='';__adv(72e5)});await fine(r.p);await r.p.waitForTimeout(200);const s=await stato(r.p);ok('dopo uno non valido',s.n=='10'&&s.btn,s);await r.ctx.close()}
