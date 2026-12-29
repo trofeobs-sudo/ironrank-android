@@ -1,6 +1,12 @@
 Prossima versione (non ancora pubblicata)
 - Fine allenamento: se il rank complessivo scende perché hai allenato un muscolo nuovo, ora l'app te lo dice.
 - Correzione: le pillole dei muscoli in "Recupero" erano diventate troppo grandi.
+- Correzione: "Cerca aggiornamenti" poteva dire "serve internet" anche con la connessione attiva.
+
+Note tecniche (29 dic 2026, controllo aggiornamenti)
+- `updLast`: prima l'API di GitHub, poi `VERSIONE` e `NOVITA.md` da main. L'API ha un limite per indirizzo IP e ogni errore diventava "serve internet".
+- In NOVITA.md il titolo di ogni versione deve restare "Rankora X.Y.Z" con le righe subito sotto: le legge anche l'app.
+- Prova: `prove/aggiorna.js`.
 
 Note tecniche (29 dic 2026, media del complessivo)
 - `avgNew`/`avgCard` nel riepilogo: `W.v0` = media alla partenza, `W.n0` = muscoli senza rank alla partenza. Compare solo se la media scende e c'è un muscolo nuovo.
