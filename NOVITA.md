@@ -1,14 +1,11 @@
-Prossima versione (non ancora pubblicata)
+Rankora 2.0.7
 - Rank più preciso: conta il peso che avevi quel giorno. Obiettivo e problemi fisici non lo cambiano più.
 - Rank complessivo: media dei soli muscoli allenati, da 5 in su.
 - Un orologio segna i rank da riconfermare dopo 90 giorni, con la serie da rifare. Il rank non scende.
 - Allenamento: tocca i trattini in alto e vedi tutti gli esercizi del giorno.
-- Oggi: la finestra con passi, minuti attivi e calorie si apre dalla riga che tocchi e ci rientra quando la chiudi.
-- App più fluida appena la apri: le schede sono già pronte al primo tocco.
-- Finestre, calendario, Impostazioni e tendine si aprono e si chiudono in modo graduale.
-- Correzioni: "Cosa c'è di nuovo" aggiornato e testi tagliati sugli schermi piccoli.
+- App più fluida: finestre, schermate e dati di Oggi si aprono e si chiudono in modo graduale.
 
-Note tecniche (29 dic 2026, rank e schermate)
+Note tecniche 2.0.7 (29 dic 2026, rank e schermate)
 - `sc` = `sc0` calcolato col peso del giorno della serie (`bwAt`, storico `u.wh`), riportato al peso di oggi: chi lo divide per `bwU()` ottiene il rapporto di quel giorno. Prima del primo peso scritto vale il primo.
 - Tolti `injMul` (×1,2/×1,4 per problemi fisici) e `gf` (obiettivo), anche da `gapFor`. Il problema fisico salva ancora la streak.
 - Principianti: `bnR`. Il bonus porta fino a Oro (`BCAP`); da lì la barra va dai kg con cui sei entrato in Oro a quelli veri di Platino. Prima restava ferma al 99%.
@@ -18,7 +15,7 @@ Note tecniche (29 dic 2026, rank e schermate)
 - Elenco esercizi: livello `wl` (`wlOpen`, `wlGo`, `wlSheet`), chiusura e trascinamento di Cambia esercizio. − Serie e + Serie animate da `sgFx`.
 - Prova: `prove/rank.js`.
 
-Note tecniche (28 dic 2026)
+Note tecniche 2.0.7 (28 dic 2026)
 - "Cosa c'è di nuovo" (`REL_NOTES`) nella 2.0.6 mostrava ancora le righe della 2.0.5: va cambiato a ogni versione, con le 6 lingue.
 - Prima apertura: `warm` prepara le altre tre schede (`.wrm`, disegnate ma invisibili) quando non si muove niente: a logo fermo durante l'apertura animata, dopo 0,9 s senza, e di nuovo a giorno cambiato, perché `rkSig` svuota i calcoli. Un tocco la rimanda. Tolte le sfocature dalle entrate `up` e `pop2` e le larghezze animate dalle barre (ora `scaleX`).
 - Cambio scheda: aspetto di prima; `go` muove subito la barra e sfuma la pagina, `goDo` disegna la nuova quando quella di prima è già sparita. `TGO` = ultima scheda toccata, `TBK` = si sta tornando a Oggi.
