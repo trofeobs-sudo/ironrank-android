@@ -2,6 +2,12 @@ Prossima versione (non ancora pubblicata)
 - Fine allenamento: se il rank complessivo scende perché hai allenato un muscolo nuovo, ora l'app te lo dice.
 - Correzione: le pillole dei muscoli in "Recupero" erano diventate troppo grandi.
 - Correzione: "Cerca aggiornamenti" poteva dire "serve internet" anche con la connessione attiva.
+- Correzione: in Progressi e Scheda il tasto bianco non sfarfalla più quando cambi voce.
+- Notifica dell'allenamento: durante il recupero resta il logo dell'app.
+
+Note tecniche (30 dic 2026, voci in alto e notifica)
+- `segPill`: muove il `::before` della voce scelta. Prima muoveva una copia (`.sgp`) e alla fine la toglieva: il tasto vero ripartiva da trasparente (`transition:all`) e il bianco spariva per un attimo. Prova: `voci` in `prove/animazioni.js`.
+- `SerieLive.views`: nel recupero l'icona è sempre `ic_stat_ironrank`, anche dopo un record (tolta `ic_stat_record`). La spunta resta solo ad allenamento finito.
 
 Note tecniche (29 dic 2026, controllo aggiornamenti)
 - `updLast`: prima l'API di GitHub, poi `VERSIONE` e `NOVITA.md` da main. L'API ha un limite per indirizzo IP e ogni errore diventava "serve internet".

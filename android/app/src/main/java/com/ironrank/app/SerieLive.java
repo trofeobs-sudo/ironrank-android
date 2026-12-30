@@ -481,7 +481,7 @@ public class SerieLive extends BroadcastReceiver {
                 // se dopo tocca a un altro esercizio (o a una superserie) serve il nome, altrimenti il peso
                 sub = L.t("Poi") + " " + (!started || x.optInt("pt", -1) >= 0 ? name : val);
                 end = o.optLong("re", 0);
-                icon = record ? R.drawable.ic_stat_record : R.drawable.ic_stat_fatta;
+                // l'icona resta il logo anche nel recupero e dopo un record: lo dicono gia' colore e titolo
                 col = record ? GOLD : GREEN;
                 big.setTextViewText(R.id.ls_piu15, "+15 s");
                 big.setOnClickPendingIntent(R.id.ls_piu15, act(c, A_P15, 4));

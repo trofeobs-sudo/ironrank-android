@@ -1578,8 +1578,8 @@ textarea.mono.txa{height:calc(100dvh - 210px);min-height:240px;border-radius:22p
 /* Scheda: animazioni (skPre/skPost) */
 .dc .exed{animation:none;position:relative}.dc .uni,.dc .era{background:inherit}.dc .era{position:relative;border-radius:0 0 21px 21px}.dc .uni::before{transform-origin:top}
 .skg{pointer-events:none!important}.skg.na{animation:none!important}
-/* il tasto bianco che scorre tra le voci (segPill) */
-.seg.mv{position:relative}.seg.mv button{position:relative;z-index:1}.seg.mv button.on{background:transparent;transition:color .2s}.seg .sgp{position:absolute;left:0;top:0;border-radius:11px;background:#FFFFFF}
+/* il tasto bianco che scorre tra le voci (segPill): e' sempre lo stesso, il ::before della voce scelta */
+#app>.seg{position:relative;isolation:isolate}#app>.seg button{position:relative;transition:none}#app>.seg button.on{background:none}#app>.seg button.on::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:11px;background:#FFFFFF}
 .hd3 input,.dyh input{animation:fi .22s}
 .sheet .bigc,.sheet .two2~.rowb{animation:sin .36s .07s cubic-bezier(.2,.8,.2,1) backwards}.sheet .bigc+.bigc{animation-delay:.12s}.sheet .two2~.rowb{animation-delay:.17s}.sheet.na .bigc,.sheet.na .rowb{animation:none}
 /* 2.0.4 allenamento */
@@ -4483,10 +4483,10 @@ function shOut(L){L.forEach(({n,y,t,o})=>{if(o)return;let f=/shb|agdim|amscrim/.
 function opIn(a){[...a.children].forEach(c=>skAn(c,getComputedStyle(c).position=='fixed'?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'}))}
 /* una parte che cambia al suo posto (giorno, anno) */
 function fxIn(q){if(LM())document.querySelectorAll(q).forEach(e=>skAn(e,[{opacity:.15,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240}))}
-function segPill(a,o){let s=a.querySelector(':scope>.seg'),b=s&&s.querySelector('.on');if(!b||!o||o.n!=s.children.length||Math.abs(o.x-b.offsetLeft)<2)return;
- let i=document.createElement('i');i.className='sgp';i.style.width=b.offsetWidth+'px';i.style.height=b.offsetHeight+'px';s.classList.add('mv');s.appendChild(i);
- let y=b.offsetTop;skAn(i,[{transform:`translate(${o.x}px,${y}px)`},{transform:`translate(${b.offsetLeft}px,${y}px)`}],{duration:300,fill:'both'},()=>{i.remove();s.classList.remove('mv')})}
-const segPos=a=>{let s=a.querySelector(':scope>.seg'),b=s&&s.querySelector('.on');if(!b)return null;s.style.position='relative';return{x:b.offsetLeft,n:s.children.length}};
+/* si muove il tasto vero, senza copie: niente da scambiare alla fine (prima lampeggiava) e un ridisegno a meta' non lo ferma. segPos lo legge anche mentre si muove */
+function segPill(a,o){let s=a.querySelector(':scope>.seg'),b=s&&s.querySelector('.on');if(!b||!o||o.n!=s.children.length)return;let d=o.x-b.getBoundingClientRect().left+s.getBoundingClientRect().left;if(Math.abs(d)<2)return;
+ skAn(b,[{transform:`translateX(${d}px)`},{transform:'none'}],{pseudoElement:'::before'});skAn(b,[{color:getComputedStyle(s.querySelector('button:not(.on)')).color},{color:getComputedStyle(b).color}],{duration:200})}
+const segPos=a=>{let s=a.querySelector(':scope>.seg'),b=s&&s.querySelector('.on');if(!b)return null;let t=getComputedStyle(b,'::before').transform;return{x:b.getBoundingClientRect().left-s.getBoundingClientRect().left+(t&&t!='none'?new DOMMatrix(t).m41:0),n:s.children.length}};
 /* prima schermata al primo tocco: si preparano le altre tre schede quando non si muove niente (calcoli, caratteri, disegni). Senza, il primo cambio
    dopo l'apertura o a giorno nuovo costa piu' del doppio degli altri. Si ferma se si tocca lo schermo, e riprova dopo */
 let WRM={d:'',q:[],t:0,l:0};
