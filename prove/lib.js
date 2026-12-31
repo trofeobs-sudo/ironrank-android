@@ -12,6 +12,7 @@ exports.open=async function(o={}){B=B||await chromium.launch({args:['--proxy-ser
   window.Date=D;if(k==null)localStorage.setItem('ir_amsb',JSON.stringify({url:'https://app.test/sb',key:'finta'}));window.__set=t=>{off=t-RD.now();window.name='off:'+off};window.__adv=ms=>{off+=ms;window.name='off:'+off};
   if(ls&&k==null){for(const q in ls)localStorage.setItem(q,typeof ls[q]=='string'?ls[q]:JSON.stringify(ls[q]))}},{at:o.at||0,ls:o.ls||null});
  if(o.init)await p.addInitScript(()=>{window.IRNative={lsTake:()=>{let q=window.__q||'[]';window.__q='[]';return q},all:()=>JSON.stringify(Object.fromEntries(Object.entries(localStorage))),get:k=>localStorage.getItem(k),set:(k,v)=>localStorage.setItem(k,v),del:k=>localStorage.removeItem(k)}});
+ if(o.auth)await p.addInitScript(()=>Object.assign(window.IRNative,{openAuth:u=>{window.__au=u;return true},takeAuth:()=>{let a=window.__ret||'';window.__ret='';return a},openMail:()=>true,bkWrite:()=>'ok',bkList:()=>'[]',bkDir:()=>'Download/Rankora'}));
  await p.goto('https://app.test/');await p.waitForFunction(()=>typeof render=='function'&&typeof S!='undefined');await p.waitForTimeout(o.wait||150);
  if(process.env.ORC){p.on('console',m=>{if(m.text().startsWith('MOBAD'))console.log(m.text().slice(0,900))});await p.evaluate(require('./oracle.js'))}
  return {p,ctx,errs}};

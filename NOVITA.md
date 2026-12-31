@@ -5,6 +5,13 @@ Rankora 2.0.8
 - Correzione: "Cerca aggiornamenti" poteva dire "serve internet" anche con la connessione attiva.
 - Correzione: pillole dei muscoli in "Recupero" di nuovo della misura giusta.
 
+Note tecniche (31 dic 2026, avviso account nel Profilo, non ancora pubblicato)
+- `svCard` in `vProf`: per chi si allena già ma non ha un account con email, oppure ha un'email da confermare (`svKind`). Non c'è dove manca `IRN.openAuth`.
+- La X lo nasconde 30 giorni (Store `ir_sv`); i due casi si contano a parte. Tocco: `svGo` allarga la riga fino alla schermata account, `svPre`/`svPost` in `popL` la fanno rientrare.
+- Schermata nuova `AUV.v='nc'`: "Non hai ancora confermato la tua email", `svSend` manda un link nuovo, "Cambia email". Ci porta anche la riga in Impostazioni.
+- Collegato: avviso verde per 3,4 secondi al posto del messaggio in alto (`svDone`, `svOk`).
+- Prova: `prove/avviso.js`.
+
 Note tecniche 2.0.8 (31 dic 2026, testi e web app)
 - Parole spezzate nei riquadri di Percorso: "Gesamtvolumen" ora "Volumen gesamt", "entrenamientos" più piccolo.
 - Web app: `web/stile.css` ferma le intestazioni (`.wtop`, `.wt2`, `.agtop`) sotto l'orologio e copre la fascia in alto a pagina scorsa (`.gsc`); Condividi sta tutto nello schermo.

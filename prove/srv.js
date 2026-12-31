@@ -22,6 +22,7 @@ module.exports=function(){const D={users:{},tok:{},prof:{},fr:[],rq:[],ch:[],che
   if(D.mode=='off')return r.abort('internetdisconnected');if(D.mode=='500')return j(500,{message:'boom'});if(D.mode=='html')return r.fulfill({status:200,headers:cors,contentType:'text/html',body:'<html>wifi hotel</html>'});if(D.mode=='429')return j(429,{msg:'rate limit'});
   const me=D.tok[(q.headers().authorization||'').replace('Bearer ','')];
   if(u.pathname=='/auth/v1/signup'){if(b.email){if(Object.values(D.users).some(x=>x.email==b.email))return j(200,{user:{identities:[]}});let i=id();D.users[i]={email:b.email,pw:b.password};return j(200,D.confirm===0?{id:i,identities:[{}]}:ses(i))}let i=id();D.users[i]={};return j(200,ses(i))}
+  if(u.pathname=='/auth/v1/resend'){D.resend=(D.resend||[]).concat(b.email);return j(200,{})}
   if(u.pathname=='/auth/v1/token'){if(u.search.includes('refresh_token')){let w=D.tok[b.refresh_token];return w?j(200,ses(w)):j(400,{msg:'invalid refresh'})}let k=Object.keys(D.users).find(k=>D.users[k].email==b.email&&D.users[k].pw==b.password);return k?j(200,ses(k)):j(400,{msg:'Invalid login credentials'})}
   if(u.pathname=='/auth/v1/user')return me?j(200,{id:me,email:D.users[me].email,app_metadata:{}}):j(401,{});
   let m=u.pathname.match(/rpc\/(\w+)/);if(m){if(!me)return j(401,{message:'JWT expired'});try{return j(200,rpc[m[1]](me,b))}catch(e){return j(400,{message:String(e)})}}return j(404,{})};
