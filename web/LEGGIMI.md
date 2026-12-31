@@ -18,3 +18,5 @@ Pubblicazione: `web/dist/` va nella cartella `app/` del sito Netlify → https:/
 Supabase › Authentication › URL Configuration › Redirect URLs: `https://rankora-app.netlify.app/app/**`
 
 Altre prove con il motore di Safari: `python3 web/safari/lingue.py en 4531 81` (scritte rimaste in italiano in 45 schermate, una lingua per volta) e `python3 web/safari/uso.py` (cinque allenamenti di fila, app chiusa a metà, backup, senza rete).
+
+`python3 web/safari/fondo.py 390 844 4551 71 f_ it`: finestre che si aprono dalle altre, con dieci settimane di allenamenti; segna testi tagliati e parole spezzate (menu dell'esercizio, note e tipo di serie risultano "coperti": è lo sfondo del menu).

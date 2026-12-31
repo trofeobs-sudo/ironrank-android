@@ -7,3 +7,14 @@
 .nb{padding-top:calc(14px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
 .amsheet{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))!important}
 .shp img{-webkit-touch-callout:default}
+
+/* scorrendo, le intestazioni si fermano sotto l'orologio e le scritte non ci passano sotto. La fascia compare solo a pagina scorsa: a inizio pagina restano gli sfondi colorati */
+.wtop,.wt2,.agtop{top:env(safe-area-inset-top,0px)!important}
+html::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:8;opacity:0;pointer-events:none;transition:opacity .15s}
+html.gsc::before{opacity:1}
+/* Condividi: immagine più piccola sugli schermi bassi, così i due tasti si vedono sempre */
+.shp{max-width:max(140px,min(100%,calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 330px)*.5625)))!important}
+.shp.tr{max-width:max(200px,min(100%,calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 350px)*.8)))!important}
+#app:has(.shs){padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}
+.shs{min-height:calc(100dvh - 40px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important}
+html.gsc .wt2{background:var(--bg)!important;box-shadow:0 10px 14px -8px var(--bg)}

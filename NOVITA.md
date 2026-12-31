@@ -5,6 +5,11 @@ Prossima versione (non ancora pubblicata)
 - Correzione: in Progressi e Scheda il tasto bianco non sfarfalla più quando cambi voce.
 - Notifica dell'allenamento: durante il recupero resta il logo dell'app.
 
+Note tecniche (31 dic 2026, testi e web app)
+- Parole spezzate nei riquadri di Percorso: "Gesamtvolumen" ora "Volumen gesamt", "entrenamientos" più piccolo.
+- Web app: `web/stile.css` ferma le intestazioni (`.wtop`, `.wt2`, `.agtop`) sotto l'orologio e copre la fascia in alto a pagina scorsa (`.gsc`); Condividi sta tutto nello schermo.
+- Prova: `web/safari/fondo.py` (34 finestre con `ricco.json`, testi tagliati e parole spezzate).
+
 Note tecniche (30 dic 2026, voci in alto e notifica)
 - `segPill`: muove il `::before` della voce scelta. Prima muoveva una copia (`.sgp`) e alla fine la toglieva: il tasto vero ripartiva da trasparente (`transition:all`) e il bianco spariva per un attimo. Prova: `voci` in `prove/animazioni.js`.
 - `SerieLive.views`: nel recupero l'icona è sempre `ic_stat_ironrank`, anche dopo un record (tolta `ic_stat_record`). La spunta resta solo ad allenamento finito.

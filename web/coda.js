@@ -61,3 +61,5 @@ IRWEB.pausa=function(){if(!S.u)Store.set('ir_obw',JSON.stringify({t:Date.now(),o
 try{var w=JSON.parse(Store.get('ir_obw'));if(w){Store.del('ir_obw');if(!S.u&&Date.now()-w.t<9e5){Object.assign(OB,w.o);AUV={v:OB.s==11?'in':'save'}}}}catch(e){}
 render();
 })();
+// fascia sotto l'orologio (stile.css, .gsc)
+(function(){var f=function(){document.documentElement.classList.toggle('gsc',scrollY>4)};addEventListener('scroll',f,{passive:true});f()})();
