@@ -1,11 +1,11 @@
-Prossima versione (non ancora pubblicata)
+Rankora 2.0.8
 - Fine allenamento: se il rank complessivo scende perché hai allenato un muscolo nuovo, ora l'app te lo dice.
-- Correzione: le pillole dei muscoli in "Recupero" erano diventate troppo grandi.
-- Correzione: "Cerca aggiornamenti" poteva dire "serve internet" anche con la connessione attiva.
-- Correzione: in Progressi e Scheda il tasto bianco non sfarfalla più quando cambi voce.
 - Notifica dell'allenamento: durante il recupero resta il logo dell'app.
+- Correzione: in Progressi e Scheda il tasto bianco non sfarfalla più quando cambi voce.
+- Correzione: "Cerca aggiornamenti" poteva dire "serve internet" anche con la connessione attiva.
+- Correzione: pillole dei muscoli in "Recupero" di nuovo della misura giusta.
 
-Note tecniche (31 dic 2026, testi e web app)
+Note tecniche 2.0.8 (31 dic 2026, testi e web app)
 - Parole spezzate nei riquadri di Percorso: "Gesamtvolumen" ora "Volumen gesamt", "entrenamientos" più piccolo.
 - Web app: `web/stile.css` ferma le intestazioni (`.wtop`, `.wt2`, `.agtop`) sotto l'orologio e copre la fascia in alto a pagina scorsa (`.gsc`); Condividi sta tutto nello schermo.
 - Prova: `web/safari/fondo.py` (34 finestre con `ricco.json`, testi tagliati e parole spezzate).

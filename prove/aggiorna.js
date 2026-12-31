@@ -1,6 +1,8 @@
 // "Cerca aggiornamenti": API di GitHub che risponde, bloccata, tutto fermo, senza rete
 const N=require('./nat.js'),L=require('./lib.js'),fs=require('fs'),path=require('path'),ok=(n,p,i)=>L.ok('aggiorna',n,p,i);
 const NOV=fs.readFileSync(path.join(__dirname,'..','NOVITA.md'),'utf8'),H={'access-control-allow-origin':'*'},U='https://github.com/trofeobs-sudo/ironrank-android/releases/download/';
+// strada di riserva: versione e novità vere del repo, così la prova vale per ogni uscita
+const V=fs.readFileSync(path.join(__dirname,'..','VERSIONE'),'utf8').trim(),VV=[...NOV.matchAll(/^Rankora (\d+\.\d+\.\d+)$/gm)].map(m=>m[1]),ATT=VV.slice(0,VV.indexOf('2.0.5')).join(),NOTA=NOV.split('\n')[1].slice(2);
 const rel=v=>({tag_name:'v'+v,body:'Rankora '+v+'\n- Nota '+v,assets:[{name:'Rankora-'+v+'.apk',size:5e6,browser_download_url:U+'v'+v+'/Rankora-'+v+'.apk'}]});
 async function giro(cur,api,raw,x={}){const d=N.data(.1);d.u.lg=x.lg||'it';const {p,c,errs}=await N.open({ls:{ir:d,ir_spo:'0'}});
  const go=(m,r)=>m===0?r.abort():typeof m=='number'?r.fulfill({status:m,headers:H,body:'{}'}):0;
@@ -11,8 +13,9 @@ async function giro(cur,api,raw,x={}){const d=N.data(.1);d.u.lg=x.lg||'it';const
  r.errs=errs.slice();await c.close();return r}
 (async()=>{let r=await giro('2.0.5','2.0.7',0);ok('API: foglio con le versioni nuove',/2\.0\.7/.test(r.foglio)&&r.rel.join()=='2.0.7,2.0.6'&&/4[.,]8 MB/.test(r.foglio)&&!r.errs.length,r);
  r=await giro('2.0.7','2.0.7',0);ok('API: già aggiornata',/ultima versione \(2\.0\.7\)/.test(r.toast)&&!r.foglio,r);
- for(const m of [403,429,0]){r=await giro('2.0.5',m,'2.0.7');ok('API '+m+': la trova lo stesso, con novità e indirizzo giusti',/Rankora 2\.0\.7/.test(r.foglio)&&r.rel.join()=='2.0.7,2.0.6'&&/Rank più preciso/.test(r.foglio)&&!/Note tecniche|updLast/.test(r.foglio)&&r.u[0]==U+'v2.0.7/Rankora-2.0.7.apk'&&!r.errs.length,r);
-  r=await giro('2.0.7',m,'2.0.7');ok('API '+m+': già aggiornata',/ultima versione \(2\.0\.7\)/.test(r.toast)&&!r.foglio,r)}
+ ok('novità in cima = versione da pubblicare',VV[0]==V&&NOTA.length>10,{V,VV:VV.slice(0,3),NOTA});
+ for(const m of [403,429,0]){r=await giro('2.0.5',m,V);ok('API '+m+': la trova lo stesso, con novità e indirizzo giusti',r.foglio.includes('Rankora '+V)&&r.rel.join()==ATT&&r.foglio.includes(NOTA)&&!/Note tecniche|updLast/.test(r.foglio)&&r.u[0]==U+'v'+V+'/Rankora-'+V+'.apk'&&!r.errs.length,r);
+  r=await giro(V,m,V);ok('API '+m+': già aggiornata',r.toast.includes('ultima versione ('+V+')')&&!r.foglio,r)}
  r=await giro('2.0.6',403,'2.0.7',{w:1});ok('durante l\'allenamento aspetta la fine',!r.foglio&&r.dopo===1,r);
  r=await giro('2.0.6',403,500);ok('tutto fermo: non dà la colpa a internet e riprova presto',/riprova tra poco/.test(r.toast)&&r.wait==330,r);
  r=await giro('2.0.6',0,0,{off:1});ok('senza rete: serve internet',/serve internet/.test(r.toast),r);
