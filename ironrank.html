@@ -743,7 +743,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .tabbar{background:linear-gradient(to bottom,rgba(5,6,8,0),rgba(5,6,8,.75) 55%);border-top:0;padding:14px 16px calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none}
 .tabbar .ti{pointer-events:auto;max-width:400px;height:64px;padding:4px;border-radius:32px;background:rgba(26,29,35,.72);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.09);box-shadow:0 12px 32px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);transition:height .3s cubic-bezier(.3,1.2,.5,1),max-width .3s cubic-bezier(.3,1.2,.5,1)}
 .tabbar button{height:56px;min-height:0;border-radius:28px;gap:3px;font-size:10.5px;position:relative;z-index:1;transition:color .25s,transform .2s}
-.tabbar button span{transition:opacity .2s,max-height .25s;max-height:14px;overflow:hidden}
+.tabbar button span{transition:opacity .2s,max-height .25s;max-height:14px;overflow:hidden;padding-bottom:3px;margin-bottom:-3px}
 .tabbar button:active{transform:scale(.92)}
 .tind{top:4px;left:4px;width:calc((100% - 8px)/4);height:56px;border-radius:28px;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .45s cubic-bezier(.3,1.35,.5,1),height .3s}
 .tind::before{display:none}
@@ -1802,8 +1802,14 @@ let S,SBAD=0;{let raw=Store.get('ir');try{S=JSON.parse(raw)}catch(e){S=null}
  if(S.nh)S.nh=cut(S.nh,x=>Array.isArray(x)&&x[0]>0&&x[1]>0);if(S.pn!=null&&typeof S.pn!='string')S.pn='';['pd','pa','pc'].forEach(k=>{if(S[k]!==undefined&&!(S[k]>=0))delete S[k]});
  if(SBAD&&raw)Store.set('ir_bad',raw)}
 /* numeri dell'elenco incollato ("4. Pectoral machine") tolti dai nomi degli esercizi: anche dalle schede già importate */
-const exNoNum=e=>String(e).replace(/^\s*\d{1,2}\s*[.)]\s*(?=[^\d\s])/,'');
-try{let ch=0;Object.values(S.plan||{}).forEach(a=>(a||[]).forEach(x=>{let n=exNoNum(x.e);if(n&&n!=x.e){x.e=n;ch=1}}));(S.log||[]).forEach(l=>{let n=exNoNum(l.e);if(n&&n!=l.e){l.e=n;ch=1}});if(ch)Store.set('ir',JSON.stringify(S))}catch(e){}
+/* anche con caratteri invisibili davanti, spazi speciali, un punto diverso dal solito o la cifra in un quadratino (7️⃣, ⑦): succede copiando da chat e note */
+const exNoNum=e=>String(e).replace(/^[\s\p{Cf}\ufe0f]*(?:(?:\p{Nd}{1,2}(?:[\s\p{Cf}]*[.)\u2024\u3002\uff0e\uff61\uff09\u00b7\u2022\u2219\u22c5]|\ufe0f?\u20e3[.)]?)|[\u2460-\u249b\u24f5-\u24fe\u2776-\u2793][.)]?)[\s\p{Cf}\ufe0f]*(?=[^\p{Nd}\s\p{Cf}]))?/u,'');
+/* gli stessi nomi in tutti i dati: scheda, schede passate, storico, note, recuperi, allenamento a metà. Torna 1 se ha cambiato qualcosa */
+function exNames(o){let ch=0;const f=x=>{if(!x||!x.e)return;let n=exNoNum(x.e);if(n&&n!==x.e){x.e=n;ch=1}},all=a=>Array.isArray(a)&&a.forEach(f);
+ Object.values(o.plan||{}).forEach(all);(o.old||[]).forEach(v=>v.p.forEach(d=>all(d[1])));all(o.log);
+ if(o.rm)o.rm=o.rm.map(k=>{let i=String(k).indexOf('|'),n=i<0?k:k.slice(0,i+1)+exNoNum(k.slice(i+1));if(n!==k)ch=1;return n});
+ ['nts','cxa','rst'].forEach(m=>{let q=o[m];if(q)Object.keys(q).forEach(k=>{let n=exNoNum(k);if(n&&n!==k){if(!(n in q))q[n]=q[k];delete q[k];ch=1}})});return ch}
+try{if(exNames(S))Store.set('ir',JSON.stringify(S))}catch(e){}
 /* ===== FASE 3 — LINGUA (1.7.0) =====
    Dizionari TX.<lingua> (T è già il timer): la chiave è il testo italiano (TX.it non serve: l'italiano è la chiave stessa).
    LT('testo', {valori}) traduce e sostituisce {segnaposto}. I testi scritti nell'HTML delle schermate passano da trDom()
@@ -4907,7 +4913,7 @@ function agTg(i){let n=AGL[i];if(n==null)return;if(agIn(n))return toast(AG.w?I('
 function agDayC(v){AG.d=v;anim=0;render()}
 function agNew(){let q=(AG.q||'').trim(),f=AG.f!='Tutti'?AG.f:null,g=f||(q?reg(q):null);AG.nw={n:q.charAt(0).toUpperCase()+q.slice(1),g:g&&DBG.includes(g)?g:null,a:AG.a||exEq(q,g)};let s=$('#agsh');if(s)s.innerHTML=agSheet()}
 function agNwX(){AG.nw=null;let s=$('#agsh');if(s)s.innerHTML=''}
-function agNwGo(){let w=AG.nw,n=(w.n||'').trim().slice(0,60);if(!n)return toast(I('Scrivi il nome','Write the name'));if(!w.g)return toast(I('Scegli il muscolo','Choose the muscle'));
+function agNwGo(){let w=AG.nw,n=exNoNum(w.n||'').trim().slice(0,60);if(!n)return toast(I('Scrivi il nome','Write the name'));if(!w.g)return toast(I('Scegli il muscolo','Choose the muscle'));
  let P=PL(),d=AG.w||AG.one?1:AG.d=='__new'?(AG.nd||'').trim()&&dayK(AG.nd):AG.d;if(!d)return toast(I('Scrivi il nome del giorno','Write the day name'));
  let dbx=DB.find(x=>norm(x.n)==norm(n));if(dbx)n=dbx.n;if(AG.w){if(agIn(n))return toast(I('Già nell\'allenamento','Already in this workout'))}else if(!AG.one&&(P[d]||[]).some(x=>norm(x.e)==norm(n)))return toast(I(exD(n)+' è già in '+d,exD(n)+' is already in '+d));
  let cd=w.g=='Cardio',tm=!cd&&tmEx(n),s=AG.w?agNum(AG.w.s,3,1,20):agNum(AG.s,4,1,20),r=AG.w?agNum(AG.w.r,10,1,99):agNum(AG.r,8,1,99),x={e:n,g:w.g,s:cd?1:tm?3:s,r:cd?20:tm?30:r,u:cd?'min':tm?'s':'',nt:''};
@@ -4951,7 +4957,7 @@ const PLS=[/* 4x8-10, 4x12/10/8, 3xmax, 3x30" */[new RegExp(String.raw`(\d{1,2})
  /* 8 ripetizioni x 4 serie */[new RegExp(String.raw`(\d{1,3}(?:\s*[-\/]\s*\d{1,3})*)\s*`+PLR.P+String.raw`\s*[,;:\/-]?\s*(?:x|per|in|for|pour|por|em|da)?\s*(\d{1,2})\s*`+PLR.S,'i'),2,1],
  /* serie: 4, ripetizioni: 8-10 */[new RegExp(PLR.S+String.raw`\s*[:=]?\s*(\d{1,2})\s*[,;|\/-]?\s*(?:e|and|y|et|und)?\s*`+PLR.P+String.raw`\s*[:=]?\s*(\d{1,3}(?:\s*[-\/]\s*\d{1,3})*|`+PLR.M+`)`,'i'),1,2],
  /* 12-10-8-6 */[/(?:^|[\s:(|])((?:\d{1,3}\s*[-\/]\s*){2,}\d{1,3})(?![\d%])/,0,1]];
-const plNz=l=>String(l).replace(/[\u200b-\u200f\ufeff\ufe0f]/g,'').replace(/(?:[\ud83c-\ud83e][\udc00-\udfff]|[\u2600-\u27bf\u2b00-\u2bff])/g,' ').replace(/[*_`#]{1,}(?=\D|$)|(^|\D)[*_`#]+/g,(m,a)=>/\d\s*\*\s*$/.test(m)?m:(a||'')).replace(/[×✕✖хХ]/g,'x').replace(/[’‘´`′]/g,"'").replace(/[”“″]|''/g,'"').replace(/[–—−‐]/g,'-').replace(/\u00a0/g,' ').replace(/(\d)\s*[xX]\s*(?=\d|max|amrap|ced|fail|fallo)/gi,'$1x').replace(/(^|\s)(\d{2,3}(?:[.,]\d)?)(?:kg)?x(\d{1,2})x(\d{1,2})(?!\d)/gi,(m,a,k,r,s)=>+k>=25&&+s<=10?a+s+'x'+r+'x'+k:m)/* 100x5x3 = kg, ripetizioni, serie */;
+const plNz=l=>String(l).replace(/[\p{Cf}\ufe0f]/gu,'').replace(/(?:[\ud83c-\ud83e][\udc00-\udfff]|[\u2600-\u27bf\u2b00-\u2bff])/g,' ').replace(/[*_`#]{1,}(?=\D|$)|(^|\D)[*_`#]+/g,(m,a)=>/\d\s*\*\s*$/.test(m)?m:(a||'')).replace(/[×✕✖хХ]/g,'x').replace(/[’‘´`′]/g,"'").replace(/[”“″]|''/g,'"').replace(/[–—−‐]/g,'-').replace(/\u00a0/g,' ').replace(/(\d)\s*[xX]\s*(?=\d|max|amrap|ced|fail|fallo)/gi,'$1x').replace(/(^|\s)(\d{2,3}(?:[.,]\d)?)(?:kg)?x(\d{1,2})x(\d{1,2})(?!\d)/gi,(m,a,k,r,s)=>+k>=25&&+s<=10?a+s+'x'+r+'x'+k:m)/* 100x5x3 = kg, ripetizioni, serie */;
 /* serie e ripetizioni di un pezzo di riga: {s,r,u,nt,a,b} con a..b la parte di testo usata */
 function plFind(t){let b=null;for(const [re,si,ri] of PLS){let m=t.match(re);if(m&&(!b||m.index<b.a))b={m,si,ri,a:m.index,b:m.index+m[0].length}}if(!b)return null;
  let R=String(b.m[b.ri]).trim(),ns=(R.match(/\d+/g)||[]).map(Number),o={a:b.a,b:b.b,u:'',nt:''};o.s=b.si?+b.m[b.si]:ns.length;
@@ -5108,6 +5114,7 @@ function bkClean(o){
  let ses=Array.isArray(o.ses)?o.ses.slice(-5000).map(x=>({t0:n(x&&x.t0),t1:n(x&&x.t1),day:st(x&&x.day,60),tot:n(x&&x.tot),done:n(x&&x.done),ok:!!(x&&x.ok),fb:['bene','discreto','male'].includes(x&&x.fb)?x.fb:undefined,fc:x&&Array.isArray(x.fc)&&x.fc.length?x.fc.slice(0,8).map(c=>st(c,30)):undefined})).filter(x=>x.t0>0):[];
  let inj=Array.isArray(o.inj)?o.inj.slice(-50).filter(i=>i&&INJZ[i.z]&&n(i.t0)>0).map(i=>({id:n(i.id)||n(i.t0),z:i.z,lv:i.lv==2?2:1,t0:n(i.t0),t1:n(i.t1)||undefined})):[];
  let mp=(src,ml)=>{let r={};if(src&&typeof src=='object'&&!Array.isArray(src))Object.keys(src).slice(0,1500).forEach(k=>{if(k&&!(k in {})&&typeof src[k]=='string'&&src[k].trim())r[st(k,80)]=src[k].slice(0,ml)});return r},nts=mp(o.nts,200),cxa=mp(o.cxa,30),rst={};if(o.rst&&typeof o.rst=='object'&&!Array.isArray(o.rst))Object.keys(o.rst).slice(0,1500).forEach(k=>{let v=Math.round(n(o.rst[k]));if(k&&!(k in {})&&v>=15&&v<=600)rst[st(k,80)]=v});
+ exNames({plan,old,log,nts,cxa,rst});
  return{u,plan,pn:st(o.pn,40),pd:t9(o.pd),pa:t9(o.pa),pc:t9(o.pc),old,nh,log,chk,ses,steps,amin,kcal,inj,nts,cxa,rst,frzFrom:n(o.frzFrom)>0?n(o.frzFrom):undefined,sesFrom:n(o.sesFrom),bk:n(o.bk)}}
 /* dati di un backup → S (telefono nuovo, "Sostituisci", accesso con l'account) */
 const bkS=c=>({u:c.u,plan:c.plan,pn:c.pn,pd:c.pd,pa:c.pa,pc:c.pc,old:c.old,nh:c.nh,log:c.log,chk:c.chk,ses:c.ses,steps:c.steps,amin:c.amin,kcal:c.kcal,inj:c.inj,nts:c.nts,cxa:c.cxa,rst:c.rst,frzFrom:c.frzFrom,sesFrom:c.sesFrom,bk:c.bk});
@@ -5811,7 +5818,7 @@ function pbNext(){let t=(($('#ta')||{}).value||PIt||'').replace(/\?(?=\s|$)/g,''
  skRst();document.activeElement&&document.activeElement.blur();skFw();openL('pbd')}
 /* ---- CREA A MANO ---- la bozza resta se si esce prima di usarla */
 function pbHand(){let ob=x=>x&&typeof x=='object'&&!Array.isArray(x);if(!PB)try{PB=JSON.parse(Store.get('ir_pb'))}catch(e){}
- if(!(ob(PB)&&PB.by=='m'&&ob(PB.p)&&Object.values(PB.p).every(a=>Array.isArray(a)&&a.every(x=>ob(x)&&x.e))))PB={by:'m',n:'',p:{'Giorno A':[]},bad:[]};PB.bad=[];PB.n=String(PB.n||'');
+ if(!(ob(PB)&&PB.by=='m'&&ob(PB.p)&&Object.values(PB.p).every(a=>Array.isArray(a)&&a.every(x=>ob(x)&&x.e))))PB={by:'m',n:'',p:{'Giorno A':[]},bad:[]};exNames({plan:PB.p});PB.bad=[];PB.n=String(PB.n||'');
  skRst();skFw();openL('pbd')}
 function vPbd(){if(!PB)return '';let t=PB.by=='t';
  return scrHd(t?'Controlla':'Crea a mano')+`<label class="nmf"><input id="pbn" value="${esc(PB.n)}" maxlength="40" placeholder="Nome della scheda" aria-label="Nome della scheda" autocomplete="off" enterkeyhint="done" oninput="PB.n=this.value;clearTimeout(pbS.h);pbS.h=setTimeout(()=>PB&&pbS(),400)" onkeydown="if(event.key=='Enter')this.blur()">${agSv(AGI_.pen,20)}</label>`
@@ -7436,7 +7443,7 @@ if(SBAD==2)try{Store.set('ir_ob',JSON.stringify(Object.assign(JSON.parse(Store.g
 if(SBAD)setTimeout(()=>toast('Ho sistemato dei dati rovinati: controlla lo storico'),1500);
 mig();try{let w=JSON.parse(Store.get('ir_w')),q=lsTk();/* serie segnate dalla notifica ad app chiusa: prima si applicano, poi si guarda da quanto è fermo */
  if(S.u&&w&&w.day&&w.t0){if(!w.pl&&S.plan[w.day])w.pl=JSON.parse(JSON.stringify(S.plan[w.day]));
-  if(w.pl){W=w;W.li=W.li||{};let la=W.la||W.t0;
+  if(w.pl){w.pl.forEach(x=>{x.e=exNoNum(x.e)||x.e});if(Array.isArray(w.pr))w.pr=w.pr.map(e=>exNoNum(e)||e);W=w;W.li=W.li||{};let la=W.la||W.t0;
    let te=+Store.get('ir_t'),td=T.d;if(w.td)T.d=w.td;let r=lsApply(q,e=>{te=+e||0});if(r.n){Store.set('ir_w',JSON.stringify(W));la=Math.max(la,W.la||0)}
    if(Date.now()-la>3*36e5){T.d=td;autoClose(la)}
    else{startEL();wl(1);if(te>Date.now())rest(1,te);LAY.push('wk');setTimeout(()=>{try{if(W.day&&W.t0==w.t0)lsThen(r);lsSync(1)}catch(e){irLog(e,'notifica')}},1200);try{history.pushState({ir:1},'')}catch(e){}}}else Store.del('ir_w')}}catch(e){irLog(e,'ripresa')}
