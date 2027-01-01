@@ -39,7 +39,7 @@ IRWEB.testo=function(k){return (P[LANG]||P.en)[k]};
 /* primo recupero su iPhone: iOS ferma l'app quando non è in primo piano. Si dice una volta sola. */
 IRWEB.recupero=function(){if(Store.get('ir_wrec'))return;Store.set('ir_wrec','1');setTimeout(function(){toast(IRWEB.testo('r'))},700)};
 /* statistiche: solo "pagina aperta", senza indirizzo completo, senza cookie e senza dati dell'app. Fuori dal sito vero non parte. */
-IRWEB.conta=function(p){if(location.hostname!='rankora-app.netlify.app')return;var s=document.createElement('script');s.src='https://cloud.umami.is/script.js';s.async=true;
+IRWEB.conta=function(p){if(['rankora.fit','rankora-app.netlify.app'].indexOf(location.hostname)<0)return;var s=document.createElement('script');s.src='https://cloud.umami.is/script.js';s.async=true;
  s.setAttribute('data-website-id','dd29202f-628c-4f48-ba4b-26308b268131');s.setAttribute('data-auto-track','false');
  s.onload=function(){try{umami.track(function(x){return Object.assign({},x,{url:p,title:'Rankora web app',referrer:''})})}catch(e){}};document.head.appendChild(s)};
 })();

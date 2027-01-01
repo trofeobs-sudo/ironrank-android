@@ -14,8 +14,8 @@ Prove: `node web/prova.js` (dopo la build; server locale, Supabase finto, scherm
 Prove con il motore di Safari: `web/safari/` (WebKit su Linux: stesso motore, non un iPhone vero). Hanno trovato i testi sovrapposti nelle immagini da condividere e lo spazio doppio sotto l'orologio.
 Per usarla senza aggiungerla alla Home: `?web=1`.
 
-Pubblicazione: `web/dist/` va nella cartella `app/` del sito Netlify → https://rankora-app.netlify.app/app/
-Supabase › Authentication › URL Configuration › Redirect URLs: `https://rankora-app.netlify.app/app/**`
+Pubblicazione: `web/dist/` va nella cartella `app/` del sito Netlify → https://rankora.fit/app/ (anche https://rankora-app.netlify.app/app/)
+Supabase › Authentication › URL Configuration › Redirect URLs: `https://rankora.fit/app/**` e `https://rankora-app.netlify.app/app/**`
 
 Altre prove con il motore di Safari: `python3 web/safari/lingue.py en 4531 81` (scritte rimaste in italiano in 45 schermate, una lingua per volta) e `python3 web/safari/uso.py` (cinque allenamenti di fila, app chiusa a metà, backup, senza rete).
 
